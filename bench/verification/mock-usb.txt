@@ -1,0 +1,2 @@
+alert ALERT · OPEN Press Done now. The switch is separate.
+Mock USB UI: inspection, comparison, switch modes, start, D, 960 samples, save, disconnect OK

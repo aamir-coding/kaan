@@ -1,0 +1,6 @@
+initial [] 
+practice []  04:12
+rehearsal passed 0.12000 Expected pattern · Saving estimated
+replay REPLAY · 20× · SIMULATED ORIGINAL 00:43
+replay passed 0.12000 Expected pattern · Saving estimated
+20261224-171332-431460_Rehearsal_both	Rehearsal	Done + stop	0.12000	0.24000	Expected pattern []
