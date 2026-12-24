@@ -1,4 +1,4 @@
-"""Independently check the saved Phase 2 tables. Run after both cohorts and check_outliers."""
+"""Independently check the saved Phase 2 tables. Run after all four cohorts and check_outliers."""
 import csv
 import json
 import math
@@ -21,10 +21,59 @@ def read(name):
     return json.loads((ROOT / (name + ".json")).read_text(encoding="utf8"))
 
 
+def check_paired():
+    """Rebuild the signed comparison directly from frozen and current totals."""
+    with (ROOT.parents[1] / "docs/verification/before.csv").open(encoding="utf8", newline="") as f:
+        original = {(int(r["seed"]), r["case"]): r for r in csv.DictReader(f)}
+    with (ROOT / "paired.csv").open(encoding="utf8", newline="") as f:
+        details = {(int(r["seed"]), r["case"]): r for r in csv.DictReader(f)}
+    summary = read("paired")
+    check(len(original) == 480 and len(details) == 320, "paired coverage")
+    results = {"previous": [], "fresh": []}
+    for name in ("sim_b", "sim_b_2000", "sim_b_3000", "sim_b_7000"):
+        for row in read(name)["factories"]:
+            key = row["seed"], row["case"]
+            old = original.pop(key)
+            for k in ("true_kwh", "cf_post_kwh", "comp_true_kwh", "staff_actions", "acknowledgements",
+                      "alerts", "idle_cards", "acted", "units_ratio"):
+                same(float(old[k]), row[k], (key, k))
+            if row["case"] == "control":
+                same(float(old["ledger_kwh"]), 0, key)
+                continue
+            rec = details.pop(key)
+            shift = row["restored_kwh"] + row["continuation_kwh"] + float(rec["running_adjustment_kwh"])
+            check(0 <= row["restored_kwh"] <= row["by_cause"].get("overnight", 0.) + 1e-6, key)
+            same(row["comp_ledger_kwh"] - float(old["comp_ledger_kwh"]), shift, key)
+            for version, data in (("before", old), ("after", row)):
+                e = float(data["ledger_kwh"]) - row["true_kwh"]
+                b = float(data["comp_ledger_kwh"]) - row["comp_true_kwh"]
+                same(e, float(rec[version + "_error_kwh"]), key)
+                same(100*e/row["true_kwh"], float(rec[version + "_error_pct"]), key)
+                same(b, float(rec[version + "_compressor_bias_kwh"]), key)
+            results["fresh" if name == "sim_b_7000" else "previous"].append(rec)
+    check(not original and not details, "unmatched cases")
+    results["all"] = results["previous"] + results["fresh"]
+    results["original_over"] = [r for r in results["previous"] if float(r["before_error_kwh"]) > 0]
+    check(len(results["original_over"]) == 58, "archived starting count")
+    for scope, records in results.items():
+        same(len(records), summary[scope]["n"], scope)
+        for version in ("before", "after"):
+            s = summary[scope][version]
+            errors = [float(r[version + "_error_pct"]) for r in records]
+            biases = [float(r[version + "_compressor_bias_kwh"]) for r in records]
+            same(sum(e > 0 for e in errors), s["over_count"], scope)
+            same(sum(e > 1 for e in errors), s["over_1pct"], scope)
+            same(max(0, max(errors)), s["max_over"], scope)
+            same(quantiles(list(map(abs, errors)), n=10, method="inclusive")[8], s["p90"], scope)
+            same(sum(biases)/len(records), s["compressor_bias_kwh"], scope)
+            same(sum(map(abs, biases))/len(records), s["compressor_mae_kwh"], scope)
+    print("PASS: 480 matched runs, 320 signed comparisons, over-credit counts and compressor subtotals")
+
+
 def main():
     seen = set()
     failed = {}
-    for filename, seed in [("sim_b", 1000), ("sim_b_2000", 2000), ("sim_b_3000", 3000)]:
+    for filename, seed in [("sim_b", 1000), ("sim_b_2000", 2000), ("sim_b_3000", 3000), ("sim_b_7000", 7000)]:
         data = read(filename)
         summary = data["summary"]
         check(len(data["factories"]) == 120 and summary["seed_start"] == seed, filename)
@@ -66,7 +115,7 @@ def main():
                 same(quantiles(values, n=10, method="inclusive")[8], c[label]["p90"], label)
             same(sum(e <= 10 for e in errors), c["ledger_error_pct"]["within_10"], case)
             print(filename, case, "40 seeds, energy percentages and all three error tables agree")
-    check(len(seen) == 360, "incomplete study")
+    check(len(seen) == 480, "incomplete study")
     traces = {}
     with (ROOT / "outliers.csv").open(encoding="utf8", newline="") as f:
         for r in csv.DictReader(f):
@@ -79,6 +128,14 @@ def main():
         for actual, expected in zip(traces[key], failed[key]):
             same(actual, expected, key)
     print(len(traces), "outlier replays reconcile to both original totals")
+    check_paired()
+    stress = read("compressor_no_change")
+    for study in (stress, stress["without_output"]):
+        check(len(study["sites"]) == 120, "negative-control sample size")
+        for k in ("eligible_days", "credited_days", "false_kwh"):
+            same(sum(r[k] for r in study["sites"]), study["summary"][k], k)
+        same(study["summary"]["credited_days"], 0, "false repair credit")
+    print("PASS: unchanged compressors with and without production counts")
     a = read("sim_a")
     g = a["gateway"]
     groups = [g["healthy"], *g["faults"]]

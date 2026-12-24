@@ -10,16 +10,16 @@
           "p5": 2.537859572700201,
           "p95": 4.198993494685412
         },
-        "compressor_mae_kwh": 24.209608024876122,
+        "compressor_mae_kwh": 14.001455653182186,
         "true_kwh_median_4wk": 1819.5650954562334,
         "ledger_error_pct": {
-          "median": 1.9456533915818712,
-          "p90": 3.21657312391921,
+          "median": 1.818940004366104,
+          "p90": 3.3622794519148163,
           "within_10": 40,
-          "worst": 7.5162413665008865,
-          "over_count": 9,
-          "max_over": 2.877894040162944,
-          "signed_median": -1.7838858543273557
+          "worst": 5.683378010810379,
+          "over_count": 4,
+          "max_over": 0.7087900788065943,
+          "signed_median": -1.818940004366104
         },
         "before_after_sec_error_pct": {
           "median": 76.82009607689372,
@@ -37,11 +37,11 @@
         "alerts_median": 976.5,
         "acted_share": 0.3989380554563354,
         "ledger_kwh_by_cause_mean": {
-          "overnight": 699.3,
+          "overnight": 712.2,
           "break_idle": 510.2,
-          "leak_repair": 369.9,
-          "alignment_fix": 147.3,
-          "after_shift": 109.6,
+          "leak_repair": 368.5,
+          "alignment_fix": 142.0,
+          "after_shift": 93.9,
           "peak_shift": 0.0
         },
         "throughput_ratio_median": 0.9972774839981129,
@@ -53,16 +53,16 @@
           "p5": 4.788906649601033,
           "p95": 7.385880857123266
         },
-        "compressor_mae_kwh": 58.62091433631624,
+        "compressor_mae_kwh": 13.566032127159676,
         "true_kwh_median_4wk": 3503.261339072549,
         "ledger_error_pct": {
-          "median": 2.2063148858758552,
-          "p90": 3.4256719705806593,
+          "median": 1.183574901418941,
+          "p90": 2.7843462436883115,
           "within_10": 40,
-          "worst": 4.728507417369172,
-          "over_count": 5,
-          "max_over": 3.3472548454201485,
-          "signed_median": -2.0735544712964815
+          "worst": 3.450430704195753,
+          "over_count": 3,
+          "max_over": 1.2178275515409542,
+          "signed_median": -1.069658751821268
         },
         "before_after_sec_error_pct": {
           "median": 43.06607074089102,
@@ -80,11 +80,11 @@
         "alerts_median": 976.5,
         "acted_share": 0.7490757996555756,
         "ledger_kwh_by_cause_mean": {
-          "overnight": 1275.2,
+          "overnight": 1331.5,
           "break_idle": 958.8,
-          "leak_repair": 832.9,
-          "after_shift": 205.9,
-          "alignment_fix": 143.3,
+          "leak_repair": 831.9,
+          "after_shift": 174.2,
+          "alignment_fix": 138.2,
           "peak_shift": 0.0
         },
         "throughput_ratio_median": 0.9972774839981129,
@@ -114,10 +114,17 @@
       "nonproductive_share_pct": 6.765819478165184
     },
     "seed_start": 1000,
-    "seconds": 368.6
+    "seconds": 172.6
   },
   "factories": [
     {
+      "process_true_kwh": {
+        "alignment_fix": 153.3756389723381,
+        "after_shift": 142.33840742894938,
+        "break_idle": 473.1567744125709
+      },
+      "restored_kwh": 6.904663698901927,
+      "continuation_kwh": 5.47149059,
       "idle_cards": 163,
       "largest_card": 9,
       "idle_by_kind": {
@@ -131,20 +138,20 @@
         "overnight": 10
       },
       "comp_true_kwh": 546.4850903297837,
-      "comp_ledger_kwh": 511.074414804,
-      "trim_fixed_kwh": 86.42857142857142,
-      "staged_rows": 20,
+      "comp_ledger_kwh": 544.6230389,
+      "trim_fixed_kwh": 93.3186813186813,
+      "staged_rows": 21,
       "staff_actions": 401,
       "scheduled": 0,
       "acknowledgements": 401,
       "measures": 3,
-      "ledger_rows": 456,
-      "ledger_rupees": 15066.256569,
+      "ledger_rows": 457,
+      "ledger_rupees": 15305.612391,
       "seed": 1000,
       "case": "conservative",
       "true_kwh": 1812.6259526520298,
       "true_pct": 3.1515735419911186,
-      "ledger_kwh": 1758.059556787,
+      "ledger_kwh": 1786.495666881,
       "sec_est_kwh": 3700.048969882387,
       "raw_est_kwh": 1826.3465810861453,
       "cf_post_kwh": 57514.950182848625,
@@ -154,17 +161,24 @@
       "units_ratio": 1.0325698884116885,
       "by_cause": {
         "break_idle": 472.993302407,
-        "after_shift": 123.93184153600002,
-        "overnight": 624.122060427,
-        "leak_repair": 384.153046783,
+        "after_shift": 110.95422775599998,
+        "overnight": 631.026724126,
+        "leak_repair": 410.79700718,
         "peak_shift": 0.0,
-        "alignment_fix": 152.859305634
+        "alignment_fix": 160.724405412
       },
       "alerts": 957,
       "acted": 389,
       "chain_ok": true
     },
     {
+      "process_true_kwh": {
+        "alignment_fix": 152.8262332228848,
+        "after_shift": 56.31608434800292,
+        "break_idle": 494.75164350261434
+      },
+      "restored_kwh": 6.958057954727386,
+      "continuation_kwh": 5.141047967,
       "idle_cards": 162,
       "largest_card": 9,
       "idle_by_kind": {
@@ -178,20 +192,20 @@
         "overnight": 12
       },
       "comp_true_kwh": 471.7633955289521,
-      "comp_ledger_kwh": 484.159479214,
-      "trim_fixed_kwh": 30.0989010989011,
+      "comp_ledger_kwh": 428.734627474,
+      "trim_fixed_kwh": 24.17582417582417,
       "staged_rows": 20,
       "staff_actions": 392,
       "scheduled": 0,
       "acknowledgements": 392,
       "measures": 3,
       "ledger_rows": 447,
-      "ledger_rupees": 13421.219234,
+      "ledger_rupees": 13013.264242,
       "seed": 1001,
       "case": "conservative",
       "true_kwh": 1523.6734398659828,
       "true_pct": 2.7083852065657954,
-      "ledger_kwh": 1555.859558026,
+      "ledger_kwh": 1508.05466229,
       "sec_est_kwh": -2567.1259907185727,
       "raw_est_kwh": 3734.2312389213494,
       "cf_post_kwh": 56257.63411246752,
@@ -201,17 +215,24 @@
       "units_ratio": 0.8922258919999534,
       "by_cause": {
         "break_idle": 494.77873481800015,
-        "after_shift": 75.00805906299999,
-        "overnight": 478.42959369400006,
-        "leak_repair": 353.7444235809999,
+        "after_shift": 68.786381119,
+        "overnight": 485.3876516490001,
         "peak_shift": 0.0,
-        "alignment_fix": 153.89874687000002
+        "leak_repair": 291.361513886,
+        "alignment_fix": 167.74038081800003
       },
       "alerts": 965,
       "acted": 368,
       "chain_ok": true
     },
     {
+      "process_true_kwh": {
+        "alignment_fix": 151.02317300700003,
+        "after_shift": 88.36365394847604,
+        "break_idle": 472.9431134242348
+      },
+      "restored_kwh": 26.994361326493056,
+      "continuation_kwh": 0,
       "idle_cards": 166,
       "largest_card": 9,
       "idle_by_kind": {
@@ -225,20 +246,20 @@
         "overnight": 13
       },
       "comp_true_kwh": 929.8911191646542,
-      "comp_ledger_kwh": 930.766466343,
-      "trim_fixed_kwh": 82.9230769230769,
+      "comp_ledger_kwh": 914.271954913,
+      "trim_fixed_kwh": 73.37362637362637,
       "staged_rows": 20,
       "staff_actions": 388,
       "scheduled": 0,
       "acknowledgements": 388,
       "measures": 3,
       "ledger_rows": 443,
-      "ledger_rupees": 20078.443545,
+      "ledger_rupees": 19739.754007,
       "seed": 1002,
       "case": "conservative",
       "true_kwh": 2359.4178412280307,
       "true_pct": 4.079953408857032,
-      "ledger_kwh": 2381.922538897,
+      "ledger_kwh": 2342.604596021,
       "sec_est_kwh": -1415.5672977860295,
       "raw_est_kwh": 2921.6361337295302,
       "cf_post_kwh": 57829.52903594562,
@@ -248,17 +269,24 @@
       "units_ratio": 0.9257223215616536,
       "by_cause": {
         "break_idle": 473.0616091419998,
-        "after_shift": 117.27788018199998,
-        "leak_repair": 418.44068455699994,
+        "after_shift": 103.49817030899999,
+        "leak_repair": 374.9518118,
         "peak_shift": 0.0,
-        "alignment_fix": 143.52227412000002,
-        "overnight": 1229.620090896
+        "alignment_fix": 134.47855254700002,
+        "overnight": 1256.6144522229997
       },
       "alerts": 990,
       "acted": 372,
       "chain_ok": true
     },
     {
+      "process_true_kwh": {
+        "alignment_fix": 150.92792755529857,
+        "after_shift": 61.8494857245596,
+        "break_idle": 506.5704350050145
+      },
+      "restored_kwh": 27.602162342185373,
+      "continuation_kwh": 0,
       "idle_cards": 156,
       "largest_card": 9,
       "idle_by_kind": {
@@ -272,7 +300,7 @@
         "overnight": 8
       },
       "comp_true_kwh": 1069.8102398766953,
-      "comp_ledger_kwh": 1037.250596161,
+      "comp_ledger_kwh": 1064.852758502,
       "trim_fixed_kwh": 89.2087912087912,
       "staged_rows": 20,
       "staff_actions": 393,
@@ -280,12 +308,12 @@
       "acknowledgements": 393,
       "measures": 3,
       "ledger_rows": 448,
-      "ledger_rupees": 17629.787703,
+      "ledger_rupees": 17938.278211,
       "seed": 1003,
       "case": "conservative",
       "true_kwh": 2142.778871249291,
       "true_pct": 3.7827306849033144,
-      "ledger_kwh": 2074.188763073,
+      "ledger_kwh": 2111.713278416,
       "sec_est_kwh": 3443.8107926690514,
       "raw_est_kwh": 1538.2754489634608,
       "cf_post_kwh": 56646.35020941386,
@@ -295,17 +323,24 @@
       "units_ratio": 1.0340020083732013,
       "by_cause": {
         "break_idle": 506.54434198300027,
-        "after_shift": 55.462540591999996,
-        "overnight": 1005.6932343790002,
+        "after_shift": 46.383848171000004,
+        "overnight": 1033.29539672,
         "leak_repair": 385.222264821,
         "peak_shift": 0.0,
-        "alignment_fix": 121.266381298
+        "alignment_fix": 140.267426721
       },
       "alerts": 940,
       "acted": 376,
       "chain_ok": true
     },
     {
+      "process_true_kwh": {
+        "alignment_fix": 151.9058063768867,
+        "after_shift": 77.18484569547049,
+        "break_idle": 491.5836527586318
+      },
+      "restored_kwh": 0,
+      "continuation_kwh": 0,
       "idle_cards": 159,
       "largest_card": 9,
       "idle_by_kind": {
@@ -319,20 +354,20 @@
         "overnight": 8
       },
       "comp_true_kwh": 463.83092115476154,
-      "comp_ledger_kwh": 493.629788953,
-      "trim_fixed_kwh": 32.637362637362635,
+      "comp_ledger_kwh": 478.23714889,
+      "trim_fixed_kwh": 30.582417582417577,
       "staged_rows": 20,
       "staff_actions": 381,
       "scheduled": 0,
       "acknowledgements": 381,
       "measures": 3,
       "ledger_rows": 435,
-      "ledger_rupees": 12109.821421,
+      "ledger_rupees": 11866.966915,
       "seed": 1004,
       "case": "conservative",
       "true_kwh": 1359.095194005975,
       "true_pct": 2.4533331234446623,
-      "ledger_kwh": 1389.202023493,
+      "ledger_kwh": 1359.949485444,
       "sec_est_kwh": -1338.9617237891862,
       "raw_est_kwh": 2217.027000309188,
       "cf_post_kwh": 55397.906669017866,
@@ -343,16 +378,23 @@
       "by_cause": {
         "break_idle": 491.6299414679998,
         "overnight": 308.188448958,
-        "after_shift": 70.53129718000001,
-        "leak_repair": 359.88624882,
+        "after_shift": 60.824629230000006,
+        "leak_repair": 344.493608757,
         "peak_shift": 0.0,
-        "alignment_fix": 158.96608706700002
+        "alignment_fix": 154.812857031
       },
       "alerts": 963,
       "acted": 362,
       "chain_ok": true
     },
     {
+      "process_true_kwh": {
+        "alignment_fix": 155.72226888239098,
+        "after_shift": 140.32899767204043,
+        "break_idle": 498.9163306842738
+      },
+      "restored_kwh": 6.768043410528623,
+      "continuation_kwh": 0,
       "idle_cards": 167,
       "largest_card": 9,
       "idle_by_kind": {
@@ -366,20 +408,20 @@
         "overnight": 12
       },
       "comp_true_kwh": 641.5420526079167,
-      "comp_ledger_kwh": 658.929937525,
-      "trim_fixed_kwh": 77.72527472527472,
+      "comp_ledger_kwh": 640.607070215,
+      "trim_fixed_kwh": 72.76923076923076,
       "staged_rows": 20,
       "staff_actions": 413,
       "scheduled": 0,
       "acknowledgements": 413,
       "measures": 3,
-      "ledger_rows": 467,
-      "ledger_rupees": 18884.120553,
+      "ledger_rows": 466,
+      "ledger_rupees": 18460.77045,
       "seed": 1005,
       "case": "conservative",
       "true_kwh": 2242.5110074010445,
       "true_pct": 3.879500341896458,
-      "ledger_kwh": 2229.083460219,
+      "ledger_kwh": 2178.390231059,
       "sec_est_kwh": 525.0373700321272,
       "raw_est_kwh": 1329.443246639269,
       "cf_post_kwh": 57804.11933936868,
@@ -389,17 +431,24 @@
       "units_ratio": 0.9858605904744847,
       "by_cause": {
         "break_idle": 498.95065987200013,
-        "overnight": 1071.240632392,
-        "after_shift": 129.39662218100003,
-        "leak_repair": 393.941235861,
+        "overnight": 1078.008675803,
+        "after_shift": 110.60674683399998,
+        "leak_repair": 368.85032514000005,
         "peak_shift": 0.0,
-        "alignment_fix": 135.554309913
+        "alignment_fix": 121.97382341
       },
       "alerts": 999,
       "acted": 392,
       "chain_ok": true
     },
     {
+      "process_true_kwh": {
+        "alignment_fix": 153.6930593887479,
+        "after_shift": 88.2174368719821,
+        "break_idle": 509.65780376460555
+      },
+      "restored_kwh": 7.135510924443699,
+      "continuation_kwh": 5.641040055,
       "idle_cards": 161,
       "largest_card": 9,
       "idle_by_kind": {
@@ -413,20 +462,20 @@
         "overnight": 9
       },
       "comp_true_kwh": 480.24112407255757,
-      "comp_ledger_kwh": 480.00784128099997,
+      "comp_ledger_kwh": 492.784392261,
       "trim_fixed_kwh": 27.439560439560438,
-      "staged_rows": 20,
+      "staged_rows": 21,
       "staff_actions": 415,
       "scheduled": 0,
       "acknowledgements": 415,
       "measures": 3,
-      "ledger_rows": 470,
-      "ledger_rupees": 16431.586812,
+      "ledger_rows": 471,
+      "ledger_rupees": 16214.974528,
       "seed": 1006,
       "case": "conservative",
       "true_kwh": 1903.365568434674,
       "true_pct": 3.402729688663116,
-      "ledger_kwh": 1925.158137483,
+      "ledger_kwh": 1899.764680256,
       "sec_est_kwh": 1318.1774287425312,
       "raw_est_kwh": 2442.6734857405,
       "cf_post_kwh": 55936.431705877854,
@@ -436,17 +485,24 @@
       "units_ratio": 0.9800888653340211,
       "by_cause": {
         "break_idle": 509.61120517399996,
-        "leak_repair": 351.26956094400003,
-        "after_shift": 106.543609238,
+        "leak_repair": 356.91060099900005,
+        "after_shift": 98.407820737,
         "peak_shift": 0.0,
-        "alignment_fix": 157.570973552,
-        "overnight": 800.162788575
+        "alignment_fix": 127.53675384600001,
+        "overnight": 807.2982995000001
       },
       "alerts": 996,
       "acted": 395,
       "chain_ok": true
     },
     {
+      "process_true_kwh": {
+        "alignment_fix": 155.1774867310886,
+        "after_shift": 135.40151150841965,
+        "break_idle": 547.7182368607055
+      },
+      "restored_kwh": 8.549088921112055,
+      "continuation_kwh": 0,
       "idle_cards": 165,
       "largest_card": 9,
       "idle_by_kind": {
@@ -460,20 +516,20 @@
         "overnight": 9
       },
       "comp_true_kwh": 636.2924832617097,
-      "comp_ledger_kwh": 607.591248382,
-      "trim_fixed_kwh": 54.27472527472527,
-      "staged_rows": 19,
+      "comp_ledger_kwh": 647.646683708,
+      "trim_fixed_kwh": 62.131868131868124,
+      "staged_rows": 20,
       "staff_actions": 406,
       "scheduled": 0,
       "acknowledgements": 406,
       "measures": 3,
-      "ledger_rows": 458,
-      "ledger_rupees": 16723.394529,
+      "ledger_rows": 459,
+      "ledger_rupees": 16879.400737,
       "seed": 1007,
       "case": "conservative",
       "true_kwh": 2010.7707392601296,
       "true_pct": 3.5460000009040566,
-      "ledger_kwh": 1959.217475319,
+      "ledger_kwh": 1977.175362714,
       "sec_est_kwh": 2070.7630222917633,
       "raw_est_kwh": 1225.244246773159,
       "cf_post_kwh": 56705.32258171126,
@@ -483,17 +539,24 @@
       "units_ratio": 1.0151202049122194,
       "by_cause": {
         "break_idle": 547.5753584139999,
-        "after_shift": 102.631607643,
-        "overnight": 797.1591247750002,
+        "after_shift": 92.03792407700001,
+        "overnight": 805.708213696,
+        "leak_repair": 378.25516161300004,
         "peak_shift": 0.0,
-        "leak_repair": 346.748815208,
-        "alignment_fix": 165.10256927900002
+        "alignment_fix": 153.598704914
       },
       "alerts": 981,
       "acted": 389,
       "chain_ok": true
     },
     {
+      "process_true_kwh": {
+        "alignment_fix": 153.02632810464763,
+        "after_shift": 71.16725637981709,
+        "break_idle": 499.8991931721304
+      },
+      "restored_kwh": 14.465541119914553,
+      "continuation_kwh": 0,
       "idle_cards": 161,
       "largest_card": 9,
       "idle_by_kind": {
@@ -507,7 +570,7 @@
         "overnight": 9
       },
       "comp_true_kwh": 738.4572277502069,
-      "comp_ledger_kwh": 720.301497314,
+      "comp_ledger_kwh": 734.767038434,
       "trim_fixed_kwh": 15.835164835164834,
       "staged_rows": 19,
       "staff_actions": 414,
@@ -515,12 +578,12 @@
       "acknowledgements": 414,
       "measures": 3,
       "ledger_rows": 468,
-      "ledger_rupees": 15264.035034,
+      "ledger_rupees": 15153.31534,
       "seed": 1008,
       "case": "conservative",
       "true_kwh": 1819.095132997958,
       "true_pct": 3.2249588644802034,
-      "ledger_kwh": 1785.981323331,
+      "ledger_kwh": 1773.071525006,
       "sec_est_kwh": -2180.7322733618457,
       "raw_est_kwh": 1283.0893980400133,
       "cf_post_kwh": 56406.77011522621,
@@ -530,17 +593,24 @@
       "units_ratio": 0.9380029661340169,
       "by_cause": {
         "break_idle": 499.843933969,
-        "after_shift": 74.73891335500001,
-        "overnight": 744.1849015390001,
+        "after_shift": 64.57539904299999,
+        "overnight": 758.6504426590001,
         "peak_shift": 0.0,
         "leak_repair": 332.596230945,
-        "alignment_fix": 134.617343523
+        "alignment_fix": 117.40551839
       },
       "alerts": 1008,
       "acted": 396,
       "chain_ok": true
     },
     {
+      "process_true_kwh": {
+        "alignment_fix": 153.49798299494051,
+        "after_shift": 120.03821026994675,
+        "break_idle": 502.31434941976687
+      },
+      "restored_kwh": 6.961821214757805,
+      "continuation_kwh": 10.643454692999999,
       "idle_cards": 160,
       "largest_card": 9,
       "idle_by_kind": {
@@ -554,20 +624,20 @@
         "overnight": 7
       },
       "comp_true_kwh": 555.5942281309347,
-      "comp_ledger_kwh": 519.470159285,
+      "comp_ledger_kwh": 537.075435193,
       "trim_fixed_kwh": 103.95604395604396,
-      "staged_rows": 20,
+      "staged_rows": 22,
       "staff_actions": 407,
       "scheduled": 0,
       "acknowledgements": 407,
       "measures": 3,
-      "ledger_rows": 462,
-      "ledger_rupees": 13543.291637,
+      "ledger_rows": 464,
+      "ledger_rupees": 13504.5877,
       "seed": 1009,
       "case": "conservative",
       "true_kwh": 1599.172598490084,
       "true_pct": 2.7964589107787807,
-      "ledger_kwh": 1564.557362516,
+      "ledger_kwh": 1559.835780891,
       "sec_est_kwh": 2601.9190166852068,
       "raw_est_kwh": -236.40602118021343,
       "cf_post_kwh": 57185.628307505984,
@@ -577,17 +647,24 @@
       "units_ratio": 1.0512795391128475,
       "by_cause": {
         "break_idle": 502.3496801100001,
-        "after_shift": 141.93319660799997,
-        "overnight": 393.659821453,
-        "leak_repair": 393.60418692400003,
+        "after_shift": 122.16576974300001,
+        "overnight": 400.62164266800005,
+        "leak_repair": 404.247641617,
         "peak_shift": 0.0,
-        "alignment_fix": 133.010477421
+        "alignment_fix": 130.45104675299999
       },
       "alerts": 969,
       "acted": 393,
       "chain_ok": true
     },
     {
+      "process_true_kwh": {
+        "alignment_fix": 154.28273001883295,
+        "after_shift": 160.12543966941473,
+        "break_idle": 500.7058503339622
+      },
+      "restored_kwh": 19.37456306510291,
+      "continuation_kwh": 0,
       "idle_cards": 168,
       "largest_card": 9,
       "idle_by_kind": {
@@ -601,7 +678,7 @@
         "overnight": 12
       },
       "comp_true_kwh": 1015.6128951135685,
-      "comp_ledger_kwh": 982.6983196589999,
+      "comp_ledger_kwh": 1002.072882724,
       "trim_fixed_kwh": 47.62637362637362,
       "staged_rows": 20,
       "staff_actions": 445,
@@ -609,12 +686,12 @@
       "acknowledgements": 445,
       "measures": 3,
       "ledger_rows": 500,
-      "ledger_rupees": 20606.59395,
+      "ledger_rupees": 20084.354694,
       "seed": 1010,
       "case": "conservative",
       "true_kwh": 2406.0876550473768,
       "true_pct": 4.191224884320743,
-      "ledger_kwh": 2449.507049449,
+      "ledger_kwh": 2384.898410022,
       "sec_est_kwh": 592.5028021365391,
       "raw_est_kwh": -893.8114345395297,
       "cf_post_kwh": 57407.7440713927,
@@ -624,17 +701,24 @@
       "units_ratio": 1.0274694776178177,
       "by_cause": {
         "break_idle": 500.7405362249997,
-        "after_shift": 227.35240509399995,
-        "overnight": 1225.0285221229997,
+        "after_shift": 155.23084144599997,
+        "overnight": 1244.4030851879997,
         "leak_repair": 333.3918964579999,
         "peak_shift": 0.0,
-        "alignment_fix": 162.99368954899995
+        "alignment_fix": 151.132050705
       },
       "alerts": 1030,
       "acted": 429,
       "chain_ok": true
     },
     {
+      "process_true_kwh": {
+        "alignment_fix": 153.90626824429614,
+        "after_shift": 55.48702236426421,
+        "break_idle": 559.5095264032343
+      },
+      "restored_kwh": 7.15019675436722,
+      "continuation_kwh": 5.528848095,
       "idle_cards": 157,
       "largest_card": 9,
       "idle_by_kind": {
@@ -648,20 +732,20 @@
         "overnight": 7
       },
       "comp_true_kwh": 479.83933697407497,
-      "comp_ledger_kwh": 527.718268328,
-      "trim_fixed_kwh": 30.94505494505494,
-      "staged_rows": 20,
+      "comp_ledger_kwh": 507.166118339,
+      "trim_fixed_kwh": 26.835164835164832,
+      "staged_rows": 21,
       "staff_actions": 403,
       "scheduled": 0,
       "acknowledgements": 403,
       "measures": 3,
-      "ledger_rows": 458,
-      "ledger_rupees": 12734.482428,
+      "ledger_rows": 459,
+      "ledger_rupees": 12293.191028,
       "seed": 1011,
       "case": "conservative",
       "true_kwh": 1430.0091154335241,
       "true_pct": 2.5965164240110497,
-      "ledger_kwh": 1449.753561089,
+      "ledger_kwh": 1396.399997724,
       "sec_est_kwh": -1881.0979329978045,
       "raw_est_kwh": 2832.8376652605803,
       "cf_post_kwh": 55074.14096092922,
@@ -671,17 +755,24 @@
       "units_ratio": 0.9165334889762349,
       "by_cause": {
         "break_idle": 559.5383934680004,
-        "after_shift": 77.667828292,
-        "leak_repair": 397.98418940899995,
+        "after_shift": 43.520027772,
+        "leak_repair": 370.2818426659999,
         "peak_shift": 0.0,
-        "alignment_fix": 103.581961312,
-        "overnight": 310.981188608
+        "alignment_fix": 104.928348456,
+        "overnight": 318.13138536199995
       },
       "alerts": 950,
       "acted": 386,
       "chain_ok": true
     },
     {
+      "process_true_kwh": {
+        "alignment_fix": 153.00411815112471,
+        "after_shift": 49.68088716228434,
+        "break_idle": 526.9506786244989
+      },
+      "restored_kwh": 7.385692115191828,
+      "continuation_kwh": 0,
       "idle_cards": 155,
       "largest_card": 9,
       "idle_by_kind": {
@@ -695,7 +786,7 @@
         "overnight": 6
       },
       "comp_true_kwh": 468.3494398266623,
-      "comp_ledger_kwh": 464.552666903,
+      "comp_ledger_kwh": 471.93835901799997,
       "trim_fixed_kwh": 30.21978021978022,
       "staged_rows": 20,
       "staff_actions": 393,
@@ -703,12 +794,12 @@
       "acknowledgements": 393,
       "measures": 3,
       "ledger_rows": 448,
-      "ledger_rupees": 13167.81449,
+      "ledger_rupees": 13211.609052,
       "seed": 1012,
       "case": "conservative",
       "true_kwh": 1552.3848231687298,
       "true_pct": 2.8178181389436756,
-      "ledger_kwh": 1523.405108705,
+      "ledger_kwh": 1528.431063018,
       "sec_est_kwh": -1680.5968679691969,
       "raw_est_kwh": 2867.9579998171503,
       "cf_post_kwh": 55091.732206347326,
@@ -718,17 +809,24 @@
       "units_ratio": 0.9193623088906223,
       "by_cause": {
         "break_idle": 527.0127624500004,
-        "after_shift": 52.673189584,
+        "after_shift": 42.691480735999995,
         "leak_repair": 334.0923535559999,
         "peak_shift": 0.0,
-        "alignment_fix": 124.76280126,
-        "overnight": 484.8640018550001
+        "alignment_fix": 132.384772306,
+        "overnight": 492.24969397000007
       },
       "alerts": 952,
       "acted": 379,
       "chain_ok": true
     },
     {
+      "process_true_kwh": {
+        "alignment_fix": 154.410060278749,
+        "after_shift": 165.84329820826483,
+        "break_idle": 509.6612642331868
+      },
+      "restored_kwh": 16.780295205905457,
+      "continuation_kwh": 5.222157891,
       "idle_cards": 166,
       "largest_card": 9,
       "idle_by_kind": {
@@ -742,20 +840,20 @@
         "overnight": 12
       },
       "comp_true_kwh": 815.709623598417,
-      "comp_ledger_kwh": 789.267803813,
+      "comp_ledger_kwh": 811.27025691,
       "trim_fixed_kwh": 80.74725274725274,
-      "staged_rows": 20,
+      "staged_rows": 21,
       "staff_actions": 420,
       "scheduled": 0,
       "acknowledgements": 420,
       "measures": 3,
-      "ledger_rows": 475,
-      "ledger_rupees": 16762.15915,
+      "ledger_rows": 476,
+      "ledger_rupees": 16648.265134,
       "seed": 1013,
       "case": "conservative",
       "true_kwh": 1998.8020900252013,
       "true_pct": 3.4836307898527386,
-      "ledger_kwh": 1962.234215536,
+      "ledger_kwh": 1948.624320011,
       "sec_est_kwh": 2658.462702826293,
       "raw_est_kwh": 143.40969549485726,
       "cf_post_kwh": 57376.97852043889,
@@ -765,17 +863,24 @@
       "units_ratio": 1.045298651980654,
       "by_cause": {
         "break_idle": 509.7559069700001,
-        "after_shift": 154.548091136,
-        "overnight": 737.9575598309999,
-        "leak_repair": 404.56598315900004,
+        "after_shift": 130.394369907,
+        "overnight": 754.737855037,
+        "leak_repair": 409.78814105000004,
         "peak_shift": 0.0,
-        "alignment_fix": 155.40667444
+        "alignment_fix": 143.948047047
       },
       "alerts": 971,
       "acted": 406,
       "chain_ok": true
     },
     {
+      "process_true_kwh": {
+        "alignment_fix": 152.39976566191933,
+        "after_shift": 82.30218773841966,
+        "break_idle": 486.448793257827
+      },
+      "restored_kwh": 6.2115674718148455,
+      "continuation_kwh": 0,
       "idle_cards": 160,
       "largest_card": 9,
       "idle_by_kind": {
@@ -789,7 +894,7 @@
         "overnight": 7
       },
       "comp_true_kwh": 607.571095624648,
-      "comp_ledger_kwh": 565.767988756,
+      "comp_ledger_kwh": 571.979556228,
       "trim_fixed_kwh": 161.25274725274724,
       "staged_rows": 20,
       "staff_actions": 399,
@@ -797,12 +902,12 @@
       "acknowledgements": 399,
       "measures": 3,
       "ledger_rows": 453,
-      "ledger_rupees": 14673.888251,
+      "ledger_rupees": 14641.81644,
       "seed": 1014,
       "case": "conservative",
       "true_kwh": 1775.105179170503,
       "true_pct": 3.0547389739922144,
-      "ledger_kwh": 1706.420003711,
+      "ledger_kwh": 1702.786151448,
       "sec_est_kwh": 6914.347841273671,
       "raw_est_kwh": -33.0872164578559,
       "cf_post_kwh": 58109.88088617706,
@@ -812,17 +917,24 @@
       "units_ratio": 1.123396566674866,
       "by_cause": {
         "break_idle": 486.4021442559999,
-        "after_shift": 66.827194078,
-        "overnight": 574.0058589590001,
+        "after_shift": 63.636716772,
+        "overnight": 580.217426431,
         "leak_repair": 438.36030067900003,
         "peak_shift": 0.0,
-        "alignment_fix": 140.82450573900005
+        "alignment_fix": 134.16956331
       },
       "alerts": 966,
       "acted": 379,
       "chain_ok": true
     },
     {
+      "process_true_kwh": {
+        "alignment_fix": 154.78688758225542,
+        "after_shift": 86.17477005255449,
+        "break_idle": 533.4544934184977
+      },
+      "restored_kwh": 7.106029617024685,
+      "continuation_kwh": 5.839522171,
       "idle_cards": 160,
       "largest_card": 9,
       "idle_by_kind": {
@@ -836,20 +948,20 @@
         "overnight": 8
       },
       "comp_true_kwh": 497.6798048810618,
-      "comp_ledger_kwh": 485.102570818,
-      "trim_fixed_kwh": 48.59340659340659,
-      "staged_rows": 20,
+      "comp_ledger_kwh": 505.590819319,
+      "trim_fixed_kwh": 50.28571428571428,
+      "staged_rows": 21,
       "staff_actions": 407,
       "scheduled": 0,
       "acknowledgements": 407,
       "measures": 3,
-      "ledger_rows": 460,
-      "ledger_rupees": 13321.903607,
+      "ledger_rows": 461,
+      "ledger_rupees": 13251.090789,
       "seed": 1015,
       "case": "conservative",
       "true_kwh": 1535.6740124553762,
       "true_pct": 2.704993011653429,
-      "ledger_kwh": 1534.283326506,
+      "ledger_kwh": 1525.202744788,
       "sec_est_kwh": 2849.7087957848958,
       "raw_est_kwh": 1386.5824200931875,
       "cf_post_kwh": 56771.82920027932,
@@ -859,17 +971,24 @@
       "units_ratio": 1.0258399087981773,
       "by_cause": {
         "break_idle": 533.4914120279994,
-        "overnight": 389.67093001200004,
-        "after_shift": 102.598216908,
-        "leak_repair": 359.007806074,
+        "overnight": 396.77695962900003,
+        "after_shift": 75.422787164,
+        "leak_repair": 372.39002495799997,
         "peak_shift": 0.0,
-        "alignment_fix": 149.51496148399997
+        "alignment_fix": 147.121561009
       },
       "alerts": 951,
       "acted": 393,
       "chain_ok": true
     },
     {
+      "process_true_kwh": {
+        "alignment_fix": 152.98454938358313,
+        "after_shift": 88.63410619205933,
+        "break_idle": 462.01602390802276
+      },
+      "restored_kwh": 13.694556161212363,
+      "continuation_kwh": 5.261029041,
       "idle_cards": 161,
       "largest_card": 9,
       "idle_by_kind": {
@@ -883,20 +1002,20 @@
         "overnight": 10
       },
       "comp_true_kwh": 673.7439225836451,
-      "comp_ledger_kwh": 624.038947944,
+      "comp_ledger_kwh": 642.994533146,
       "trim_fixed_kwh": 98.63736263736263,
-      "staged_rows": 19,
+      "staged_rows": 20,
       "staff_actions": 385,
       "scheduled": 0,
       "acknowledgements": 385,
       "measures": 3,
-      "ledger_rows": 439,
-      "ledger_rupees": 16182.093715,
+      "ledger_rows": 440,
+      "ledger_rupees": 16139.291243,
       "seed": 1016,
       "case": "conservative",
       "true_kwh": 1915.609325751604,
       "true_pct": 3.3256147677718864,
-      "ledger_kwh": 1901.085488615,
+      "ledger_kwh": 1895.929385649,
       "sec_est_kwh": 2876.5498853249246,
       "raw_est_kwh": 1089.6204225755473,
       "cf_post_kwh": 57601.660430291944,
@@ -906,17 +1025,24 @@
       "units_ratio": 1.0314735064277654,
       "by_cause": {
         "break_idle": 461.9941488219999,
-        "after_shift": 116.176641429,
+        "after_shift": 95.88423010100001,
         "peak_shift": 0.0,
-        "leak_repair": 367.17507528199997,
-        "alignment_fix": 160.862030146,
-        "overnight": 794.8775929359999
+        "leak_repair": 372.436104323,
+        "alignment_fix": 157.042753306,
+        "overnight": 808.572149097
       },
       "alerts": 971,
       "acted": 367,
       "chain_ok": true
     },
     {
+      "process_true_kwh": {
+        "alignment_fix": 155.47896206698283,
+        "after_shift": 122.53449845930697,
+        "break_idle": 540.4820834445571
+      },
+      "restored_kwh": 26.676436382066505,
+      "continuation_kwh": 0,
       "idle_cards": 160,
       "largest_card": 9,
       "idle_by_kind": {
@@ -930,7 +1056,7 @@
         "overnight": 7
       },
       "comp_true_kwh": 1044.6547486336235,
-      "comp_ledger_kwh": 1000.333275702,
+      "comp_ledger_kwh": 1027.009712084,
       "trim_fixed_kwh": 57.65934065934066,
       "staged_rows": 19,
       "staff_actions": 409,
@@ -938,12 +1064,12 @@
       "acknowledgements": 409,
       "measures": 3,
       "ledger_rows": 463,
-      "ledger_rupees": 15844.657582,
+      "ledger_rupees": 15543.366447,
       "seed": 1017,
       "case": "conservative",
       "true_kwh": 1863.1564706958306,
       "true_pct": 3.3323991672144784,
-      "ledger_kwh": 1851.012832486,
+      "ledger_kwh": 1815.291960779,
       "sec_est_kwh": 3438.8753600197497,
       "raw_est_kwh": 3350.2579220166854,
       "cf_post_kwh": 55910.36299091462,
@@ -953,17 +1079,24 @@
       "units_ratio": 1.0015439260055163,
       "by_cause": {
         "break_idle": 540.3809114109998,
-        "overnight": 649.7395724419999,
-        "after_shift": 105.33292653800001,
+        "overnight": 676.4160088240001,
+        "after_shift": 77.959113753,
         "peak_shift": 0.0,
         "leak_repair": 350.59370326,
-        "alignment_fix": 204.965718835
+        "alignment_fix": 169.94222353100002
       },
       "alerts": 972,
       "acted": 392,
       "chain_ok": true
     },
     {
+      "process_true_kwh": {
+        "alignment_fix": 155.0658616253692,
+        "after_shift": 113.28824971322044,
+        "break_idle": 506.82947194159294
+      },
+      "restored_kwh": 13.573596350351966,
+      "continuation_kwh": 4.962707743,
       "idle_cards": 160,
       "largest_card": 9,
       "idle_by_kind": {
@@ -977,20 +1110,20 @@
         "overnight": 8
       },
       "comp_true_kwh": 640.4926136735426,
-      "comp_ledger_kwh": 576.5349980899999,
+      "comp_ledger_kwh": 595.0713021830001,
       "trim_fixed_kwh": 43.39560439560439,
-      "staged_rows": 19,
+      "staged_rows": 20,
       "staff_actions": 385,
       "scheduled": 0,
       "acknowledgements": 385,
       "measures": 3,
-      "ledger_rows": 439,
-      "ledger_rupees": 12414.827685,
+      "ledger_rows": 440,
+      "ledger_rupees": 12650.531299,
       "seed": 1018,
       "case": "conservative",
       "true_kwh": 1548.0206420140312,
       "true_pct": 2.7696199313581857,
-      "ledger_kwh": 1431.667674157,
+      "ledger_kwh": 1460.040777243,
       "sec_est_kwh": 4622.237882639626,
       "raw_est_kwh": 3956.5226513211446,
       "cf_post_kwh": 55892.89073518842,
@@ -1000,17 +1133,24 @@
       "units_ratio": 1.0114185133490028,
       "by_cause": {
         "break_idle": 506.82800687900004,
-        "after_shift": 102.95940141199999,
+        "after_shift": 93.815602726,
         "peak_shift": 0.0,
-        "leak_repair": 317.140034858,
-        "alignment_fix": 113.040377824,
-        "overnight": 391.69985318399995
+        "leak_repair": 322.102742601,
+        "alignment_fix": 132.020975503,
+        "overnight": 405.273449534
       },
       "alerts": 960,
       "acted": 366,
       "chain_ok": true
     },
     {
+      "process_true_kwh": {
+        "alignment_fix": 151.35427527478726,
+        "after_shift": 59.01425458638266,
+        "break_idle": 467.88443696284435
+      },
+      "restored_kwh": 21.254657020010097,
+      "continuation_kwh": 0,
       "idle_cards": 156,
       "largest_card": 9,
       "idle_by_kind": {
@@ -1024,20 +1164,20 @@
         "overnight": 7
       },
       "comp_true_kwh": 771.5222330261063,
-      "comp_ledger_kwh": 773.323815011,
-      "trim_fixed_kwh": 45.692307692307686,
+      "comp_ledger_kwh": 776.900408424,
+      "trim_fixed_kwh": 42.54945054945055,
       "staged_rows": 20,
       "staff_actions": 387,
       "scheduled": 0,
       "acknowledgements": 387,
       "measures": 3,
       "ledger_rows": 442,
-      "ledger_rupees": 15596.265095,
+      "ledger_rupees": 15546.588052,
       "seed": 1019,
       "case": "conservative",
       "true_kwh": 1807.3725982157775,
       "true_pct": 3.203436305768227,
-      "ledger_kwh": 1825.304016339,
+      "ledger_kwh": 1820.183075879,
       "sec_est_kwh": -568.678282219639,
       "raw_est_kwh": 3657.7343863322576,
       "cf_post_kwh": 56419.80753484485,
@@ -1047,17 +1187,24 @@
       "units_ratio": 0.9274686736342385,
       "by_cause": {
         "break_idle": 467.89505792399996,
-        "after_shift": 64.328983738,
-        "leak_repair": 384.6110426710001,
+        "after_shift": 58.583305898999996,
+        "leak_repair": 366.932979064,
         "peak_shift": 0.0,
-        "overnight": 746.2901471490001,
-        "alignment_fix": 162.17878485699998
+        "overnight": 767.5448041689999,
+        "alignment_fix": 159.22692882299998
       },
       "alerts": 956,
       "acted": 371,
       "chain_ok": true
     },
     {
+      "process_true_kwh": {
+        "alignment_fix": 152.89897123638326,
+        "after_shift": 150.0681562540588,
+        "break_idle": 497.40257087773
+      },
+      "restored_kwh": 43.29823764326401,
+      "continuation_kwh": 5.714218565,
       "idle_cards": 166,
       "largest_card": 9,
       "idle_by_kind": {
@@ -1071,20 +1218,20 @@
         "overnight": 14
       },
       "comp_true_kwh": 1187.1539144235335,
-      "comp_ledger_kwh": 1178.962079798,
-      "trim_fixed_kwh": 79.65934065934066,
-      "staged_rows": 20,
+      "comp_ledger_kwh": 1199.633502299,
+      "trim_fixed_kwh": 73.85714285714285,
+      "staged_rows": 21,
       "staff_actions": 389,
       "scheduled": 0,
       "acknowledgements": 389,
       "measures": 3,
-      "ledger_rows": 444,
-      "ledger_rupees": 21442.288634,
+      "ledger_rows": 445,
+      "ledger_rupees": 21491.449479,
       "seed": 1020,
       "case": "conservative",
       "true_kwh": 2613.208898132383,
       "true_pct": 4.50577645603775,
-      "ledger_kwh": 2553.68661129,
+      "ledger_kwh": 2561.224023512,
       "sec_est_kwh": 1585.695530390293,
       "raw_est_kwh": 3773.3002272640997,
       "cf_post_kwh": 57996.860777029404,
@@ -1094,17 +1241,24 @@
       "units_ratio": 0.9630203278061384,
       "by_cause": {
         "break_idle": 497.3385381520002,
-        "after_shift": 127.58946318100004,
-        "overnight": 1385.024677317,
-        "leak_repair": 419.68650025899996,
+        "after_shift": 109.97160924699999,
+        "overnight": 1428.322914961,
+        "leak_repair": 397.059685116,
         "peak_shift": 0.0,
-        "alignment_fix": 124.04743238099998
+        "alignment_fix": 128.53127603599998
       },
       "alerts": 977,
       "acted": 374,
       "chain_ok": true
     },
     {
+      "process_true_kwh": {
+        "alignment_fix": 155.8545953860804,
+        "after_shift": 175.24437532360295,
+        "break_idle": 538.5250988075345
+      },
+      "restored_kwh": 14.282338782286697,
+      "continuation_kwh": 5.147803315,
       "idle_cards": 165,
       "largest_card": 9,
       "idle_by_kind": {
@@ -1118,20 +1272,20 @@
         "overnight": 9
       },
       "comp_true_kwh": 647.9275224534598,
-      "comp_ledger_kwh": 613.004186541,
+      "comp_ledger_kwh": 632.434328639,
       "trim_fixed_kwh": 56.450549450549445,
-      "staged_rows": 19,
+      "staged_rows": 20,
       "staff_actions": 429,
       "scheduled": 0,
       "acknowledgements": 429,
       "measures": 3,
-      "ledger_rows": 483,
-      "ledger_rupees": 16564.332541,
+      "ledger_rows": 484,
+      "ledger_rupees": 16530.699011,
       "seed": 1021,
       "case": "conservative",
       "true_kwh": 2004.6754964738066,
       "true_pct": 3.552062847898507,
-      "ledger_kwh": 1942.164998811,
+      "ledger_kwh": 1938.217995631,
       "sec_est_kwh": 655.2036988962459,
       "raw_est_kwh": 638.3419610487535,
       "cf_post_kwh": 56436.93769832437,
@@ -1141,17 +1295,24 @@
       "units_ratio": 1.0003061839996819,
       "by_cause": {
         "break_idle": 538.4965454509999,
-        "after_shift": 131.20127923,
-        "overnight": 743.566560253,
+        "after_shift": 112.34094588399999,
+        "overnight": 757.848899036,
         "peak_shift": 0.0,
-        "leak_repair": 356.57021279900005,
-        "alignment_fix": 172.33040107800002
+        "leak_repair": 361.718016114,
+        "alignment_fix": 167.813589146
       },
       "alerts": 1013,
       "acted": 418,
       "chain_ok": true
     },
     {
+      "process_true_kwh": {
+        "alignment_fix": 152.85834823839951,
+        "after_shift": 118.87640980558598,
+        "break_idle": 523.1447822424959
+      },
+      "restored_kwh": 7.740706045922838,
+      "continuation_kwh": 0,
       "idle_cards": 158,
       "largest_card": 9,
       "idle_by_kind": {
@@ -1165,7 +1326,7 @@
         "overnight": 7
       },
       "comp_true_kwh": 496.6150938887513,
-      "comp_ledger_kwh": 503.707363271,
+      "comp_ledger_kwh": 511.448069317,
       "trim_fixed_kwh": 64.79120879120879,
       "staged_rows": 20,
       "staff_actions": 410,
@@ -1173,12 +1334,12 @@
       "acknowledgements": 410,
       "measures": 3,
       "ledger_rows": 465,
-      "ledger_rupees": 12971.267688,
+      "ledger_rupees": 12679.102613000001,
       "seed": 1022,
       "case": "conservative",
       "true_kwh": 1465.8792962660445,
       "true_pct": 2.609621106638894,
-      "ledger_kwh": 1487.234437291,
+      "ledger_kwh": 1451.500698202,
       "sec_est_kwh": 2624.688735457262,
       "raw_est_kwh": 3808.3500029101115,
       "cf_post_kwh": 56172.11220957853,
@@ -1189,16 +1350,23 @@
       "by_cause": {
         "break_idle": 523.1616991459998,
         "leak_repair": 372.32033866999996,
-        "overnight": 305.859570422,
+        "overnight": 313.60027646799995,
         "peak_shift": 0.0,
-        "after_shift": 141.04461703200002,
-        "alignment_fix": 144.84821202099997
+        "after_shift": 111.36399546100002,
+        "alignment_fix": 131.054388457
       },
       "alerts": 977,
       "acted": 395,
       "chain_ok": true
     },
     {
+      "process_true_kwh": {
+        "alignment_fix": 155.07792325720848,
+        "after_shift": 21.672986090414838,
+        "break_idle": 542.8141907397912
+      },
+      "restored_kwh": 6.9104794431361825,
+      "continuation_kwh": 0,
       "idle_cards": 156,
       "largest_card": 9,
       "idle_by_kind": {
@@ -1212,20 +1380,20 @@
         "overnight": 8
       },
       "comp_true_kwh": 489.3853576805028,
-      "comp_ledger_kwh": 476.64039196,
-      "trim_fixed_kwh": 55.84615384615384,
+      "comp_ledger_kwh": 488.11182612700003,
+      "trim_fixed_kwh": 56.81318681318681,
       "staged_rows": 20,
       "staff_actions": 404,
       "scheduled": 0,
       "acknowledgements": 404,
       "measures": 3,
       "ledger_rows": 459,
-      "ledger_rupees": 13314.459479,
+      "ledger_rupees": 13362.084612999999,
       "seed": 1023,
       "case": "conservative",
       "true_kwh": 1562.3083264469824,
       "true_pct": 2.7742497211471044,
-      "ledger_kwh": 1535.008135513,
+      "ledger_kwh": 1540.988583947,
       "sec_est_kwh": 1181.4933743979566,
       "raw_est_kwh": 1505.0415934549783,
       "cf_post_kwh": 56314.62497907344,
@@ -1235,17 +1403,24 @@
       "units_ratio": 0.994248783996544,
       "by_cause": {
         "break_idle": 542.7696749929993,
-        "after_shift": 37.26333554,
-        "leak_repair": 349.799225445,
+        "after_shift": 36.419298012999995,
+        "leak_repair": 354.360180169,
         "peak_shift": 0.0,
-        "alignment_fix": 125.14971757299999,
-        "overnight": 480.026181962
+        "alignment_fix": 120.50276936700001,
+        "overnight": 486.936661405
       },
       "alerts": 976,
       "acted": 391,
       "chain_ok": true
     },
     {
+      "process_true_kwh": {
+        "alignment_fix": 155.8552297025563,
+        "after_shift": 162.42383462893406,
+        "break_idle": 562.9901418058382
+      },
+      "restored_kwh": 7.172314263336554,
+      "continuation_kwh": 5.580355963,
       "idle_cards": 164,
       "largest_card": 9,
       "idle_by_kind": {
@@ -1259,20 +1434,20 @@
         "overnight": 10
       },
       "comp_true_kwh": 509.3612944879852,
-      "comp_ledger_kwh": 505.310706372,
-      "trim_fixed_kwh": 72.76923076923076,
-      "staged_rows": 20,
+      "comp_ledger_kwh": 517.012564663,
+      "trim_fixed_kwh": 72.52747252747253,
+      "staged_rows": 21,
       "staff_actions": 438,
       "scheduled": 0,
       "acknowledgements": 438,
       "measures": 3,
-      "ledger_rows": 493,
-      "ledger_rupees": 17847.670037,
+      "ledger_rows": 494,
+      "ledger_rupees": 17954.680571,
       "seed": 1024,
       "case": "conservative",
       "true_kwh": 2148.45339402392,
       "true_pct": 3.739607942863047,
-      "ledger_kwh": 2097.269274849,
+      "ledger_kwh": 2110.1328294630002,
       "sec_est_kwh": 3076.116470524956,
       "raw_est_kwh": 2301.2702920843376,
       "cf_post_kwh": 57451.300426404116,
@@ -1282,17 +1457,24 @@
       "units_ratio": 1.0134512290862157,
       "by_cause": {
         "break_idle": 562.9967722039995,
-        "after_shift": 153.196326698,
-        "overnight": 885.7151864049999,
-        "leak_repair": 377.47176471200004,
+        "after_shift": 144.33137900699998,
+        "overnight": 892.887500669,
+        "leak_repair": 382.001308739,
         "peak_shift": 0.0,
-        "alignment_fix": 117.88922482999999
+        "alignment_fix": 127.91586884399997
       },
       "alerts": 1015,
       "acted": 423,
       "chain_ok": true
     },
     {
+      "process_true_kwh": {
+        "alignment_fix": 153.0781473827528,
+        "after_shift": 91.55282275387421,
+        "break_idle": 518.6889076408175
+      },
+      "restored_kwh": 0,
+      "continuation_kwh": 0,
       "idle_cards": 162,
       "largest_card": 9,
       "idle_by_kind": {
@@ -1306,20 +1488,20 @@
         "overnight": 10
       },
       "comp_true_kwh": 339.9149397625148,
-      "comp_ledger_kwh": 325.703692261,
-      "trim_fixed_kwh": 42.79120879120879,
+      "comp_ledger_kwh": 314.738228301,
+      "trim_fixed_kwh": 42.18681318681318,
       "staged_rows": 19,
       "staff_actions": 415,
       "scheduled": 0,
       "acknowledgements": 415,
       "measures": 3,
       "ledger_rows": 469,
-      "ledger_rupees": 15842.368468,
+      "ledger_rupees": 15681.704644,
       "seed": 1025,
       "case": "conservative",
       "true_kwh": 1873.8122186960245,
       "true_pct": 3.3183176303819444,
-      "ledger_kwh": 1858.456388887,
+      "ledger_kwh": 1839.067147297,
       "sec_est_kwh": -1474.0540853596283,
       "raw_est_kwh": 1887.805139720188,
       "cf_post_kwh": 56468.741917281295,
@@ -1329,10 +1511,10 @@
       "units_ratio": 0.9404798787681954,
       "by_cause": {
         "break_idle": 518.6637724070002,
-        "after_shift": 92.70855428099999,
+        "after_shift": 86.15435001700001,
         "peak_shift": 0.0,
-        "leak_repair": 325.70369226099996,
-        "alignment_fix": 150.631819442,
+        "leak_repair": 314.738228301,
+        "alignment_fix": 148.76224607599997,
         "overnight": 770.748550496
       },
       "alerts": 978,
@@ -1340,6 +1522,13 @@
       "chain_ok": true
     },
     {
+      "process_true_kwh": {
+        "alignment_fix": 150.78418896842135,
+        "after_shift": 73.46895855696994,
+        "break_idle": 566.383376276242
+      },
+      "restored_kwh": 0,
+      "continuation_kwh": 4.989160505,
       "idle_cards": 155,
       "largest_card": 9,
       "idle_by_kind": {
@@ -1353,20 +1542,20 @@
         "overnight": 6
       },
       "comp_true_kwh": 433.40119161114774,
-      "comp_ledger_kwh": 383.704131453,
+      "comp_ledger_kwh": 388.69329195800003,
       "trim_fixed_kwh": 114.47252747252746,
-      "staged_rows": 19,
+      "staged_rows": 20,
       "staff_actions": 436,
       "scheduled": 0,
       "acknowledgements": 436,
       "measures": 3,
-      "ledger_rows": 488,
-      "ledger_rupees": 12423.178668,
+      "ledger_rows": 489,
+      "ledger_rupees": 12267.384861,
       "seed": 1026,
       "case": "conservative",
       "true_kwh": 1444.758303216644,
       "true_pct": 2.5385086881957384,
-      "ledger_kwh": 1420.577691186,
+      "ledger_kwh": 1401.782771097,
       "sec_est_kwh": 3271.462049281763,
       "raw_est_kwh": -48.34820761765695,
       "cf_post_kwh": 56913.66391357579,
@@ -1376,10 +1565,10 @@
       "units_ratio": 1.0599021448444543,
       "by_cause": {
         "break_idle": 566.3679902880001,
-        "after_shift": 67.21475801599999,
+        "after_shift": 55.797803631,
         "peak_shift": 0.0,
-        "leak_repair": 383.704131453,
-        "alignment_fix": 182.55161844099996,
+        "leak_repair": 388.693291958,
+        "alignment_fix": 170.184492232,
         "overnight": 220.739192988
       },
       "alerts": 966,
@@ -1387,6 +1576,13 @@
       "chain_ok": true
     },
     {
+      "process_true_kwh": {
+        "alignment_fix": 155.89910965567623,
+        "after_shift": 128.16868461929073,
+        "break_idle": 514.0294783199124
+      },
+      "restored_kwh": 21.02563124288392,
+      "continuation_kwh": 5.465781499,
       "idle_cards": 162,
       "largest_card": 9,
       "idle_by_kind": {
@@ -1400,20 +1596,20 @@
         "overnight": 9
       },
       "comp_true_kwh": 753.4839985287223,
-      "comp_ledger_kwh": 722.782155858,
+      "comp_ledger_kwh": 749.273568601,
       "trim_fixed_kwh": 33.967032967032964,
-      "staged_rows": 20,
+      "staged_rows": 21,
       "staff_actions": 411,
       "scheduled": 0,
       "acknowledgements": 411,
       "measures": 3,
-      "ledger_rows": 466,
-      "ledger_rupees": 14181.371785,
+      "ledger_rows": 467,
+      "ledger_rupees": 14503.631533,
       "seed": 1027,
       "case": "conservative",
       "true_kwh": 1685.992457255008,
       "true_pct": 3.0259944148256586,
-      "ledger_kwh": 1648.103157605,
+      "ledger_kwh": 1687.113982154,
       "sec_est_kwh": 1731.7401046237705,
       "raw_est_kwh": 2762.14974501285,
       "cf_post_kwh": 55716.97188185808,
@@ -1423,17 +1619,24 @@
       "units_ratio": 0.9818567905052088,
       "by_cause": {
         "break_idle": 514.1194643589994,
-        "after_shift": 148.91934561099998,
-        "leak_repair": 336.979373005,
+        "after_shift": 139.56017411399998,
+        "leak_repair": 342.445154504,
         "peak_shift": 0.0,
-        "overnight": 520.285001705,
-        "alignment_fix": 127.799972925
+        "overnight": 541.310632949,
+        "alignment_fix": 149.678556228
       },
       "alerts": 981,
       "acted": 401,
       "chain_ok": true
     },
     {
+      "process_true_kwh": {
+        "alignment_fix": 155.2141142071771,
+        "after_shift": 126.58493739088874,
+        "break_idle": 528.0545661146292
+      },
+      "restored_kwh": 0,
+      "continuation_kwh": 5.569824551,
       "idle_cards": 165,
       "largest_card": 9,
       "idle_by_kind": {
@@ -1447,20 +1650,20 @@
         "overnight": 10
       },
       "comp_true_kwh": 605.0213043589919,
-      "comp_ledger_kwh": 592.428818249,
-      "trim_fixed_kwh": 139.010989010989,
-      "staged_rows": 20,
+      "comp_ledger_kwh": 604.746072918,
+      "trim_fixed_kwh": 141.67032967032966,
+      "staged_rows": 21,
       "staff_actions": 427,
       "scheduled": 0,
       "acknowledgements": 427,
       "measures": 3,
-      "ledger_rows": 482,
-      "ledger_rupees": 14220.426602,
+      "ledger_rows": 483,
+      "ledger_rupees": 14248.472635,
       "seed": 1028,
       "case": "conservative",
       "true_kwh": 1680.3794902208465,
       "true_pct": 2.873677124964191,
-      "ledger_kwh": 1646.2271401,
+      "ledger_kwh": 1649.1987393,
       "sec_est_kwh": 3154.5570582694213,
       "raw_est_kwh": 1271.1254719685958,
       "cf_post_kwh": 58474.88834507759,
@@ -1470,17 +1673,24 @@
       "units_ratio": 1.0324362526671083,
       "by_cause": {
         "break_idle": 527.98116272,
-        "after_shift": 122.984041171,
+        "after_shift": 112.25130506900001,
         "overnight": 402.522737461,
-        "leak_repair": 455.440188159,
+        "leak_repair": 467.757442828,
         "peak_shift": 0.0,
-        "alignment_fix": 137.29901058900003
+        "alignment_fix": 138.686091222
       },
       "alerts": 986,
       "acted": 407,
       "chain_ok": true
     },
     {
+      "process_true_kwh": {
+        "alignment_fix": 153.775192433691,
+        "after_shift": 91.4430384146545,
+        "break_idle": 481.0022477885123
+      },
+      "restored_kwh": 36.54794421393582,
+      "continuation_kwh": 10.584937619,
       "idle_cards": 165,
       "largest_card": 9,
       "idle_by_kind": {
@@ -1494,20 +1704,20 @@
         "overnight": 12
       },
       "comp_true_kwh": 1200.2057806114228,
-      "comp_ledger_kwh": 1135.519622465,
+      "comp_ledger_kwh": 1182.652504298,
       "trim_fixed_kwh": 71.43956043956042,
-      "staged_rows": 19,
+      "staged_rows": 21,
       "staff_actions": 407,
       "scheduled": 0,
       "acknowledgements": 407,
       "measures": 3,
-      "ledger_rows": 461,
-      "ledger_rupees": 19367.10645,
+      "ledger_rows": 463,
+      "ledger_rupees": 19224.495531,
       "seed": 1029,
       "case": "conservative",
       "true_kwh": 2327.1674684464015,
       "true_pct": 4.0373946727913514,
-      "ledger_kwh": 2295.052595052,
+      "ledger_kwh": 2278.367133676,
       "sec_est_kwh": 4120.322492128935,
       "raw_est_kwh": 747.0723529221432,
       "cf_post_kwh": 57640.32642460137,
@@ -1517,17 +1727,24 @@
       "units_ratio": 1.0601718912041058,
       "by_cause": {
         "break_idle": 480.9395337379999,
-        "overnight": 1171.728086414,
-        "after_shift": 126.766487433,
+        "overnight": 1208.2760306280002,
+        "after_shift": 83.237815436,
         "peak_shift": 0.0,
-        "leak_repair": 364.283660266,
-        "alignment_fix": 151.334827201
+        "leak_repair": 374.86859788500004,
+        "alignment_fix": 131.045155989
       },
       "alerts": 984,
       "acted": 385,
       "chain_ok": true
     },
     {
+      "process_true_kwh": {
+        "alignment_fix": 155.41598255634406,
+        "after_shift": 175.05128065531727,
+        "break_idle": 516.4653942702602
+      },
+      "restored_kwh": 13.685258505411062,
+      "continuation_kwh": 0,
       "idle_cards": 162,
       "largest_card": 9,
       "idle_by_kind": {
@@ -1541,7 +1758,7 @@
         "overnight": 9
       },
       "comp_true_kwh": 652.9761432211535,
-      "comp_ledger_kwh": 623.5311706479999,
+      "comp_ledger_kwh": 637.216429154,
       "trim_fixed_kwh": 83.28571428571428,
       "staged_rows": 20,
       "staff_actions": 426,
@@ -1549,12 +1766,12 @@
       "acknowledgements": 426,
       "measures": 3,
       "ledger_rows": 481,
-      "ledger_rupees": 15721.435361,
+      "ledger_rupees": 15579.483614,
       "seed": 1030,
       "case": "conservative",
       "true_kwh": 1902.6887204757513,
       "true_pct": 3.304865926595992,
-      "ledger_kwh": 1832.39106733,
+      "ledger_kwh": 1815.440162175,
       "sec_est_kwh": 2539.9576386523618,
       "raw_est_kwh": 771.2972881503392,
       "cf_post_kwh": 57572.34219893206,
@@ -1564,17 +1781,24 @@
       "units_ratio": 1.0313364733669308,
       "by_cause": {
         "break_idle": 516.5434036109996,
-        "after_shift": 158.02154093900003,
-        "overnight": 655.8976712150001,
+        "after_shift": 141.76702566399996,
+        "overnight": 669.582929721,
         "leak_repair": 370.287710111,
         "peak_shift": 0.0,
-        "alignment_fix": 131.640741454
+        "alignment_fix": 117.259093068
       },
       "alerts": 984,
       "acted": 404,
       "chain_ok": true
     },
     {
+      "process_true_kwh": {
+        "alignment_fix": 152.02198833737575,
+        "after_shift": 82.21826783403264,
+        "break_idle": 524.5740296352535
+      },
+      "restored_kwh": 13.699694368322753,
+      "continuation_kwh": 0,
       "idle_cards": 161,
       "largest_card": 9,
       "idle_by_kind": {
@@ -1588,7 +1812,7 @@
         "overnight": 13
       },
       "comp_true_kwh": 674.425518285924,
-      "comp_ledger_kwh": 643.481563497,
+      "comp_ledger_kwh": 657.181257866,
       "trim_fixed_kwh": 73.49450549450549,
       "staged_rows": 20,
       "staff_actions": 416,
@@ -1596,12 +1820,12 @@
       "acknowledgements": 416,
       "measures": 3,
       "ledger_rows": 470,
-      "ledger_rupees": 17938.198533,
+      "ledger_rupees": 18086.96742,
       "seed": 1031,
       "case": "conservative",
       "true_kwh": 2157.7999874879315,
       "true_pct": 3.7401460068163535,
-      "ledger_kwh": 2114.114894849,
+      "ledger_kwh": 2132.20410583,
       "sec_est_kwh": 3521.9259582359437,
       "raw_est_kwh": 348.717870001492,
       "cf_post_kwh": 57692.9345420039,
@@ -1611,17 +1835,24 @@
       "units_ratio": 1.056782200055383,
       "by_cause": {
         "break_idle": 524.6252302460001,
-        "overnight": 981.373273375,
+        "overnight": 995.0729677440002,
         "leak_repair": 387.12506066700007,
         "peak_shift": 0.0,
-        "after_shift": 61.055147661000014,
-        "alignment_fix": 159.9361829
+        "after_shift": 56.687213245,
+        "alignment_fix": 168.693633928
       },
       "alerts": 974,
       "acted": 402,
       "chain_ok": true
     },
     {
+      "process_true_kwh": {
+        "alignment_fix": 151.53015271243248,
+        "after_shift": 167.9457861024883,
+        "break_idle": 452.3009710296412
+      },
+      "restored_kwh": 0,
+      "continuation_kwh": 5.254397845,
       "idle_cards": 162,
       "largest_card": 9,
       "idle_by_kind": {
@@ -1635,20 +1866,20 @@
         "overnight": 7
       },
       "comp_true_kwh": 501.7368009667918,
-      "comp_ledger_kwh": 503.356487328,
-      "trim_fixed_kwh": 47.02197802197802,
-      "staged_rows": 20,
+      "comp_ledger_kwh": 503.812820523,
+      "trim_fixed_kwh": 47.747252747252745,
+      "staged_rows": 21,
       "staff_actions": 387,
       "scheduled": 0,
       "acknowledgements": 387,
       "measures": 3,
-      "ledger_rows": 442,
-      "ledger_rupees": 12234.286963,
+      "ledger_rows": 443,
+      "ledger_rupees": 12017.446248,
       "seed": 1032,
       "case": "conservative",
       "true_kwh": 1407.669304953939,
       "true_pct": 2.525526378284994,
-      "ledger_kwh": 1402.973093917,
+      "ledger_kwh": 1377.395061793,
       "sec_est_kwh": 524.056438503883,
       "raw_est_kwh": 3582.7124175832723,
       "cf_post_kwh": 55737.65996100358,
@@ -1659,16 +1890,23 @@
       "by_cause": {
         "break_idle": 452.4087381529998,
         "overnight": 269.765906843,
-        "after_shift": 151.252054406,
-        "leak_repair": 367.50640000300007,
+        "after_shift": 149.37810323500003,
+        "leak_repair": 367.9627331979999,
         "peak_shift": 0.0,
-        "alignment_fix": 162.039994512
+        "alignment_fix": 137.87958036400002
       },
       "alerts": 953,
       "acted": 371,
       "chain_ok": true
     },
     {
+      "process_true_kwh": {
+        "alignment_fix": 152.00240800962598,
+        "after_shift": 44.65446092918878,
+        "break_idle": 527.2428702222164
+      },
+      "restored_kwh": 13.980033737417788,
+      "continuation_kwh": 5.506974516,
       "idle_cards": 158,
       "largest_card": 9,
       "idle_by_kind": {
@@ -1682,20 +1920,20 @@
         "overnight": 8
       },
       "comp_true_kwh": 678.796848874493,
-      "comp_ledger_kwh": 658.131972616,
+      "comp_ledger_kwh": 677.61898087,
       "trim_fixed_kwh": 85.7032967032967,
-      "staged_rows": 20,
+      "staged_rows": 21,
       "staff_actions": 414,
       "scheduled": 0,
       "acknowledgements": 414,
       "measures": 3,
-      "ledger_rows": 469,
-      "ledger_rupees": 13141.114109,
+      "ledger_rows": 470,
+      "ledger_rupees": 13135.324217,
       "seed": 1033,
       "case": "conservative",
       "true_kwh": 1535.3242036345546,
       "true_pct": 2.705518699719155,
-      "ledger_kwh": 1516.485581464,
+      "ledger_kwh": 1516.316869439,
       "sec_est_kwh": 3564.334699990124,
       "raw_est_kwh": 928.30211703242,
       "cf_post_kwh": 56747.86885760309,
@@ -1705,17 +1943,24 @@
       "units_ratio": 1.046953915634905,
       "by_cause": {
         "break_idle": 527.2248625589992,
-        "after_shift": 59.928036557,
-        "leak_repair": 400.259298611,
+        "after_shift": 50.015105588,
+        "leak_repair": 405.76627312700003,
         "peak_shift": 0.0,
-        "overnight": 390.51892642,
-        "alignment_fix": 138.554457317
+        "overnight": 404.498960158,
+        "alignment_fix": 128.811668007
       },
       "alerts": 970,
       "acted": 394,
       "chain_ok": true
     },
     {
+      "process_true_kwh": {
+        "alignment_fix": 154.9950094525786,
+        "after_shift": 215.37490999245853,
+        "break_idle": 567.0544049798381
+      },
+      "restored_kwh": 14.085929271704966,
+      "continuation_kwh": 0,
       "idle_cards": 165,
       "largest_card": 9,
       "idle_by_kind": {
@@ -1729,20 +1974,20 @@
         "overnight": 11
       },
       "comp_true_kwh": 633.8025204128614,
-      "comp_ledger_kwh": 624.739990253,
-      "trim_fixed_kwh": 73.61538461538461,
+      "comp_ledger_kwh": 638.331108449,
+      "trim_fixed_kwh": 74.0989010989011,
       "staged_rows": 20,
       "staff_actions": 460,
       "scheduled": 0,
       "acknowledgements": 460,
       "measures": 3,
       "ledger_rows": 515,
-      "ledger_rupees": 18195.757664,
+      "ledger_rupees": 18047.478473,
       "seed": 1034,
       "case": "conservative",
       "true_kwh": 2203.367475865416,
       "true_pct": 3.82110442947841,
-      "ledger_kwh": 2137.750187405,
+      "ledger_kwh": 2119.933253918,
       "sec_est_kwh": 815.0453432275939,
       "raw_est_kwh": 2058.2270951697337,
       "cf_post_kwh": 57663.10543274477,
@@ -1752,17 +1997,24 @@
       "units_ratio": 0.9783862007145566,
       "by_cause": {
         "break_idle": 567.1095610220002,
-        "after_shift": 165.59893426100004,
-        "leak_repair": 367.95727624100005,
+        "after_shift": 145.72872982799996,
+        "leak_repair": 367.46246516599996,
         "peak_shift": 0.0,
-        "alignment_fix": 148.302756805,
-        "overnight": 888.7816590759999
+        "alignment_fix": 136.76490955500003,
+        "overnight": 902.867588347
       },
       "alerts": 1019,
       "acted": 438,
       "chain_ok": true
     },
     {
+      "process_true_kwh": {
+        "alignment_fix": 157.3013713954886,
+        "after_shift": 197.13176085132926,
+        "break_idle": 477.04257223304404
+      },
+      "restored_kwh": 21.70284324940318,
+      "continuation_kwh": 0,
       "idle_cards": 167,
       "largest_card": 9,
       "idle_by_kind": {
@@ -1776,7 +2028,7 @@
         "overnight": 13
       },
       "comp_true_kwh": 767.0831732151794,
-      "comp_ledger_kwh": 745.946370997,
+      "comp_ledger_kwh": 767.649214246,
       "trim_fixed_kwh": 52.098901098901095,
       "staged_rows": 20,
       "staff_actions": 401,
@@ -1784,12 +2036,12 @@
       "acknowledgements": 401,
       "measures": 3,
       "ledger_rows": 455,
-      "ledger_rupees": 20569.479011,
+      "ledger_rupees": 20415.495647,
       "seed": 1035,
       "case": "conservative",
       "true_kwh": 2504.2852936391646,
       "true_pct": 4.346597091614142,
-      "ledger_kwh": 2448.043825662,
+      "ledger_kwh": 2429.910773491,
       "sec_est_kwh": 991.610076993758,
       "raw_est_kwh": 331.109753337897,
       "cf_post_kwh": 57614.84768097471,
@@ -1799,17 +2051,24 @@
       "units_ratio": 1.0119134271776646,
       "by_cause": {
         "break_idle": 477.1247568740002,
-        "overnight": 1289.8709269199999,
-        "after_shift": 131.93358236699999,
+        "overnight": 1311.573770169,
+        "after_shift": 111.71744021699998,
         "leak_repair": 361.940858501,
         "peak_shift": 0.0,
-        "alignment_fix": 187.17370100000002
+        "alignment_fix": 167.55394772999998
       },
       "alerts": 1004,
       "acted": 382,
       "chain_ok": true
     },
     {
+      "process_true_kwh": {
+        "alignment_fix": 153.64785293992668,
+        "after_shift": 62.44184376339009,
+        "break_idle": 523.9344688592327
+      },
+      "restored_kwh": 20.001321849153786,
+      "continuation_kwh": 0,
       "idle_cards": 160,
       "largest_card": 9,
       "idle_by_kind": {
@@ -1823,7 +2082,7 @@
         "overnight": 10
       },
       "comp_true_kwh": 764.2040830055558,
-      "comp_ledger_kwh": 715.530685297,
+      "comp_ledger_kwh": 735.532007146,
       "trim_fixed_kwh": 49.43956043956043,
       "staged_rows": 19,
       "staff_actions": 406,
@@ -1831,12 +2090,12 @@
       "acknowledgements": 406,
       "measures": 3,
       "ledger_rows": 459,
-      "ledger_rupees": 16790.234417,
+      "ledger_rupees": 16819.604126,
       "seed": 1036,
       "case": "conservative",
       "true_kwh": 2039.6436923582805,
       "true_pct": 3.572589597879343,
-      "ledger_kwh": 1971.176249414,
+      "ledger_kwh": 1975.310969737,
       "sec_est_kwh": 1293.7993983125366,
       "raw_est_kwh": 2276.3032553862795,
       "cf_post_kwh": 57091.463670190235,
@@ -1846,17 +2105,24 @@
       "units_ratio": 0.98286174739967,
       "by_cause": {
         "break_idle": 523.9140238260002,
-        "overnight": 919.788516866,
-        "after_shift": 69.26833468900001,
+        "overnight": 939.7898387150001,
+        "after_shift": 61.634795139999994,
         "peak_shift": 0.0,
         "leak_repair": 331.33640562900007,
-        "alignment_fix": 126.868968404
+        "alignment_fix": 118.63590642700001
       },
       "alerts": 992,
       "acted": 393,
       "chain_ok": true
     },
     {
+      "process_true_kwh": {
+        "alignment_fix": 152.83001175266094,
+        "after_shift": 130.07483555269343,
+        "break_idle": 518.6976962201776
+      },
+      "restored_kwh": 6.87152462794903,
+      "continuation_kwh": 5.413017212,
       "idle_cards": 159,
       "largest_card": 9,
       "idle_by_kind": {
@@ -1870,20 +2136,20 @@
         "overnight": 7
       },
       "comp_true_kwh": 481.67050175450703,
-      "comp_ledger_kwh": 467.346093241,
-      "trim_fixed_kwh": 52.58241758241758,
-      "staged_rows": 20,
+      "comp_ledger_kwh": 485.73939070800003,
+      "trim_fixed_kwh": 54.03296703296703,
+      "staged_rows": 21,
       "staff_actions": 413,
       "scheduled": 0,
       "acknowledgements": 413,
       "measures": 3,
-      "ledger_rows": 468,
-      "ledger_rupees": 15179.705925,
+      "ledger_rows": 469,
+      "ledger_rupees": 15197.912575,
       "seed": 1037,
       "case": "conservative",
       "true_kwh": 1820.0350579145088,
       "true_pct": 3.2370741813675328,
-      "ledger_kwh": 1769.801077429,
+      "ledger_kwh": 1771.511327137,
       "sec_est_kwh": 1684.1560705301488,
       "raw_est_kwh": 2314.1459728507934,
       "cf_post_kwh": 56224.694150988464,
@@ -1893,17 +2159,24 @@
       "units_ratio": 0.9888927507977575,
       "by_cause": {
         "break_idle": 518.6141121139998,
-        "after_shift": 116.81529543700002,
-        "leak_repair": 341.97763338600004,
+        "after_shift": 97.089493128,
+        "leak_repair": 353.49940622500003,
         "peak_shift": 0.0,
-        "overnight": 662.30717757,
-        "alignment_fix": 130.086858922
+        "overnight": 669.1787021980001,
+        "alignment_fix": 133.129613472
       },
       "alerts": 990,
       "acted": 394,
       "chain_ok": true
     },
     {
+      "process_true_kwh": {
+        "alignment_fix": 152.91035739685515,
+        "after_shift": 150.42479137243382,
+        "break_idle": 444.3204814209963
+      },
+      "restored_kwh": 22.28336541430409,
+      "continuation_kwh": 0,
       "idle_cards": 162,
       "largest_card": 9,
       "idle_by_kind": {
@@ -1917,7 +2190,7 @@
         "overnight": 9
       },
       "comp_true_kwh": 743.378604829844,
-      "comp_ledger_kwh": 735.748417811,
+      "comp_ledger_kwh": 758.031783225,
       "trim_fixed_kwh": 43.637362637362635,
       "staged_rows": 20,
       "staff_actions": 378,
@@ -1925,12 +2198,12 @@
       "acknowledgements": 378,
       "measures": 3,
       "ledger_rows": 432,
-      "ledger_rupees": 14828.855782,
+      "ledger_rupees": 15129.35402,
       "seed": 1038,
       "case": "conservative",
       "true_kwh": 1754.549534848884,
       "true_pct": 3.1476641709042896,
-      "ledger_kwh": 1727.732729991,
+      "ledger_kwh": 1764.907248884,
       "sec_est_kwh": -686.187405682933,
       "raw_est_kwh": 3140.883632947379,
       "cf_post_kwh": 55741.319263573816,
@@ -1940,17 +2213,24 @@
       "units_ratio": 0.9330084326341691,
       "by_cause": {
         "break_idle": 444.36983332999955,
-        "after_shift": 122.83648370599998,
+        "after_shift": 130.747427789,
         "leak_repair": 350.470453383,
-        "overnight": 648.735528727,
+        "overnight": 671.018894141,
         "peak_shift": 0.0,
-        "alignment_fix": 161.32043084499998
+        "alignment_fix": 168.300640241
       },
       "alerts": 961,
       "acted": 357,
       "chain_ok": true
     },
     {
+      "process_true_kwh": {
+        "alignment_fix": 153.7484122978011,
+        "after_shift": 115.5098875972361,
+        "break_idle": 491.14130265863275
+      },
+      "restored_kwh": 0,
+      "continuation_kwh": 0,
       "idle_cards": 160,
       "largest_card": 9,
       "idle_by_kind": {
@@ -1972,12 +2252,12 @@
       "acknowledgements": 400,
       "measures": 3,
       "ledger_rows": 455,
-      "ledger_rupees": 15328.12206,
+      "ledger_rupees": 14868.007141,
       "seed": 1039,
       "case": "conservative",
       "true_kwh": 1742.8396888451316,
       "true_pct": 3.0925505609862665,
-      "ledger_kwh": 1792.99676838,
+      "ledger_kwh": 1737.197723757,
       "sec_est_kwh": -452.4541505154136,
       "raw_est_kwh": 1651.0569305113013,
       "cf_post_kwh": 56356.0612664425,
@@ -1988,16 +2268,23 @@
       "by_cause": {
         "break_idle": 491.3265105519999,
         "overnight": 622.911454469,
-        "after_shift": 131.22278996,
+        "after_shift": 105.86571761999998,
         "leak_repair": 368.5087895210001,
         "peak_shift": 0.0,
-        "alignment_fix": 179.02722387799997
+        "alignment_fix": 148.58525159500002
       },
       "alerts": 990,
       "acted": 382,
       "chain_ok": true
     },
     {
+      "process_true_kwh": {
+        "alignment_fix": 153.3756389723381,
+        "after_shift": 243.36974511516252,
+        "break_idle": 903.2302582669672
+      },
+      "restored_kwh": 83.75983695446808,
+      "continuation_kwh": 0,
       "idle_cards": 163,
       "largest_card": 9,
       "idle_by_kind": {
@@ -2011,20 +2298,20 @@
         "overnight": 10
       },
       "comp_true_kwh": 1535.9762105645243,
-      "comp_ledger_kwh": 1429.35942924,
-      "trim_fixed_kwh": 164.39560439560438,
+      "comp_ledger_kwh": 1537.860001105,
+      "trim_fixed_kwh": 172.4945054945055,
       "staged_rows": 20,
       "staff_actions": 748,
       "scheduled": 0,
       "acknowledgements": 748,
       "measures": 3,
       "ledger_rows": 803,
-      "ledger_rupees": 29721.742095,
+      "ledger_rupees": 30353.68333,
       "seed": 1000,
       "case": "moderate",
       "true_kwh": 3648.4990780310327,
       "true_pct": 6.343566440433155,
-      "ledger_kwh": 3523.578802188,
+      "ledger_kwh": 3600.873556133,
       "sec_est_kwh": 5535.922095261386,
       "raw_est_kwh": 3662.2197064651464,
       "cf_post_kwh": 57514.950182848625,
@@ -2034,17 +2321,24 @@
       "units_ratio": 1.0325698884116885,
       "by_cause": {
         "break_idle": 902.9858344330002,
-        "after_shift": 229.18535405699996,
-        "overnight": 1398.6958264850002,
-        "leak_repair": 843.461031872,
+        "after_shift": 190.293547494,
+        "overnight": 1482.455663439,
+        "leak_repair": 868.2017667829999,
         "peak_shift": 0.0,
-        "alignment_fix": 149.25075534099997
+        "alignment_fix": 156.936743984
       },
       "alerts": 957,
       "acted": 718,
       "chain_ok": true
     },
     {
+      "process_true_kwh": {
+        "alignment_fix": 152.8262332228848,
+        "after_shift": 135.80011623115888,
+        "break_idle": 941.3823489184547
+      },
+      "restored_kwh": 65.39562634384143,
+      "continuation_kwh": 0,
       "idle_cards": 162,
       "largest_card": 9,
       "idle_by_kind": {
@@ -2058,20 +2352,20 @@
         "overnight": 12
       },
       "comp_true_kwh": 1278.254091385812,
-      "comp_ledger_kwh": 1239.107480198,
-      "trim_fixed_kwh": 46.29670329670329,
+      "comp_ledger_kwh": 1243.24014974,
+      "trim_fixed_kwh": 39.043956043956044,
       "staged_rows": 20,
       "staff_actions": 741,
       "scheduled": 0,
       "acknowledgements": 741,
       "measures": 3,
       "ledger_rows": 796,
-      "ledger_rupees": 30595.185327,
+      "ledger_rupees": 30572.679976,
       "seed": 1001,
       "case": "moderate",
       "true_kwh": 3662.9271352442956,
       "true_pct": 6.510986807446525,
-      "ledger_kwh": 3636.301798244,
+      "ledger_kwh": 3636.260763202,
       "sec_est_kwh": -427.87229534026113,
       "raw_est_kwh": 5873.484934299663,
       "cf_post_kwh": 56257.63411246752,
@@ -2081,17 +2375,24 @@
       "units_ratio": 0.8922258919999534,
       "by_cause": {
         "break_idle": 941.3950619689997,
-        "after_shift": 151.23151533899997,
-        "overnight": 1631.8399567230001,
-        "leak_repair": 762.1859896349999,
+        "after_shift": 133.396494294,
+        "overnight": 1697.2355830669999,
+        "leak_repair": 700.9230328330001,
         "peak_shift": 0.0,
-        "alignment_fix": 149.64927457800002
+        "alignment_fix": 163.310591039
       },
       "alerts": 965,
       "acted": 700,
       "chain_ok": true
     },
     {
+      "process_true_kwh": {
+        "alignment_fix": 151.02317300700003,
+        "after_shift": 162.82540607882765,
+        "break_idle": 920.1452098660217
+      },
+      "restored_kwh": 115.74983534892863,
+      "continuation_kwh": 0,
       "idle_cards": 166,
       "largest_card": 9,
       "idle_by_kind": {
@@ -2105,20 +2406,20 @@
         "overnight": 13
       },
       "comp_true_kwh": 2044.6831138599014,
-      "comp_ledger_kwh": 1945.067683843,
-      "trim_fixed_kwh": 144.08791208791206,
+      "comp_ledger_kwh": 2031.348411726,
+      "trim_fixed_kwh": 138.4065934065934,
       "staged_rows": 20,
       "staff_actions": 771,
       "scheduled": 0,
       "acknowledgements": 771,
       "measures": 3,
       "ledger_rows": 826,
-      "ledger_rupees": 36356.389091,
+      "ledger_rupees": 36830.268544,
       "seed": 1002,
       "case": "moderate",
       "true_kwh": 4402.079620537341,
       "true_pct": 7.612165780912898,
-      "ledger_kwh": 4352.70257917,
+      "ledger_kwh": 4414.263133284,
       "sec_est_kwh": 627.0944815232857,
       "raw_est_kwh": 4964.297913038843,
       "cf_post_kwh": 57829.52903594562,
@@ -2128,17 +2429,24 @@
       "units_ratio": 0.9257223215616536,
       "by_cause": {
         "break_idle": 920.1445784969999,
-        "overnight": 2216.028858821,
-        "after_shift": 224.14960495000005,
-        "leak_repair": 852.2573853589997,
+        "overnight": 2331.7786941699997,
+        "after_shift": 208.137755722,
+        "leak_repair": 822.788277893,
         "peak_shift": 0.0,
-        "alignment_fix": 140.122151543
+        "alignment_fix": 131.41382700199998
       },
       "alerts": 990,
       "acted": 748,
       "chain_ok": true
     },
     {
+      "process_true_kwh": {
+        "alignment_fix": 150.92792755529857,
+        "after_shift": 101.06069919484821,
+        "break_idle": 939.2281665095712
+      },
+      "restored_kwh": 66.80520440556637,
+      "continuation_kwh": 0,
       "idle_cards": 156,
       "largest_card": 9,
       "idle_by_kind": {
@@ -2152,7 +2460,7 @@
         "overnight": 8
       },
       "comp_true_kwh": 1547.3522443489073,
-      "comp_ledger_kwh": 1473.19595055,
+      "comp_ledger_kwh": 1540.001154956,
       "trim_fixed_kwh": 149.5274725274725,
       "staged_rows": 20,
       "staff_actions": 740,
@@ -2160,12 +2468,12 @@
       "acknowledgements": 740,
       "measures": 3,
       "ledger_rows": 795,
-      "ledger_rupees": 26173.532331,
+      "ledger_rupees": 26748.428625,
       "seed": 1003,
       "case": "moderate",
       "true_kwh": 3183.774950721461,
       "true_pct": 5.620441456424779,
-      "ledger_kwh": 3075.765282408,
+      "ledger_kwh": 3146.610438435,
       "sec_est_kwh": 4484.806872141222,
       "raw_est_kwh": 2579.271528435631,
       "cf_post_kwh": 56646.35020941386,
@@ -2175,17 +2483,24 @@
       "units_ratio": 1.0340020083732013,
       "by_cause": {
         "break_idle": 939.2729169229998,
-        "after_shift": 99.17292978000002,
-        "overnight": 1057.827382877,
+        "after_shift": 84.607607539,
+        "overnight": 1124.632587283,
         "leak_repair": 860.7773870660001,
         "peak_shift": 0.0,
-        "alignment_fix": 118.71466576200002
+        "alignment_fix": 137.31993962400003
       },
       "alerts": 940,
       "acted": 705,
       "chain_ok": true
     },
     {
+      "process_true_kwh": {
+        "alignment_fix": 151.9058063768867,
+        "after_shift": 153.58332757464282,
+        "break_idle": 974.4462755489192
+      },
+      "restored_kwh": 17.35175994266346,
+      "continuation_kwh": 0,
       "idle_cards": 159,
       "largest_card": 9,
       "idle_by_kind": {
@@ -2199,20 +2514,20 @@
         "overnight": 8
       },
       "comp_true_kwh": 1020.8400409448775,
-      "comp_ledger_kwh": 1042.719887079,
-      "trim_fixed_kwh": 46.29670329670329,
+      "comp_ledger_kwh": 1044.6722950390001,
+      "trim_fixed_kwh": 44.241758241758234,
       "staged_rows": 20,
       "staff_actions": 772,
       "scheduled": 0,
       "acknowledgements": 772,
       "measures": 3,
       "ledger_rows": 825,
-      "ledger_rupees": 25113.107799,
+      "ledger_rupees": 24856.804943,
       "seed": 1004,
       "case": "moderate",
       "true_kwh": 2922.5815193481612,
       "true_pct": 5.275617248156166,
-      "ledger_kwh": 2944.096361882,
+      "ledger_kwh": 2913.216271665,
       "sec_est_kwh": 224.52460155299678,
       "raw_est_kwh": 3780.513325651371,
       "cf_post_kwh": 55397.906669017866,
@@ -2222,17 +2537,24 @@
       "units_ratio": 0.9367889836775191,
       "by_cause": {
         "break_idle": 974.4091952920004,
-        "overnight": 872.577332064,
-        "after_shift": 151.04101677,
-        "leak_repair": 791.5532572549998,
+        "overnight": 889.929092006,
+        "after_shift": 122.165470907,
+        "leak_repair": 776.1539052730001,
         "peak_shift": 0.0,
-        "alignment_fix": 154.515560501
+        "alignment_fix": 150.558608187
       },
       "alerts": 963,
       "acted": 736,
       "chain_ok": true
     },
     {
+      "process_true_kwh": {
+        "alignment_fix": 155.72226888239098,
+        "after_shift": 255.9839113716133,
+        "break_idle": 977.9015080658132
+      },
+      "restored_kwh": 16.61258242257091,
+      "continuation_kwh": 0,
       "idle_cards": 167,
       "largest_card": 9,
       "idle_by_kind": {
@@ -2246,20 +2568,20 @@
         "overnight": 12
       },
       "comp_true_kwh": 1120.0537246836263,
-      "comp_ledger_kwh": 1125.227878601,
-      "trim_fixed_kwh": 141.06593406593404,
+      "comp_ledger_kwh": 1122.76719155,
+      "trim_fixed_kwh": 137.80219780219778,
       "staged_rows": 20,
       "staff_actions": 789,
       "scheduled": 0,
       "acknowledgements": 789,
       "measures": 3,
       "ledger_rows": 842,
-      "ledger_rupees": 32055.934844,
+      "ledger_rupees": 31700.847067,
       "seed": 1005,
       "case": "moderate",
       "true_kwh": 3855.1671198953773,
       "true_pct": 6.6693639898942925,
-      "ledger_kwh": 3806.138771817,
+      "ledger_kwh": 3763.499502944,
       "sec_est_kwh": 2137.6934825264607,
       "raw_est_kwh": 2942.099359133598,
       "cf_post_kwh": 57804.11933936868,
@@ -2269,17 +2591,24 @@
       "units_ratio": 0.9858605904744847,
       "by_cause": {
         "break_idle": 977.8530893039994,
-        "overnight": 1601.2379978950003,
-        "after_shift": 225.66424214599996,
-        "leak_repair": 869.9851454529999,
+        "overnight": 1617.850580317,
+        "after_shift": 198.37927520599993,
+        "leak_repair": 850.9118759799998,
         "peak_shift": 0.0,
-        "alignment_fix": 131.398297019
+        "alignment_fix": 118.504682137
       },
       "alerts": 999,
       "acted": 756,
       "chain_ok": true
     },
     {
+      "process_true_kwh": {
+        "alignment_fix": 153.6930593887479,
+        "after_shift": 160.756742183539,
+        "break_idle": 946.2517011502301
+      },
+      "restored_kwh": 33.752222791045156,
+      "continuation_kwh": 12.98915568,
       "idle_cards": 161,
       "largest_card": 9,
       "idle_by_kind": {
@@ -2293,20 +2622,20 @@
         "overnight": 9
       },
       "comp_true_kwh": 1060.808078182635,
-      "comp_ledger_kwh": 1014.584945204,
+      "comp_ledger_kwh": 1061.326323675,
       "trim_fixed_kwh": 44.72527472527472,
-      "staged_rows": 20,
+      "staged_rows": 21,
       "staff_actions": 765,
       "scheduled": 0,
       "acknowledgements": 765,
       "measures": 3,
-      "ledger_rows": 820,
-      "ledger_rupees": 28608.698283,
+      "ledger_rows": 821,
+      "ledger_rupees": 28652.876196,
       "seed": 1006,
       "case": "moderate",
       "true_kwh": 3398.7327747726667,
       "true_pct": 6.076062900550599,
-      "ledger_kwh": 3384.227266126,
+      "ledger_kwh": 3391.374316139,
       "sec_est_kwh": 2813.544635080521,
       "raw_est_kwh": 3938.0406920784953,
       "cf_post_kwh": 55936.431705877854,
@@ -2316,17 +2645,24 @@
       "units_ratio": 0.9800888653340211,
       "by_cause": {
         "break_idle": 946.1546245790007,
-        "leak_repair": 779.0327547700001,
-        "after_shift": 193.27041097499998,
+        "leak_repair": 792.0219104500002,
+        "after_shift": 182.69680769800001,
         "peak_shift": 0.0,
-        "alignment_fix": 153.11942633499999,
-        "overnight": 1312.6500494670001
+        "alignment_fix": 124.09870115399998,
+        "overnight": 1346.4022722580003
       },
       "alerts": 996,
       "acted": 732,
       "chain_ok": true
     },
     {
+      "process_true_kwh": {
+        "alignment_fix": 155.1774867310886,
+        "after_shift": 319.2237050432496,
+        "break_idle": 942.2813077965293
+      },
+      "restored_kwh": 52.27107504366585,
+      "continuation_kwh": 0,
       "idle_cards": 165,
       "largest_card": 9,
       "idle_by_kind": {
@@ -2340,20 +2676,20 @@
         "overnight": 9
       },
       "comp_true_kwh": 1348.4755980891764,
-      "comp_ledger_kwh": 1299.000935124,
-      "trim_fixed_kwh": 100.57142857142856,
+      "comp_ledger_kwh": 1370.873651326,
+      "trim_fixed_kwh": 104.8021978021978,
       "staged_rows": 20,
       "staff_actions": 757,
       "scheduled": 0,
       "acknowledgements": 757,
       "measures": 3,
       "ledger_rows": 809,
-      "ledger_rupees": 29074.106796,
+      "ledger_rupees": 29387.428069,
       "seed": 1007,
       "case": "moderate",
       "true_kwh": 3567.735251724269,
       "true_pct": 6.291711411363955,
-      "ledger_kwh": 3439.653591284,
+      "ledger_kwh": 3478.343532882,
       "sec_est_kwh": 3627.7275347558966,
       "raw_est_kwh": 2782.208759237298,
       "cf_post_kwh": 56705.32258171126,
@@ -2363,17 +2699,24 @@
       "units_ratio": 1.0151202049122194,
       "by_cause": {
         "break_idle": 942.1357700889998,
-        "after_shift": 236.18326281700004,
-        "overnight": 1288.897652136,
-        "leak_repair": 812.6652753879999,
+        "after_shift": 214.083038725,
+        "overnight": 1341.16872718,
+        "leak_repair": 832.266916546,
         "peak_shift": 0.0,
-        "alignment_fix": 159.771630854
+        "alignment_fix": 148.689080342
       },
       "alerts": 981,
       "acted": 723,
       "chain_ok": true
     },
     {
+      "process_true_kwh": {
+        "alignment_fix": 153.02632810464763,
+        "after_shift": 123.72418094748164,
+        "break_idle": 937.607045384666
+      },
+      "restored_kwh": 66.24102843043777,
+      "continuation_kwh": 0,
       "idle_cards": 161,
       "largest_card": 9,
       "idle_by_kind": {
@@ -2387,7 +2730,7 @@
         "overnight": 9
       },
       "comp_true_kwh": 1305.4059180694478,
-      "comp_ledger_kwh": 1247.698575067,
+      "comp_ledger_kwh": 1313.939603498,
       "trim_fixed_kwh": 27.68131868131868,
       "staged_rows": 20,
       "staff_actions": 770,
@@ -2395,12 +2738,12 @@
       "acknowledgements": 770,
       "measures": 3,
       "ledger_rows": 825,
-      "ledger_rupees": 30466.623626,
+      "ledger_rupees": 30672.549238,
       "seed": 1008,
       "case": "moderate",
       "true_kwh": 3681.560178115047,
       "true_pct": 6.526805506846885,
-      "ledger_kwh": 3622.281212484,
+      "ledger_kwh": 3648.934033086,
       "sec_est_kwh": -318.2672282447532,
       "raw_est_kwh": 3145.5544431571034,
       "cf_post_kwh": 56406.77011522621,
@@ -2410,17 +2753,24 @@
       "units_ratio": 0.9380029661340169,
       "by_cause": {
         "break_idle": 937.6541242100004,
-        "after_shift": 143.734719483,
-        "overnight": 1639.544563745,
+        "after_shift": 120.909351148,
+        "overnight": 1705.7855921759997,
         "leak_repair": 769.788296395,
         "peak_shift": 0.0,
-        "alignment_fix": 131.559508651
+        "alignment_fix": 114.79666915700001
       },
       "alerts": 1008,
       "acted": 737,
       "chain_ok": true
     },
     {
+      "process_true_kwh": {
+        "alignment_fix": 153.49798299494051,
+        "after_shift": 245.9962738471016,
+        "break_idle": 956.3168577634507
+      },
+      "restored_kwh": 65.99402451712811,
+      "continuation_kwh": 0,
       "idle_cards": 160,
       "largest_card": 9,
       "idle_by_kind": {
@@ -2434,7 +2784,7 @@
         "overnight": 7
       },
       "comp_true_kwh": 1436.5130027376385,
-      "comp_ledger_kwh": 1350.96894365,
+      "comp_ledger_kwh": 1416.962968167,
       "trim_fixed_kwh": 195.94505494505492,
       "staged_rows": 20,
       "staff_actions": 793,
@@ -2442,12 +2792,12 @@
       "acknowledgements": 793,
       "measures": 3,
       "ledger_rows": 847,
-      "ledger_rupees": 27563.745061999998,
+      "ledger_rupees": 27734.268454,
       "seed": 1009,
       "case": "moderate",
       "true_kwh": 3335.3748330749077,
       "true_pct": 5.832540328383728,
-      "ledger_kwh": 3247.855747443,
+      "ledger_kwh": 3269.291905734,
       "sec_est_kwh": 4338.121251270028,
       "raw_est_kwh": 1499.796213404611,
       "cf_post_kwh": 57185.628307505984,
@@ -2457,17 +2807,24 @@
       "units_ratio": 1.0512795391128475,
       "by_cause": {
         "break_idle": 956.323070274,
-        "after_shift": 268.36493716000007,
-        "overnight": 1010.4333321800002,
+        "after_shift": 226.08042117000002,
+        "overnight": 1076.427356697,
         "leak_repair": 883.609760333,
         "peak_shift": 0.0,
-        "alignment_fix": 129.124647496
+        "alignment_fix": 126.85129726000001
       },
       "alerts": 969,
       "acted": 758,
       "chain_ok": true
     },
     {
+      "process_true_kwh": {
+        "alignment_fix": 154.28273001883295,
+        "after_shift": 264.0290179861235,
+        "break_idle": 973.9166996703605
+      },
+      "restored_kwh": 48.804525258652205,
+      "continuation_kwh": 0,
       "idle_cards": 168,
       "largest_card": 9,
       "idle_by_kind": {
@@ -2481,7 +2838,7 @@
         "overnight": 12
       },
       "comp_true_kwh": 1466.5990800723862,
-      "comp_ledger_kwh": 1409.660600124,
+      "comp_ledger_kwh": 1458.465125383,
       "trim_fixed_kwh": 81.95604395604394,
       "staged_rows": 20,
       "staff_actions": 805,
@@ -2489,12 +2846,12 @@
       "acknowledgements": 805,
       "measures": 3,
       "ledger_rows": 860,
-      "ledger_rupees": 33624.360198,
+      "ledger_rupees": 32958.629322,
       "seed": 1010,
       "case": "moderate",
       "true_kwh": 3878.290480843498,
       "true_pct": 6.755692186790038,
-      "ledger_kwh": 4008.106746883,
+      "ledger_kwh": 3925.521370848,
       "sec_est_kwh": 2064.705627932655,
       "raw_est_kwh": 578.3913912565877,
       "cf_post_kwh": 57407.7440713927,
@@ -2504,17 +2861,24 @@
       "units_ratio": 1.0274694776178177,
       "by_cause": {
         "break_idle": 974.0121225290005,
-        "after_shift": 447.1247422920001,
-        "overnight": 1639.8899061569996,
+        "after_shift": 327.01832774300004,
+        "overnight": 1688.6944314159998,
         "leak_repair": 789.5228914699999,
         "peak_shift": 0.0,
-        "alignment_fix": 157.55708443499998
+        "alignment_fix": 146.27359769
       },
       "alerts": 1030,
       "acted": 782,
       "chain_ok": true
     },
     {
+      "process_true_kwh": {
+        "alignment_fix": 153.90626824429614,
+        "after_shift": 132.83127035216884,
+        "break_idle": 959.4274864799164
+      },
+      "restored_kwh": 52.29708194928616,
+      "continuation_kwh": 13.273220634,
       "idle_cards": 157,
       "largest_card": 9,
       "idle_by_kind": {
@@ -2528,20 +2892,20 @@
         "overnight": 7
       },
       "comp_true_kwh": 1170.7586090926295,
-      "comp_ledger_kwh": 1170.937981175,
-      "trim_fixed_kwh": 43.51648351648351,
-      "staged_rows": 20,
+      "comp_ledger_kwh": 1205.594428279,
+      "trim_fixed_kwh": 40.61538461538461,
+      "staged_rows": 21,
       "staff_actions": 734,
       "scheduled": 0,
       "acknowledgements": 734,
       "measures": 3,
-      "ledger_rows": 789,
-      "ledger_rupees": 22740.869239,
+      "ledger_rows": 790,
+      "ledger_rupees": 22505.528535,
       "seed": 1011,
       "case": "moderate",
       "true_kwh": 2641.242987408921,
       "true_pct": 4.795795161440059,
-      "ledger_kwh": 2643.21931111,
+      "ledger_kwh": 2615.569898181,
       "sec_est_kwh": -669.8640610223997,
       "raw_est_kwh": 4044.071537235979,
       "cf_post_kwh": 55074.14096092922,
@@ -2551,17 +2915,24 @@
       "units_ratio": 0.9165334889762349,
       "by_cause": {
         "break_idle": 959.3643373100005,
-        "after_shift": 187.424472213,
-        "leak_repair": 818.822735523,
-        "overnight": 576.405954132,
+        "after_shift": 123.63028718700001,
+        "leak_repair": 801.1821006780001,
+        "overnight": 628.703036081,
         "peak_shift": 0.0,
-        "alignment_fix": 101.20181193199998
+        "alignment_fix": 102.69013692499998
       },
       "alerts": 950,
       "acted": 700,
       "chain_ok": true
     },
     {
+      "process_true_kwh": {
+        "alignment_fix": 153.00411815112471,
+        "after_shift": 89.0226399794079,
+        "break_idle": 964.8198227809426
+      },
+      "restored_kwh": 51.577811428577405,
+      "continuation_kwh": 0,
       "idle_cards": 155,
       "largest_card": 9,
       "idle_by_kind": {
@@ -2575,7 +2946,7 @@
         "overnight": 6
       },
       "comp_true_kwh": 1146.727389060015,
-      "comp_ledger_kwh": 1099.668051418,
+      "comp_ledger_kwh": 1151.245862847,
       "trim_fixed_kwh": 43.395604395604394,
       "staged_rows": 20,
       "staff_actions": 737,
@@ -2583,12 +2954,12 @@
       "acknowledgements": 737,
       "measures": 3,
       "ledger_rows": 792,
-      "ledger_rupees": 24806.273921,
+      "ledger_rupees": 25109.365216,
       "seed": 1012,
       "case": "moderate",
       "true_kwh": 2976.592976106833,
       "true_pct": 5.402975831215356,
-      "ledger_kwh": 2917.155078562,
+      "ledger_kwh": 2954.596388733,
       "sec_est_kwh": -256.388715031083,
       "raw_est_kwh": 4292.166152755259,
       "cf_post_kwh": 55091.732206347326,
@@ -2598,17 +2969,24 @@
       "units_ratio": 0.9193623088906223,
       "by_cause": {
         "break_idle": 964.8349222770007,
-        "after_shift": 107.595213399,
+        "after_shift": 85.868699753,
         "leak_repair": 741.082990515,
         "peak_shift": 0.0,
-        "alignment_fix": 122.165881507,
-        "overnight": 981.476070864
+        "alignment_fix": 129.755893895,
+        "overnight": 1033.053882293
       },
       "alerts": 952,
       "acted": 712,
       "chain_ok": true
     },
     {
+      "process_true_kwh": {
+        "alignment_fix": 154.410060278749,
+        "after_shift": 331.05967986226455,
+        "break_idle": 923.82125600011
+      },
+      "restored_kwh": 103.44641351952986,
+      "continuation_kwh": 12.896930934,
       "idle_cards": 166,
       "largest_card": 9,
       "idle_by_kind": {
@@ -2622,20 +3000,20 @@
         "overnight": 12
       },
       "comp_true_kwh": 1817.9512118979264,
-      "comp_ledger_kwh": 1699.802569301,
+      "comp_ledger_kwh": 1816.145913756,
       "trim_fixed_kwh": 145.17582417582418,
-      "staged_rows": 20,
+      "staged_rows": 21,
       "staff_actions": 752,
       "scheduled": 0,
       "acknowledgements": 752,
       "measures": 3,
-      "ledger_rows": 807,
-      "ledger_rupees": 30919.59597,
+      "ledger_rows": 808,
+      "ledger_rupees": 31308.555247,
       "seed": 1013,
       "case": "moderate",
       "true_kwh": 3851.338527699256,
       "true_pct": 6.712341128815851,
-      "ledger_kwh": 3669.227699749,
+      "ledger_kwh": 3718.450760617,
       "sec_est_kwh": 4510.999140500346,
       "raw_est_kwh": 1995.9461331689126,
       "cf_post_kwh": 57376.97852043889,
@@ -2645,17 +3023,24 @@
       "units_ratio": 1.045298651980654,
       "by_cause": {
         "break_idle": 923.8477402629998,
-        "after_shift": 271.14392946099997,
-        "overnight": 1459.241587922,
-        "leak_repair": 864.3844200720001,
+        "after_shift": 215.01125442399996,
+        "overnight": 1562.688001443,
+        "leak_repair": 877.2813510060001,
         "peak_shift": 0.0,
-        "alignment_fix": 150.610022031
+        "alignment_fix": 139.622413481
       },
       "alerts": 971,
       "acted": 722,
       "chain_ok": true
     },
     {
+      "process_true_kwh": {
+        "alignment_fix": 152.39976566191933,
+        "after_shift": 178.9392504204137,
+        "break_idle": 918.1653730045485
+      },
+      "restored_kwh": 32.65615788357178,
+      "continuation_kwh": 0,
       "idle_cards": 160,
       "largest_card": 9,
       "idle_by_kind": {
@@ -2669,7 +3054,7 @@
         "overnight": 7
       },
       "comp_true_kwh": 1442.5269513039011,
-      "comp_ledger_kwh": 1372.726925278,
+      "comp_ledger_kwh": 1405.383083162,
       "trim_fixed_kwh": 324.56043956043953,
       "staged_rows": 20,
       "staff_actions": 738,
@@ -2677,12 +3062,12 @@
       "acknowledgements": 738,
       "measures": 3,
       "ledger_rows": 791,
-      "ledger_rupees": 26869.166656,
+      "ledger_rupees": 27011.451382,
       "seed": 1014,
       "case": "moderate",
       "true_kwh": 3271.6483526183583,
       "true_pct": 5.6301067954806365,
-      "ledger_kwh": 3162.87858462,
+      "ledger_kwh": 3181.019840807,
       "sec_est_kwh": 8410.891014721528,
       "raw_est_kwh": 1463.4559569899966,
       "cf_post_kwh": 58109.88088617706,
@@ -2692,17 +3077,24 @@
       "units_ratio": 1.123396566674866,
       "by_cause": {
         "break_idle": 918.0603560700005,
-        "overnight": 950.5583874710001,
-        "after_shift": 155.06914205500004,
+        "overnight": 983.2145453550002,
+        "after_shift": 146.954845275,
         "leak_repair": 1001.9271181869999,
         "peak_shift": 0.0,
-        "alignment_fix": 137.263580837
+        "alignment_fix": 130.86297592
       },
       "alerts": 966,
       "acted": 707,
       "chain_ok": true
     },
     {
+      "process_true_kwh": {
+        "alignment_fix": 154.78688758225542,
+        "after_shift": 232.51588719309086,
+        "break_idle": 975.676788366404
+      },
+      "restored_kwh": 34.92121207987637,
+      "continuation_kwh": 0,
       "idle_cards": 160,
       "largest_card": 9,
       "idle_by_kind": {
@@ -2716,20 +3108,20 @@
         "overnight": 8
       },
       "comp_true_kwh": 1090.725785004072,
-      "comp_ledger_kwh": 1062.330748849,
-      "trim_fixed_kwh": 84.97802197802197,
+      "comp_ledger_kwh": 1108.518225404,
+      "trim_fixed_kwh": 87.75824175824175,
       "staged_rows": 20,
       "staff_actions": 738,
       "scheduled": 0,
       "acknowledgements": 738,
       "measures": 3,
       "ledger_rows": 791,
-      "ledger_rupees": 26880.570606,
+      "ledger_rupees": 26769.646363,
       "seed": 1015,
       "case": "moderate",
       "true_kwh": 3218.518344906901,
       "true_pct": 5.669217268925106,
-      "ledger_kwh": 3158.86490044,
+      "ledger_kwh": 3144.457277617,
       "sec_est_kwh": 4532.553128236419,
       "raw_est_kwh": 3069.4267525447085,
       "cf_post_kwh": 56771.82920027932,
@@ -2739,17 +3131,24 @@
       "units_ratio": 1.0258399087981773,
       "by_cause": {
         "break_idle": 975.6966968599994,
-        "overnight": 1001.9205674919999,
-        "after_shift": 211.05550876399994,
-        "leak_repair": 825.184921114,
+        "overnight": 1036.841779573,
+        "after_shift": 152.882311211,
+        "leak_repair": 836.451185588,
         "peak_shift": 0.0,
-        "alignment_fix": 145.00720621
+        "alignment_fix": 142.58530438499997
       },
       "alerts": 951,
       "acted": 711,
       "chain_ok": true
     },
     {
+      "process_true_kwh": {
+        "alignment_fix": 152.98454938358313,
+        "after_shift": 164.19174165565676,
+        "break_idle": 963.3414648046136
+      },
+      "restored_kwh": 32.893196127091684,
+      "continuation_kwh": 12.866159471,
       "idle_cards": 161,
       "largest_card": 9,
       "idle_by_kind": {
@@ -2763,20 +3162,20 @@
         "overnight": 10
       },
       "comp_true_kwh": 1328.1060219661656,
-      "comp_ledger_kwh": 1254.701916508,
+      "comp_ledger_kwh": 1300.461272107,
       "trim_fixed_kwh": 202.59340659340657,
-      "staged_rows": 20,
+      "staged_rows": 21,
       "staff_actions": 761,
       "scheduled": 0,
       "acknowledgements": 761,
       "measures": 3,
-      "ledger_rows": 816,
-      "ledger_rupees": 30087.393758,
+      "ledger_rows": 817,
+      "ledger_rupees": 30160.554703,
       "seed": 1016,
       "case": "moderate",
       "true_kwh": 3603.190167601075,
       "true_pct": 6.25535816274179,
-      "ledger_kwh": 3563.64634975,
+      "ledger_kwh": 3572.982726101,
       "sec_est_kwh": 4564.130727174392,
       "raw_est_kwh": 2777.201264425017,
       "cf_post_kwh": 57601.660430291944,
@@ -2786,17 +3185,24 @@
       "units_ratio": 1.0314735064277654,
       "by_cause": {
         "break_idle": 963.2852856509999,
-        "after_shift": 195.56233839600003,
-        "overnight": 1368.41179653,
-        "leak_repair": 880.7359657390001,
+        "after_shift": 162.65815947299996,
+        "overnight": 1401.304992658,
+        "leak_repair": 893.60212521,
         "peak_shift": 0.0,
-        "alignment_fix": 155.650963434
+        "alignment_fix": 152.13216310900003
       },
       "alerts": 971,
       "acted": 728,
       "chain_ok": true
     },
     {
+      "process_true_kwh": {
+        "alignment_fix": 155.47896206698283,
+        "after_shift": 230.16518496146472,
+        "break_idle": 992.4329309314762
+      },
+      "restored_kwh": 81.59252530177966,
+      "continuation_kwh": 0,
       "idle_cards": 160,
       "largest_card": 9,
       "idle_by_kind": {
@@ -2810,7 +3216,7 @@
         "overnight": 7
       },
       "comp_true_kwh": 1636.9070806344528,
-      "comp_ledger_kwh": 1538.322225272,
+      "comp_ledger_kwh": 1619.914750573,
       "trim_fixed_kwh": 107.0989010989011,
       "staged_rows": 20,
       "staff_actions": 776,
@@ -2818,12 +3224,12 @@
       "acknowledgements": 776,
       "measures": 3,
       "ledger_rows": 831,
-      "ledger_rupees": 26167.74318,
+      "ledger_rupees": 26209.310702,
       "seed": 1017,
       "case": "moderate",
       "true_kwh": 3104.636212985075,
       "true_pct": 5.55288151767066,
-      "ledger_kwh": 3071.983416379,
+      "ledger_kwh": 3079.016841182,
       "sec_est_kwh": 4680.355102308986,
       "raw_est_kwh": 4591.737664305933,
       "cf_post_kwh": 55910.36299091462,
@@ -2833,17 +3239,24 @@
       "units_ratio": 1.0015439260055163,
       "by_cause": {
         "break_idle": 992.342353311,
-        "overnight": 816.435804569,
+        "overnight": 898.02832987,
         "leak_repair": 811.5894331039999,
-        "after_shift": 254.437281557,
+        "after_shift": 213.14633114300003,
         "peak_shift": 0.0,
-        "alignment_fix": 197.178543838
+        "alignment_fix": 163.910393754
       },
       "alerts": 972,
       "acted": 747,
       "chain_ok": true
     },
     {
+      "process_true_kwh": {
+        "alignment_fix": 155.0658616253692,
+        "after_shift": 181.771116216002,
+        "break_idle": 960.5777606617944
+      },
+      "restored_kwh": 33.49576513343426,
+      "continuation_kwh": 12.727096675,
       "idle_cards": 160,
       "largest_card": 9,
       "idle_by_kind": {
@@ -2857,20 +3270,20 @@
         "overnight": 8
       },
       "comp_true_kwh": 1110.267629537876,
-      "comp_ledger_kwh": 1027.471164934,
+      "comp_ledger_kwh": 1073.694026743,
       "trim_fixed_kwh": 82.31868131868131,
-      "staged_rows": 20,
+      "staged_rows": 21,
       "staff_actions": 749,
       "scheduled": 0,
       "acknowledgements": 749,
       "measures": 3,
-      "ledger_rows": 804,
-      "ledger_rupees": 23367.901781,
+      "ledger_rows": 805,
+      "ledger_rupees": 23786.394073,
       "seed": 1018,
       "case": "moderate",
       "true_kwh": 2849.7218048185096,
       "true_pct": 5.098540739859093,
-      "ledger_kwh": 2736.720973758,
+      "ledger_kwh": 2787.984543513,
       "sec_est_kwh": 5923.9390454441045,
       "raw_est_kwh": 5258.22381412562,
       "cf_post_kwh": 55892.89073518842,
@@ -2880,17 +3293,24 @@
       "units_ratio": 1.0114185133490028,
       "by_cause": {
         "break_idle": 960.6546924169992,
-        "after_shift": 196.80621949200003,
-        "leak_repair": 788.0441281770001,
+        "after_shift": 183.29999051000007,
+        "leak_repair": 800.771224852,
         "peak_shift": 0.0,
-        "alignment_fix": 110.14380559,
-        "overnight": 681.0721280820001
+        "alignment_fix": 128.690742518,
+        "overnight": 714.567893216
       },
       "alerts": 960,
       "acted": 708,
       "chain_ok": true
     },
     {
+      "process_true_kwh": {
+        "alignment_fix": 151.35427527478726,
+        "after_shift": 100.22688975891847,
+        "break_idle": 945.540625383846
+      },
+      "restored_kwh": 84.89712609009385,
+      "continuation_kwh": 0,
       "idle_cards": 156,
       "largest_card": 9,
       "idle_by_kind": {
@@ -2904,20 +3324,20 @@
         "overnight": 7
       },
       "comp_true_kwh": 1486.693009347032,
-      "comp_ledger_kwh": 1420.870738703,
-      "trim_fixed_kwh": 70.59340659340658,
+      "comp_ledger_kwh": 1491.57224972,
+      "trim_fixed_kwh": 68.65934065934066,
       "staged_rows": 20,
       "staff_actions": 743,
       "scheduled": 0,
       "acknowledgements": 743,
       "measures": 3,
       "ledger_rows": 798,
-      "ledger_rupees": 27436.041843,
+      "ledger_rupees": 27910.104017,
       "seed": 1019,
       "case": "moderate",
       "true_kwh": 3264.451651489231,
       "true_pct": 5.7860028137690955,
-      "ledger_kwh": 3235.638758752,
+      "ledger_kwh": 3295.9034948500002,
       "sec_est_kwh": 888.4007710538118,
       "raw_est_kwh": 5114.81343960571,
       "cf_post_kwh": 56419.80753484485,
@@ -2927,17 +3347,24 @@
       "units_ratio": 0.9274686736342385,
       "by_cause": {
         "break_idle": 945.5886780929993,
-        "after_shift": 131.10213587900003,
-        "leak_repair": 822.2211791649997,
+        "after_shift": 123.321237987,
+        "leak_repair": 808.0255640930001,
         "peak_shift": 0.0,
-        "overnight": 1179.2985627819999,
-        "alignment_fix": 157.428202833
+        "overnight": 1264.195688871,
+        "alignment_fix": 154.772325806
       },
       "alerts": 956,
       "acted": 713,
       "chain_ok": true
     },
     {
+      "process_true_kwh": {
+        "alignment_fix": 152.89897123638326,
+        "after_shift": 193.0833050822971,
+        "break_idle": 957.4690652924181
+      },
+      "restored_kwh": 118.71224453236754,
+      "continuation_kwh": 0,
       "idle_cards": 166,
       "largest_card": 9,
       "idle_by_kind": {
@@ -2951,20 +3378,20 @@
         "overnight": 14
       },
       "comp_true_kwh": 1793.6620958068952,
-      "comp_ledger_kwh": 1714.269933962,
-      "trim_fixed_kwh": 130.54945054945054,
+      "comp_ledger_kwh": 1803.414198345,
+      "trim_fixed_kwh": 124.38461538461537,
       "staged_rows": 20,
       "staff_actions": 748,
       "scheduled": 0,
       "acknowledgements": 748,
       "measures": 3,
       "ledger_rows": 803,
-      "ledger_rupees": 31930.314389,
+      "ledger_rupees": 32449.974082,
       "seed": 1020,
       "case": "moderate",
       "true_kwh": 3903.7222561189265,
       "true_pct": 6.73091992190215,
-      "ledger_kwh": 3790.405972065,
+      "ledger_kwh": 3856.883829099,
       "sec_est_kwh": 2876.208888376826,
       "raw_est_kwh": 5063.813585250643,
       "cf_post_kwh": 57996.860777029404,
@@ -2974,17 +3401,24 @@
       "units_ratio": 0.9630203278061384,
       "by_cause": {
         "break_idle": 957.4769253449998,
-        "after_shift": 190.91611485499996,
-        "overnight": 1624.2570039229997,
-        "leak_repair": 897.024719605,
+        "after_shift": 163.81828942699997,
+        "overnight": 1742.9692484569996,
+        "leak_repair": 867.4567394540001,
         "peak_shift": 0.0,
-        "alignment_fix": 120.73120833699998
+        "alignment_fix": 125.16262641600001
       },
       "alerts": 977,
       "acted": 717,
       "chain_ok": true
     },
     {
+      "process_true_kwh": {
+        "alignment_fix": 155.8545953860804,
+        "after_shift": 357.18159237798966,
+        "break_idle": 979.7009704285263
+      },
+      "restored_kwh": 66.52597762116491,
+      "continuation_kwh": 0,
       "idle_cards": 165,
       "largest_card": 9,
       "idle_by_kind": {
@@ -2998,7 +3432,7 @@
         "overnight": 9
       },
       "comp_true_kwh": 1524.273189632769,
-      "comp_ledger_kwh": 1450.225945564,
+      "comp_ledger_kwh": 1516.7519231859999,
       "trim_fixed_kwh": 108.9120879120879,
       "staged_rows": 20,
       "staff_actions": 795,
@@ -3006,12 +3440,12 @@
       "acknowledgements": 795,
       "measures": 3,
       "ledger_rows": 849,
-      "ledger_rupees": 30330.535613,
+      "ledger_rupees": 30339.376719,
       "seed": 1021,
       "case": "moderate",
       "true_kwh": 3731.790951877607,
       "true_pct": 6.612320058585327,
-      "ledger_kwh": 3603.350601737,
+      "ledger_kwh": 3604.6981131009998,
       "sec_est_kwh": 2382.319154300044,
       "raw_est_kwh": 2365.4574164525548,
       "cf_post_kwh": 56436.93769832437,
@@ -3021,17 +3455,24 @@
       "units_ratio": 1.0003061839996819,
       "by_cause": {
         "break_idle": 979.5651232789995,
-        "after_shift": 292.63839858600005,
-        "overnight": 1330.3566546880002,
+        "after_shift": 231.76451554099998,
+        "overnight": 1396.8826323100002,
         "leak_repair": 834.6564408800001,
         "peak_shift": 0.0,
-        "alignment_fix": 166.133984304
+        "alignment_fix": 161.82940109100002
       },
       "alerts": 1013,
       "acted": 765,
       "chain_ok": true
     },
     {
+      "process_true_kwh": {
+        "alignment_fix": 152.85834823839951,
+        "after_shift": 180.6835817819362,
+        "break_idle": 972.1593126254918
+      },
+      "restored_kwh": 17.73353712985,
+      "continuation_kwh": 0,
       "idle_cards": 158,
       "largest_card": 9,
       "idle_by_kind": {
@@ -3045,7 +3486,7 @@
         "overnight": 7
       },
       "comp_true_kwh": 962.4153193066018,
-      "comp_ledger_kwh": 956.628888037,
+      "comp_ledger_kwh": 974.362425167,
       "trim_fixed_kwh": 115.19780219780219,
       "staged_rows": 20,
       "staff_actions": 774,
@@ -3053,12 +3494,12 @@
       "acknowledgements": 774,
       "measures": 3,
       "ledger_rows": 829,
-      "ledger_rupees": 22770.803135000002,
+      "ledger_rupees": 22508.261513,
       "seed": 1022,
       "case": "moderate",
       "true_kwh": 2616.5109874299014,
       "true_pct": 4.658024924659555,
-      "ledger_kwh": 2642.320534651,
+      "ledger_kwh": 2610.252645048,
       "sec_est_kwh": 3775.320426621117,
       "raw_est_kwh": 4958.981694073971,
       "cf_post_kwh": 56172.11220957853,
@@ -3068,17 +3509,24 @@
       "units_ratio": 0.9797715166294949,
       "by_cause": {
         "break_idle": 972.1244051169992,
-        "overnight": 469.68227764799997,
+        "overnight": 487.4158147779999,
         "leak_repair": 835.3558857529999,
         "peak_shift": 0.0,
-        "after_shift": 223.06205036100002,
-        "alignment_fix": 142.09591577199998
+        "after_shift": 186.676857353,
+        "alignment_fix": 128.67968204700003
       },
       "alerts": 977,
       "acted": 745,
       "chain_ok": true
     },
     {
+      "process_true_kwh": {
+        "alignment_fix": 155.07792325720848,
+        "after_shift": 94.90695645484065,
+        "break_idle": 1007.376643906211
+      },
+      "restored_kwh": 32.90700883121514,
+      "continuation_kwh": 0,
       "idle_cards": 156,
       "largest_card": 9,
       "idle_by_kind": {
@@ -3092,20 +3540,20 @@
         "overnight": 8
       },
       "comp_true_kwh": 1192.7647202803612,
-      "comp_ledger_kwh": 1146.802521152,
-      "trim_fixed_kwh": 91.14285714285712,
+      "comp_ledger_kwh": 1185.93414231,
+      "trim_fixed_kwh": 93.43956043956042,
       "staged_rows": 20,
       "staff_actions": 746,
       "scheduled": 0,
       "acknowledgements": 746,
       "measures": 3,
       "ledger_rows": 801,
-      "ledger_rupees": 27190.708552,
+      "ledger_rupees": 27430.388035,
       "seed": 1023,
       "case": "moderate",
       "true_kwh": 3295.0819165020293,
       "true_pct": 5.851201029442147,
-      "ledger_kwh": 3205.020663321,
+      "ledger_kwh": 3234.875407093,
       "sec_est_kwh": 2914.2669644529983,
       "raw_est_kwh": 3237.815183510028,
       "cf_post_kwh": 56314.62497907344,
@@ -3115,17 +3563,24 @@
       "units_ratio": 0.994248783996544,
       "by_cause": {
         "break_idle": 1007.4606032579987,
-        "after_shift": 85.273910509,
-        "overnight": 1211.845192869,
-        "leak_repair": 779.6554733760001,
+        "after_shift": 80.364855293,
+        "overnight": 1244.7522017000001,
+        "leak_repair": 785.8800857029998,
         "peak_shift": 0.0,
-        "alignment_fix": 120.785483309
+        "alignment_fix": 116.417661139
       },
       "alerts": 976,
       "acted": 719,
       "chain_ok": true
     },
     {
+      "process_true_kwh": {
+        "alignment_fix": 155.8552297025563,
+        "after_shift": 287.45584528135635,
+        "break_idle": 1033.8691019201042
+      },
+      "restored_kwh": 50.20269665891681,
+      "continuation_kwh": 0,
       "idle_cards": 164,
       "largest_card": 9,
       "idle_by_kind": {
@@ -3139,7 +3594,7 @@
         "overnight": 10
       },
       "comp_true_kwh": 1352.3169804144788,
-      "comp_ledger_kwh": 1315.696607731,
+      "comp_ledger_kwh": 1366.626240663,
       "trim_fixed_kwh": 129.82417582417582,
       "staged_rows": 20,
       "staff_actions": 799,
@@ -3147,12 +3602,12 @@
       "acknowledgements": 799,
       "measures": 3,
       "ledger_rows": 854,
-      "ledger_rupees": 32686.698215,
+      "ledger_rupees": 32793.847985,
       "seed": 1024,
       "case": "moderate",
       "true_kwh": 3989.195283141409,
       "true_pct": 6.943611813020006,
-      "ledger_kwh": 3882.582751587,
+      "ledger_kwh": 3895.353903366,
       "sec_est_kwh": 4916.858359642452,
       "raw_est_kwh": 4142.012181201831,
       "cf_post_kwh": 57451.300426404116,
@@ -3162,17 +3617,24 @@
       "units_ratio": 1.0134512290862157,
       "by_cause": {
         "break_idle": 1033.7601553349994,
-        "overnight": 1644.8581842770004,
-        "after_shift": 258.94557710099997,
-        "leak_repair": 830.2797470909998,
+        "overnight": 1695.060880936,
+        "after_shift": 210.93168781299997,
+        "leak_repair": 831.0066833640001,
         "peak_shift": 0.0,
-        "alignment_fix": 114.73908778299999
+        "alignment_fix": 124.594495918
       },
       "alerts": 1015,
       "acted": 771,
       "chain_ok": true
     },
     {
+      "process_true_kwh": {
+        "alignment_fix": 153.0781473827528,
+        "after_shift": 192.0498244743538,
+        "break_idle": 962.918307738043
+      },
+      "restored_kwh": 0,
+      "continuation_kwh": 0,
       "idle_cards": 162,
       "largest_card": 9,
       "idle_by_kind": {
@@ -3186,20 +3648,20 @@
         "overnight": 10
       },
       "comp_true_kwh": 790.4565078503445,
-      "comp_ledger_kwh": 783.906023429,
-      "trim_fixed_kwh": 76.39560439560438,
+      "comp_ledger_kwh": 772.56518658,
+      "trim_fixed_kwh": 75.79120879120879,
       "staged_rows": 20,
       "staff_actions": 793,
       "scheduled": 0,
       "acknowledgements": 793,
       "measures": 3,
       "ledger_rows": 848,
-      "ledger_rupees": 31503.897683,
+      "ledger_rupees": 31210.282313,
       "seed": 1025,
       "case": "moderate",
       "true_kwh": 3761.2064947007384,
       "true_pct": 6.660687606977986,
-      "ledger_kwh": 3748.906078368,
+      "ledger_kwh": 3712.95555047,
       "sec_est_kwh": 413.34019064508976,
       "raw_est_kwh": 3775.199415724901,
       "cf_post_kwh": 56468.741917281295,
@@ -3210,16 +3672,23 @@
       "by_cause": {
         "break_idle": 962.8289775289999,
         "overnight": 1662.8609658940002,
-        "after_shift": 192.64105392499997,
-        "leak_repair": 783.9060234289999,
+        "after_shift": 169.698043447,
+        "leak_repair": 772.5651865799998,
         "peak_shift": 0.0,
-        "alignment_fix": 146.669057591
+        "alignment_fix": 145.00237702
       },
       "alerts": 978,
       "acted": 750,
       "chain_ok": true
     },
     {
+      "process_true_kwh": {
+        "alignment_fix": 150.78418896842135,
+        "after_shift": 126.47340372819127,
+        "break_idle": 1014.3552216664383
+      },
+      "restored_kwh": 0,
+      "continuation_kwh": 12.53071467,
       "idle_cards": 155,
       "largest_card": 9,
       "idle_by_kind": {
@@ -3233,20 +3702,20 @@
         "overnight": 6
       },
       "comp_true_kwh": 969.5756006525156,
-      "comp_ledger_kwh": 927.984555952,
+      "comp_ledger_kwh": 940.515270622,
       "trim_fixed_kwh": 233.05494505494502,
-      "staged_rows": 20,
+      "staged_rows": 21,
       "staff_actions": 775,
       "scheduled": 0,
       "acknowledgements": 775,
       "measures": 3,
-      "ledger_rows": 828,
-      "ledger_rupees": 22353.617878,
+      "ledger_rows": 829,
+      "ledger_rupees": 22193.001123000002,
       "seed": 1026,
       "case": "moderate",
       "true_kwh": 2615.514261128672,
       "true_pct": 4.595582293033124,
-      "ledger_kwh": 2589.199472858,
+      "ledger_kwh": 2569.775325001,
       "sec_est_kwh": 4442.218007193794,
       "raw_est_kwh": 1122.4077502943692,
       "cf_post_kwh": 56913.66391357579,
@@ -3256,10 +3725,10 @@
       "units_ratio": 1.0599021448444543,
       "by_cause": {
         "break_idle": 1014.3900832860002,
-        "after_shift": 113.78130561299997,
-        "leak_repair": 927.984555952,
+        "after_shift": 93.759251919,
+        "leak_repair": 940.515270622,
         "peak_shift": 0.0,
-        "alignment_fix": 178.527170745,
+        "alignment_fix": 166.59436191199995,
         "overnight": 354.51635726200004
       },
       "alerts": 966,
@@ -3267,6 +3736,13 @@
       "chain_ok": true
     },
     {
+      "process_true_kwh": {
+        "alignment_fix": 155.89910965567623,
+        "after_shift": 219.96489713077403,
+        "break_idle": 1008.6156626482539
+      },
+      "restored_kwh": 84.9689254848133,
+      "continuation_kwh": 0,
       "idle_cards": 162,
       "largest_card": 9,
       "idle_by_kind": {
@@ -3280,7 +3756,7 @@
         "overnight": 9
       },
       "comp_true_kwh": 1452.7913713032162,
-      "comp_ledger_kwh": 1372.562460066,
+      "comp_ledger_kwh": 1457.531385551,
       "trim_fixed_kwh": 60.43956043956043,
       "staged_rows": 20,
       "staff_actions": 765,
@@ -3288,12 +3764,12 @@
       "acknowledgements": 765,
       "measures": 3,
       "ledger_rows": 820,
-      "ledger_rupees": 25330.55862,
+      "ledger_rupees": 26003.0828,
       "seed": 1027,
       "case": "moderate",
       "true_kwh": 3062.2083994287896,
       "true_pct": 5.496006505740974,
-      "ledger_kwh": 2966.484714972,
+      "ledger_kwh": 3049.3771541,
       "sec_est_kwh": 3107.9560467975534,
       "raw_est_kwh": 4138.365687186633,
       "cf_post_kwh": 55716.97188185808,
@@ -3303,17 +3779,24 @@
       "units_ratio": 0.9818567905052088,
       "by_cause": {
         "break_idle": 1008.7866270959998,
-        "after_shift": 237.37155542599996,
+        "after_shift": 214.27475910399997,
         "leak_repair": 776.5254733250001,
         "peak_shift": 0.0,
-        "overnight": 821.0299861730001,
-        "alignment_fix": 122.77107295200003
+        "overnight": 905.9989116580001,
+        "alignment_fix": 143.79138291700002
       },
       "alerts": 981,
       "acted": 738,
       "chain_ok": true
     },
     {
+      "process_true_kwh": {
+        "alignment_fix": 155.2141142071771,
+        "after_shift": 202.81028588735404,
+        "break_idle": 980.0588997569839
+      },
+      "restored_kwh": 66.82272235350555,
+      "continuation_kwh": 0,
       "idle_cards": 165,
       "largest_card": 9,
       "idle_by_kind": {
@@ -3327,20 +3810,20 @@
         "overnight": 10
       },
       "comp_true_kwh": 1652.010480259507,
-      "comp_ledger_kwh": 1578.521162074,
-      "trim_fixed_kwh": 264.8461538461538,
+      "comp_ledger_kwh": 1653.282395766,
+      "trim_fixed_kwh": 267.6263736263736,
       "staged_rows": 20,
       "staff_actions": 758,
       "scheduled": 0,
       "acknowledgements": 758,
       "measures": 3,
       "ledger_rows": 813,
-      "ledger_rupees": 29188.657162,
+      "ledger_rupees": 29613.244067,
       "seed": 1028,
       "case": "moderate",
       "true_kwh": 3523.0493577557936,
       "true_pct": 6.024892834279971,
-      "ledger_kwh": 3447.294438002,
+      "ledger_kwh": 3499.862540362,
       "sec_est_kwh": 4997.226925804358,
       "raw_est_kwh": 3113.795339503541,
       "cf_post_kwh": 58474.88834507759,
@@ -3350,17 +3833,24 @@
       "units_ratio": 1.0324362526671083,
       "by_cause": {
         "break_idle": 980.0185224239996,
-        "after_shift": 222.44555841599998,
-        "overnight": 1136.842988489,
-        "leak_repair": 974.6682018649999,
+        "after_shift": 198.86074352200004,
+        "overnight": 1203.665710844,
+        "leak_repair": 982.6067132019999,
         "peak_shift": 0.0,
-        "alignment_fix": 133.319166808
+        "alignment_fix": 134.71085037
       },
       "alerts": 986,
       "acted": 730,
       "chain_ok": true
     },
     {
+      "process_true_kwh": {
+        "alignment_fix": 153.775192433691,
+        "after_shift": 202.04309422105146,
+        "break_idle": 923.7642530215044
+      },
+      "restored_kwh": 102.99695415986487,
+      "continuation_kwh": 14.062838262,
       "idle_cards": 165,
       "largest_card": 9,
       "idle_by_kind": {
@@ -3374,20 +3864,20 @@
         "overnight": 12
       },
       "comp_true_kwh": 1824.7125118508277,
-      "comp_ledger_kwh": 1726.270042217,
+      "comp_ledger_kwh": 1843.329834639,
       "trim_fixed_kwh": 155.69230769230768,
-      "staged_rows": 20,
+      "staged_rows": 21,
       "staff_actions": 770,
       "scheduled": 0,
       "acknowledgements": 770,
       "measures": 3,
-      "ledger_rows": 825,
-      "ledger_rupees": 31953.556919,
+      "ledger_rows": 826,
+      "ledger_rupees": 31946.377657,
       "seed": 1029,
       "case": "moderate",
       "true_kwh": 3821.7519135430557,
       "true_pct": 6.630343980689013,
-      "ledger_kwh": 3803.811910296,
+      "ledger_kwh": 3804.00915159,
       "sec_est_kwh": 5614.906937225591,
       "raw_est_kwh": 2241.6567980187974,
       "cf_post_kwh": 57640.32642460137,
@@ -3397,17 +3887,24 @@
       "units_ratio": 1.0601718912041058,
       "by_cause": {
         "break_idle": 923.6640713339996,
-        "overnight": 1556.560004401,
-        "after_shift": 288.99783616800005,
-        "leak_repair": 887.2282285079999,
+        "overnight": 1659.556958561,
+        "after_shift": 191.72496258299995,
+        "leak_repair": 901.2910667699999,
         "peak_shift": 0.0,
-        "alignment_fix": 147.361769885
+        "alignment_fix": 127.77209234200001
       },
       "alerts": 984,
       "acted": 736,
       "chain_ok": true
     },
     {
+      "process_true_kwh": {
+        "alignment_fix": 155.41598255634406,
+        "after_shift": 311.71535836245823,
+        "break_idle": 962.3031191207705
+      },
+      "restored_kwh": 49.949864624574,
+      "continuation_kwh": 0,
       "idle_cards": 162,
       "largest_card": 9,
       "idle_by_kind": {
@@ -3421,7 +3918,7 @@
         "overnight": 9
       },
       "comp_true_kwh": 1260.895895678194,
-      "comp_ledger_kwh": 1205.574254075,
+      "comp_ledger_kwh": 1255.524118699,
       "trim_fixed_kwh": 166.69230769230768,
       "staged_rows": 20,
       "staff_actions": 775,
@@ -3429,12 +3926,12 @@
       "acknowledgements": 775,
       "measures": 3,
       "ledger_rows": 830,
-      "ledger_rupees": 29988.286631,
+      "ledger_rupees": 29986.825328,
       "seed": 1030,
       "case": "moderate",
       "true_kwh": 3633.912435294864,
       "true_pct": 6.311906544879584,
-      "ledger_kwh": 3549.196260458,
+      "ledger_kwh": 3549.793013377,
       "sec_est_kwh": 4271.181353471471,
       "raw_est_kwh": 2502.52100296945,
       "cf_post_kwh": 57572.34219893206,
@@ -3444,17 +3941,24 @@
       "units_ratio": 1.0313364733669308,
       "by_cause": {
         "break_idle": 962.3340193040003,
-        "after_shift": 309.90185756600005,
-        "overnight": 1294.91865615,
+        "after_shift": 274.40217515200004,
+        "overnight": 1344.868520774,
         "leak_repair": 854.2749450819999,
         "peak_shift": 0.0,
-        "alignment_fix": 127.76678235599998
+        "alignment_fix": 113.913353065
       },
       "alerts": 984,
       "acted": 734,
       "chain_ok": true
     },
     {
+      "process_true_kwh": {
+        "alignment_fix": 152.02198833737575,
+        "after_shift": 116.3349244681832,
+        "break_idle": 987.4780581068836
+      },
+      "restored_kwh": 82.79862531597283,
+      "continuation_kwh": 0,
       "idle_cards": 161,
       "largest_card": 9,
       "idle_by_kind": {
@@ -3468,7 +3972,7 @@
         "overnight": 13
       },
       "comp_true_kwh": 1689.0137638684587,
-      "comp_ledger_kwh": 1584.978693228,
+      "comp_ledger_kwh": 1667.777318544,
       "trim_fixed_kwh": 141.67032967032966,
       "staged_rows": 20,
       "staff_actions": 777,
@@ -3476,12 +3980,12 @@
       "acknowledgements": 777,
       "measures": 3,
       "ledger_rows": 831,
-      "ledger_rupees": 34703.586085,
+      "ledger_rupees": 35375.723602,
       "seed": 1031,
       "case": "moderate",
       "true_kwh": 4254.260333884187,
       "true_pct": 7.3739711242922334,
-      "ledger_kwh": 4138.211838645,
+      "ledger_kwh": 4221.757147433,
       "sec_est_kwh": 5618.386304632201,
       "raw_est_kwh": 2445.1782163977423,
       "cf_post_kwh": 57692.9345420039,
@@ -3491,17 +3995,24 @@
       "units_ratio": 1.056782200055383,
       "by_cause": {
         "break_idle": 987.5632395960009,
-        "overnight": 2036.216420186,
+        "overnight": 2119.0150455020002,
         "leak_repair": 858.289709326,
         "peak_shift": 0.0,
-        "after_shift": 100.532038716,
-        "alignment_fix": 155.610430821
+        "after_shift": 92.73561499400002,
+        "alignment_fix": 164.15353801499998
       },
       "alerts": 974,
       "acted": 749,
       "chain_ok": true
     },
     {
+      "process_true_kwh": {
+        "alignment_fix": 151.53015271243248,
+        "after_shift": 332.24835743573215,
+        "break_idle": 851.2050176721738
+      },
+      "restored_kwh": 50.73620618180337,
+      "continuation_kwh": 0,
       "idle_cards": 162,
       "largest_card": 9,
       "idle_by_kind": {
@@ -3515,20 +4026,20 @@
         "overnight": 7
       },
       "comp_true_kwh": 1333.7008146907651,
-      "comp_ledger_kwh": 1284.60871634,
-      "trim_fixed_kwh": 80.5054945054945,
+      "comp_ledger_kwh": 1334.85432887,
+      "trim_fixed_kwh": 82.8021978021978,
       "staged_rows": 20,
       "staff_actions": 738,
       "scheduled": 0,
       "acknowledgements": 738,
       "measures": 3,
       "ledger_rows": 793,
-      "ledger_rupees": 24232.004974,
+      "ledger_rupees": 24258.705824,
       "seed": 1032,
       "case": "moderate",
       "true_kwh": 2933.3230974629187,
       "true_pct": 5.262730978507521,
-      "ledger_kwh": 2843.218482738,
+      "ledger_kwh": 2847.892917386,
       "sec_est_kwh": 2049.710231012861,
       "raw_est_kwh": 5108.366210092257,
       "cf_post_kwh": 55737.65996100358,
@@ -3538,17 +4049,24 @@
       "units_ratio": 0.9471850592919057,
       "by_cause": {
         "break_idle": 851.5116869290016,
-        "after_shift": 285.26317329400007,
-        "overnight": 750.3719294279999,
-        "leak_repair": 798.6649858489999,
+        "after_shift": 262.9568785569999,
+        "overnight": 801.108135611,
+        "leak_repair": 798.1743921959999,
         "peak_shift": 0.0,
-        "alignment_fix": 157.40670723800002
+        "alignment_fix": 134.141824093
       },
       "alerts": 953,
       "acted": 705,
       "chain_ok": true
     },
     {
+      "process_true_kwh": {
+        "alignment_fix": 152.00240800962598,
+        "after_shift": 115.55803538931897,
+        "break_idle": 1001.3517021636208
+      },
+      "restored_kwh": 83.86469017035219,
+      "continuation_kwh": 0,
       "idle_cards": 158,
       "largest_card": 9,
       "idle_by_kind": {
@@ -3562,7 +4080,7 @@
         "overnight": 8
       },
       "comp_true_kwh": 1559.364754052719,
-      "comp_ledger_kwh": 1472.853996825,
+      "comp_ledger_kwh": 1556.718686994,
       "trim_fixed_kwh": 161.49450549450546,
       "staged_rows": 20,
       "staff_actions": 779,
@@ -3570,12 +4088,12 @@
       "acknowledgements": 779,
       "measures": 3,
       "ledger_rows": 834,
-      "ledger_rupees": 27322.509584,
+      "ledger_rupees": 27694.247058,
       "seed": 1033,
       "case": "moderate",
       "true_kwh": 3277.5132987587276,
       "true_pct": 5.775570721400943,
-      "ledger_kwh": 3212.119314226,
+      "ledger_kwh": 3259.115511043,
       "sec_est_kwh": 5306.523795114299,
       "raw_est_kwh": 2670.4912121565967,
       "cf_post_kwh": 56747.86885760309,
@@ -3585,17 +4103,24 @@
       "units_ratio": 1.046953915634905,
       "by_cause": {
         "break_idle": 1001.3979019050006,
-        "after_shift": 153.680016407,
+        "after_shift": 126.32324395799999,
         "leak_repair": 879.9801513279999,
         "peak_shift": 0.0,
-        "overnight": 1042.081101935,
-        "alignment_fix": 134.980142651
+        "overnight": 1125.945792104,
+        "alignment_fix": 125.468421748
       },
       "alerts": 970,
       "acted": 750,
       "chain_ok": true
     },
     {
+      "process_true_kwh": {
+        "alignment_fix": 154.9950094525786,
+        "after_shift": 323.8482850138006,
+        "break_idle": 971.6062117457566
+      },
+      "restored_kwh": 33.59864846697218,
+      "continuation_kwh": 0,
       "idle_cards": 165,
       "largest_card": 9,
       "idle_by_kind": {
@@ -3609,20 +4134,20 @@
         "overnight": 11
       },
       "comp_true_kwh": 1103.9791221320434,
-      "comp_ledger_kwh": 1072.015214454,
-      "trim_fixed_kwh": 138.4065934065934,
+      "comp_ledger_kwh": 1109.981488695,
+      "trim_fixed_kwh": 139.97802197802196,
       "staged_rows": 20,
       "staff_actions": 801,
       "scheduled": 0,
       "acknowledgements": 801,
       "measures": 3,
       "ledger_rows": 856,
-      "ledger_rupees": 33450.965646,
+      "ledger_rupees": 33328.735798,
       "seed": 1034,
       "case": "moderate",
       "true_kwh": 4084.8458960679345,
       "true_pct": 7.083985271712924,
-      "ledger_kwh": 3980.763248441,
+      "ledger_kwh": 3965.858077599,
       "sec_est_kwh": 2696.5237634301134,
       "raw_est_kwh": 3939.7055153722495,
       "cf_post_kwh": 57663.10543274477,
@@ -3632,17 +4157,24 @@
       "units_ratio": 0.9783862007145566,
       "by_cause": {
         "break_idle": 971.6753419029998,
-        "after_shift": 261.01781189999997,
-        "leak_repair": 834.999338971,
+        "after_shift": 219.420404417,
+        "leak_repair": 839.366964745,
         "peak_shift": 0.0,
-        "alignment_fix": 145.636933625,
-        "overnight": 1767.433822042
+        "alignment_fix": 134.362896025,
+        "overnight": 1801.0324705089997
       },
       "alerts": 1019,
       "acted": 764,
       "chain_ok": true
     },
     {
+      "process_true_kwh": {
+        "alignment_fix": 157.3013713954886,
+        "after_shift": 284.80042132843363,
+        "break_idle": 936.390180667631
+      },
+      "restored_kwh": 68.68165038806818,
+      "continuation_kwh": 0,
       "idle_cards": 167,
       "largest_card": 9,
       "idle_by_kind": {
@@ -3656,7 +4188,7 @@
         "overnight": 13
       },
       "comp_true_kwh": 1352.126830970656,
-      "comp_ledger_kwh": 1291.165195882,
+      "comp_ledger_kwh": 1359.84684627,
       "trim_fixed_kwh": 80.74725274725274,
       "staged_rows": 20,
       "staff_actions": 772,
@@ -3664,12 +4196,12 @@
       "acknowledgements": 772,
       "measures": 3,
       "ledger_rows": 826,
-      "ledger_rupees": 35936.788621,
+      "ledger_rupees": 36011.396377,
       "seed": 1035,
       "case": "moderate",
       "true_kwh": 4393.715710921679,
       "true_pct": 7.626012890376086,
-      "ledger_kwh": 4294.313862544,
+      "ledger_kwh": 4304.685344632,
       "sec_est_kwh": 2881.0404942762834,
       "raw_est_kwh": 2220.540170620412,
       "cf_post_kwh": 57614.84768097471,
@@ -3679,17 +4211,24 @@
       "units_ratio": 1.0119134271776646,
       "by_cause": {
         "break_idle": 936.4782350950001,
-        "overnight": 2136.1092189709993,
-        "after_shift": 221.95667408499997,
+        "overnight": 2204.7908693589993,
+        "after_shift": 182.46507721599997,
         "leak_repair": 818.220459889,
         "peak_shift": 0.0,
-        "alignment_fix": 181.549274504
+        "alignment_fix": 162.730703073
       },
       "alerts": 1004,
       "acted": 740,
       "chain_ok": true
     },
     {
+      "process_true_kwh": {
+        "alignment_fix": 153.64785293992668,
+        "after_shift": 94.37463640732884,
+        "break_idle": 990.6620759700598
+      },
+      "restored_kwh": 82.16900185106411,
+      "continuation_kwh": 0,
       "idle_cards": 160,
       "largest_card": 9,
       "idle_by_kind": {
@@ -3703,7 +4242,7 @@
         "overnight": 10
       },
       "comp_true_kwh": 1468.802916887323,
-      "comp_ledger_kwh": 1369.847801044,
+      "comp_ledger_kwh": 1452.016802896,
       "trim_fixed_kwh": 96.70329670329669,
       "staged_rows": 20,
       "staff_actions": 784,
@@ -3711,12 +4250,12 @@
       "acknowledgements": 784,
       "measures": 3,
       "ledger_rows": 838,
-      "ledger_rupees": 31909.283722,
+      "ledger_rupees": 32436.104045,
       "seed": 1036,
       "case": "moderate",
       "true_kwh": 3914.748270636701,
       "true_pct": 6.85697654075166,
-      "ledger_kwh": 3794.582783248,
+      "ledger_kwh": 3860.880778623,
       "sec_est_kwh": 3168.9039765909606,
       "raw_est_kwh": 4151.407833664701,
       "cf_post_kwh": 57091.463670190235,
@@ -3726,17 +4265,24 @@
       "units_ratio": 0.98286174739967,
       "by_cause": {
         "break_idle": 990.6549321140012,
-        "overnight": 1800.0567922010002,
-        "after_shift": 102.70017212,
+        "overnight": 1882.2257940529996,
+        "after_shift": 94.745724179,
         "leak_repair": 777.7053757680001,
         "peak_shift": 0.0,
-        "alignment_fix": 123.465511045
+        "alignment_fix": 115.548952509
       },
       "alerts": 992,
       "acted": 755,
       "chain_ok": true
     },
     {
+      "process_true_kwh": {
+        "alignment_fix": 152.83001175266094,
+        "after_shift": 188.83044997621653,
+        "break_idle": 1010.5949304737516
+      },
+      "restored_kwh": 33.63767569022315,
+      "continuation_kwh": 0,
       "idle_cards": 159,
       "largest_card": 9,
       "idle_by_kind": {
@@ -3750,20 +4296,20 @@
         "overnight": 7
       },
       "comp_true_kwh": 1055.4663930285276,
-      "comp_ledger_kwh": 1035.650898836,
-      "trim_fixed_kwh": 99.12087912087911,
+      "comp_ledger_kwh": 1074.714093033,
+      "trim_fixed_kwh": 99.96703296703296,
       "staged_rows": 20,
       "staff_actions": 770,
       "scheduled": 0,
       "acknowledgements": 770,
       "measures": 3,
       "ledger_rows": 824,
-      "ledger_rupees": 29158.81575,
+      "ledger_rupees": 29256.718316,
       "seed": 1037,
       "case": "moderate",
       "true_kwh": 3483.4733203893047,
       "true_pct": 6.1956287588414805,
-      "ledger_kwh": 3445.640659282,
+      "ledger_kwh": 3457.415989736,
       "sec_est_kwh": 3347.59433300495,
       "raw_est_kwh": 3977.5842353255885,
       "cf_post_kwh": 56224.694150988464,
@@ -3773,17 +4319,24 @@
       "units_ratio": 0.9888927507977575,
       "by_cause": {
         "break_idle": 1010.5894548920004,
-        "after_shift": 196.91824089499994,
-        "leak_repair": 801.2673388509999,
+        "after_shift": 166.55823469299997,
+        "leak_repair": 806.692857358,
         "peak_shift": 0.0,
-        "overnight": 1310.387137445,
-        "alignment_fix": 126.478487199
+        "overnight": 1344.024813135,
+        "alignment_fix": 129.550629658
       },
       "alerts": 990,
       "acted": 735,
       "chain_ok": true
     },
     {
+      "process_true_kwh": {
+        "alignment_fix": 152.91035739685515,
+        "after_shift": 260.3453461532335,
+        "break_idle": 902.8561447900697
+      },
+      "restored_kwh": 51.34938925179574,
+      "continuation_kwh": 0,
       "idle_cards": 162,
       "largest_card": 9,
       "idle_by_kind": {
@@ -3797,7 +4350,7 @@
         "overnight": 9
       },
       "comp_true_kwh": 1327.033664954095,
-      "comp_ledger_kwh": 1288.563586398,
+      "comp_ledger_kwh": 1339.91297565,
       "trim_fixed_kwh": 75.67032967032966,
       "staged_rows": 20,
       "staff_actions": 750,
@@ -3805,12 +4358,12 @@
       "acknowledgements": 750,
       "measures": 3,
       "ledger_rows": 802,
-      "ledger_rupees": 26983.188335,
+      "ledger_rupees": 27552.757978999998,
       "seed": 1038,
       "case": "moderate",
       "true_kwh": 3268.1840563625665,
       "true_pct": 5.863126491335629,
-      "ledger_kwh": 3176.9909043870002,
+      "ledger_kwh": 3247.807768269,
       "sec_est_kwh": 827.4471158307517,
       "raw_est_kwh": 4654.51815446106,
       "cf_post_kwh": 55741.319263573816,
@@ -3820,17 +4373,24 @@
       "units_ratio": 0.9330084326341691,
       "by_cause": {
         "break_idle": 902.9733158769999,
-        "after_shift": 202.99126049299994,
-        "overnight": 1116.2036203330001,
+        "after_shift": 215.508259921,
+        "overnight": 1167.553009585,
         "leak_repair": 797.479073472,
         "peak_shift": 0.0,
-        "alignment_fix": 157.34363421200004
+        "alignment_fix": 164.294109414
       },
       "alerts": 961,
       "acted": 712,
       "chain_ok": true
     },
     {
+      "process_true_kwh": {
+        "alignment_fix": 153.7484122978011,
+        "after_shift": 178.46966516965898,
+        "break_idle": 880.731667519018
+      },
+      "restored_kwh": 33.14094941153762,
+      "continuation_kwh": 0,
       "idle_cards": 160,
       "largest_card": 9,
       "idle_by_kind": {
@@ -3844,7 +4404,7 @@
         "overnight": 8
       },
       "comp_true_kwh": 1060.8489073176154,
-      "comp_ledger_kwh": 1029.915675152,
+      "comp_ledger_kwh": 1063.056624564,
       "trim_fixed_kwh": 82.92307692307692,
       "staged_rows": 20,
       "staff_actions": 748,
@@ -3852,12 +4412,12 @@
       "acknowledgements": 748,
       "measures": 3,
       "ledger_rows": 803,
-      "ledger_rupees": 28093.774773,
+      "ledger_rupees": 27800.562676,
       "seed": 1039,
       "case": "moderate",
       "true_kwh": 3299.708069506043,
       "true_pct": 5.8551076767156385,
-      "ledger_kwh": 3326.294199928,
+      "ledger_kwh": 3291.318154012,
       "sec_est_kwh": 1104.4142301454954,
       "raw_est_kwh": 3207.9253111722173,
       "cf_post_kwh": 56356.0612664425,
@@ -3867,17 +4427,24 @@
       "units_ratio": 0.9626137375826553,
       "by_cause": {
         "break_idle": 880.8806885869994,
-        "overnight": 1257.549863488,
-        "after_shift": 213.95196990899998,
+        "overnight": 1290.6908129,
+        "after_shift": 175.66534961900007,
         "leak_repair": 798.0182977060002,
         "peak_shift": 0.0,
-        "alignment_fix": 175.89338023800002
+        "alignment_fix": 146.06300520000002
       },
       "alerts": 990,
       "acted": 718,
       "chain_ok": true
     },
     {
+      "process_true_kwh": {
+        "alignment_fix": 0.0,
+        "after_shift": -1.4210854715202004e-14,
+        "break_idle": 1.4210854715202004e-14
+      },
+      "restored_kwh": 0,
+      "continuation_kwh": 0,
       "idle_cards": 163,
       "largest_card": 9,
       "idle_by_kind": {
@@ -3918,6 +4485,13 @@
       "chain_ok": true
     },
     {
+      "process_true_kwh": {
+        "alignment_fix": 0.0,
+        "after_shift": -7.105427357601002e-15,
+        "break_idle": 1.7053025658242404e-13
+      },
+      "restored_kwh": 0,
+      "continuation_kwh": 0,
       "idle_cards": 162,
       "largest_card": 9,
       "idle_by_kind": {
@@ -3958,6 +4532,13 @@
       "chain_ok": true
     },
     {
+      "process_true_kwh": {
+        "alignment_fix": 0.0,
+        "after_shift": 3.552713678800501e-14,
+        "break_idle": 4.831690603168681e-13
+      },
+      "restored_kwh": 0,
+      "continuation_kwh": 0,
       "idle_cards": 166,
       "largest_card": 9,
       "idle_by_kind": {
@@ -3998,6 +4579,13 @@
       "chain_ok": true
     },
     {
+      "process_true_kwh": {
+        "alignment_fix": 0.0,
+        "after_shift": -4.263256414560601e-14,
+        "break_idle": -4.831690603168681e-13
+      },
+      "restored_kwh": 0,
+      "continuation_kwh": 0,
       "idle_cards": 156,
       "largest_card": 9,
       "idle_by_kind": {
@@ -4038,6 +4626,13 @@
       "chain_ok": true
     },
     {
+      "process_true_kwh": {
+        "alignment_fix": 0.0,
+        "after_shift": 7.105427357601002e-15,
+        "break_idle": -3.552713678800501e-14
+      },
+      "restored_kwh": 0,
+      "continuation_kwh": 0,
       "idle_cards": 159,
       "largest_card": 9,
       "idle_by_kind": {
@@ -4078,6 +4673,13 @@
       "chain_ok": true
     },
     {
+      "process_true_kwh": {
+        "alignment_fix": 0.0,
+        "after_shift": 8.526512829121202e-14,
+        "break_idle": 5.258016244624741e-13
+      },
+      "restored_kwh": 0,
+      "continuation_kwh": 0,
       "idle_cards": 167,
       "largest_card": 9,
       "idle_by_kind": {
@@ -4118,6 +4720,13 @@
       "chain_ok": true
     },
     {
+      "process_true_kwh": {
+        "alignment_fix": 0.0,
+        "after_shift": 7.105427357601002e-15,
+        "break_idle": -3.836930773104541e-13
+      },
+      "restored_kwh": 0,
+      "continuation_kwh": 0,
       "idle_cards": 161,
       "largest_card": 9,
       "idle_by_kind": {
@@ -4158,6 +4767,13 @@
       "chain_ok": true
     },
     {
+      "process_true_kwh": {
+        "alignment_fix": 0.0,
+        "after_shift": 2.1316282072803006e-14,
+        "break_idle": -9.947598300641403e-14
+      },
+      "restored_kwh": 0,
+      "continuation_kwh": 0,
       "idle_cards": 165,
       "largest_card": 9,
       "idle_by_kind": {
@@ -4198,6 +4814,13 @@
       "chain_ok": true
     },
     {
+      "process_true_kwh": {
+        "alignment_fix": 0.0,
+        "after_shift": 1.7763568394002505e-14,
+        "break_idle": 4.831690603168681e-13
+      },
+      "restored_kwh": 0,
+      "continuation_kwh": 0,
       "idle_cards": 161,
       "largest_card": 9,
       "idle_by_kind": {
@@ -4238,6 +4861,13 @@
       "chain_ok": true
     },
     {
+      "process_true_kwh": {
+        "alignment_fix": 0.0,
+        "after_shift": -2.1316282072803006e-14,
+        "break_idle": 1.8474111129762605e-13
+      },
+      "restored_kwh": 0,
+      "continuation_kwh": 0,
       "idle_cards": 160,
       "largest_card": 9,
       "idle_by_kind": {
@@ -4278,6 +4908,13 @@
       "chain_ok": true
     },
     {
+      "process_true_kwh": {
+        "alignment_fix": 0.0,
+        "after_shift": -4.973799150320701e-14,
+        "break_idle": 7.105427357601002e-14
+      },
+      "restored_kwh": 0,
+      "continuation_kwh": 0,
       "idle_cards": 168,
       "largest_card": 9,
       "idle_by_kind": {
@@ -4318,6 +4955,13 @@
       "chain_ok": true
     },
     {
+      "process_true_kwh": {
+        "alignment_fix": 0.0,
+        "after_shift": -2.842170943040401e-14,
+        "break_idle": -2.4158453015843406e-13
+      },
+      "restored_kwh": 0,
+      "continuation_kwh": 0,
       "idle_cards": 157,
       "largest_card": 9,
       "idle_by_kind": {
@@ -4358,6 +5002,13 @@
       "chain_ok": true
     },
     {
+      "process_true_kwh": {
+        "alignment_fix": 0.0,
+        "after_shift": 7.105427357601002e-15,
+        "break_idle": 4.405364961712621e-13
+      },
+      "restored_kwh": 0,
+      "continuation_kwh": 0,
       "idle_cards": 155,
       "largest_card": 9,
       "idle_by_kind": {
@@ -4398,6 +5049,13 @@
       "chain_ok": true
     },
     {
+      "process_true_kwh": {
+        "alignment_fix": 0.0,
+        "after_shift": -4.973799150320701e-14,
+        "break_idle": 4.263256414560601e-13
+      },
+      "restored_kwh": 0,
+      "continuation_kwh": 0,
       "idle_cards": 166,
       "largest_card": 9,
       "idle_by_kind": {
@@ -4438,6 +5096,13 @@
       "chain_ok": true
     },
     {
+      "process_true_kwh": {
+        "alignment_fix": 0.0,
+        "after_shift": -2.1316282072803006e-14,
+        "break_idle": -5.684341886080802e-14
+      },
+      "restored_kwh": 0,
+      "continuation_kwh": 0,
       "idle_cards": 160,
       "largest_card": 9,
       "idle_by_kind": {
@@ -4478,6 +5143,13 @@
       "chain_ok": true
     },
     {
+      "process_true_kwh": {
+        "alignment_fix": 0.0,
+        "after_shift": -4.263256414560601e-14,
+        "break_idle": -4.121147867408581e-13
+      },
+      "restored_kwh": 0,
+      "continuation_kwh": 0,
       "idle_cards": 160,
       "largest_card": 9,
       "idle_by_kind": {
@@ -4518,6 +5190,13 @@
       "chain_ok": true
     },
     {
+      "process_true_kwh": {
+        "alignment_fix": 0.0,
+        "after_shift": 3.552713678800501e-14,
+        "break_idle": 1.4210854715202004e-14
+      },
+      "restored_kwh": 0,
+      "continuation_kwh": 0,
       "idle_cards": 161,
       "largest_card": 9,
       "idle_by_kind": {
@@ -4558,6 +5237,13 @@
       "chain_ok": true
     },
     {
+      "process_true_kwh": {
+        "alignment_fix": 0.0,
+        "after_shift": -6.394884621840902e-14,
+        "break_idle": -5.542233338928781e-13
+      },
+      "restored_kwh": 0,
+      "continuation_kwh": 0,
       "idle_cards": 160,
       "largest_card": 9,
       "idle_by_kind": {
@@ -4598,6 +5284,13 @@
       "chain_ok": true
     },
     {
+      "process_true_kwh": {
+        "alignment_fix": 0.0,
+        "after_shift": -4.263256414560601e-14,
+        "break_idle": 3.410605131648481e-13
+      },
+      "restored_kwh": 0,
+      "continuation_kwh": 0,
       "idle_cards": 160,
       "largest_card": 9,
       "idle_by_kind": {
@@ -4638,6 +5331,13 @@
       "chain_ok": true
     },
     {
+      "process_true_kwh": {
+        "alignment_fix": 0.0,
+        "after_shift": -1.4210854715202004e-14,
+        "break_idle": -1.9895196601282805e-13
+      },
+      "restored_kwh": 0,
+      "continuation_kwh": 0,
       "idle_cards": 156,
       "largest_card": 9,
       "idle_by_kind": {
@@ -4678,6 +5378,13 @@
       "chain_ok": true
     },
     {
+      "process_true_kwh": {
+        "alignment_fix": 0.0,
+        "after_shift": -7.815970093361102e-14,
+        "break_idle": -4.689582056016661e-13
+      },
+      "restored_kwh": 0,
+      "continuation_kwh": 0,
       "idle_cards": 166,
       "largest_card": 9,
       "idle_by_kind": {
@@ -4718,6 +5425,13 @@
       "chain_ok": true
     },
     {
+      "process_true_kwh": {
+        "alignment_fix": 0.0,
+        "after_shift": -1.0658141036401503e-13,
+        "break_idle": -1.7053025658242404e-13
+      },
+      "restored_kwh": 0,
+      "continuation_kwh": 0,
       "idle_cards": 165,
       "largest_card": 9,
       "idle_by_kind": {
@@ -4758,6 +5472,13 @@
       "chain_ok": true
     },
     {
+      "process_true_kwh": {
+        "alignment_fix": 0.0,
+        "after_shift": 0.0,
+        "break_idle": -4.547473508864641e-13
+      },
+      "restored_kwh": 0,
+      "continuation_kwh": 0,
       "idle_cards": 158,
       "largest_card": 9,
       "idle_by_kind": {
@@ -4798,6 +5519,13 @@
       "chain_ok": true
     },
     {
+      "process_true_kwh": {
+        "alignment_fix": 0.0,
+        "after_shift": -1.7763568394002505e-14,
+        "break_idle": 5.826450433232822e-13
+      },
+      "restored_kwh": 0,
+      "continuation_kwh": 0,
       "idle_cards": 156,
       "largest_card": 9,
       "idle_by_kind": {
@@ -4838,6 +5566,13 @@
       "chain_ok": true
     },
     {
+      "process_true_kwh": {
+        "alignment_fix": 0.0,
+        "after_shift": -5.3290705182007514e-14,
+        "break_idle": 3.552713678800501e-13
+      },
+      "restored_kwh": 0,
+      "continuation_kwh": 0,
       "idle_cards": 164,
       "largest_card": 9,
       "idle_by_kind": {
@@ -4878,6 +5613,13 @@
       "chain_ok": true
     },
     {
+      "process_true_kwh": {
+        "alignment_fix": 0.0,
+        "after_shift": -2.1316282072803006e-14,
+        "break_idle": -4.547473508864641e-13
+      },
+      "restored_kwh": 0,
+      "continuation_kwh": 0,
       "idle_cards": 162,
       "largest_card": 9,
       "idle_by_kind": {
@@ -4918,6 +5660,13 @@
       "chain_ok": true
     },
     {
+      "process_true_kwh": {
+        "alignment_fix": 0.0,
+        "after_shift": 2.842170943040401e-14,
+        "break_idle": -2.7000623958883807e-13
+      },
+      "restored_kwh": 0,
+      "continuation_kwh": 0,
       "idle_cards": 155,
       "largest_card": 9,
       "idle_by_kind": {
@@ -4958,6 +5707,13 @@
       "chain_ok": true
     },
     {
+      "process_true_kwh": {
+        "alignment_fix": 0.0,
+        "after_shift": 3.907985046680551e-14,
+        "break_idle": 9.947598300641403e-14
+      },
+      "restored_kwh": 0,
+      "continuation_kwh": 0,
       "idle_cards": 162,
       "largest_card": 9,
       "idle_by_kind": {
@@ -4998,6 +5754,13 @@
       "chain_ok": true
     },
     {
+      "process_true_kwh": {
+        "alignment_fix": 0.0,
+        "after_shift": 7.105427357601002e-15,
+        "break_idle": 1.8474111129762605e-13
+      },
+      "restored_kwh": 0,
+      "continuation_kwh": 0,
       "idle_cards": 165,
       "largest_card": 9,
       "idle_by_kind": {
@@ -5038,6 +5801,13 @@
       "chain_ok": true
     },
     {
+      "process_true_kwh": {
+        "alignment_fix": 0.0,
+        "after_shift": -1.2789769243681803e-13,
+        "break_idle": -5.684341886080802e-14
+      },
+      "restored_kwh": 0,
+      "continuation_kwh": 0,
       "idle_cards": 165,
       "largest_card": 9,
       "idle_by_kind": {
@@ -5078,6 +5848,13 @@
       "chain_ok": true
     },
     {
+      "process_true_kwh": {
+        "alignment_fix": 0.0,
+        "after_shift": -1.4210854715202004e-14,
+        "break_idle": -7.105427357601002e-14
+      },
+      "restored_kwh": 0,
+      "continuation_kwh": 0,
       "idle_cards": 162,
       "largest_card": 9,
       "idle_by_kind": {
@@ -5118,6 +5895,13 @@
       "chain_ok": true
     },
     {
+      "process_true_kwh": {
+        "alignment_fix": 0.0,
+        "after_shift": 7.105427357601002e-14,
+        "break_idle": -2.842170943040401e-14
+      },
+      "restored_kwh": 0,
+      "continuation_kwh": 0,
       "idle_cards": 161,
       "largest_card": 9,
       "idle_by_kind": {
@@ -5158,6 +5942,13 @@
       "chain_ok": true
     },
     {
+      "process_true_kwh": {
+        "alignment_fix": 0.0,
+        "after_shift": 2.842170943040401e-14,
+        "break_idle": 3.552713678800501e-13
+      },
+      "restored_kwh": 0,
+      "continuation_kwh": 0,
       "idle_cards": 162,
       "largest_card": 9,
       "idle_by_kind": {
@@ -5198,6 +5989,13 @@
       "chain_ok": true
     },
     {
+      "process_true_kwh": {
+        "alignment_fix": 0.0,
+        "after_shift": 0.0,
+        "break_idle": -5.684341886080802e-14
+      },
+      "restored_kwh": 0,
+      "continuation_kwh": 0,
       "idle_cards": 158,
       "largest_card": 9,
       "idle_by_kind": {
@@ -5238,6 +6036,13 @@
       "chain_ok": true
     },
     {
+      "process_true_kwh": {
+        "alignment_fix": 0.0,
+        "after_shift": 7.815970093361102e-14,
+        "break_idle": -4.263256414560601e-14
+      },
+      "restored_kwh": 0,
+      "continuation_kwh": 0,
       "idle_cards": 165,
       "largest_card": 9,
       "idle_by_kind": {
@@ -5278,6 +6083,13 @@
       "chain_ok": true
     },
     {
+      "process_true_kwh": {
+        "alignment_fix": 0.0,
+        "after_shift": 2.842170943040401e-14,
+        "break_idle": 7.105427357601002e-14
+      },
+      "restored_kwh": 0,
+      "continuation_kwh": 0,
       "idle_cards": 167,
       "largest_card": 9,
       "idle_by_kind": {
@@ -5318,6 +6130,13 @@
       "chain_ok": true
     },
     {
+      "process_true_kwh": {
+        "alignment_fix": 0.0,
+        "after_shift": -1.0658141036401503e-14,
+        "break_idle": 4.405364961712621e-13
+      },
+      "restored_kwh": 0,
+      "continuation_kwh": 0,
       "idle_cards": 160,
       "largest_card": 9,
       "idle_by_kind": {
@@ -5358,6 +6177,13 @@
       "chain_ok": true
     },
     {
+      "process_true_kwh": {
+        "alignment_fix": 0.0,
+        "after_shift": 4.263256414560601e-14,
+        "break_idle": -6.679101716144942e-13
+      },
+      "restored_kwh": 0,
+      "continuation_kwh": 0,
       "idle_cards": 159,
       "largest_card": 9,
       "idle_by_kind": {
@@ -5398,6 +6224,13 @@
       "chain_ok": true
     },
     {
+      "process_true_kwh": {
+        "alignment_fix": 0.0,
+        "after_shift": -5.684341886080802e-14,
+        "break_idle": 3.410605131648481e-13
+      },
+      "restored_kwh": 0,
+      "continuation_kwh": 0,
       "idle_cards": 162,
       "largest_card": 9,
       "idle_by_kind": {
@@ -5438,6 +6271,13 @@
       "chain_ok": true
     },
     {
+      "process_true_kwh": {
+        "alignment_fix": 0.0,
+        "after_shift": 9.947598300641403e-14,
+        "break_idle": 6.536993168992922e-13
+      },
+      "restored_kwh": 0,
+      "continuation_kwh": 0,
       "idle_cards": 160,
       "largest_card": 9,
       "idle_by_kind": {

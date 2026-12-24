@@ -10,7 +10,7 @@ The initial three ledger defects have regression coverage. In the original resta
 |---|---|---|
 | Premature credit | Hold the estimate until the expected limit, first restart or first gap. Store the reason and cap in the final row. A second stop requires its own alert. Save provisional state across restart. | `tests/test_ledger_timing.py` exercises breaks, overnight, shift overrun, checkpoint restore, a second episode and acknowledgement on either side of a stop. |
 | Blank or repeated acknowledgement | Require a trimmed name of 1–60 characters before changing engine or demo state. An acknowledgement within 15 site minutes of the stop qualifies. Repeating it cannot duplicate the row. | API, demo and direct engine tests cover missing, blank and invalid values and the 15/16-minute boundary. Staff roles identify simulated actions. Names remain self-reported. |
-| No-action run still moved loads | Explicitly disable pump moves, maintenance, leak walks, manual alignment and switch-offs in the control. Fail the run on a queued action, staff action, acknowledgement, measure, row, monetary credit or energy change. | All 80 controls had zero of each. A tariff-only row fails even with zero kWh. |
+| No-action run still moved loads | Explicitly disable pump moves, maintenance, leak walks, manual alignment and switch-offs in the control. Fail the run on a queued action, staff action, acknowledgement, measure, row, monetary credit or energy change. | All 160 controls had zero of each. A tariff-only row fails even with zero kWh. |
 | Missing data could resemble a stop or a saving | Reject missing or nonfinite HTTP power values. A silent meter breaks the idle hit sequence. Exclude affected daily comparisons and exclude compressor-system comparisons when either compressor has a gap. A late reading can update consumption without reopening an interval. | Tests include an hour of silence, a silent trim compressor, an unrelated motor still earning credit and a malformed batch. Missing days can reduce estimated savings. |
 | A truncated export could still pass a chain check | The printable report links to its exact row count and last hash. The verifier warns if no reference hash is provided. Small credits retain nine decimal places in kWh in the ledger. | Tests append a new row after a report, download its earlier snapshot, compare a different head, and reject tampering. Keep the dated report independently. A chain check alone cannot authenticate the underlying readings. |
 | Sensor study conflated with operational alarm | Replay encoded packets through the actual gateway. Ignore duplicate or older capture minutes and reset hit sequences on a stopped packet. Exactly 15 kW uses explicitly labelled project screening bands. | `tests/test_audit.py`, `sims/results/sim_a.txt` and the Evidence page. The synthetic model assumes one capture per ten minutes. |
@@ -19,17 +19,18 @@ Existing signed-off exports have not been recalculated. Recreate demo runs from 
 
 ## Energy and ledger results
 
-The [compressor and operator study](COMPRESSOR_AND_ALERTS.md) supersedes the original two-cohort estimates. The 360 factory runs include 240 active cases and 120 strict no-action controls. The paired comparison holds production and staff actions constant. Product quality and operator adoption remain unmeasured.
+The [savings ledger audit](CREDIT_AUDIT.md) covers four cohorts of 40 factories. Each factory has two active scenarios and a no-action control. All 480 runs used the real gateway on synthetic inputs. Arrows show the previous compressor and checklist release followed by the current release. SEC means energy per unit of output. Operator adoption and production were fixed by the simulator.
 
-| Seeds | Scenario | Energy per unit reduction | Compressor MAE, kWh before → after | Ledger P90 before → after | Within 10% now | Worst error now |
-|---|---|---:|---:|---:|---:|---:|
-| 1000–1039 | Conservative | 3.23% | 60.3 → 24.2 | 6.96% → 3.22% | 40/40 | 7.52% |
-| 1000–1039 | Moderate | 6.14% | 105.0 → 58.6 | 6.37% → 3.43% | 40/40 | 4.73% |
-| 2000–2039 | Conservative | 3.13% | 56.3 → 26.7 | 8.12% → 3.74% | 40/40 | 7.55% |
-| 2000–2039 | Moderate | 5.94% | 101.9 → 57.8 | 5.52% → 3.25% | 40/40 | 5.56% |
-| 3000–3039 | Conservative | 3.22% | 60.3 → 25.5 | 7.28% → 3.53% | 40/40 | 6.44% |
-| 3000–3039 | Moderate | 6.01% | 94.0 → 52.5 | 5.18% → 4.02% | 40/40 | 4.70% |
-
+| Factory seeds | Scenario | Median SEC reduction | Compressor MAE (kWh) | Ledger absolute P90 | Over-credited | Within 10% now | Worst error now |
+|---|---|---:|---:|---:|---:|---:|---:|
+| 1000–1039 | Conservative | 3.23% | 24.2 → 14.0 | 3.22% → 3.36% | 9 → 4 | 40/40 | 5.68% |
+| 1000–1039 | Moderate | 6.14% | 58.6 → 13.6 | 3.43% → 2.78% | 5 → 3 | 40/40 | 3.45% |
+| 2000–2039 | Conservative | 3.13% | 26.7 → 13.6 | 3.74% → 3.62% | 17 → 8 | 40/40 | 9.36% |
+| 2000–2039 | Moderate | 5.94% | 57.8 → 15.2 | 3.25% → 2.69% | 5 → 5 | 40/40 | 4.44% |
+| 3000–3039 | Conservative | 3.22% | 25.5 → 11.2 | 3.53% → 4.05% | 11 → 7 | 40/40 | 4.78% |
+| 3000–3039 | Moderate | 6.01% | 52.5 → 10.8 | 4.02% → 2.44% | 11 → 8 | 40/40 | 3.97% |
+| 7000–7039 | Conservative | 3.12% | 25.0 → 20.3 | 4.19% → 4.13% | 16 → 11 | 40/40 | 6.63% |
+| 7000–7039 | Moderate | 6.02% | 51.5 → 17.6 | 4.44% → 3.48% | 9 → 8 | 40/40 | 4.35% |
 
 The original cohort's **209.42% and 108.62%** comparison uses before/after **kWh per unit**. Raw **kWh per day** gives **137.94% and 61.73%**. These figures are P90 absolute percentage errors against paired simulated savings.
 
@@ -53,7 +54,7 @@ The battery output separates the hypothetical low-power radio scenario from the 
 
 ## Reproduce and inspect
 
-From the project directory, install `requirements.txt` and put GCC and G++ on PATH for the two host firmware checks. The verification environment used Python 3.12.14, NumPy 2.3.5, SciPy 1.18.1 and portable GCC/G++ 16.2. All 72 tests passed without skips. Sixteen new tests cover compressor behavior, overlapping repairs and checklists. A mobile Chrome check at 390 × 844 exercised the report, matching CSV, ledger and evidence page.
+From the project directory, install `requirements.txt` and put GCC and G++ on PATH for the two host firmware checks. The verification environment used Python 3.12.14, NumPy 2.3.5, SciPy 1.18.1 and portable GCC/G++ 16.2. All 91 tests passed without skips. Nineteen new tests cover sampling uncertainty, production adjustment, overnight attribution and rest days. A mobile Chrome check at 390 × 844 exercised the report, matching CSV, ledger and evidence page.
 
 ```sh
 python -m unittest discover -s tests -v
@@ -61,6 +62,7 @@ python -m sims.sim_a_bearing
 python -m sims.sim_b_factories --workers 6
 python -m sims.sim_b_factories --seed-start 2000 --workers 6
 python -m sims.sim_b_factories --seed-start 3000 --workers 6
+python -m sims.sim_b_factories --seed-start 7000 --workers 6
 python -m sims.check_compressor_no_change
 python -m sims.compare_release
 python -m sims.impact_model

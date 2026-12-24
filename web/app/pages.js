@@ -344,7 +344,7 @@ page("savings", {
        ${card("How a saving gets credited", `<div class="keys">
          <div><span class="n">1</span><b>A person says it is done.</b><p>The technician taps Done on the alert. No tap, no credit, even if the motor stops.</p></div>
          <div><span class="n">2</span><b>The meter agrees.</b><p>The stop and confirmation must be within 15 minutes of each other. Credit ends at the first restart, missing reading or expected end.</p></div>
-         <div><span class="n">3</span><b>Fixes are measured.</b><p>For a staged compressor pair, KAAN estimates the drop in break demand and the fixed draw avoided when the second unit stays off. Alignment fixes use measured changes in loaded power.</p></div></div>`, { ico: "info", cls: "mt16" })}
+         <div><span class="n">3</span><b>Fixes are measured.</b><p>For a staged compressor pair, KAAN estimates the drop in break demand and the fixed draw avoided when the second unit stays off. KAAN reduces the credit for uncertain after-shift durations and loaded-power changes by one estimated standard error of remaining duration or baseline power. A confirmed overnight stop after a leak repair uses one combined reference.</p></div></div>`, { ico: "info", cls: "mt16" })}
        <div class="grid g2 mt16"><div id="l-cause"></div><div id="l-measure"></div></div>
        <section class="card mt16"><div class="card-h"><h2>${icon("db")}Ledger rows</h2><div class="searchbox" style="width:min(320px,100%)">${icon("search")}<input class="input" id="l-q" type="search" placeholder="Filter by motor, cause, person or hash" value="${esc(S.ui.lq)}" aria-label="Filter ledger rows"></div></div>
          <div class="card-b flush" id="l-rows">${sk(200)}</div><div class="card-f" id="l-more"></div></section>`;
@@ -510,15 +510,18 @@ page("evidence", {
         <div class="card mt12" style="box-shadow:none">${table(["", { t: "40% switch-off probability + repairs", r: 1 }, { t: "75% switch-off probability + repairs", r: 1 }], [
           `<tr><td>Energy per unit fell (median)</td><td class="r">${f1(c.energy_per_unit_fall_pct.median)}%</td><td class="r">${f1(m.energy_per_unit_fall_pct.median)}%</td></tr>`,
           `<tr><td>Ledger · P90 absolute error</td><td class="r">${f1(c.ledger_error_pct.p90)}%</td><td class="r">${f1(m.ledger_error_pct.p90)}%</td></tr>`,
+          `<tr><td>Cases above simulated savings</td><td class="r">${c.ledger_error_pct.over_count}/${b.n_factories}</td><td class="r">${m.ledger_error_pct.over_count}/${b.n_factories}</td></tr>`,
+          `<tr><td>Compressor mean absolute error (kWh)</td><td class="r">${f1(c.compressor_mae_kwh)}</td><td class="r">${f1(m.compressor_mae_kwh)}</td></tr>`,
           `<tr><td>Ledger · median signed error</td><td class="r">${f1(c.ledger_error_pct.signed_median)}%</td><td class="r">${f1(m.ledger_error_pct.signed_median)}%</td></tr>`,
           `<tr><td>Before/after kWh per day · P90 error</td><td class="r">${f1(c.before_after_raw_error_pct.p90)}%</td><td class="r">${f1(m.before_after_raw_error_pct.p90)}%</td></tr>`,
           `<tr><td>Before/after kWh per unit · P90 error</td><td class="r">${f1(c.before_after_sec_error_pct.p90, 0)}%</td><td class="r">${f1(m.before_after_sec_error_pct.p90, 0)}%</td></tr>`])}</div>
         <p class="note mt8">Over 28 days the conservative scenario had a median of ${c.alerts_median} individual switch-off alerts and ${c.idle_cards_median} checklist cards. Each motor still needs its own confirmation.</p>
-        ${S.ui.sims.sim_b_3000 ? `<p class="note mt8">Fresh set of 40 factories (seeds 3000–3039). P90 ledger errors were ${["conservative", "moderate"].map(k => f1(S.ui.sims.sim_b_3000.cases[k].ledger_error_pct.p90) + "%").join(" and ")}.</p>` : ""}
-        ${S.ui.sims.sim_b_2000 ? `<p class="note mt8">Second set of 40 factories (seeds 2000–2039). P90 ledger errors were ${["conservative", "moderate"].map(k => f1(S.ui.sims.sim_b_2000.cases[k].ledger_error_pct.p90) + "%").join(" and ")} in the same scenario order.</p>` : ""}
+        ${S.ui.sims.sim_b_2000 ? `<p class="note mt8">Second set of 40 factories (seeds 2000–2039). P90 ledger errors were ${["conservative", "moderate"].map(k => f1(S.ui.sims.sim_b_2000.cases[k].ledger_error_pct.p90) + "%").join(" and ")}.</p>` : ""}
+        ${S.ui.sims.sim_b_3000 ? `<p class="note mt8">Third set of 40 factories (seeds 3000–3039). P90 ledger errors were ${["conservative", "moderate"].map(k => f1(S.ui.sims.sim_b_3000.cases[k].ledger_error_pct.p90) + "%").join(" and ")}.</p>` : ""}
+        ${S.ui.sims.sim_b_7000 ? `<p class="note mt8">Fresh set of 40 factories (seeds 7000–7039). P90 ledger errors were ${["conservative", "moderate"].map(k => f1(S.ui.sims.sim_b_7000.cases[k].ledger_error_pct.p90) + "%").join(" and ")}.</p>` : ""}
         <p class="note mt8">Output was fixed by design. The two scenarios also include leak and alignment repairs. With all staff actions disabled, the ledger recorded ${b.cases.control.ledger_rows_max ?? "–"} rows and ${f1(b.cases.control.ledger_kwh_max)} kWh.</p><img class="fig" src="/results/sim_b.svg" alt="Error of each measurement method">`;
     }
-    put("#e-body", `<div class="grid g2">${card("Simulation A: can a low-cost sensor hear early bearing wear?", simA, { ico: "activity" })}${card("Simulation B: can the ledger prove a saving that a bill cannot?", simB, { ico: "shield" })}</div>
+    put("#e-body", `<div class="grid g2">${card("Simulation A: can a low-cost sensor hear early bearing wear?", simA, { ico: "activity" })}${card("Simulation B · How closely does the ledger estimate savings?", simB, { ico: "shield" })}</div>
       ${o ? card("What this gateway assumes", `<dl class="kv"><dt>Electricity price, all in</dt><dd>₹${f1(o.site.tariff, 2)} per kWh</dd><dt>Evening peak, 18:00 to 22:00</dt><dd>₹1.875 more per kWh</dd><dt>Grid emission factor (CEA v21)</dt><dd>${f1(o.site.co2, 3)} t CO₂ per MWh</dd><dt>Baseline</dt><dd>${o.time.baseline_days} days</dd><dt>Alert</dt><dd>Three readings in a row</dd></dl>`, { ico: "info", cls: "mt16" }) : ""}`);
   },
 });

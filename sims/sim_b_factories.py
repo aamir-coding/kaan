@@ -20,6 +20,7 @@ Synthetic factories built on stated assumptions - not field data.
 """
 from __future__ import annotations
 
+from dataclasses import replace
 import argparse
 import json
 import os
@@ -31,8 +32,8 @@ import numpy as np
 
 from kaan.gateway.engine import Engine, IDLE_KINDS
 from kaan.gateway.triage import batches
-from kaan.site import DAY, default_site
-from kaan.twin.plant import PlantTwin
+from kaan.site import BREAK, DAY, SHUT, WEEK, default_site
+from kaan.twin.plant import DAY_START, PlantTwin
 from kaan.twin.runner import DirectLink, Runner
 from kaan.twin.staff import Staff
 from sims import svgplot
@@ -52,6 +53,31 @@ def check_control(row: dict) -> None:
             raise AssertionError(f"control seed {row['seed']}: {key} = {row[key]}")
     if not np.isfinite(row["true_kwh"]) or abs(row["true_kwh"]) > 1e-7:
         raise AssertionError(f"control seed {row['seed']}: changed physical consumption")
+
+
+def process_truth(tw, eng, post, fix_t):
+    """Validation only. Allocate the alignment change first, then idle stops.
+
+    Replay without switch-offs at the same alignment state. The simulator
+    starts its production days at 06:00. Clip to the actual reporting window.
+    """
+    start, end = post.start * DAY, post.stop * DAY
+    shift = -sum(eng.days[d].np_after[tw.is_proc].sum() for d in post)
+    brk = -sum(eng.days[d].np_break[tw.is_proc].sum() for d in post)
+    alignment = 0.
+    for d in range(post.start - 1, post.stop):
+        t = DAY_START + DAY * d + np.arange(DAY)
+        valid = (t >= start) & (t < end)
+        mode = eng.site.week_mode[t % WEEK]
+        kw = tw._plan(d, tw.base)[0][:, tw.is_proc]
+        if t[-1] >= fix_t and tw.base.misaligned != tw.params.misaligned:
+            fixed = tw._plan(d, replace(tw.base, misaligned=tw.params.misaligned))[0][:, tw.is_proc]
+            changed = valid & (t >= fix_t)
+            alignment += (kw[changed] - fixed[changed]).sum() / 60
+            kw[changed] = fixed[changed]
+        shift += kw[valid & (mode == SHUT)].sum() / 60
+        brk += kw[valid & (mode == BREAK)].sum() / 60
+    return {"alignment_fix": float(alignment), "after_shift": float(shift), "break_idle": float(brk)}
 
 
 def run_factory(args) -> dict:
@@ -96,6 +122,9 @@ def run_factory(args) -> dict:
     comp_rows = [row for row in eng.ledger.rows if row["asset_id"] in comp_ids and t0 <= row["t_start"] < t1]
     true_comp = sum(tw.comp_cf_by_day[d] - float(eng.days[d].kwh[eng.comp].sum()) for d in post)
     result = {
+        "process_true_kwh": process_truth(tw, eng, post, fix_t),
+        "restored_kwh": sum(r["evidence"].get("restored_kwh", 0) for r in comp_rows),
+        "continuation_kwh": sum(r["kwh_saved"] for r in comp_rows if "continuation_from_day" in r["evidence"]),
         "idle_cards": len(cards), "largest_card": max(map(len, cards), default=0),
         "idle_by_kind": {k: sum(a["kind"] == k for a in idle_alerts) for k in IDLE_KINDS},
         "cards_by_kind": {k: sum(g[0]["kind"] == k for g in cards) for k in IDLE_KINDS},

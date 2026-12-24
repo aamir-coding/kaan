@@ -89,8 +89,8 @@ fetch("/api/mv_report", { cache: "no-store" }).then((r) => r.json()).then((d) =>
       <li><strong>Three readings in a row.</strong> No alert is raised on a single reading.</li>
       <li><strong>Confirmation.</strong> The operator name is self-reported. The simulator also uses staff roles. A motor that stops with nobody confirming is logged and not credited.</li>
       <li><strong>Idle stops.</strong> The panel node must see the motor stop within ${d.rules.ack_window_min} minutes of the confirmation. A meter that goes silent confirms nothing.</li>
-      <li><strong>Observed off time.</strong> A restart or meter gap ends credit immediately. Otherwise credit runs to the end of the break, to the next morning, or for the remaining run time of this plant's own baseline overruns. A motor left on before a holiday is credited only to the next morning.</li>
-      <li><strong>Other estimates.</strong> Repair and leak savings use daily comparisons. Where meters show a staged compressor pair, the estimate includes avoided trim load on qualifying production minutes. Shifting load earns only a tariff credit, with zero kWh saved.</li>
+      <li><strong>Observed off time.</strong> A restart or meter gap ends credit immediately. Otherwise credit runs to the end of the break, to the next morning, or up to the estimated remaining after-shift run time. The estimate uses completed runs less one standard error, with a default for insufficient history. A motor left on before a holiday is credited only to the next morning.</li>
+      <li><strong>Other estimates.</strong> Repair and leak savings use daily comparisons. Loaded-power repairs use equivalent hours and subtract one standard error of baseline power. For staged compressors the estimate includes avoided trim load during production. A continuous run into a rest day may qualify until morning. A confirmed overnight stop can use a capped pre-repair reference. Those off minutes receive no separate leak credit. Shifting load earns only a tariff credit, with zero kWh saved.</li>
     </ol>
 
     ${d.measures.length ? `<h2>Repairs measured before and after</h2>` + table([["Repair"], ["Motor"], ["Since"], ["Confirmed by"], ["kW before", "r"], ["kW drop", "r"], ["kWh", "r"]], d.measures.map((m) => `<tr><td>${esc(CAUSE[m.cause] || m.cause)}</td><td>${esc(m.asset_id)}</td><td>${esc(m.since)}</td><td>${esc(m.by)}</td><td class="r">${f(m.before, 2)}</td><td class="r">${f(m.delta, 2)}</td><td class="r">${f(m.kwh)}</td></tr>`)) : ""}
@@ -107,7 +107,7 @@ fetch("/api/mv_report", { cache: "no-store" }).then((r) => r.json()).then((d) =>
     <h2>What this report does not claim</h2>
     <ol class="steps">
       <li>It covers electricity used by the ${s.n_assets} metered motors only: no fuel, no lighting, no furnace unless one is listed.</li>
-      <li>Output counts come from the plant's own production records. The ledger index compares energy used with estimated use without intervention. The raw index compares kWh per unit with baseline. The compressor model also uses production counts.</li>
+      <li>Output counts come from the plant's own production records. The ledger index compares energy used with estimated use without intervention. The raw index compares kWh per unit with baseline. The fallback compressor regression uses production counts.</li>
       <li>Rupees use ₹${f(s.tariff, 2)} per kWh all in, plus ₹${f(s.peak_adder, 3)} in the evening peak. CO2 uses ${f(s.co2, 3)} tCO2 per MWh (CEA).</li>
       <li>For both simulation cohorts, see Evidence. A simulation error percentile does not establish accuracy on this site. Field validation is still pending.</li>
     </ol>`;

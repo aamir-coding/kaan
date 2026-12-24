@@ -350,7 +350,9 @@ async function renderMore() {
       <div class="tbl-wrap"><table><thead><tr><th></th><th class="r">40% switch-off probability + repairs</th><th class="r">75% switch-off probability + repairs</th></tr></thead><tbody>
       <tr><td>Energy per unit fell (median)</td><td class="r">${f1(c.energy_per_unit_fall_pct.median)}%</td><td class="r">${f1(m.energy_per_unit_fall_pct.median)}%</td></tr>
       <tr><td>Ledger · P90 absolute error</td><td class="r">${f1(c.ledger_error_pct.p90)}%</td><td class="r">${f1(m.ledger_error_pct.p90)}%</td></tr>
-      <tr><td>Ledger: typical lean</td><td class="r">${f1(c.ledger_error_pct.signed_median)}%</td><td class="r">${f1(m.ledger_error_pct.signed_median)}%</td></tr>
+      <tr><td>Cases above simulated savings</td><td class="r">${c.ledger_error_pct.over_count}/${b.n_factories}</td><td class="r">${m.ledger_error_pct.over_count}/${b.n_factories}</td></tr>
+      <tr><td>Compressor mean absolute error (kWh)</td><td class="r">${f1(c.compressor_mae_kwh)}</td><td class="r">${f1(m.compressor_mae_kwh)}</td></tr>
+      <tr><td>Ledger median signed error</td><td class="r">${f1(c.ledger_error_pct.signed_median)}%</td><td class="r">${f1(m.ledger_error_pct.signed_median)}%</td></tr>
       <tr><td>Before/after kWh per unit · P90 error</td><td class="r">${f1(c.before_after_sec_error_pct.p90, 0)}%</td><td class="r">${f1(m.before_after_sec_error_pct.p90, 0)}%</td></tr></tbody></table></div>
       <p class="note" style="margin-top:8px">Output was fixed by design. Both scenarios include leak and alignment repairs. With nobody acting, it credited ${f1(b.cases.control.ledger_kwh_max)} kWh.</p>
       <img class="fig" src="/results/sim_b.svg" alt="Error of each measurement method">`; }

@@ -727,5 +727,736 @@
       "credited_days": 0,
       "false_kwh": 0.0
     }
-  ]
+  ],
+  "without_output": {
+    "summary": {
+      "eligible_days": 2880,
+      "credited_days": 0,
+      "sites_credited": 0,
+      "false_kwh": 0.0,
+      "max_false_kwh": 0.0
+    },
+    "sites": [
+      {
+        "seed": 4000,
+        "eligible_days": 24,
+        "credited_days": 0,
+        "false_kwh": 0.0
+      },
+      {
+        "seed": 4001,
+        "eligible_days": 24,
+        "credited_days": 0,
+        "false_kwh": 0.0
+      },
+      {
+        "seed": 4002,
+        "eligible_days": 24,
+        "credited_days": 0,
+        "false_kwh": 0.0
+      },
+      {
+        "seed": 4003,
+        "eligible_days": 24,
+        "credited_days": 0,
+        "false_kwh": 0.0
+      },
+      {
+        "seed": 4004,
+        "eligible_days": 24,
+        "credited_days": 0,
+        "false_kwh": 0.0
+      },
+      {
+        "seed": 4005,
+        "eligible_days": 24,
+        "credited_days": 0,
+        "false_kwh": 0.0
+      },
+      {
+        "seed": 4006,
+        "eligible_days": 24,
+        "credited_days": 0,
+        "false_kwh": 0.0
+      },
+      {
+        "seed": 4007,
+        "eligible_days": 24,
+        "credited_days": 0,
+        "false_kwh": 0.0
+      },
+      {
+        "seed": 4008,
+        "eligible_days": 24,
+        "credited_days": 0,
+        "false_kwh": 0.0
+      },
+      {
+        "seed": 4009,
+        "eligible_days": 24,
+        "credited_days": 0,
+        "false_kwh": 0.0
+      },
+      {
+        "seed": 4010,
+        "eligible_days": 24,
+        "credited_days": 0,
+        "false_kwh": 0.0
+      },
+      {
+        "seed": 4011,
+        "eligible_days": 24,
+        "credited_days": 0,
+        "false_kwh": 0.0
+      },
+      {
+        "seed": 4012,
+        "eligible_days": 24,
+        "credited_days": 0,
+        "false_kwh": 0.0
+      },
+      {
+        "seed": 4013,
+        "eligible_days": 24,
+        "credited_days": 0,
+        "false_kwh": 0.0
+      },
+      {
+        "seed": 4014,
+        "eligible_days": 24,
+        "credited_days": 0,
+        "false_kwh": 0.0
+      },
+      {
+        "seed": 4015,
+        "eligible_days": 24,
+        "credited_days": 0,
+        "false_kwh": 0.0
+      },
+      {
+        "seed": 4016,
+        "eligible_days": 24,
+        "credited_days": 0,
+        "false_kwh": 0.0
+      },
+      {
+        "seed": 4017,
+        "eligible_days": 24,
+        "credited_days": 0,
+        "false_kwh": 0.0
+      },
+      {
+        "seed": 4018,
+        "eligible_days": 24,
+        "credited_days": 0,
+        "false_kwh": 0.0
+      },
+      {
+        "seed": 4019,
+        "eligible_days": 24,
+        "credited_days": 0,
+        "false_kwh": 0.0
+      },
+      {
+        "seed": 4020,
+        "eligible_days": 24,
+        "credited_days": 0,
+        "false_kwh": 0.0
+      },
+      {
+        "seed": 4021,
+        "eligible_days": 24,
+        "credited_days": 0,
+        "false_kwh": 0.0
+      },
+      {
+        "seed": 4022,
+        "eligible_days": 24,
+        "credited_days": 0,
+        "false_kwh": 0.0
+      },
+      {
+        "seed": 4023,
+        "eligible_days": 24,
+        "credited_days": 0,
+        "false_kwh": 0.0
+      },
+      {
+        "seed": 4024,
+        "eligible_days": 24,
+        "credited_days": 0,
+        "false_kwh": 0.0
+      },
+      {
+        "seed": 4025,
+        "eligible_days": 24,
+        "credited_days": 0,
+        "false_kwh": 0.0
+      },
+      {
+        "seed": 4026,
+        "eligible_days": 24,
+        "credited_days": 0,
+        "false_kwh": 0.0
+      },
+      {
+        "seed": 4027,
+        "eligible_days": 24,
+        "credited_days": 0,
+        "false_kwh": 0.0
+      },
+      {
+        "seed": 4028,
+        "eligible_days": 24,
+        "credited_days": 0,
+        "false_kwh": 0.0
+      },
+      {
+        "seed": 4029,
+        "eligible_days": 24,
+        "credited_days": 0,
+        "false_kwh": 0.0
+      },
+      {
+        "seed": 4030,
+        "eligible_days": 24,
+        "credited_days": 0,
+        "false_kwh": 0.0
+      },
+      {
+        "seed": 4031,
+        "eligible_days": 24,
+        "credited_days": 0,
+        "false_kwh": 0.0
+      },
+      {
+        "seed": 4032,
+        "eligible_days": 24,
+        "credited_days": 0,
+        "false_kwh": 0.0
+      },
+      {
+        "seed": 4033,
+        "eligible_days": 24,
+        "credited_days": 0,
+        "false_kwh": 0.0
+      },
+      {
+        "seed": 4034,
+        "eligible_days": 24,
+        "credited_days": 0,
+        "false_kwh": 0.0
+      },
+      {
+        "seed": 4035,
+        "eligible_days": 24,
+        "credited_days": 0,
+        "false_kwh": 0.0
+      },
+      {
+        "seed": 4036,
+        "eligible_days": 24,
+        "credited_days": 0,
+        "false_kwh": 0.0
+      },
+      {
+        "seed": 4037,
+        "eligible_days": 24,
+        "credited_days": 0,
+        "false_kwh": 0.0
+      },
+      {
+        "seed": 4038,
+        "eligible_days": 24,
+        "credited_days": 0,
+        "false_kwh": 0.0
+      },
+      {
+        "seed": 4039,
+        "eligible_days": 24,
+        "credited_days": 0,
+        "false_kwh": 0.0
+      },
+      {
+        "seed": 5000,
+        "eligible_days": 24,
+        "credited_days": 0,
+        "false_kwh": 0.0
+      },
+      {
+        "seed": 5001,
+        "eligible_days": 24,
+        "credited_days": 0,
+        "false_kwh": 0.0
+      },
+      {
+        "seed": 5002,
+        "eligible_days": 24,
+        "credited_days": 0,
+        "false_kwh": 0.0
+      },
+      {
+        "seed": 5003,
+        "eligible_days": 24,
+        "credited_days": 0,
+        "false_kwh": 0.0
+      },
+      {
+        "seed": 5004,
+        "eligible_days": 24,
+        "credited_days": 0,
+        "false_kwh": 0.0
+      },
+      {
+        "seed": 5005,
+        "eligible_days": 24,
+        "credited_days": 0,
+        "false_kwh": 0.0
+      },
+      {
+        "seed": 5006,
+        "eligible_days": 24,
+        "credited_days": 0,
+        "false_kwh": 0.0
+      },
+      {
+        "seed": 5007,
+        "eligible_days": 24,
+        "credited_days": 0,
+        "false_kwh": 0.0
+      },
+      {
+        "seed": 5008,
+        "eligible_days": 24,
+        "credited_days": 0,
+        "false_kwh": 0.0
+      },
+      {
+        "seed": 5009,
+        "eligible_days": 24,
+        "credited_days": 0,
+        "false_kwh": 0.0
+      },
+      {
+        "seed": 5010,
+        "eligible_days": 24,
+        "credited_days": 0,
+        "false_kwh": 0.0
+      },
+      {
+        "seed": 5011,
+        "eligible_days": 24,
+        "credited_days": 0,
+        "false_kwh": 0.0
+      },
+      {
+        "seed": 5012,
+        "eligible_days": 24,
+        "credited_days": 0,
+        "false_kwh": 0.0
+      },
+      {
+        "seed": 5013,
+        "eligible_days": 24,
+        "credited_days": 0,
+        "false_kwh": 0.0
+      },
+      {
+        "seed": 5014,
+        "eligible_days": 24,
+        "credited_days": 0,
+        "false_kwh": 0.0
+      },
+      {
+        "seed": 5015,
+        "eligible_days": 24,
+        "credited_days": 0,
+        "false_kwh": 0.0
+      },
+      {
+        "seed": 5016,
+        "eligible_days": 24,
+        "credited_days": 0,
+        "false_kwh": 0.0
+      },
+      {
+        "seed": 5017,
+        "eligible_days": 24,
+        "credited_days": 0,
+        "false_kwh": 0.0
+      },
+      {
+        "seed": 5018,
+        "eligible_days": 24,
+        "credited_days": 0,
+        "false_kwh": 0.0
+      },
+      {
+        "seed": 5019,
+        "eligible_days": 24,
+        "credited_days": 0,
+        "false_kwh": 0.0
+      },
+      {
+        "seed": 5020,
+        "eligible_days": 24,
+        "credited_days": 0,
+        "false_kwh": 0.0
+      },
+      {
+        "seed": 5021,
+        "eligible_days": 24,
+        "credited_days": 0,
+        "false_kwh": 0.0
+      },
+      {
+        "seed": 5022,
+        "eligible_days": 24,
+        "credited_days": 0,
+        "false_kwh": 0.0
+      },
+      {
+        "seed": 5023,
+        "eligible_days": 24,
+        "credited_days": 0,
+        "false_kwh": 0.0
+      },
+      {
+        "seed": 5024,
+        "eligible_days": 24,
+        "credited_days": 0,
+        "false_kwh": 0.0
+      },
+      {
+        "seed": 5025,
+        "eligible_days": 24,
+        "credited_days": 0,
+        "false_kwh": 0.0
+      },
+      {
+        "seed": 5026,
+        "eligible_days": 24,
+        "credited_days": 0,
+        "false_kwh": 0.0
+      },
+      {
+        "seed": 5027,
+        "eligible_days": 24,
+        "credited_days": 0,
+        "false_kwh": 0.0
+      },
+      {
+        "seed": 5028,
+        "eligible_days": 24,
+        "credited_days": 0,
+        "false_kwh": 0.0
+      },
+      {
+        "seed": 5029,
+        "eligible_days": 24,
+        "credited_days": 0,
+        "false_kwh": 0.0
+      },
+      {
+        "seed": 5030,
+        "eligible_days": 24,
+        "credited_days": 0,
+        "false_kwh": 0.0
+      },
+      {
+        "seed": 5031,
+        "eligible_days": 24,
+        "credited_days": 0,
+        "false_kwh": 0.0
+      },
+      {
+        "seed": 5032,
+        "eligible_days": 24,
+        "credited_days": 0,
+        "false_kwh": 0.0
+      },
+      {
+        "seed": 5033,
+        "eligible_days": 24,
+        "credited_days": 0,
+        "false_kwh": 0.0
+      },
+      {
+        "seed": 5034,
+        "eligible_days": 24,
+        "credited_days": 0,
+        "false_kwh": 0.0
+      },
+      {
+        "seed": 5035,
+        "eligible_days": 24,
+        "credited_days": 0,
+        "false_kwh": 0.0
+      },
+      {
+        "seed": 5036,
+        "eligible_days": 24,
+        "credited_days": 0,
+        "false_kwh": 0.0
+      },
+      {
+        "seed": 5037,
+        "eligible_days": 24,
+        "credited_days": 0,
+        "false_kwh": 0.0
+      },
+      {
+        "seed": 5038,
+        "eligible_days": 24,
+        "credited_days": 0,
+        "false_kwh": 0.0
+      },
+      {
+        "seed": 5039,
+        "eligible_days": 24,
+        "credited_days": 0,
+        "false_kwh": 0.0
+      },
+      {
+        "seed": 6000,
+        "eligible_days": 24,
+        "credited_days": 0,
+        "false_kwh": 0.0
+      },
+      {
+        "seed": 6001,
+        "eligible_days": 24,
+        "credited_days": 0,
+        "false_kwh": 0.0
+      },
+      {
+        "seed": 6002,
+        "eligible_days": 24,
+        "credited_days": 0,
+        "false_kwh": 0.0
+      },
+      {
+        "seed": 6003,
+        "eligible_days": 24,
+        "credited_days": 0,
+        "false_kwh": 0.0
+      },
+      {
+        "seed": 6004,
+        "eligible_days": 24,
+        "credited_days": 0,
+        "false_kwh": 0.0
+      },
+      {
+        "seed": 6005,
+        "eligible_days": 24,
+        "credited_days": 0,
+        "false_kwh": 0.0
+      },
+      {
+        "seed": 6006,
+        "eligible_days": 24,
+        "credited_days": 0,
+        "false_kwh": 0.0
+      },
+      {
+        "seed": 6007,
+        "eligible_days": 24,
+        "credited_days": 0,
+        "false_kwh": 0.0
+      },
+      {
+        "seed": 6008,
+        "eligible_days": 24,
+        "credited_days": 0,
+        "false_kwh": 0.0
+      },
+      {
+        "seed": 6009,
+        "eligible_days": 24,
+        "credited_days": 0,
+        "false_kwh": 0.0
+      },
+      {
+        "seed": 6010,
+        "eligible_days": 24,
+        "credited_days": 0,
+        "false_kwh": 0.0
+      },
+      {
+        "seed": 6011,
+        "eligible_days": 24,
+        "credited_days": 0,
+        "false_kwh": 0.0
+      },
+      {
+        "seed": 6012,
+        "eligible_days": 24,
+        "credited_days": 0,
+        "false_kwh": 0.0
+      },
+      {
+        "seed": 6013,
+        "eligible_days": 24,
+        "credited_days": 0,
+        "false_kwh": 0.0
+      },
+      {
+        "seed": 6014,
+        "eligible_days": 24,
+        "credited_days": 0,
+        "false_kwh": 0.0
+      },
+      {
+        "seed": 6015,
+        "eligible_days": 24,
+        "credited_days": 0,
+        "false_kwh": 0.0
+      },
+      {
+        "seed": 6016,
+        "eligible_days": 24,
+        "credited_days": 0,
+        "false_kwh": 0.0
+      },
+      {
+        "seed": 6017,
+        "eligible_days": 24,
+        "credited_days": 0,
+        "false_kwh": 0.0
+      },
+      {
+        "seed": 6018,
+        "eligible_days": 24,
+        "credited_days": 0,
+        "false_kwh": 0.0
+      },
+      {
+        "seed": 6019,
+        "eligible_days": 24,
+        "credited_days": 0,
+        "false_kwh": 0.0
+      },
+      {
+        "seed": 6020,
+        "eligible_days": 24,
+        "credited_days": 0,
+        "false_kwh": 0.0
+      },
+      {
+        "seed": 6021,
+        "eligible_days": 24,
+        "credited_days": 0,
+        "false_kwh": 0.0
+      },
+      {
+        "seed": 6022,
+        "eligible_days": 24,
+        "credited_days": 0,
+        "false_kwh": 0.0
+      },
+      {
+        "seed": 6023,
+        "eligible_days": 24,
+        "credited_days": 0,
+        "false_kwh": 0.0
+      },
+      {
+        "seed": 6024,
+        "eligible_days": 24,
+        "credited_days": 0,
+        "false_kwh": 0.0
+      },
+      {
+        "seed": 6025,
+        "eligible_days": 24,
+        "credited_days": 0,
+        "false_kwh": 0.0
+      },
+      {
+        "seed": 6026,
+        "eligible_days": 24,
+        "credited_days": 0,
+        "false_kwh": 0.0
+      },
+      {
+        "seed": 6027,
+        "eligible_days": 24,
+        "credited_days": 0,
+        "false_kwh": 0.0
+      },
+      {
+        "seed": 6028,
+        "eligible_days": 24,
+        "credited_days": 0,
+        "false_kwh": 0.0
+      },
+      {
+        "seed": 6029,
+        "eligible_days": 24,
+        "credited_days": 0,
+        "false_kwh": 0.0
+      },
+      {
+        "seed": 6030,
+        "eligible_days": 24,
+        "credited_days": 0,
+        "false_kwh": 0.0
+      },
+      {
+        "seed": 6031,
+        "eligible_days": 24,
+        "credited_days": 0,
+        "false_kwh": 0.0
+      },
+      {
+        "seed": 6032,
+        "eligible_days": 24,
+        "credited_days": 0,
+        "false_kwh": 0.0
+      },
+      {
+        "seed": 6033,
+        "eligible_days": 24,
+        "credited_days": 0,
+        "false_kwh": 0.0
+      },
+      {
+        "seed": 6034,
+        "eligible_days": 24,
+        "credited_days": 0,
+        "false_kwh": 0.0
+      },
+      {
+        "seed": 6035,
+        "eligible_days": 24,
+        "credited_days": 0,
+        "false_kwh": 0.0
+      },
+      {
+        "seed": 6036,
+        "eligible_days": 24,
+        "credited_days": 0,
+        "false_kwh": 0.0
+      },
+      {
+        "seed": 6037,
+        "eligible_days": 24,
+        "credited_days": 0,
+        "false_kwh": 0.0
+      },
+      {
+        "seed": 6038,
+        "eligible_days": 24,
+        "credited_days": 0,
+        "false_kwh": 0.0
+      },
+      {
+        "seed": 6039,
+        "eligible_days": 24,
+        "credited_days": 0,
+        "false_kwh": 0.0
+      }
+    ]
+  }
 }

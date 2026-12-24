@@ -47,6 +47,38 @@ def profile(mode, kw, rated, threshold):
             "trim_low": float(np.quantile(trim[both], .05)) if samples >= MIN_TRIM else None}
 
 
+def output_adjustment(observed):
+    """Model residual break demand only with repeatable metered evidence.
+
+    A site with no production counter, insufficient range, missing data or
+    weak association keeps the unadjusted break comparison.
+    """
+    if len(observed) < 7 or any(not p.get("rate") for p in observed):
+        return None
+    x = np.array([p["rate"] for p in observed])
+    y = np.array([p["quiet"] for p in observed])
+    center = float(np.median(x))
+    if np.ptp(x) < .05 * center or np.ptp(y) < 1e-6:
+        return None
+    slope, _ = np.polyfit(x, y, 1)
+    # Guard against a single influential production day, or an implausibly
+    # large effect of output on demand during breaks.
+    if not 0 < slope * center < float(np.median(y)) or np.corrcoef(x, y)[0, 1] < .8:
+        return None
+    for i in range(len(x)):
+        u, v = np.delete(x, i), np.delete(y, i)
+        if np.ptp(u) < 1e-9 or np.ptp(v) < 1e-9 or np.corrcoef(u, v)[0, 1] < .7:
+            return None
+    return {"center": center, "slope": float(slope), "lo": float(x.min()), "hi": float(x.max())}
+
+
+def correction(fit, rate):
+    if not fit or not rate or not np.isfinite(rate) or rate <= 0:
+        return 0.
+    # Never extrapolate beyond pre-maintenance output.
+    return float(fit["slope"] * (np.clip(rate, fit["lo"], fit["hi"]) - fit["center"]))
+
+
 def calibrate(days, rated_trim, unload_fraction):
     """Require repeated observations of both states and a plausible trim idle load."""
     observed = [p for p in days if p is not None]
@@ -56,15 +88,34 @@ def calibrate(days, rated_trim, unload_fraction):
     floor = float(np.median(low))
     if not .15 * rated_trim <= floor <= .50 * rated_trim:
         return None
-    quiet = np.array([p["quiet"] for p in observed])
+    fit = output_adjustment(observed)
+    quiet = np.array([p["quiet"] - correction(fit, p.get("rate")) for p in observed])
     level = float(np.median(quiet))
     mad = float(np.median(abs(quiet - level)))
-    return {"before": level, "days": len(observed), "noise": max(3 * 1.4826 * mad, MIN_CHANGE),
+    return {"output_fit": fit, "before": level, "days": len(observed), "noise": max(3 * 1.4826 * mad, MIN_CHANGE),
             "trim_kw": min(floor, unload_fraction * rated_trim), "trim_days": len(low),
             "unload": unload_fraction, "recent": []}
 
 
-def estimate(model, mode, kw, rated, threshold):
+def continuation(mode, kw, threshold, delta, max_minutes, before_kw):
+    """A continuous lead-only run spanning midnight into a scheduled rest day.
+
+    Use yesterday's supported reduction only until the first stop, trim
+    start, load change or morning boundary. Never fill an off interval.
+    """
+    lead, trim = kw.T
+    n = min(len(lead), max_minutes)
+    if not n or delta <= 0 or np.any((mode == BREAK) | (mode == PROD)):
+        return None
+    valid = ((lead[:n] > threshold[0]) & (trim[:n] <= threshold[1]) &
+             (lead[:n] < before_kw) & np.isfinite(trim[:n]))
+    prefix = int(np.logical_and.accumulate(valid).sum())
+    if not prefix:
+        return None
+    return np.minimum(delta, before_kw - lead[:prefix])
+
+
+def estimate(model, mode, kw, rated, threshold, rate=None):
     """Add the measured break drop back to each running minute, exactly once.
 
     Only a previously observed staging transition can earn the trim fixed
@@ -74,6 +125,8 @@ def estimate(model, mode, kw, rated, threshold):
     p = profile(mode, kw, rated, threshold)
     if p is None:
         return None
+    adjustment = correction(model.get("output_fit"), rate)
+    p["quiet"] -= adjustment
     model["recent"] = (model["recent"] + [p["quiet"]])[-7:]
     post = float(np.median(model["recent"]))
     drop = model["before"] - max(post, model["unload"])
@@ -99,7 +152,7 @@ def estimate(model, mode, kw, rated, threshold):
     variable = np.where(running, np.minimum(delta, available), 0.)
     fixed = crossing * model["trim_kw"]
     return variable + fixed, {"lead_full_kw": p["full"], "before_fraction": model["before"],
-                              "post_fraction": post, "noise_fraction": noise,
+                              "output_adjustment": adjustment, "post_fraction": post, "noise_fraction": noise,
                               "break_drop_kw": delta, "days_before": model["days"],
                               "days_after": len(model["recent"]), "trim_days_before": model["trim_days"],
                               "trim_fixed_kw": model["trim_kw"], "avoided_trim_min": int(crossing.sum()),

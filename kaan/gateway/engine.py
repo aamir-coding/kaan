@@ -32,7 +32,7 @@ from .. import packet
 from ..bearing import iso_zone, zone_limits, zone_standard
 from ..site import BREAK, DAY, PROD, SHUT, WEEK, Site
 from .ledger import Ledger
-from . import compressor
+from . import compressor, uncertainty
 
 IDLE_KINDS = ("break_idle", "after_shift", "overnight")
 ZONE_KINDS = ("misalignment", "unbalance", "vibration")
@@ -305,6 +305,8 @@ class Engine:
             for aid, info in list(self.pending.items()):
                 a = info["asset"]
                 if "end" not in info:
+                    if info.get("lead_only") and (missing[self.comp[1]] or on[self.comp[1]]):
+                        info["lead_only"] = False
                     if t > info["t_off"] and (gap or missing[a]):
                         info.update(end=self.t + 1, ended_by="meter_gap")
                     elif on[a]:
@@ -349,17 +351,28 @@ class Engine:
         pool = self._overruns(a)
         return float(np.median(pool)) if len(pool) >= 3 else float(DEFAULT_OVERRUN)
 
-    def overrun_remaining(self, a: int, elapsed: float) -> float:
-        """How much longer an overrun that has already lasted `elapsed` minutes would have run.
+    def _remaining(self, a, elapsed, now):
+        # Only completed, unassisted runs teach natural duration. Wait out
+        # late acknowledgements. Pool sparse histories across the site.
+        own = list(self.baseline_overruns[a])
+        pool = [d for v in self.baseline_overruns.values() for d in v]
+        for ep in reversed(self.episodes):
+            if ep["end"] < now - 28 * DAY or ep["end"] <= self.baseline_end:
+                break
+            if (ep["kind"] != "after_shift" or ep["ended_by"] != "switch_off" or
+                    ep["end"] + ACK_WINDOW >= now):
+                continue
+            aid = ep["alert_id"]
+            if aid and self.alerts[aid - 1]["ack_t"] is not None:
+                continue
+            pool.append(ep["minutes"])
+            if ep["asset"] == a:
+                own.append(ep["minutes"])
+        return uncertainty.overrun(own if len(own) >= 20 else pool, elapsed, DEFAULT_OVERRUN)
 
-        The mean remaining run time of the baseline overruns that lasted at least this long -
-        measured on this site before anything was changed.
-        """
-        pool = self._overruns(a)
-        if len(pool) < 3:
-            return max(0.0, DEFAULT_OVERRUN - elapsed)
-        longer = [d - elapsed for d in pool if d > elapsed]
-        return float(np.mean(longer)) if longer else 0.0
+    def overrun_remaining(self, a: int, elapsed: float) -> float:
+        point, allowance, _ = self._remaining(a, elapsed, self.t + 1)
+        return max(0., point - allowance)
 
     def _ep_alert(self, a: int, t: int) -> None:
         self.ep_alerted[a] = True
@@ -406,9 +419,33 @@ class Engine:
             self._set_status(al, "missed")
             return
         expected = al["expected_end"]
+        extra = {}
         if kind == "after_shift":
-            expected = min(t + int(round(self.overrun_remaining(a, t - start))), self.site.next_production(t))
-        self.pending[aid] = {"t_off": t, "kw": kw_mean, "expected": expected, "kind": kind, "asset": a}
+            point, allowance, count = self._remaining(a, t - start, t)
+            expected = min(t + round(max(0., point - allowance)), self.site.next_production(t))
+            extra.update(remaining_point_min=point, allowance_min=allowance, samples=count)
+        elif kind == "overnight" and a == self.lead and len(self.comp) == 2 and 0 < t - start < RING:
+            trim = self.comp[1]
+            extra["lead_only"] = bool(np.all(self.ring[np.arange(start, t) % RING, trim] <= self.on_thr[trim]))
+        self.pending[aid] = {"t_off": t, "kw": kw_mean, "expected": expected, "kind": kind, "asset": a, **extra}
+
+    def _overnight_reference(self, info):
+        """Pre-intervention reference for a confirmed overnight lead stop.
+
+        The leak estimate only covers *running* minutes. If today's meters
+        corroborated a repair, the observed pre-stop power is already lower.
+        Use one combined reference bounded by observed pre-repair break draw.
+        """
+        if info["kind"] != "overnight" or info["asset"] != self.lead or not info.get("lead_only"):
+            return 0., None
+        day = info["t_off"] // DAY
+        for m in reversed(self.measures):
+            if m.get("staging") and m["asset"] == self.lead and m["t"] < info["t_off"]:
+                if m.get("verified_day") != day or m["delta"] <= 0:
+                    return 0., None
+                limit = m["staging"]["before"] * m["lead_full_kw"]
+                return max(0., min(m["delta"], limit - info["kw"])), m["id"]
+        return 0., None
 
     def _settle_idle(self, al: dict, info: dict, now: int) -> None:
         """Keep the stop provisional until both keys and a closed interval exist.
@@ -430,19 +467,24 @@ class Engine:
             return
         exp = info["end"]
         minutes = max(0, exp - t_off)
-        kwh = info["kw"] * minutes / 60.0
-        rupees = self.site.cost(t_off, exp, info["kw"])
+        restored, measure = self._overnight_reference(info)
+        reference = info["kw"] + restored
+        kwh = reference * minutes / 60.0
+        rupees = self.site.cost(t_off, exp, reference)
+        details = {k: info[k] for k in ("remaining_point_min", "allowance_min", "samples") if k in info}
+        if restored:
+            details.update(reference_kw=reference, restored_kwh=restored * minutes / 60, repair_id=measure)
         if minutes > 0:
             how = {"break_idle": "to the end of the break (shift calendar)",
                    "overnight": "to the next morning (shift calendar)",
-                   "after_shift": "for the mean remaining run time of this site's baseline after-shift overruns"}[info["kind"]]
+                   "after_shift": "by comparable remaining runs less one standard error, or the commissioning default"}[info["kind"]]
             self.ledger.append(
                 asset_id=self.ids[info["asset"]], cause=info["kind"], alert_id=al["id"], t_start=t_off, t_end=exp,
                 kw_metered=info["kw"], minutes=minutes, kwh_saved=kwh, rupees_saved=rupees,
-                method=f"metered draw x observed off minutes, capped {how}",
+                method=("combined pre-repair reference" if restored else "metered draw") + f" x observed off minutes, capped {how}",
                 evidence={"alert_raised": al["t_raised"], "ack_by": al.get("ack_by"), "ack_t": al.get("ack_t"),
                           "meter_saw_stop": t_off, "expected_end": info["expected"],
-                          "ended_by": info["ended_by"]})
+                          "ended_by": info["ended_by"], **details})
         self.pending.pop(aid)
         al["saved_kwh"] = round(kwh, 9)
         al["saved_rupees"] = round(rupees)
@@ -534,7 +576,7 @@ class Engine:
             vals = self._recent(day, lambda g: g.leak_kw, n=10)
         elif method == "kw_drop":
             # a long-standing fault gets a long "before" window; a new one a short window
-            vals = self._recent(day, self._day_loaded_kw(a), n=3 if cause == "repair" else 10)
+            vals = self._recent(day, self._day_loaded_kw(a), n=3 if cause == "repair" else 14)
         else:
             vals = self._recent(day, lambda g: float(g.peak_kwh[a]) if a not in g.incomplete and g.kwh[a] > 0.5 else None)
         if not vals:
@@ -542,6 +584,9 @@ class Engine:
         m = {"id": len(self.measures) + 1, "method": method, "cause": cause, "asset": a, "alert_id": alert_id,
              "by": by, "t": self.t, "day0": day, "pre": float(np.median(vals)), "pre_n": len(vals), "post": [],
              "kwh": 0.0, "rupees": 0.0, "delta": 0.0}
+        if method == "kw_drop":
+            m["before_days"] = vals
+            m["pre"] = float(np.mean(vals))
         if method == "peak_shift":
             m["typical_kwh"] = float(np.median(self._recent(day, lambda g: float(g.kwh[a]) if a not in g.incomplete and g.kwh[a] > 0.5 else None) or [0]))
         if method == "leak_repair":
@@ -603,18 +648,29 @@ class Engine:
                                              "ack_by": m["by"], "ack_t": m["t"]})
                 continue
             v = g.leak_kw if m["method"] == "leak_repair" else self._day_loaded_kw(a)(g)
+            if v is None and m.get("before_days"):
+                continue
             if v is not None:
                 m["post"].append(float(v))
             if not m["post"]:
                 continue
             post = float(np.median(m["post"][-7:]))
             delta = max(0.0, m["pre"] - post)
+            allowance = 0.
+            if m.get("before_days"):
+                if len(m["before_days"]) < 2:
+                    continue
+                post = float(np.mean(m["post"][-14:]))
+                point, allowance = uncertainty.repair(m["before_days"], m["post"][-14:])
+                delta = max(0., point - allowance)
             prior = 0.0
             if m["method"] == "kw_drop":
                 prior = attributed.get(a, 0.0)
                 attributed[a] = max(prior, delta)
                 delta = max(0.0, delta - prior)
             hours = float(g.on_min[a]) / 60.0
+            if m.get("before_days") and post > 0:
+                hours = min(hours, float(g.kwh[a]) / post)
             kwh = delta * hours
             m["delta"] = delta
             if kwh <= 0:
@@ -626,20 +682,38 @@ class Engine:
             self.ledger.append(asset_id=self.ids[a], cause=m["cause"], alert_id=m["alert_id"],
                                t_start=day * DAY, t_end=(day + 1) * DAY, kw_metered=delta, minutes=hours * 60.0,
                                kwh_saved=kwh, rupees_saved=kwh * rate,
-                               method=f"metered drop in {what}, before vs after the fix, x hours run",
+                               method=f"metered drop in {what}" + (" less one baseline standard error x equivalent hours" if m.get("before_days") else " x hours run"),
                                evidence={"kw_before": round(m["pre"], 3), "kw_after": round(post, 3),
-                                         "days_before": m["pre_n"], "days_after": len(m["post"][-7:]),
-                                         "already_attributed_kw": round(prior, 6),
+                                         "days_before": m["pre_n"], "days_after": min(len(m["post"]), 14 if m.get("before_days") else 7),
+                                         "allowance_kw": allowance, "already_attributed_kw": round(prior, 6),
                                          "ack_by": m["by"], "ack_t": m["t"]})
 
     def _settle_staged(self, day: int, m: dict) -> None:
         # The confirmation minute has already been sampled. Never claim it.
         times, mode, kw = compressor.readings(self, day, m["t"] + 1)
-        estimate = compressor.estimate(m["staging"], mode, kw, self.rated_in[self.comp], self.on_thr[self.comp])
+        g = self.days.get(day)
+        rate = g.units / g.prod_minutes if g and g.prod_minutes else None
+        estimate = compressor.estimate(m["staging"], mode, kw, self.rated_in[self.comp], self.on_thr[self.comp], rate)
         if estimate is None:
-            m["delta"] = 0.0
-            return
-        power, evidence = estimate
+            # Only a continuous run from a verified day into a scheduled
+            # rest day qualifies. Do not carry forward a second time.
+            power = None
+            if m.get("verified_day") == day - 1 and m.get("running_at_close"):
+                power = compressor.continuation(mode, kw, self.on_thr[self.comp], m["delta"],
+                                                self.site.next_morning(day * DAY) - day * DAY,
+                                                m["staging"]["before"] * m["lead_full_kw"])
+            if power is None:
+                m["delta"] = 0.
+                return
+            times = times[:len(power)]
+            evidence = {"continuation_from_day": day - 1, "running_min": len(power),
+                        "break_drop_kw": m["delta"], "variable_kwh": float(power.sum()) / 60,
+                        "trim_fixed_kwh": 0., "avoided_trim_min": 0}
+        else:
+            power, evidence = estimate
+            m.update(verified_day=day, lead_full_kw=evidence["lead_full_kw"],
+                     running_at_close=bool(kw[-1, 0] > self.on_thr[self.comp[0]] and
+                                           kw[-1, 1] <= self.on_thr[self.comp[1]]))
         kwh = float(power.sum()) / 60
         if kwh <= 0:
             return
@@ -649,7 +723,7 @@ class Engine:
         m["kwh"] += kwh
         m["rupees"] += cost
         self.ledger.append(asset_id=self.ids[m["asset"]], cause=m["cause"], alert_id=m["alert_id"],
-                           t_start=int(times[0]), t_end=(day + 1) * DAY, kw_metered=kwh * 60 / minutes,
+                           t_start=int(times[0]), t_end=int(times[-1]) + 1, kw_metered=kwh * 60 / minutes,
                            minutes=minutes, kwh_saved=kwh, rupees_saved=cost,
                            method="lead/trim estimate: break draw reduction plus avoided trim fixed load",
                            evidence={**evidence, "ack_by": m["by"], "ack_t": m["t"],
@@ -723,6 +797,8 @@ class Engine:
             if len(self.comp) == 2:
                 _, mode, kw = compressor.readings(self, day)
                 g.compressor_profile = compressor.profile(mode, kw, self.rated_in[self.comp], self.on_thr[self.comp])
+                if g.compressor_profile and g.prod_minutes:
+                    g.compressor_profile["rate"] = g.units / g.prod_minutes
             v = g.comp_break_kw / g.comp_break_n
             p_full = self.rated_in[self.lead]
             p_unl = UNLOAD_FRAC * p_full

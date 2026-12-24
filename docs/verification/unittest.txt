@@ -21,6 +21,25 @@ test_not_enough_evidence_or_parallel_loading (test_compressor_cards.Staging.test
 test_quiet_period_required_and_reversion_stops_credit (test_compressor_cards.Staging.test_quiet_period_required_and_reversion_stops_credit) ... ok
 test_sub_percent_change_cannot_earn_credit_even_after_an_upgrade (test_compressor_cards.Staging.test_sub_percent_change_cannot_earn_credit_even_after_an_upgrade) ... ok
 test_trim_fixed_draw_only_on_staging_crossing (test_compressor_cards.Staging.test_trim_fixed_draw_only_on_staging_crossing) ... ok
+test_adjustment_is_clipped_and_optional (test_credit_risk.BreakDemandTests.test_adjustment_is_clipped_and_optional) ... ok
+test_no_adjustment_with_sparse_flat_or_unstable_baseline (test_credit_risk.BreakDemandTests.test_no_adjustment_with_sparse_flat_or_unstable_baseline) ... ok
+test_output_drop_alone_earns_nothing_and_real_reduction_survives (test_credit_risk.BreakDemandTests.test_output_drop_alone_earns_nothing_and_real_reduction_survives) ... ok
+test_one_reference_for_off_minutes_and_never_two_credits (test_credit_risk.MeteredOverlap.test_one_reference_for_off_minutes_and_never_two_credits) ... ok
+test_trim_silence_after_midnight_disables_combined_reference (test_credit_risk.MeteredOverlap.test_trim_silence_after_midnight_disables_combined_reference) ... ok
+test_already_stopped_has_no_second_credit (test_credit_risk.OvernightTests.test_already_stopped_has_no_second_credit) ... ok
+test_combined_credit_capped_by_observed_before_power (test_credit_risk.OvernightTests.test_combined_credit_capped_by_observed_before_power) ... ok
+test_continuation_ends_on_stop_trim_or_reversion (test_credit_risk.OvernightTests.test_continuation_ends_on_stop_trim_or_reversion) ... ok
+test_meter_gap_or_stale_day_prevents_carry (test_credit_risk.OvernightTests.test_meter_gap_or_stale_day_prevents_carry) ... ok
+test_overnight_reference_requires_verified_same_day_and_lead_only (test_credit_risk.OvernightTests.test_overnight_reference_requires_verified_same_day_and_lead_only) ... ok
+test_restart_pays_only_the_observed_off_interval (test_credit_risk.OvernightTests.test_restart_pays_only_the_observed_off_interval) ... ok
+test_sunday_carry_is_bounded_by_morning (test_credit_risk.OvernightTests.test_sunday_carry_is_bounded_by_morning) ... ok
+test_workday_without_a_valid_break_cannot_borrow_yesterdays_drop (test_credit_risk.OvernightTests.test_workday_without_a_valid_break_cannot_borrow_yesterdays_drop) ... ok
+test_only_unassisted_completed_runs_outside_ack_window_teach (test_credit_risk.RemainingRunTests.test_only_unassisted_completed_runs_outside_ack_window_teach) ... ok
+test_repair_daily_uncertainty (test_credit_risk.RemainingRunTests.test_repair_daily_uncertainty) ... ok
+test_repair_excludes_unloaded_day_and_uses_equivalent_hours (test_credit_risk.RemainingRunTests.test_repair_excludes_unloaded_day_and_uses_equivalent_hours) ... ok
+test_sparse_tail_cannot_extrapolate_a_single_long_run (test_credit_risk.RemainingRunTests.test_sparse_tail_cannot_extrapolate_a_single_long_run) ... ok
+test_stable_history_keeps_full_remaining_time (test_credit_risk.RemainingRunTests.test_stable_history_keeps_full_remaining_time) ... ok
+test_uncertain_history_reports_point_and_margin_separately (test_credit_risk.RemainingRunTests.test_uncertain_history_reports_point_and_margin_separately) ... ok
 test_offline_verifier_accepts_the_ledger_and_catches_tampering (test_kaan.Audit.test_offline_verifier_accepts_the_ledger_and_catches_tampering) ... ok
 test_report_agrees_with_the_ledger (test_kaan.Audit.test_report_agrees_with_the_ledger) ... ok
 test_ledger_tracks_the_true_saving (test_kaan.EndToEnd.test_ledger_tracks_the_true_saving) ... ok
@@ -72,6 +91,6 @@ test_late_buffered_energy_is_booked_not_lost (test_personas.Technician.test_late
 test_qr_encoder_matches_published_values (test_personas.Technician.test_qr_encoder_matches_published_values) ... ok
 
 ----------------------------------------------------------------------
-Ran 72 tests in 55.566s
+Ran 91 tests in 61.188s
 
 OK

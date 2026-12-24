@@ -1,9 +1,12 @@
-1000_conservative    MAE compressor 60.34 -> 24.21 kWh, ledger P90 6.96 -> 3.22%, within 10% 38 -> 40/40, median events/cards 976.5/161
-1000_moderate        MAE compressor 104.98 -> 58.62 kWh, ledger P90 6.37 -> 3.43%, within 10% 40 -> 40/40, median events/cards 976.5/161
-2000_conservative    MAE compressor 56.32 -> 26.73 kWh, ledger P90 8.12 -> 3.74%, within 10% 38 -> 40/40, median events/cards 979/160
-2000_moderate        MAE compressor 101.91 -> 57.81 kWh, ledger P90 5.52 -> 3.25%, within 10% 38 -> 40/40, median events/cards 979/160
-3000_conservative    MAE compressor 60.34 -> 25.46 kWh, ledger P90 7.28 -> 3.53%, within 10% 39 -> 40/40, median events/cards 978/160
-3000_moderate        MAE compressor 94.01 -> 52.54 kWh, ledger P90 5.18 -> 4.02%, within 10% 40 -> 40/40, median events/cards 978/160
-previous             MAE compressor 80.89 -> 41.84 kWh, ledger P90 6.68 -> 3.43%, within 10% 154 -> 160/160, median events/cards 977.5/161
-fresh                MAE compressor 77.18 -> 39.00 kWh, ledger P90 6.19 -> 3.90%, within 10% 79 -> 80/80, median events/cards 978/160
-all                  MAE compressor 79.65 -> 40.89 kWh, ledger P90 6.57 -> 3.52%, within 10% 233 -> 240/240, median events/cards 977.5/160.5
+1000_conservative    MAE compressor 24.21 -> 14.00 kWh, ledger P90 3.22 -> 3.36%, within 10% 40 -> 40/40, over 9 -> 4, median events/cards 976.5/161
+1000_moderate        MAE compressor 58.62 -> 13.57 kWh, ledger P90 3.43 -> 2.78%, within 10% 40 -> 40/40, over 5 -> 3, median events/cards 976.5/161
+2000_conservative    MAE compressor 26.73 -> 13.59 kWh, ledger P90 3.74 -> 3.62%, within 10% 40 -> 40/40, over 17 -> 8, median events/cards 979/160
+2000_moderate        MAE compressor 57.81 -> 15.20 kWh, ledger P90 3.25 -> 2.69%, within 10% 40 -> 40/40, over 5 -> 5, median events/cards 979/160
+3000_conservative    MAE compressor 25.46 -> 11.19 kWh, ledger P90 3.53 -> 4.05%, within 10% 40 -> 40/40, over 11 -> 7, median events/cards 978/160
+3000_moderate        MAE compressor 52.54 -> 10.79 kWh, ledger P90 4.02 -> 2.44%, within 10% 40 -> 40/40, over 11 -> 8, median events/cards 978/160
+7000_conservative    MAE compressor 25.03 -> 20.31 kWh, ledger P90 4.19 -> 4.13%, within 10% 40 -> 40/40, over 16 -> 11, median events/cards 986/160
+7000_moderate        MAE compressor 51.52 -> 17.58 kWh, ledger P90 4.44 -> 3.48%, within 10% 40 -> 40/40, over 9 -> 8, median events/cards 986/160
+previous             MAE compressor 40.89 -> 13.06 kWh, ledger P90 3.52 -> 3.34%, within 10% 240 -> 240/240, over 58 -> 35, median events/cards 977.5/160.5
+fresh                MAE compressor 38.27 -> 18.94 kWh, ledger P90 4.23 -> 3.92%, within 10% 80 -> 80/80, over 25 -> 19, median events/cards 986/160
+all                  MAE compressor 40.24 -> 14.53 kWh, ledger P90 3.81 -> 3.62%, within 10% 320 -> 320/320, over 83 -> 54, median events/cards 980/160
+original_over        MAE compressor 19.50 -> 11.21 kWh, ledger P90 2.75 -> 1.80%, within 10% 58 -> 58/58, over 58 -> 22, median events/cards 977/159.5
