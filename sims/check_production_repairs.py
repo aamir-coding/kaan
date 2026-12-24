@@ -90,7 +90,8 @@ def cases(seed):
                 e,m = replay(readings,effect)
                 rows.append(dict(seed=seed,duty=name,sd=sd,rho=rho,effect=effect,actual_kwh=truth,
                                  credit_kwh=m["kwh"],fitted=int("load_fit" in m),
-                                 replicated=int("controlled_day" in m),rows=len(e.ledger.rows)))
+                                 replicated=int("controlled_day" in m),rows=len(e.ledger.rows),
+                                 review=m.get("noise_review",{}).get("reason","original" if m["kwh"] else "unsupported")))
     return rows
 
 
@@ -112,7 +113,7 @@ def main():
     holdout = parser.parse_args().holdout
     rows = run(20000 if holdout else FIRST)
     name = "production_holdout" if holdout else "production"
-    with (ROOT/f"docs/verification/matched/{name}_baseline.csv").open(encoding="utf8",newline="") as f:
+    with (ROOT/f"docs/verification/uncertainty/{name}_repairs.csv").open(encoding="utf8",newline="") as f:
         for row,old in zip(rows,csv.DictReader(f),strict=True):
             for field in ("seed","duty","sd","rho","effect","actual_kwh"):
                 if str(row[field]) != old[field]:

@@ -146,6 +146,19 @@ test_ineffective_work_order_stays_uncredited (test_low_history.ShortWindow.test_
 test_large_improvement_and_constant_readings (test_low_history.ShortWindow.test_large_improvement_and_constant_readings) ... ok
 test_longer_history_uses_measured_variation (test_low_history.ShortWindow.test_longer_history_uses_measured_variation) ... ok
 test_quiet_followup_cannot_erase_baseline_variation (test_low_history.ShortWindow.test_quiet_followup_cannot_erase_baseline_variation) ... ok
+test_configured_drift_blocks_power_only_fallback (test_measurement.UncertaintyTests.test_configured_drift_blocks_power_only_fallback) ... ok
+test_continuing_trend_is_not_an_abrupt_repair (test_measurement.UncertaintyTests.test_continuing_trend_is_not_an_abrupt_repair) ... ok
+test_drift_budget_subtracted_once (test_measurement.UncertaintyTests.test_drift_budget_subtracted_once) ... ok
+test_effective_observations_and_se (test_measurement.UncertaintyTests.test_effective_observations_and_se) ... ok
+test_known_meter_shift_cannot_be_credited (test_measurement.UncertaintyTests.test_known_meter_shift_cannot_be_credited) ... ok
+test_larger_meter_uncertainty_cannot_switch_to_higher_credit (test_measurement.UncertaintyTests.test_larger_meter_uncertainty_cannot_switch_to_higher_credit) ... ok
+test_missing_work_date_support_blocks_secondary_release (test_measurement.UncertaintyTests.test_missing_work_date_support_blocks_secondary_release) ... ok
+test_power_only_diagnostic_does_not_authorize_credit (test_measurement.UncertaintyTests.test_power_only_diagnostic_does_not_authorize_credit) ... ok
+test_repeatable_change_survives_checkpoint_and_caps (test_measurement.UncertaintyTests.test_repeatable_change_survives_checkpoint_and_caps) ... ok
+test_site_config_round_trip (test_measurement.UncertaintyTests.test_site_config_round_trip) ... ok
+test_stress_harness_matches_gateway_order_and_amount (test_measurement.UncertaintyTests.test_stress_harness_matches_gateway_order_and_amount) ... ok
+test_variance_by_calendar_spacing (test_measurement.UncertaintyTests.test_variance_by_calendar_spacing) ... ok
+test_work_date_is_excluded_from_noise_estimate (test_measurement.UncertaintyTests.test_work_date_is_excluded_from_noise_estimate) ... ok
 test_a_clean_install_has_no_faults (test_personas.Installer.test_a_clean_install_has_no_faults) ... ok
 test_certificate_needs_no_faults_and_is_fingerprinted (test_personas.Installer.test_certificate_needs_no_faults_and_is_fingerprinted) ... ok
 test_install_mistakes_are_named_with_a_fix (test_personas.Installer.test_install_mistakes_are_named_with_a_fix) ... ok
@@ -190,6 +203,6 @@ test_missing_observations_do_not_count (test_repair_persistence.Reconciliation.t
 test_no_repeat_release_on_restart_or_promotion (test_repair_persistence.Reconciliation.test_no_repeat_release_on_restart_or_promotion) ... ok
 
 ----------------------------------------------------------------------
-Ran 190 tests in 132.277s
+Ran 203 tests in 82.550s
 
 OK

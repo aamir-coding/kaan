@@ -7,7 +7,7 @@ These records come from `KAAN_Correlated_Noise_and_Repairs.zip` with SHA-256 `fd
 - `paired.csv`, `alignment_window.json`, `noise_repairs.csv`, `noise_holdout_repairs.csv` and `screen_replays.csv` are copies of the archived files from `sims/results`. In these historical noise tables, `previous_kwh` is the earlier comparator used to identify the 1,898.16 kWh. The archived `credit_kwh` is the baseline for the current release.
 - `factory.csv` projects each archived factory record onto the columns of its earlier factory baseline. The nine simulation JSONs provide 1,080 rows. Missing cause subtotals come from `by_cause`, defaulting to zero.
 - `repairs.csv` comes from the archived alignment sensitivity, holdout, fresh and small studies. The archived reference-enabled amount is actual kWh plus the third signed error in each recorded triple.
-- The three production baselines were generated with the archived gateway and the new input generators. The gateway files in the extracted reference were left unchanged. Current paired results contain a copy of the archived payment in `previous_kwh`.
+- The three production baselines were generated with the archived gateway and the new input generators. The gateway files in the extracted reference were left unchanged. The earlier production comparison, retained in [the subsequent archive](../uncertainty/), contains a copy of the archived payment in `previous_kwh`.
 
 ## Regenerating production baselines for comparison
 

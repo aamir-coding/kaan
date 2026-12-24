@@ -40,7 +40,13 @@ class Asset:
     pf_loaded: float = 0.85
     alignment_reference: dict | None = None  # comparable repair survey, never a rated saving
 
+    # Worst plausible shift between readings on opposite sides of work.
+    alignment_drift_kw: float | None = None
+
     def __post_init__(self):
+        drift = self.alignment_drift_kw
+        if drift is not None and (type(drift) not in (int,float) or not 0 <= drift < float("inf")):
+            raise ValueError("alignment_drift_kw must be finite and nonnegative")
         ref = self.alignment_reference
         if ref is None:
             return
@@ -287,7 +293,7 @@ def site_to_json(site: Site, twin: bool = False) -> dict:
         if not twin:
             for k in _TWIN_ONLY:
                 d.pop(k)
-        for k in ("node_id", "channel", "alignment_reference"):
+        for k in ("node_id", "channel", "alignment_reference", "alignment_drift_kw"):
             if d[k] is None:
                 d.pop(k)
         assets.append(d)

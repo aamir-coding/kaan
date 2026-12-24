@@ -10,6 +10,7 @@ import math
 from statistics import fmean, stdev
 
 from ..site import DAY
+from . import measurement
 
 
 def count(day, hour, units, line, sample):
@@ -111,7 +112,7 @@ def observe(m, g, day):
     minutes = float(g.prod_min[a])
     # Keep negative residuals. A single good day cannot erase high usage.
     hours = minutes/60
-    balance = (expected-margin-kw)*hours - m.get("matched_debit_kwh",0.)
+    balance = (expected-margin-kw-m.get("drift_kw",0.))*hours - m.get("matched_debit_kwh",0.)
     m["matched_debit_kwh"] = max(0.,-balance)
     bound = max(0.,balance/hours)
     return dict(day=day, line=line, rate=rate, baseline_rate=fit["center"],
@@ -160,7 +161,9 @@ def settle(m, g, day, asset_id, tariff):
                             t_start=x["day"]*DAY, t_end=(x["day"]+1)*DAY,
                             kw_metered=kw, minutes=x["minutes"], kwh_saved=kwh,
                             rupees_saved=kwh*x["tariff"],
-                            method="replicated production levels, conservative metered separation",
+                            method=("replicated production levels, work-date step with serial uncertainty"
+                                    if "work_date_test" in level else
+                                    "replicated production levels, conservative metered separation"),
                             evidence=dict(matched_trial=dict(x, **level), confirmed_day=m["controlled_day"],
                                           confirmation_days=20, ack_by=m["by"], ack_t=m["t"])))
         m["delta"] = kw
@@ -193,12 +196,19 @@ def controlled(m):
                        for half in (samples[:10],samples[10:]))):
             return None
         gap = min(before)-max(after)
-        guard = 2*max(stdev(before),stdev(after))
-        if gap <= guard + 1e-8:
-            return None
+        drift = m.get("drift_kw",0.)
+        guard = 2*max(stdev(before),stdev(after))+drift
         certified[rate] = dict(min_before_kw=min(before),max_after_kw=max(after),
                                pre_count=len(before),post_count=len(after),
-                               dispersion_kw=guard, floor_kw=gap-guard)
+                               dispersion_kw=guard, drift_kw=drift, gap_kw=gap, floor_kw=gap-guard)
     if any(x["max_kw"] <= 1e-8 for x in samples):
+        m["noise_review"] = {"reason": "daily_budget"}
         return None
-    return certified
+    # Choose the test before applying the drift allowance. Otherwise adding
+    # uncertainty could switch an order to a more generous estimator.
+    strict = all(level["floor_kw"] + level["drift_kw"] > 1e-8
+                 for level in certified.values())
+    if strict and any(level["floor_kw"] <= 1e-8 for level in certified.values()):
+        m["noise_review"] = {"reason": "uncertainty"}
+        return None
+    return measurement.review(m, certified, strict)

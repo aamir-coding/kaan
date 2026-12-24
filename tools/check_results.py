@@ -150,7 +150,7 @@ def check_matched():
     for name,first,scales in (("production",19000,((.0003,0.),(.01,.5))),
                               ("production_holdout",20000,((.0003,.5),(.003,.5),(.01,.8))),
                               ("production_shocks",None,())):
-        prior = table(frozen/(name+"_baseline.csv"))
+        prior = table(frozen.parent/"uncertainty"/(name+("_repairs" if first else "")+".csv"))
         rows = table(ROOT/(name+("_repairs" if first else "")+".csv"))
         if first:
             expected = {(seed,duty,sd,rho,effect) for seed in range(first,first+80)
@@ -174,7 +174,7 @@ def check_matched():
                 same(after,0.,key)
             # No accepted positive case may rely on an unreplicated raw drop.
             if first:
-                check(row["fitted"]=="1" and old["fitted"]=="0",key)
+                check(row["fitted"]=="1" and old["fitted"]=="1",key)
                 same(int(row["replicated"]),int(after>0),key)
                 same(int(row["rows"]),20*int(after>0),key)
         check(not expected,("incomplete comparison",name))
@@ -186,6 +186,96 @@ def check_matched():
                 print(" ",sd,field,"paid",sum(float(r[field])>0 for r in group),
                       "excess",round(sum(max(0,v) for v in errors),2),
                       "shortfall",round(sum(max(0,-v) for v in errors),2))
+
+
+def check_uncertainty():
+    """Do not allow a lower aggregate to hide any increase on one order."""
+    base = ROOT.parents[1]/"docs/verification/uncertainty"
+
+    def table(path):
+        with path.open(encoding="utf8", newline="") as f:
+            return list(csv.DictReader(f))
+
+    def compare_rows(old, now, fields, columns):
+        seen = set()
+        for a,b in zip(old,now,strict=True):
+            key = tuple(a[k] for k in fields)
+            check(key not in seen and key==tuple(b[k] for k in fields),key)
+            seen.add(key)
+            previous = float(a["credit_kwh"])
+            truth = float(a["actual_kwh"])
+            same(previous,float(b["previous_kwh"]),key)
+            same(truth,float(b["actual_kwh"]),key)
+            for field in columns:
+                current = float(b[field])
+                check(all(math.isfinite(v) and v>=0 for v in (previous,truth,current)),key)
+                check(max(0.,current-truth)<=max(0.,previous-truth)+1e-7,
+                      ("more excess",key,field))
+
+    def summarize(rows, total, field):
+        credit = [float(r[field]) for r in rows]
+        truth = [float(r["actual_kwh"]) for r in rows]
+        excess = [max(0.,v-t) for v,t in zip(credit,truth,strict=True)]
+        print(" ",field,"paid",sum(v>0 for v in credit),"false",
+              sum(v>0 and t==0 for v,t in zip(credit,truth,strict=True)),
+              "over",sum(x>1e-7 for x in excess),"excess",round(sum(excess),4),
+              "shortfall",round(total-sum(credit)+sum(excess),4))
+
+    for name in ("stress","stress_holdout"):
+        totals = read("uncertainty_"+name)
+        rows = table(ROOT/("uncertainty_"+name+".csv"))
+        compare_rows(table(base/(name+".csv")),rows,
+                     ("rho","duty","sd","effect","index"),("credit_kwh",))
+        groups = {(r["rho"],r["duty"],r["sd"],r["effect"]):r for r in totals}
+        check(len(groups)==len(totals)==48,name)
+        for r in rows:
+            k = float(r["rho"]),r["duty"],float(r["sd"]),float(r["effect"])
+            check(0<=int(r["index"])<groups[k]["n"],k)
+            groups[k]["eligible"] -= 1
+            if not k[-1]:
+                same(float(r["actual_kwh"]),0,k)
+        for rho in (0.,.5,.8,.95):
+            for duty in ("low","high","mixed"):
+                for sd,effect in ((.01,0.),(.01,.005),(.01,.015),(.003,.01)):
+                    g = groups[rho,duty,sd,effect]
+                    same(g["n"],500 if effect else 10000,name)
+                    same(g["eligible"],0,"all candidate orders accounted for")
+                    check((g["actual_kwh"]>0)==bool(effect),name)
+        print("PASS:",name,sum(r["n"] for r in totals),"screens,",len(rows),
+              "candidate pairs, no larger individual excess")
+        for field in ("previous_kwh","credit_kwh"):
+            summarize(rows,sum(g["actual_kwh"] for g in totals),field)
+
+    rows = table(ROOT/"meter_drift.csv")
+    check(len(rows)==640,"drift coverage")
+    compare_rows(table(base/"drift.csv"),rows,("seed","apparent_kw","bias_kw"),
+                 ("credit_kwh","unconfigured_kwh"))
+    observed = {}
+    for r in rows:
+        key = (int(r["seed"]),float(r["apparent_kw"]))
+        truth = (key[1]+float(r["bias_kw"]))*280
+        same(float(r["actual_kwh"]),truth,key)
+        amount = float(r["credit_kwh"])
+        same(observed.setdefault(key,amount),amount,key)
+        check(amount<=max(0.,key[1]-.10)*280+1e-7,key)
+    check(len(observed)==240,"missing drift pair")
+    print("PASS: 640 bias scenarios, identical observations yield identical amounts")
+    for field in ("previous_kwh","unconfigured_kwh","credit_kwh"):
+        summarize(rows,sum(float(r["actual_kwh"]) for r in rows),field)
+
+    attr = table(base/"correlated_attribution.csv")
+    check(attr==table(ROOT/"correlated_attribution.csv"),"historical amounts changed")
+    studies = table(ROOT/"measurement_history.csv")
+    source = {(r["index"],r["effect"]) for r in attr if float(r["old_kwh"])>float(r["protected_kwh"])}
+    for r in studies:
+        source.remove((r["index"],r["effect"]))
+        check(float(r["adjusted_se_kw"])>=float(r["independent_se_kw"])-1e-9,r)
+        for size,field in ((18,"pre_effective"),(20,"post_effective")):
+            rho = max(0.,float(r["lag_one"]))
+            weight = sum(rho**abs(i-j) for i in range(size) for j in range(size))
+            same(float(r[field]),size*size/weight,field)
+    check(not source and len(studies)==98,"measurement history")
+    print("PASS: 98 historical uncertainty estimates and unchanged attribution")
 
 
 def check_paired():
@@ -201,6 +291,7 @@ def check_paired():
         for row in read(name)["factories"]:
             key = row["seed"], row["case"]
             old = original.pop(key)
+            same(row["production_fits"],0,("unexpected production-linked factory order",key))
             for k in ("true_kwh", "cf_post_kwh", "comp_true_kwh", "staff_actions", "acknowledgements",
                       "alerts", "idle_cards", "acted", "units_ratio"):
                 same(float(old[k]), row[k], (key, k))
@@ -525,6 +616,7 @@ def main():
     check_paired()
     check_noise()
     check_matched()
+    check_uncertainty()
     stress = read("compressor_no_change")
     for study in (stress, stress["without_output"]):
         check(len(study["sites"]) == 120, "negative-control sample size")

@@ -103,14 +103,14 @@ def repair(pre, post):
     return before - after, math.sqrt(v0 / len(pre))
 
 
-def lag_one(pre, post):
+def lag_one(pre, post=None):
     """Pooled adjacent-day dependence, without crossing the work order.
 
     Center each eligible series separately. A genuine step between two
     constant levels must not itself look like correlated noise.
     """
     cross = total = 0.
-    for data in (pre, post):
+    for data in ((pre,) if post is None else (pre, post)):
         avg = statistics.fmean(data)
         residual = [v - avg for v in data]
         cross += sum(x*y for x,y in zip(residual,residual[1:]))

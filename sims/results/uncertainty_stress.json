@@ -1,0 +1,434 @@
+[
+  {
+    "rho": 0.0,
+    "duty": "low",
+    "sd": 0.01,
+    "effect": 0.0,
+    "n": 10000,
+    "eligible": 0,
+    "actual_kwh": 0.0
+  },
+  {
+    "rho": 0.0,
+    "duty": "low",
+    "sd": 0.01,
+    "effect": 0.005,
+    "n": 500,
+    "eligible": 0,
+    "actual_kwh": 9626.170527833387
+  },
+  {
+    "rho": 0.0,
+    "duty": "low",
+    "sd": 0.01,
+    "effect": 0.015,
+    "n": 500,
+    "eligible": 3,
+    "actual_kwh": 28878.51158350016
+  },
+  {
+    "rho": 0.0,
+    "duty": "low",
+    "sd": 0.003,
+    "effect": 0.01,
+    "n": 500,
+    "eligible": 303,
+    "actual_kwh": 19250.702316700037
+  },
+  {
+    "rho": 0.0,
+    "duty": "high",
+    "sd": 0.01,
+    "effect": 0.0,
+    "n": 10000,
+    "eligible": 0,
+    "actual_kwh": 0.0
+  },
+  {
+    "rho": 0.0,
+    "duty": "high",
+    "sd": 0.01,
+    "effect": 0.005,
+    "n": 500,
+    "eligible": 0,
+    "actual_kwh": 12776.544564296495
+  },
+  {
+    "rho": 0.0,
+    "duty": "high",
+    "sd": 0.01,
+    "effect": 0.015,
+    "n": 500,
+    "eligible": 4,
+    "actual_kwh": 38329.63369288948
+  },
+  {
+    "rho": 0.0,
+    "duty": "high",
+    "sd": 0.003,
+    "effect": 0.01,
+    "n": 500,
+    "eligible": 310,
+    "actual_kwh": 25550.926738577902
+  },
+  {
+    "rho": 0.0,
+    "duty": "mixed",
+    "sd": 0.01,
+    "effect": 0.0,
+    "n": 10000,
+    "eligible": 0,
+    "actual_kwh": 0.0
+  },
+  {
+    "rho": 0.0,
+    "duty": "mixed",
+    "sd": 0.01,
+    "effect": 0.005,
+    "n": 500,
+    "eligible": 0,
+    "actual_kwh": 11201.39149463088
+  },
+  {
+    "rho": 0.0,
+    "duty": "mixed",
+    "sd": 0.01,
+    "effect": 0.015,
+    "n": 500,
+    "eligible": 1,
+    "actual_kwh": 33604.17448389264
+  },
+  {
+    "rho": 0.0,
+    "duty": "mixed",
+    "sd": 0.003,
+    "effect": 0.01,
+    "n": 500,
+    "eligible": 290,
+    "actual_kwh": 22400.834896778528
+  },
+  {
+    "rho": 0.5,
+    "duty": "low",
+    "sd": 0.01,
+    "effect": 0.0,
+    "n": 10000,
+    "eligible": 0,
+    "actual_kwh": 0.0
+  },
+  {
+    "rho": 0.5,
+    "duty": "low",
+    "sd": 0.01,
+    "effect": 0.005,
+    "n": 500,
+    "eligible": 1,
+    "actual_kwh": 9623.583951338558
+  },
+  {
+    "rho": 0.5,
+    "duty": "low",
+    "sd": 0.01,
+    "effect": 0.015,
+    "n": 500,
+    "eligible": 13,
+    "actual_kwh": 28870.751854015674
+  },
+  {
+    "rho": 0.5,
+    "duty": "low",
+    "sd": 0.003,
+    "effect": 0.01,
+    "n": 500,
+    "eligible": 354,
+    "actual_kwh": 19249.150370803138
+  },
+  {
+    "rho": 0.5,
+    "duty": "high",
+    "sd": 0.01,
+    "effect": 0.0,
+    "n": 10000,
+    "eligible": 0,
+    "actual_kwh": 0.0
+  },
+  {
+    "rho": 0.5,
+    "duty": "high",
+    "sd": 0.01,
+    "effect": 0.005,
+    "n": 500,
+    "eligible": 0,
+    "actual_kwh": 12773.113808604357
+  },
+  {
+    "rho": 0.5,
+    "duty": "high",
+    "sd": 0.01,
+    "effect": 0.015,
+    "n": 500,
+    "eligible": 21,
+    "actual_kwh": 38319.341425813065
+  },
+  {
+    "rho": 0.5,
+    "duty": "high",
+    "sd": 0.003,
+    "effect": 0.01,
+    "n": 500,
+    "eligible": 365,
+    "actual_kwh": 25548.868285162614
+  },
+  {
+    "rho": 0.5,
+    "duty": "mixed",
+    "sd": 0.01,
+    "effect": 0.0,
+    "n": 10000,
+    "eligible": 0,
+    "actual_kwh": 0.0
+  },
+  {
+    "rho": 0.5,
+    "duty": "mixed",
+    "sd": 0.01,
+    "effect": 0.005,
+    "n": 500,
+    "eligible": 0,
+    "actual_kwh": 11198.434558352932
+  },
+  {
+    "rho": 0.5,
+    "duty": "mixed",
+    "sd": 0.01,
+    "effect": 0.015,
+    "n": 500,
+    "eligible": 10,
+    "actual_kwh": 33595.30367505879
+  },
+  {
+    "rho": 0.5,
+    "duty": "mixed",
+    "sd": 0.003,
+    "effect": 0.01,
+    "n": 500,
+    "eligible": 343,
+    "actual_kwh": 22399.060735011764
+  },
+  {
+    "rho": 0.8,
+    "duty": "low",
+    "sd": 0.01,
+    "effect": 0.0,
+    "n": 10000,
+    "eligible": 48,
+    "actual_kwh": 0.0
+  },
+  {
+    "rho": 0.8,
+    "duty": "low",
+    "sd": 0.01,
+    "effect": 0.005,
+    "n": 500,
+    "eligible": 8,
+    "actual_kwh": 9627.756006007134
+  },
+  {
+    "rho": 0.8,
+    "duty": "low",
+    "sd": 0.01,
+    "effect": 0.015,
+    "n": 500,
+    "eligible": 77,
+    "actual_kwh": 28883.268018021394
+  },
+  {
+    "rho": 0.8,
+    "duty": "low",
+    "sd": 0.003,
+    "effect": 0.01,
+    "n": 500,
+    "eligible": 397,
+    "actual_kwh": 19251.65360360428
+  },
+  {
+    "rho": 0.8,
+    "duty": "high",
+    "sd": 0.01,
+    "effect": 0.0,
+    "n": 10000,
+    "eligible": 32,
+    "actual_kwh": 0.0
+  },
+  {
+    "rho": 0.8,
+    "duty": "high",
+    "sd": 0.01,
+    "effect": 0.005,
+    "n": 500,
+    "eligible": 9,
+    "actual_kwh": 12778.656778493532
+  },
+  {
+    "rho": 0.8,
+    "duty": "high",
+    "sd": 0.01,
+    "effect": 0.015,
+    "n": 500,
+    "eligible": 75,
+    "actual_kwh": 38335.97033548059
+  },
+  {
+    "rho": 0.8,
+    "duty": "high",
+    "sd": 0.003,
+    "effect": 0.01,
+    "n": 500,
+    "eligible": 401,
+    "actual_kwh": 25552.19406709612
+  },
+  {
+    "rho": 0.8,
+    "duty": "mixed",
+    "sd": 0.01,
+    "effect": 0.0,
+    "n": 10000,
+    "eligible": 22,
+    "actual_kwh": 0.0
+  },
+  {
+    "rho": 0.8,
+    "duty": "mixed",
+    "sd": 0.01,
+    "effect": 0.005,
+    "n": 500,
+    "eligible": 7,
+    "actual_kwh": 11203.089963826986
+  },
+  {
+    "rho": 0.8,
+    "duty": "mixed",
+    "sd": 0.01,
+    "effect": 0.015,
+    "n": 500,
+    "eligible": 65,
+    "actual_kwh": 33609.26989148095
+  },
+  {
+    "rho": 0.8,
+    "duty": "mixed",
+    "sd": 0.003,
+    "effect": 0.01,
+    "n": 500,
+    "eligible": 395,
+    "actual_kwh": 22401.853978296193
+  },
+  {
+    "rho": 0.95,
+    "duty": "low",
+    "sd": 0.01,
+    "effect": 0.0,
+    "n": 10000,
+    "eligible": 396,
+    "actual_kwh": 0.0
+  },
+  {
+    "rho": 0.95,
+    "duty": "low",
+    "sd": 0.01,
+    "effect": 0.005,
+    "n": 500,
+    "eligible": 67,
+    "actual_kwh": 9620.285150851934
+  },
+  {
+    "rho": 0.95,
+    "duty": "low",
+    "sd": 0.01,
+    "effect": 0.015,
+    "n": 500,
+    "eligible": 282,
+    "actual_kwh": 28860.8554525558
+  },
+  {
+    "rho": 0.95,
+    "duty": "low",
+    "sd": 0.003,
+    "effect": 0.01,
+    "n": 500,
+    "eligible": 481,
+    "actual_kwh": 19247.17109051116
+  },
+  {
+    "rho": 0.95,
+    "duty": "high",
+    "sd": 0.01,
+    "effect": 0.0,
+    "n": 10000,
+    "eligible": 359,
+    "actual_kwh": 0.0
+  },
+  {
+    "rho": 0.95,
+    "duty": "high",
+    "sd": 0.01,
+    "effect": 0.005,
+    "n": 500,
+    "eligible": 62,
+    "actual_kwh": 12768.743892825178
+  },
+  {
+    "rho": 0.95,
+    "duty": "high",
+    "sd": 0.01,
+    "effect": 0.015,
+    "n": 500,
+    "eligible": 279,
+    "actual_kwh": 38306.231678475524
+  },
+  {
+    "rho": 0.95,
+    "duty": "high",
+    "sd": 0.003,
+    "effect": 0.01,
+    "n": 500,
+    "eligible": 487,
+    "actual_kwh": 25546.246335695105
+  },
+  {
+    "rho": 0.95,
+    "duty": "mixed",
+    "sd": 0.01,
+    "effect": 0.0,
+    "n": 10000,
+    "eligible": 322,
+    "actual_kwh": 0.0
+  },
+  {
+    "rho": 0.95,
+    "duty": "mixed",
+    "sd": 0.01,
+    "effect": 0.005,
+    "n": 500,
+    "eligible": 60,
+    "actual_kwh": 11194.443293992463
+  },
+  {
+    "rho": 0.95,
+    "duty": "mixed",
+    "sd": 0.01,
+    "effect": 0.015,
+    "n": 500,
+    "eligible": 273,
+    "actual_kwh": 33583.329881977385
+  },
+  {
+    "rho": 0.95,
+    "duty": "mixed",
+    "sd": 0.003,
+    "effect": 0.01,
+    "n": 500,
+    "eligible": 483,
+    "actual_kwh": 22396.66597639548
+  }
+]

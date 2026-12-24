@@ -1,6 +1,8 @@
 # KAAN · Production matching and missed repair savings
 
-**20 December 2026 | Software verification | Synthetic inputs only**
+**20 December 2026 | Earlier software comparison | Synthetic inputs only**
+
+Read the [measurement uncertainty audit](MEASUREMENT_UNCERTAINTY.md) for the current calculation. The production tables below are frozen copies. The shared verification logs now describe the updated software.
 
 ## Decision
 
@@ -70,7 +72,7 @@ Each row below comprises 720 genuine work orders plus 320 ineffective controls. 
 
 **Current excess was zero in all five groups.** The earlier gateway overpaid 1,973 cases, including 1,193 genuine repairs. A reduction in output was much larger than the repair effects. Missed savings rose by 26,086.38 kWh across the three noisier groups and fell by 36,823.68 kWh across the two quiet groups. The large raw excess reflects the deliberately large simulated output shifts. The result depends on this scenario mix.
 
-[Initial cases](../sims/results/production_repairs.csv) · [Additional cases](../sims/results/production_holdout_repairs.csv) · [Study design](../sims/check_production_repairs.py)
+[Initial cases](verification/uncertainty/production_repairs.csv) · [Additional cases](verification/uncertainty/production_holdout_repairs.csv) · [Study design](../sims/check_production_repairs.py)
 
 ### Same noise patterns, different motor
 
@@ -83,7 +85,7 @@ A separate sensitivity test reused the standardized shocks of the 79 genuine and
 
 The second row requires much quieter measurements. Matching alone did not reduce residual noise. The 2,758.01 kWh must never be subtracted from the original 1,898.16 kWh.
 
-[196 sensitivity cases](../sims/results/production_shocks.csv) · [Trace generator](../sims/trace_production.py)
+[196 sensitivity cases](verification/uncertainty/production_shocks.csv) · [Trace generator](../sims/trace_production.py)
 
 ## 4 · Verification and limits
 

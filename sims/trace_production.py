@@ -60,7 +60,7 @@ def trace(path):
 def main():
     rows, trials = trace(DATA/"screen_replays.csv")
     write(DATA/"correlated_attribution.csv",rows)
-    with (ROOT/"docs/verification/matched/production_shocks_baseline.csv").open(encoding="utf8",newline="") as f:
+    with (ROOT/"docs/verification/uncertainty/production_shocks.csv").open(encoding="utf8",newline="") as f:
         for trial, prior in zip(trials,csv.DictReader(f),strict=True):
             for field in ("index","effect","sd","actual_kwh"):
                 if str(trial[field]) != prior[field]:

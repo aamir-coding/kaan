@@ -102,8 +102,8 @@ try:
                 e._settle_measures(e.t//DAY,day(v))
         new_gateway([9.9]*9+[10.1]*9)
         settle([9.4]*5)
-        check('/#/savings','Awaiting a second check')
-        check('/report','Awaiting a second check')
+        check('/#/savings','Awaiting a second check','estimated standard error')
+        check('/report','Awaiting a second check','estimated standard error')
         assert not e.ledger.rows
         rng=Random(14072)
         new_gateway([16*rng.gauss(1,.01) for _ in range(18)])
@@ -134,8 +134,8 @@ try:
             rate,kw=readings[-1]
             e.t=38*DAY
             e._settle_measures(38,day_reading(e,a,38,rate,kw*.99))
-        check('/#/savings','Verified at repeated production levels')
-        check('/report','Verified at repeated production levels')
+        check('/#/savings','Verified at repeated production levels','Usual movement')
+        check('/report','Verified at repeated production levels','Output-adjusted change at repair','Meter drift allowance')
         response=page.request.get(base+'/api/ledger.csv')
         rows=list(csv.DictReader(io.StringIO(response.text())))
         assert len(rows)==20 and all('matched_trial' in json.loads(r['evidence']) for r in rows)

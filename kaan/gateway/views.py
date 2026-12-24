@@ -8,7 +8,7 @@ import json
 import numpy as np
 
 from ..site import BREAK, DAY, MODE_NAMES, PROD, WEEK
-from . import i18n, triage, uncertainty
+from . import i18n, measurement, triage, uncertainty
 from .engine import IDLE_KINDS, RING, ZONE_KINDS, Engine
 
 ACTION_TEXT = {
@@ -206,13 +206,27 @@ def alerts(eng: Engine, lang: str = "en", limit: int = 80) -> dict:
 
 
 def _alignment_status(m):
+    if m.get("unsupported_drift"):
+        return "Unverified. Meter drift allowance needs a matched production baseline"
     if m.get("load_baseline_insufficient"):
         return "Unverified. Collect a consistent production baseline"
     if "load_fit" in m:
         if m.get("load_overlap"):
             return "Production comparison blocked by overlapping work"
+        review = m.get("noise_review",{})
         if m.get("unverified_alignment"):
-            return "Unverified after 20 days. No repeatable production match"
+            reason = {
+                "daily_budget": "Daily use exceeds the savings allowance",
+                "overlap": "Readings overlap at the same output",
+                "gap": "Incomplete daily sequence",
+                "replication": "Too few repeats in each period",
+                "timing": "Change at repair is too small relative to normal variation",
+                "gradual": "Change does not coincide clearly with repair",
+                "uncertainty": "Measured drop is within uncertainty"
+            }.get(review.get("reason"), "No repeatable production match")
+            return f"Unverified after 20 days. {reason}"
+        if review.get("reason")=="supported":
+            return "Verified at repeated production levels with a distinct change at repair"
         if "controlled_day" in m:
             return "Verified at repeated production levels"
         if m.get("unmatched_days"):
@@ -233,6 +247,31 @@ def _alignment_status(m):
     return f"Awaiting sustained drop ({len(after)} eligible days)"
 
 
+def _measurement_review(m):
+    """Keep indicative power-only uncertainty separate from signed amounts."""
+    if m.get("cause")!="alignment_fix":
+        return None
+    if "load_fit" in m:
+        return dict(basis="matched output",drift_kw=m.get("drift_kw",0.),
+                    **m.get("noise_review",{}))
+    info = measurement.diagnose(m.get("before_days",[]),m["post"][:20])
+    return dict(basis="power only",**info) if info else None
+
+
+def _measurement_note(m, info):
+    if not info:
+        return ""
+    if info["basis"]=="power only":
+        return (f"Power only. Mean drop {info['mean_drop_kw']:.3f} kW, "
+                f"estimated standard error {info['adjusted_se_kw']:.3f} kW "
+                f"after allowing for persistence. First {min(20,len(m['post']))} eligible days.")
+    if "step_kw" in info:
+        return (f"Output-adjusted change at repair {info['step_kw']:.3f} kW. "
+                f"Usual movement {info['change_rms_kw']:.3f} kW. "
+                f"Meter drift allowance {info['drift_kw']:.3f} kW.")
+    return ""
+
+
 def ledger(eng: Engine, limit: int = 300) -> dict:
     s = eng.site
     L = eng.ledger
@@ -246,7 +285,8 @@ def ledger(eng: Engine, limit: int = 300) -> dict:
             "t_co2": _f(tot["t_co2"], 3), "by_cause": {k: _f(v, 1) for k, v in sorted(L.by_cause.items(), key=lambda kv: -kv[1])},
             "verify": L.verify(), "measures": [
                 {"cause": m["cause"], "asset_id": eng.ids[m["asset"]], "since": s.label(m["t"]), "by": m["by"],
-                 "verification": _alignment_status(m),
+                 "verification": _alignment_status(m), "measurement": (info := _measurement_review(m)),
+                 "measurement_note": _measurement_note(m, info),
                  "before": _f(m["pre"], 2), "delta": _f(m["delta"], 2), "kwh": _f(m["kwh"], 1), "rupees": _f(m["rupees"], 0)}
                 for m in eng.measures]}
 

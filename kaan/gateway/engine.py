@@ -614,6 +614,14 @@ class Engine:
                           for d in range(day-1,max(-1,day-21),-1)
                           if d in self.days and self._day_loaded_kw(a)(self.days[d]) is not None]
                 repair_matching.prepare(m, points)
+                drift = getattr(self.site.assets[a], "alignment_drift_kw", None)
+                if "load_fit" in m:
+                    m["continuous_pre"] = all(p is not None for p in points) and len(points)==min(20,day)
+                    m["drift_kw"] = drift or 0.
+                elif drift:
+                    # A configured change in meter bias cannot be ignored on
+                    # the fallback path, which has no drift budget.
+                    m.update(unsupported_drift=True, unverified_alignment=True)
 
                 if ref:
                     m["alignment_reference"] = dict(ref)

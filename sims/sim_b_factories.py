@@ -138,6 +138,7 @@ def run_factory(args) -> dict:
         "staged_rows": sum("meters" in r["evidence"] for r in comp_rows),
         "staff_actions": len(staff.log), "scheduled": len(staff.queue),
         "acknowledgements": sum(a["ack_t"] is not None for a in eng.alerts),
+        "production_fits": sum("load_fit" in m for m in eng.measures),
         "measures": len(eng.measures), "ledger_rows": len(eng.ledger.rows),
         "ledger_rupees": eng.ledger.totals(t0, t1)["rupees"],
         "seed": seed, "case": case, "true_kwh": true, "true_pct": 100 * true / cf_post, "ledger_kwh": ledger,
