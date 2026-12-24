@@ -1,0 +1,38 @@
+Simulation A - 1600 recordings, 6205 bearing at 1480 rpm (BPFO 88.4 Hz), healthy background 0.038 g RMS
+Alarm threshold (envelope peak / floor, 1 % false alarms on 400 healthy captures): IIS3DWB 2.71, MPU6050 2.06
+
+  impact size (g)   IIS3DWB caught   MPU6050 caught
+            0.01              1 %              0 %
+            0.02             12 %              2 %
+            0.03             88 %              2 %
+            0.05            100 %              0 %
+            0.08            100 %              0 %
+            0.10            100 %              0 %
+            0.20            100 %              1 %
+            0.40            100 %              7 %
+            0.80            100 %             57 %
+            1.20            100 %             98 %
+            1.60            100 %            100 %
+            2.00            100 %            100 %
+
+All tested single captures detected from: IIS3DWB 0.05 g, MPU6050 1.6 g  (MPU6050 needs ~32x stronger impacts)
+ISO velocity RMS (10-1000 Hz) changed by +3.3 % at 2.0 g - the classic severity number does not see early bearing faults.
+
+Gateway replay | IIS3DWB model | max of three quantized ratios >= 3.2 for 3 consecutive packets.
+Each group starts fresh. Leftover packets count only toward single-capture totals.
+  impact (g)  BPFO alone (unrounded)   packet hits    groups with bearing alert
+        0.00              0/400               0/400              0/133
+        0.01              0/100               0/100              0/33
+        0.02              1/100               1/100              0/33
+        0.03             72/100              72/100             11/33
+        0.05            100/100             100/100             33/33
+        0.08            100/100             100/100             33/33
+        0.10            100/100             100/100             33/33
+        0.20            100/100             100/100             33/33
+        0.40            100/100             100/100             33/33
+        0.80            100/100             100/100             33/33
+        1.20            100/100             100/100             33/33
+        1.60            100/100             100/100             33/33
+        2.00            100/100             100/100             33/33
+Synthetic captures only. Healthy data reused for calibration. No field false-alert rate inferred.
+(ran in 76.2 s)

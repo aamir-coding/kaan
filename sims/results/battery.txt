@@ -1,0 +1,13 @@
+Hypothetical low-power MCU + LoRaWAN only. These are NOT Heltec board lifetimes.
+Cell 3000 mAh, 80 % usable, sleep 6.0 uA, packet 45 + 13 bytes
+
+  capture every   spreading   airtime    share of air   average    battery life
+         10 min   SF7           113 ms       0.019 %       59 uA      4.7 years
+         10 min   SF10          657 ms       0.110 %       99 uA      2.8 years
+         30 min   SF7           113 ms       0.006 %       24 uA     10.0 years
+         30 min   SF10          657 ms       0.037 %       37 uA      7.4 years
+         60 min   SF7           113 ms       0.003 %       15 uA     10.0 years
+         60 min   SF10          657 ms       0.018 %       22 uA     10.0 years
+
+Firmware scenario: 10 minutes, raw LoRa SF9, 45 bytes, estimated air time 308 ms.
+Board lifetime unknown. Measure sleep, capture, processing and transmit currents before projecting it.
