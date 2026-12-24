@@ -5,6 +5,8 @@ but no idle stops, meter gaps or other measures. The same perturbed power
 is used for both estimators. The no-change group tests an ineffective repair.
 """
 from random import Random
+from unittest.mock import patch
+from kaan.gateway import uncertainty
 from statistics import mean
 import json
 from pathlib import Path
@@ -17,7 +19,7 @@ def estimate(pre, post, mode):
     site = default_site()
     e = Engine(site)
     a = e.idx["B1"]
-    if mode != "with_reference":
+    if mode == "local":
         site.assets[a].alignment_reference = None
 
     def meter(draw):
@@ -30,37 +32,51 @@ def estimate(pre, post, mode):
         e.days[i] = meter(draw)
     e.t = len(pre)*DAY
     m = e.mark_measure("misalignment", "B1", "maintenance")
-    if mode == "previous":
-        # Legacy measures had no provisional state. Preserve this path
-        # explicitly to reproduce the archived per-day accounting rule.
-        del m["pending_alignment"]
     for i, draw in enumerate(post, start=len(pre)+1):
         e.t = i*DAY
-        e._settle_measures(i, meter(draw))
+        if mode == "previous" and i == len(pre)+14:
+            with patch.object(uncertainty, "sustained_small_drop", return_value=None):
+                e._settle_measures(i, meter(draw))
+        else:
+            e._settle_measures(i, meter(draw))
     return m["kwh"]
 
 
-def main():
+def study(start, drops=(0., .015, .035, .055)):
     results = []
-    for drop in (0., .015, .035, .055):
-        values = []
-        for seed in range(13000,13080):
+    for drop in drops:
+        values, actuals = [], []
+        for seed in range(start,start+80):
             rng = Random(seed)
             pre = [16*rng.gauss(1,.01) for _ in range(18)]
             uncorrected = [16*rng.gauss(1,.01) for _ in range(18)]
             post = [kw*(1-drop) for kw in uncorrected]
             actual = 14*drop*sum(uncorrected)
+            actuals.append(actual)
             values.append([estimate(pre,post,flag)-actual for flag in ("previous", "local", "with_reference")])
-        row = {"fraction":drop, "n":len(values)}
+        row = {"fraction":drop, "n":len(values), "first_seed":start,
+               "errors_kwh":values, "columns":["previous","local","with_reference"],
+               "extra_credit_cases":sum(v[2]-v[0]>1e-7 for v in values),
+               "larger_excess_cases":sum(max(0.,v[2])-max(0.,v[0])>1e-7 for v in values)}
         for flag, errors in zip(("previous", "local", "with_reference"), zip(*values)):
             row[flag] = dict(over=sum(e>1e-7 for e in errors),
+                             credited=sum(error+truth>1e-7 for error,truth in zip(errors,actuals)),
                              mean_excess_kwh=mean(max(0.,e) for e in errors),
                              mean_shortfall_kwh=mean(max(0.,-e) for e in errors),
                              mae_kwh=mean(map(abs,errors)))
         results.append(row)
-        print(row,flush=True)
-    Path(__file__).with_name("results").joinpath("alignment_sensitivity.json").write_text(
-        json.dumps(results, indent=2), encoding="utf8")
+        row["actual_kwh"] = actuals
+        print(start,drop,row["previous"],row["with_reference"],flush=True)
+    return results
+
+
+def main():
+    for start, filename in ((13000, "alignment_sensitivity"), (14000, "alignment_holdout")):
+        Path(__file__).with_name("results").joinpath(filename+".json").write_text(
+            json.dumps(study(start), indent=2), encoding="utf8")
+    small = [row for start in (13000, 14000) for row in study(start, (.005, .01))]
+    Path(__file__).with_name("results").joinpath("alignment_small.json").write_text(
+        json.dumps(small, indent=2), encoding="utf8")
 
 
 if __name__ == "__main__":

@@ -10,7 +10,7 @@ The initial three ledger defects have regression coverage. In the original resta
 |---|---|---|
 | Premature credit | Hold the estimate until the expected limit, first restart or first gap. Store the reason and cap in the final row. A second stop requires its own alert. Save provisional state across restart. | `tests/test_ledger_timing.py` exercises breaks, overnight, shift overrun, checkpoint restore, a second episode and acknowledgement on either side of a stop. |
 | Blank or repeated acknowledgement | Require a trimmed name of 1–60 characters before changing engine or demo state. An acknowledgement within 15 site minutes of the stop qualifies. Repeating it cannot duplicate the row. | API, demo and direct engine tests cover missing, blank and invalid values and the 15/16-minute boundary. Staff roles identify simulated actions. Names remain self-reported. |
-| No-action run still moved loads | Explicitly disable pump moves, maintenance, leak walks, manual alignment and switch-offs in the control. Fail the run on a queued action, staff action, acknowledgement, measure, row, monetary credit or energy change. | All 280 controls had zero of each. A tariff-only row fails even with zero kWh. |
+| No-action run still moved loads | Explicitly disable pump moves, maintenance, leak walks, manual alignment and switch-offs in the control. Fail the run on a queued action, staff action, acknowledgement, measure, row, monetary credit or energy change. | All 320 controls had zero of each. A tariff-only row fails even with zero kWh. |
 | Missing data could resemble a stop or a saving | Reject missing or nonfinite HTTP power values. A silent meter breaks the idle hit sequence. Exclude affected daily comparisons and exclude compressor-system comparisons when either compressor has a gap. A late reading can update consumption without reopening an interval. | Tests include an hour of silence, a silent trim compressor, an unrelated motor still earning credit and a malformed batch. Missing days can reduce estimated savings. |
 | A truncated export could still pass a chain check | The printable report links to its exact row count and last hash. The verifier warns if no reference hash is provided. Small credits retain nine decimal places in kWh in the ledger. | Tests append a new row after a report, download its earlier snapshot, compare a different head, and reject tampering. Keep the dated report independently. A chain check alone cannot authenticate the underlying readings. |
 | Sensor study conflated with operational alarm | Replay encoded packets through the actual gateway. Ignore duplicate or older capture minutes and reset hit sequences on a stopped packet. Exactly 15 kW uses explicitly labelled project screening bands. | `tests/test_audit.py`, `sims/results/sim_a.txt` and the Evidence page. The synthetic model assumes one capture per ten minutes. |
@@ -19,24 +19,26 @@ Existing signed-off exports have not been recalculated. Recreate demo runs from 
 
 ## Energy and ledger results
 
-The [savings ledger audit](CREDIT_AUDIT.md) covers seven sets of 40 factories. Each has two active scenarios and one no-action control, giving 840 matched simulations. Arrows compare the preceding software release with the revision. The 9000–9039 group was used for investigation. The new holdout is 10000–10039. Each row contains 40 cases.
+The [savings ledger audit](CREDIT_AUDIT.md) covers eight sets of 40 factories. Each has two active scenarios and one no-action control, giving 960 matched simulations. Arrows compare the previous release with the revised gateway. Seeds 11000–11039 form the new holdout. Each row contains 40 cases.
 
 | Seeds | Scenario | Median energy per unit reduction | Above +1% | Excess kWh | Missing kWh | P90 absolute error |
 |---|---|---:|---:|---:|---:|---:|
-| 1000–1039 | Conservative | 3.23% | 1 → 0 | 31.3 → 7.8 | 1,192.8 → 1,217.1 | 3.13 → 3.55% |
-| 1000–1039 | Moderate | 6.14% | 0 → 0 | 61.0 → 63.2 | 1,676.8 → 1,728.0 | 2.75 → 2.80% |
-| 2000–2039 | Conservative | 3.13% | 2 → 2 | 112.2 → 74.3 | 1,196.5 → 1,152.6 | 2.88 → 2.78% |
-| 2000–2039 | Moderate | 5.94% | 1 → 1 | 125.9 → 115.6 | 1,837.6 → 1,799.6 | 2.41 → 2.40% |
-| 3000–3039 | Conservative | 3.22% | 1 → 1 | 54.6 → 34.1 | 1,284.1 → 1,250.9 | 3.95 → 3.74% |
-| 3000–3039 | Moderate | 6.01% | 1 → 1 | 103.3 → 80.5 | 1,572.3 → 1,536.3 | 2.42 → 2.37% |
-| 7000–7039 | Conservative | 3.12% | 4 → 4 | 183.9 → 149.2 | 1,231.2 → 1,237.1 | 3.95 → 3.60% |
-| 7000–7039 | Moderate | 6.02% | 2 → 2 | 173.5 → 150.6 | 1,792.8 → 1,821.2 | 3.16 → 3.15% |
-| 8000–8039 | Conservative | 3.38% | 0 → 0 | 42.6 → 26.2 | 979.2 → 974.0 | 2.80 → 2.74% |
-| 8000–8039 | Moderate | 6.10% | 0 → 0 | 40.6 → 25.6 | 1,776.6 → 1,781.5 | 2.26 → 2.35% |
-| 9000–9039 | Conservative | 3.33% | 2 → 2 | 101.9 → 89.4 | 1,214.3 → 1,182.3 | 3.60 → 3.34% |
-| 9000–9039 | Moderate | 6.17% | 1 → 1 | 47.5 → 44.2 | 1,896.4 → 1,875.5 | 2.80 → 2.61% |
-| 10000–10039 | Conservative | 3.01% | 0 → 0 | 55.8 → 45.2 | 1,061.5 → 1,054.5 | 3.85 → 3.97% |
-| 10000–10039 | Moderate | 5.81% | 0 → 0 | 59.1 → 56.8 | 1,700.6 → 1,699.7 | 2.62 → 2.65% |
+| 1000–1039 | Conservative | 3.23% | 0 → 0 | 7.8 → 7.8 | 1,217.1 → 1,222.2 | 3.55 → 3.55% |
+| 1000–1039 | Moderate | 6.14% | 0 → 0 | 63.2 → 63.2 | 1,728.0 → 1,740.7 | 2.80 → 2.80% |
+| 2000–2039 | Conservative | 3.13% | 2 → 1 | 74.3 → 52.3 | 1,152.6 → 1,158.5 | 2.78 → 2.78% |
+| 2000–2039 | Moderate | 5.94% | 1 → 0 | 115.6 → 51.1 | 1,799.6 → 1,811.4 | 2.40 → 2.40% |
+| 3000–3039 | Conservative | 3.22% | 1 → 1 | 34.1 → 34.1 | 1,250.9 → 1,257.8 | 3.74 → 3.74% |
+| 3000–3039 | Moderate | 6.01% | 1 → 1 | 80.5 → 70.6 | 1,536.3 → 1,546.1 | 2.37 → 2.37% |
+| 7000–7039 | Conservative | 3.12% | 4 → 4 | 149.2 → 146.7 | 1,237.1 → 1,239.1 | 3.60 → 3.60% |
+| 7000–7039 | Moderate | 6.02% | 2 → 2 | 150.6 → 117.6 | 1,821.2 → 1,832.1 | 3.15 → 2.60% |
+| 8000–8039 | Conservative | 3.38% | 0 → 0 | 26.2 → 25.8 | 974.0 → 1,004.6 | 2.74 → 2.74% |
+| 8000–8039 | Moderate | 6.10% | 0 → 0 | 25.6 → 25.6 | 1,781.5 → 1,800.4 | 2.35 → 2.35% |
+| 9000–9039 | Conservative | 3.33% | 2 → 2 | 89.4 → 88.7 | 1,182.3 → 1,183.4 | 3.34 → 3.34% |
+| 9000–9039 | Moderate | 6.17% | 1 → 1 | 44.2 → 44.2 | 1,875.5 → 1,878.7 | 2.61 → 2.61% |
+| 10000–10039 | Conservative | 3.01% | 0 → 0 | 45.2 → 43.1 | 1,054.5 → 1,061.7 | 3.97 → 3.97% |
+| 10000–10039 | Moderate | 5.81% | 0 → 0 | 56.8 → 56.8 | 1,699.7 → 1,715.6 | 2.65 → 2.70% |
+| 11000–11039 | Conservative | 3.26% | 1 → 1 | 53.9 → 48.5 | 1,165.1 → 1,171.5 | 3.34 → 3.34% |
+| 11000–11039 | Moderate | 6.07% | 0 → 0 | 28.8 → 28.6 | 1,844.5 → 1,850.7 | 2.75 → 2.77% |
 
 The original cohort's **209.42% and 108.62%** comparison uses before/after **kWh per unit**. Raw **kWh per day** gives **137.94% and 61.73%**. These figures are P90 absolute percentage errors against paired simulated savings.
 
@@ -60,7 +62,7 @@ The battery output separates the hypothetical low-power radio scenario from the 
 
 ## Reproduce and inspect
 
-From the project directory, install `requirements.txt` and put GCC and G++ on PATH for the two host firmware checks. The verification environment used Python 3.13.17, NumPy 2.5.5, SciPy 1.18.1 and GCC/G++ 16.2. All 135 tests passed with no skips. Sixteen new tests cover the reference, compatibility, provisional entries, partial observations, expiry, adverse loads, resumption and the duration rule. A mobile Chrome check at 390 × 844 covered the report, savings ledger, pending and confirmed alignment states and the evidence screen.
+From the project directory, install `requirements.txt` and put GCC and G++ on PATH for the two host firmware checks. The verification environment used Python 3.13.17, NumPy 2.5.5, SciPy 1.18.1 and GCC/G++ 16.2. All 147 tests passed with no skips. Twelve new tests cover long-tail limits, elapsed time, configuration, gap exclusions, two separate repair blocks, capped credit, checkpoint recovery and holdback expiration. A mobile Chrome check at 390 × 844 covered the report, savings ledger, limited and confirmed alignment states, CSV and evidence screen.
 
 ```sh
 python -m unittest discover -s tests -v
@@ -74,9 +76,11 @@ python -m sims.sim_b_factories --seed-start 7000 --workers 6
 python -m sims.sim_b_factories --seed-start 8000 --workers 6
 python -m sims.sim_b_factories --seed-start 9000 --workers 6
 python -m sims.sim_b_factories --seed-start 10000 --workers 6
+python -m sims.sim_b_factories --seed-start 11000 --workers 6
 python -m sims.trace_credit_cases
 python -m sims.check_compressor_no_change
 python -m sims.compare_release
+python -m sims.analyse_stops
 python -m sims.impact_model
 python -m sims.battery_model
 python -m sims.check_outliers

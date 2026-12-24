@@ -93,8 +93,20 @@ class Site:
     wifi_password: str = ""
     typical_overrun_min: float | None = None  # optional commissioned median of natural run durations
 
+    overrun_profile: dict | None = None  # independent comparable full-duration counts
+
     # ------------------------------------------------------------------ helpers
     def __post_init__(self):
+        ref = self.overrun_profile
+        if ref is not None:
+            if (not isinstance(ref, dict) or set(ref) != {"source", "minutes"}
+                    or not isinstance(ref["source"], str) or not ref["source"].strip()
+                    or not isinstance(ref["minutes"], dict) or not ref["minutes"]
+                    or any(not isinstance(k, str) or not k.isascii() or not k.isdecimal()
+                           or len(k) > 4 or not 0 < int(k) < DAY or str(int(k)) != k
+                           or type(count) is not int or not 0 < count <= 10**9
+                           for k, count in ref["minutes"].items())):
+                raise ValueError("overrun_profile needs source and positive full-minute counts")
         if self.typical_overrun_min is not None:
             v = self.typical_overrun_min
             if isinstance(v, bool) or not isinstance(v, (float, int)) or not 0 < v < DAY:
@@ -221,7 +233,10 @@ def default_site() -> Site:
         {"name": "Night watchman", "phone": "+91 98XXX XX103", "lang": "ta", "send": ["overnight"]},
         {"name": "Ravi (electrician)", "phone": "+91 98XXX XX104", "lang": "hi", "send": ["bearing", "temperature", "misalignment", "unbalance", "vibration", "critical"]},
     ]
-    return Site(assets=assets, staff=staff, recipients=recipients, typical_overrun_min=45, wifi_password="kaan-demo-2026")
+    import json
+    from pathlib import Path
+    profile = json.loads(Path(__file__).with_name("demo_overruns.json").read_text(encoding="utf8"))
+    return Site(assets=assets, staff=staff, recipients=recipients, typical_overrun_min=45, overrun_profile=profile, wifi_password="kaan-demo-2026")
 
 
 # ---------------------------------------------------------------------- site file (JSON)
@@ -276,7 +291,7 @@ def site_to_json(site: Site, twin: bool = False) -> dict:
     return {
         "id": site.id, "name": site.name, "cluster": site.cluster, "epoch": site.epoch,
         "baseline_days": site.baseline_days, "unit_name": site.unit_name,
-        "typical_overrun_min": site.typical_overrun_min,
+        "typical_overrun_min": site.typical_overrun_min, "overrun_profile": site.overrun_profile,
         "work_days": [_DAYS[d] for d in site.work_days],
         "shifts": [[_hhmm(a), _hhmm(b)] for a, b in site.shifts],
         "breaks": [[_hhmm(a), _hhmm(b)] for a, b in site.breaks],
@@ -350,7 +365,7 @@ def site_from_json(d: dict) -> Site:
     return Site(id=d.get("id", "site"), name=d.get("name", "Site"), cluster=d.get("cluster", ""),
                 epoch=check_epoch(d.get("epoch", "2026-11-02")), baseline_days=int(d.get("baseline_days", 14)),
                 shifts=[_span(p) for p in d["shifts"]], breaks=[_span(p) for p in d.get("breaks", [])],
-                typical_overrun_min=d.get("typical_overrun_min"),
+                typical_overrun_min=d.get("typical_overrun_min"), overrun_profile=d.get("overrun_profile"),
                 work_days=work, tariff=tariff, assets=assets, unit_name=d.get("unit_name", "units"),
                 staff=list(d.get("staff", [])), recipients=list(d.get("recipients", [])),
                 kit_cost_rs=float(d.get("kit_cost_rs", 80000.0)),

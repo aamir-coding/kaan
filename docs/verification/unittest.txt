@@ -84,6 +84,18 @@ test_repair_excludes_unloaded_day_and_uses_equivalent_hours (test_credit_risk.Re
 test_sparse_tail_cannot_extrapolate_a_single_long_run (test_credit_risk.RemainingRunTests.test_sparse_tail_cannot_extrapolate_a_single_long_run) ... ok
 test_stable_history_keeps_full_remaining_time (test_credit_risk.RemainingRunTests.test_stable_history_keeps_full_remaining_time) ... ok
 test_uncertain_history_reports_point_and_margin_separately (test_credit_risk.RemainingRunTests.test_uncertain_history_reports_point_and_margin_separately) ... ok
+test_meter_gap_does_not_count_toward_two_blocks (test_duration_and_small_repairs.SmallRepair.test_meter_gap_does_not_count_toward_two_blocks) ... ok
+test_one_good_block_and_an_unchanged_block_do_not_qualify (test_duration_and_small_repairs.SmallRepair.test_one_good_block_and_an_unchanged_block_do_not_qualify) ... ok
+test_review_is_a_single_planned_check (test_duration_and_small_repairs.SmallRepair.test_review_is_a_single_planned_check) ... ok
+test_review_limits_original_intervals (test_duration_and_small_repairs.SmallRepair.test_review_limits_original_intervals) ... ok
+test_strong_confirmation_after_restart_only_releases_difference (test_duration_and_small_repairs.SmallRepair.test_strong_confirmation_after_restart_only_releases_difference) ... ok
+test_weak_evidence_holdback_expires (test_duration_and_small_repairs.SmallRepair.test_weak_evidence_holdback_expires) ... ok
+test_ceiling_cannot_raise_credit (test_duration_and_small_repairs.TailLimit.test_ceiling_cannot_raise_credit) ... ok
+test_conditional_reference_excludes_runs_already_finished (test_duration_and_small_repairs.TailLimit.test_conditional_reference_excludes_runs_already_finished) ... ok
+test_config_legacy_and_invalid_profiles (test_duration_and_small_repairs.TailLimit.test_config_legacy_and_invalid_profiles) ... ok
+test_limit_is_meter_bounded_and_auditable (test_duration_and_small_repairs.TailLimit.test_limit_is_meter_bounded_and_auditable) ... ok
+test_no_profile_or_sparse_reference_keeps_existing_estimate (test_duration_and_small_repairs.TailLimit.test_no_profile_or_sparse_reference_keeps_existing_estimate) ... ok
+test_stable_short_and_late_histories_unchanged (test_duration_and_small_repairs.TailLimit.test_stable_short_and_late_histories_unchanged) ... ok
 test_offline_verifier_accepts_the_ledger_and_catches_tampering (test_kaan.Audit.test_offline_verifier_accepts_the_ledger_and_catches_tampering) ... ok
 test_report_agrees_with_the_ledger (test_kaan.Audit.test_report_agrees_with_the_ledger) ... ok
 test_ledger_tracks_the_true_saving (test_kaan.EndToEnd.test_ledger_tracks_the_true_saving) ... ok
@@ -135,6 +147,6 @@ test_late_buffered_energy_is_booked_not_lost (test_personas.Technician.test_late
 test_qr_encoder_matches_published_values (test_personas.Technician.test_qr_encoder_matches_published_values) ... ok
 
 ----------------------------------------------------------------------
-Ran 135 tests in 145.730s
+Ran 147 tests in 56.776s
 
 OK

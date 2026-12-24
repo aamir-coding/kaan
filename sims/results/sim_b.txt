@@ -5,11 +5,11 @@ CONSERVATIVE  (40 % switch-off probability plus repairs)
   energy per unit fell 3.2 %  (5-95 %: 2.5-4.2 %), throughput unchanged by design
   how far off each method was (90th percentile across factories; median in brackets):
     KAAN per-event ledger             3.6 %  (1.5 %)   signed median -1.5 %
-    within 10%: 40/40, worst absolute error 3.78%, over-credited 4 (maximum +0.30%)
+    within 10%: 40/40, worst absolute error 3.85%, over-credited 4 (maximum +0.30%)
     before/after, kWh per unit      209.4 %  (76.8 %)
     before/after, raw kWh per day   137.9 %  (61.3 %)
   a before/after on kWh per unit would have reported anything from -3.4 % to +7.2 % (5-95 %)
-  ledger kWh by cause (mean per factory, 4 weeks): {'overnight': 712.3, 'break_idle': 510.2, 'leak_repair': 375.1, 'alignment_fix': 140.1, 'after_shift': 94.0, 'peak_shift': 0.0}
+  ledger kWh by cause (mean per factory, 4 weeks): {'overnight': 712.3, 'break_idle': 510.2, 'leak_repair': 375.1, 'alignment_fix': 140.1, 'after_shift': 93.9, 'peak_shift': 0.0}
   mean absolute compressor error 7.7 kWh over 28 days
   operator switch-off checklists (28-day median) 161
   switch-off alerts per factory (28-day median) 976.5, credited 40 %; all ledger hash chains valid: True
@@ -22,10 +22,10 @@ MODERATE  (75 % switch-off probability plus repairs)
     before/after, kWh per unit      108.6 %  (43.1 %)
     before/after, raw kWh per day    61.7 %  (30.4 %)
   a before/after on kWh per unit would have reported anything from -0.6 % to +9.8 % (5-95 %)
-  ledger kWh by cause (mean per factory, 4 weeks): {'overnight': 1331.6, 'break_idle': 958.8, 'leak_repair': 836.6, 'after_shift': 174.5, 'alignment_fix': 136.4, 'peak_shift': 0.0}
+  ledger kWh by cause (mean per factory, 4 weeks): {'overnight': 1331.6, 'break_idle': 958.8, 'leak_repair': 836.6, 'after_shift': 174.2, 'alignment_fix': 136.4, 'peak_shift': 0.0}
   mean absolute compressor error 8.7 kWh over 28 days
   operator switch-off checklists (28-day median) 161
   switch-off alerts per factory (28-day median) 976.5, credited 75 %; all ledger hash chains valid: True
 
 CONTROL (nobody acts): true saving 0.0 kWh, ledger credited 0.0 kWh - max 0 staff actions, 0 rows, Rs 0.
-(ran in 287.3 s)
+(ran in 136.1 s)

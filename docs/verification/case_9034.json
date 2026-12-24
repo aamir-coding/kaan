@@ -29,7 +29,11 @@
       "sample_se_min": 5.459276108570308,
       "unadjusted_min": 52.38687773758354,
       "reference_remaining_min": 39.03296703296703,
-      "adjusted_min": 46.92760162901323
+      "adjusted_min": 46.92760162901323,
+      "minutes": 47.0,
+      "kw": 1.675159,
+      "kwh": 1.312207543,
+      "asset": "K2"
     },
     {
       "alert_raised": 25802,
@@ -46,7 +50,11 @@
       "sample_se_min": 5.459276108570308,
       "unadjusted_min": 51.38687773758354,
       "reference_remaining_min": 38.03296703296703,
-      "adjusted_min": 45.92760162901323
+      "adjusted_min": 45.92760162901323,
+      "minutes": 46.0,
+      "kw": 7.022323,
+      "kwh": 5.383780823,
+      "asset": "B2"
     },
     {
       "alert_raised": 25802,
@@ -63,7 +71,11 @@
       "sample_se_min": 5.459276108570308,
       "unadjusted_min": 50.38687773758354,
       "reference_remaining_min": 37.03296703296703,
-      "adjusted_min": 44.92760162901323
+      "adjusted_min": 44.92760162901323,
+      "minutes": 45.0,
+      "kw": 1.438232,
+      "kwh": 1.078674137,
+      "asset": "X1"
     },
     {
       "alert_raised": 25802,
@@ -80,7 +92,11 @@
       "sample_se_min": 5.459276108570308,
       "unadjusted_min": 49.38687773758354,
       "reference_remaining_min": 36.03296703296703,
-      "adjusted_min": 43.92760162901323
+      "adjusted_min": 43.92760162901323,
+      "minutes": 44.0,
+      "kw": 7.490314,
+      "kwh": 5.492896826,
+      "asset": "M1"
     },
     {
       "alert_raised": 25802,
@@ -97,7 +113,11 @@
       "sample_se_min": 5.419977037020522,
       "unadjusted_min": 47.816865068242635,
       "reference_remaining_min": 34.02631578947368,
-      "adjusted_min": 42.39688803122211
+      "adjusted_min": 42.39688803122211,
+      "minutes": 42.0,
+      "kw": 8.351243,
+      "kwh": 5.845870017,
+      "asset": "G1"
     },
     {
       "alert_raised": 25802,
@@ -114,7 +134,11 @@
       "sample_se_min": 5.419977037020522,
       "unadjusted_min": 47.816865068242635,
       "reference_remaining_min": 34.02631578947368,
-      "adjusted_min": 42.39688803122211
+      "adjusted_min": 42.39688803122211,
+      "minutes": 42.0,
+      "kw": 3.003372,
+      "kwh": 2.102360394,
+      "asset": "K1"
     },
     {
       "alert_raised": 31562,
@@ -131,7 +155,11 @@
       "sample_se_min": 5.85959655564031,
       "unadjusted_min": 55.44040344435969,
       "reference_remaining_min": 41.785714285714285,
-      "adjusted_min": 49.58080688871938
+      "adjusted_min": 49.58080688871938,
+      "minutes": 50.0,
+      "kw": 5.054696,
+      "kwh": 4.212246584,
+      "asset": "P1"
     },
     {
       "alert_raised": 31562,
@@ -148,7 +176,11 @@
       "sample_se_min": 5.85959655564031,
       "unadjusted_min": 51.44040344435969,
       "reference_remaining_min": 37.785714285714285,
-      "adjusted_min": 45.58080688871938
+      "adjusted_min": 45.58080688871938,
+      "minutes": 46.0,
+      "kw": 2.987026,
+      "kwh": 2.290053555,
+      "asset": "K1"
     },
     {
       "alert_raised": 31562,
@@ -165,7 +197,11 @@
       "sample_se_min": 5.85959655564031,
       "unadjusted_min": 50.44040344435969,
       "reference_remaining_min": 36.785714285714285,
-      "adjusted_min": 44.58080688871938
+      "adjusted_min": 44.58080688871938,
+      "minutes": 45.0,
+      "kw": 7.145438,
+      "kwh": 5.359078567,
+      "asset": "B2"
     },
     {
       "alert_raised": 31562,
@@ -182,7 +218,11 @@
       "sample_se_min": 5.833144248095882,
       "unadjusted_min": 50.88480446985283,
       "reference_remaining_min": 36.7985347985348,
-      "adjusted_min": 45.05166022175695
+      "adjusted_min": 45.05166022175695,
+      "minutes": 45.0,
+      "kw": 5.156856,
+      "kwh": 3.867641909,
+      "asset": "P2"
     },
     {
       "alert_raised": 31562,
@@ -199,7 +239,11 @@
       "sample_se_min": 5.833144248095882,
       "unadjusted_min": 49.88480446985283,
       "reference_remaining_min": 35.7985347985348,
-      "adjusted_min": 44.05166022175695
+      "adjusted_min": 44.05166022175695,
+      "minutes": 44.0,
+      "kw": 14.989825,
+      "kwh": 10.992538229,
+      "asset": "B1"
     },
     {
       "alert_raised": 31562,
@@ -216,7 +260,11 @@
       "sample_se_min": 5.833144248095882,
       "unadjusted_min": 49.88480446985283,
       "reference_remaining_min": 35.7985347985348,
-      "adjusted_min": 44.05166022175695
+      "adjusted_min": 44.05166022175695,
+      "minutes": 44.0,
+      "kw": 1.678785,
+      "kwh": 1.231109036,
+      "asset": "K2"
     },
     {
       "alert_raised": 34442,
@@ -233,7 +281,11 @@
       "sample_se_min": 5.817957697234097,
       "unadjusted_min": 55.572286205204925,
       "reference_remaining_min": 41.56445993031359,
-      "adjusted_min": 49.754328507970826
+      "adjusted_min": 49.754328507970826,
+      "minutes": 50.0,
+      "kw": 1.433371,
+      "kwh": 1.194476003,
+      "asset": "X1"
     },
     {
       "alert_raised": 34442,
@@ -250,7 +302,11 @@
       "sample_se_min": 5.817957697234097,
       "unadjusted_min": 52.572286205204925,
       "reference_remaining_min": 38.56445993031359,
-      "adjusted_min": 46.754328507970826
+      "adjusted_min": 46.754328507970826,
+      "minutes": 47.0,
+      "kw": 5.107604,
+      "kwh": 4.000956113,
+      "asset": "P2"
     },
     {
       "alert_raised": 34442,
@@ -267,7 +323,11 @@
       "sample_se_min": 5.7874975771164,
       "unadjusted_min": 50.0125024228836,
       "reference_remaining_min": 33.27272727272727,
-      "adjusted_min": 44.2250048457672
+      "adjusted_min": 44.2250048457672,
+      "minutes": 44.0,
+      "kw": 7.13174,
+      "kwh": 5.229942561,
+      "asset": "B2"
     },
     {
       "alert_raised": 34442,
@@ -284,7 +344,11 @@
       "sample_se_min": 5.7874975771164,
       "unadjusted_min": 50.0125024228836,
       "reference_remaining_min": 33.27272727272727,
-      "adjusted_min": 44.2250048457672
+      "adjusted_min": 44.2250048457672,
+      "minutes": 44.0,
+      "kw": 7.521732,
+      "kwh": 5.51593695,
+      "asset": "M1"
     },
     {
       "alert_raised": 53162,
@@ -301,7 +365,11 @@
       "sample_se_min": 5.605361061174379,
       "unadjusted_min": 55.67370870626748,
       "reference_remaining_min": 41.770764119601324,
-      "adjusted_min": 50.068347645093105
+      "adjusted_min": 50.068347645093105,
+      "minutes": 50.0,
+      "kw": 1.427537,
+      "kwh": 1.189614031,
+      "asset": "X1"
     },
     {
       "alert_raised": 53162,
@@ -318,7 +386,11 @@
       "sample_se_min": 5.605361061174379,
       "unadjusted_min": 54.67370870626748,
       "reference_remaining_min": 40.770764119601324,
-      "adjusted_min": 49.068347645093105
+      "adjusted_min": 49.068347645093105,
+      "minutes": 49.0,
+      "kw": 8.478549,
+      "kwh": 6.92414829,
+      "asset": "G1"
     },
     {
       "alert_raised": 53162,
@@ -335,7 +407,11 @@
       "sample_se_min": 5.605361061174379,
       "unadjusted_min": 53.67370870626748,
       "reference_remaining_min": 39.770764119601324,
-      "adjusted_min": 48.068347645093105
+      "adjusted_min": 48.068347645093105,
+      "minutes": 48.0,
+      "kw": 5.130434,
+      "kwh": 4.104347124,
+      "asset": "P2"
     },
     {
       "alert_raised": 53162,
@@ -352,7 +428,11 @@
       "sample_se_min": 5.605361061174379,
       "unadjusted_min": 53.67370870626748,
       "reference_remaining_min": 39.770764119601324,
-      "adjusted_min": 48.068347645093105
+      "adjusted_min": 48.068347645093105,
+      "minutes": 48.0,
+      "kw": 7.450044,
+      "kwh": 5.96003522,
+      "asset": "M1"
     },
     {
       "alert_raised": 53162,
@@ -369,7 +449,11 @@
       "sample_se_min": 5.605361061174379,
       "unadjusted_min": 52.67370870626748,
       "reference_remaining_min": 38.770764119601324,
-      "adjusted_min": 47.068347645093105
+      "adjusted_min": 47.068347645093105,
+      "minutes": 47.0,
+      "kw": 2.975101,
+      "kwh": 2.330496139,
+      "asset": "K1"
     },
     {
       "alert_raised": 53162,
@@ -386,7 +470,11 @@
       "sample_se_min": 5.605361061174379,
       "unadjusted_min": 50.67370870626748,
       "reference_remaining_min": 36.770764119601324,
-      "adjusted_min": 45.068347645093105
+      "adjusted_min": 45.068347645093105,
+      "minutes": 45.0,
+      "kw": 5.027918,
+      "kwh": 3.770938411,
+      "asset": "P1"
     },
     {
       "alert_raised": 53162,
@@ -403,7 +491,11 @@
       "sample_se_min": 5.579960361426105,
       "unadjusted_min": 51.01527773381199,
       "reference_remaining_min": 36.710884353741505,
-      "adjusted_min": 45.43531737238589
+      "adjusted_min": 45.43531737238589,
+      "minutes": 45.0,
+      "kw": 7.102043,
+      "kwh": 5.326531883,
+      "asset": "B2"
     },
     {
       "alert_raised": 56042,
@@ -420,7 +512,11 @@
       "sample_se_min": 5.572330938935991,
       "unadjusted_min": 52.67766906106401,
       "reference_remaining_min": 39.035714285714285,
-      "adjusted_min": 47.10533812212802
+      "adjusted_min": 47.10533812212802,
+      "minutes": 47.0,
+      "kw": 5.121245,
+      "kwh": 4.011641707,
+      "asset": "P2"
     },
     {
       "alert_raised": 57482,
@@ -437,7 +533,11 @@
       "sample_se_min": 5.540821566671354,
       "unadjusted_min": 52.56787408550256,
       "reference_remaining_min": 39.506211180124225,
-      "adjusted_min": 47.027052518831205
+      "adjusted_min": 47.027052518831205,
+      "minutes": 47.0,
+      "kw": 8.402932,
+      "kwh": 6.582296521,
+      "asset": "G1"
     },
     {
       "alert_raised": 57482,
@@ -454,7 +554,11 @@
       "sample_se_min": 5.540821566671354,
       "unadjusted_min": 51.56787408550256,
       "reference_remaining_min": 38.506211180124225,
-      "adjusted_min": 46.027052518831205
+      "adjusted_min": 46.027052518831205,
+      "minutes": 46.0,
+      "kw": 5.163202,
+      "kwh": 3.958455094,
+      "asset": "P1"
     },
     {
       "alert_raised": 57482,
@@ -471,7 +575,11 @@
       "sample_se_min": 5.520042046717657,
       "unadjusted_min": 51.8355135088379,
       "reference_remaining_min": 38.3968253968254,
-      "adjusted_min": 46.31547146212024
+      "adjusted_min": 46.31547146212024,
+      "minutes": 46.0,
+      "kw": 7.524096,
+      "kwh": 5.768473806,
+      "asset": "M1"
     },
     {
       "alert_raised": 57482,
@@ -488,7 +596,11 @@
       "sample_se_min": 5.520042046717657,
       "unadjusted_min": 50.8355135088379,
       "reference_remaining_min": 37.3968253968254,
-      "adjusted_min": 45.31547146212024
+      "adjusted_min": 45.31547146212024,
+      "minutes": 45.0,
+      "kw": 7.114353,
+      "kwh": 5.335765054,
+      "asset": "B2"
     },
     {
       "alert_raised": 57482,
@@ -505,7 +617,11 @@
       "sample_se_min": 5.520042046717657,
       "unadjusted_min": 50.8355135088379,
       "reference_remaining_min": 37.3968253968254,
-      "adjusted_min": 45.31547146212024
+      "adjusted_min": 45.31547146212024,
+      "minutes": 45.0,
+      "kw": 1.414176,
+      "kwh": 1.060632344,
+      "asset": "X1"
     }
   ],
   "repairs": [

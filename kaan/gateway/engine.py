@@ -369,7 +369,8 @@ class Engine:
             if ep["asset"] == a:
                 own.append(ep["minutes"])
         return uncertainty.overrun(own if len(own) >= 20 else pool, elapsed, DEFAULT_OVERRUN,
-                                   typical=getattr(self.site, "typical_overrun_min", None), evidence=evidence)
+                                   typical=getattr(self.site, "typical_overrun_min", None),
+                                   profile=getattr(self.site, "overrun_profile", None), evidence=evidence)
 
     def overrun_remaining(self, a: int, elapsed: float) -> float:
         point, allowance, _ = self._remaining(a, elapsed, self.t + 1)
@@ -476,6 +477,10 @@ class Engine:
         if "adjusted_min" in info:
             for key in ("typical_total_min", "median_total_min", "sample_se_min",
                         "unadjusted_min", "reference_remaining_min", "adjusted_min"):
+                details[key] = info[key]
+        if "duration_ceiling_min" in info:
+            for key in ("duration_ceiling_min", "local_p90_min", "profile_source",
+                        "profile_survivors", "before_ceiling_min"):
                 details[key] = info[key]
         if restored:
             details.update(reference_kw=reference, restored_kwh=restored * minutes / 60, repair_id=measure)
@@ -722,7 +727,12 @@ class Engine:
             if pending is not None:
                 if kwh > 0:
                     pending.append(entry)
-                if not uncertainty.alignment_confirmed(m["before_days"], m["post"]):
+                strong = uncertainty.alignment_confirmed(m["before_days"], m["post"])
+                if not strong:
+                    review = uncertainty.sustained_small_drop(m["before_days"], m["post"])
+                    if review:
+                        m["limited_alignment"] = review
+                if not strong and "limited_alignment" not in m:
                     m["delta"] = 0.
                     if len(m["post"]) >= 20:
                         m["unverified_alignment"] = True
@@ -734,6 +744,33 @@ class Engine:
                     item["evidence"].update(confirmed_day=day, confirmation_days=len(m["post"]))
             else:
                 entries = [entry] if kwh > 0 else []
+            limited = m.get("limited_alignment")
+            if limited:
+                if uncertainty.alignment_confirmed(m["before_days"], m["post"]):
+                    del m["limited_alignment"]
+                    held = m.pop("alignment_holdback", [])
+                    for item in held:
+                        item["evidence"]["strong_confirmation_day"] = day
+                    entries = held + entries
+                else:
+                    # Hold the difference for the original confirmation
+                    # window. Each interval can be topped up at most once.
+                    m["delta"] = min(m["delta"], limited["limit_kw"])
+                    for item in entries:
+                        factor = min(1., limited["limit_kw"] / item["kw_metered"])
+                        item["evidence"]["limited_review"] = limited.copy()
+                        if factor < 1 and len(m["post"]) < 20:
+                            remainder = dict(item, evidence=dict(item["evidence"],
+                                              partial_kw=item["kw_metered"]*factor))
+                            remainder["method"] += " (withheld difference only)"
+                            for unit in ("kw_metered", "kwh_saved", "rupees_saved"):
+                                remainder[unit] *= 1-factor
+                            m.setdefault("alignment_holdback", []).append(remainder)
+                        for unit in ("kw_metered", "kwh_saved", "rupees_saved"):
+                            item[unit] *= factor
+                        item["method"] += " capped by two-block review"
+                    if len(m["post"]) >= 20:
+                        m.pop("alignment_holdback", None)
             for item in entries:
                 self.ledger.append(**item)
                 m["kwh"] += item["kwh_saved"]

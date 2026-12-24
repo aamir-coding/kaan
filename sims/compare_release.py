@@ -157,7 +157,7 @@ def main():
     with BEFORE.open(encoding="utf-8", newline="") as fh:
         reference = {(int(r["seed"]), r["case"]): r for r in csv.DictReader(fh)}
     rows, report = [], {}
-    for first, name in ((1000, "sim_b"), (2000, "sim_b_2000"), (3000, "sim_b_3000"), (7000, "sim_b_7000"), (8000, "sim_b_8000"), (9000, "sim_b_9000"), (10000, "sim_b_10000")):
+    for first, name in ((1000, "sim_b"), (2000, "sim_b_2000"), (3000, "sim_b_3000"), (7000, "sim_b_7000"), (8000, "sim_b_8000"), (9000, "sim_b_9000"), (10000, "sim_b_10000"), (11000, "sim_b_11000")):
         for current in json.loads((OUT / (name + ".json")).read_text(encoding="utf8"))["factories"]:
             result = compare(reference.pop((current["seed"], current["case"])), current)
             if result:
@@ -165,10 +165,10 @@ def main():
         for case in CASES:
             selection = [r for r in rows if first <= r["seed"] < first+40 and r["case"] == case]
             report[f"{first}_{case}"] = summary(selection)
-    if reference or len(rows) != 560:
+    if reference or len(rows) != 640:
         raise ValueError("incomplete paired results")
-    for name, subset in (("previous", rows[:240]), ("prior_check", rows[240:400]), ("regression", rows[400:480]), ("historical_cases", rows[:480]),
-                         ("fresh", rows[480:]), ("all", rows)):
+    for name, subset in (("previous", rows[:240]), ("prior_check", rows[240:400]), ("regression", rows[400:480]), ("prior_holdout", rows[480:560]),
+                         ("historical_cases", rows[:560]), ("fresh", rows[560:]), ("all", rows)):
         report[name] = summary(subset)
         report[name]["paired_intervals"] = paired_uncertainty(subset)
     positive = [r for r in rows[:240] if r["before_error_pct"] > 0]
@@ -181,7 +181,7 @@ def main():
     with BEFORE.with_name("regression_history.csv").open(encoding="utf8", newline="") as history:
         old = {(int(x["seed"]),x["case"]): x for x in csv.DictReader(history)}
     events = []
-    for r in rows[:480]:
+    for r in rows[:560]:
         prior = old[r["seed"],r["case"]]
         if not math.isclose(float(prior["after_error_pct"]),r["before_error_pct"],abs_tol=1e-6):
             raise ValueError("archived reference does not match the preceding study")
@@ -199,7 +199,7 @@ def main():
         writer.writerows(sorted(events,key=lambda r:-r["before_error_pct"]))
     for name, s in report.items():
         b, a = s["before"], s["after"]
-        print(f"{name:20} MAE alignment {b['alignment_fix_mae_kwh']:.2f} -> {a['alignment_fix_mae_kwh']:.2f} kWh, "
+        print(f"{name:20} MAE shift {b['after_shift_mae_kwh']:.2f} -> {a['after_shift_mae_kwh']:.2f} kWh, "
               f"ledger P90 {b['p90']:.2f} -> {a['p90']:.2f}%, within 10% {b['within_10']} -> {a['within_10']}/{s['n']}, "
               f"over {b['over_count']} -> {a['over_count']}, median events/cards {s['median_events']:g}/{s['median_cards']:g}")
     with (OUT / "paired.csv").open("w", newline="", encoding="utf-8") as f:

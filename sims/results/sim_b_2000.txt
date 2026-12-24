@@ -5,11 +5,11 @@ CONSERVATIVE  (40 % switch-off probability plus repairs)
   energy per unit fell 3.1 %  (5-95 %: 2.6-3.9 %), throughput unchanged by design
   how far off each method was (90th percentile across factories; median in brackets):
     KAAN per-event ledger             2.8 %  (1.6 %)   signed median -1.5 %
-    within 10%: 40/40, worst absolute error 6.54%, over-credited 5 (maximum +1.74%)
+    within 10%: 40/40, worst absolute error 6.54%, over-credited 5 (maximum +1.70%)
     before/after, kWh per unit      243.0 %  (104.0 %)
     before/after, raw kWh per day   114.8 %  (45.8 %)
   a before/after on kWh per unit would have reported anything from -3.4 % to +11.3 % (5-95 %)
-  ledger kWh by cause (mean per factory, 4 weeks): {'overnight': 684.4, 'break_idle': 501.4, 'leak_repair': 387.2, 'alignment_fix': 137.6, 'after_shift': 89.3, 'repair': 0.4, 'peak_shift': 0.0}
+  ledger kWh by cause (mean per factory, 4 weeks): {'overnight': 684.4, 'break_idle': 501.4, 'leak_repair': 387.2, 'alignment_fix': 137.6, 'after_shift': 88.6, 'repair': 0.4, 'peak_shift': 0.0}
   mean absolute compressor error 7.5 kWh over 28 days
   operator switch-off checklists (28-day median) 160
   switch-off alerts per factory (28-day median) 979, credited 39 %; all ledger hash chains valid: True
@@ -18,14 +18,14 @@ MODERATE  (75 % switch-off probability plus repairs)
   energy per unit fell 5.9 %  (5-95 %: 5.0-6.9 %), throughput unchanged by design
   how far off each method was (90th percentile across factories; median in brackets):
     KAAN per-event ledger             2.4 %  (1.3 %)   signed median -1.3 %
-    within 10%: 40/40, worst absolute error 3.66%, over-credited 3 (maximum +2.20%)
+    within 10%: 40/40, worst absolute error 3.66%, over-credited 2 (maximum +0.91%)
     before/after, kWh per unit      120.6 %  (51.9 %)
     before/after, raw kWh per day    62.3 %  (25.2 %)
   a before/after on kWh per unit would have reported anything from +0.0 % to +14.0 % (5-95 %)
-  ledger kWh by cause (mean per factory, 4 weeks): {'overnight': 1249.0, 'break_idle': 955.0, 'leak_repair': 862.6, 'after_shift': 173.1, 'alignment_fix': 133.9, 'repair': 0.3, 'peak_shift': 0.0}
+  ledger kWh by cause (mean per factory, 4 weeks): {'overnight': 1249.0, 'break_idle': 955.0, 'leak_repair': 862.6, 'after_shift': 171.2, 'alignment_fix': 133.9, 'repair': 0.3, 'peak_shift': 0.0}
   mean absolute compressor error 9.2 kWh over 28 days
   operator switch-off checklists (28-day median) 160
   switch-off alerts per factory (28-day median) 979, credited 75 %; all ledger hash chains valid: True
 
 CONTROL (nobody acts): true saving 0.0 kWh, ledger credited 0.0 kWh - max 0 staff actions, 0 rows, Rs 0.
-(ran in 247.7 s)
+(ran in 132.2 s)

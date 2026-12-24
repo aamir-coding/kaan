@@ -1,8 +1,10 @@
 OK /#/savings Awaiting sustained drop (4 eligible days)
 OK /report Awaiting sustained drop four standard errors
+OK /#/savings Limited credit after two 7-day checks
+OK /report Limited credit after two 7-day checks
 OK /#/savings Save a dated report Browser test
 OK /report Browser test synthetic
-OK downloaded CSV contains the five confirmed days and the correct chain head
-OK /#/evidence 11/33 33/33 9000 synthetic comparison group 0 rows
+OK downloaded CSV contains the limited credit and released difference and the correct chain head
+OK /#/evidence 11/33 33/33 9000 synthetic comparison group 3,205 0 rows
 OK held-out cohort
 Chrome 159.0.8154.108 390x844 []

@@ -111,9 +111,11 @@ python -m sims.sim_b_factories --seed-start 9000
 python -m sims.sim_b_factories --seed-start 10000
 python -m sims.calibrate_demo
 python -m sims.check_alignment
+python -m sims.sim_b_factories --seed-start 11000
 python -m sims.trace_credit_cases
 python -m sims.check_compressor_no_change
 python -m sims.compare_release
+python -m sims.analyse_stops
 python -m sims.check_outliers                # replay simulation cases above 10% absolute error
 python -m sims.impact_model                  # the slide-10 arithmetic
 python -m sims.battery_model                 # assumed currents and radio airtime
@@ -183,6 +185,10 @@ Everyone who opens a hosted demo shares the one simulated factory, including its
 
 **Alignment repairs.** Require five or more eligible days on each side of the repair. Daily credits remain pending until a sustained drop is confirmed. After 20 eligible post-repair days without confirmation the work order expires without credit. The reference on B1 in the example comes from synthetic data. **Remove the asset's `alignment_reference` for field use** unless independent comparable data are available. The [audit](docs/CREDIT_AUDIT.md) describes the optional values and the limitations for small repairs.
 
+A single additional review after 14 eligible days checks two non-overlapping blocks for smaller consistent reductions. Limited credit can be followed by a separate entry for the withheld difference if stronger evidence arrives by day 20. Check the evidence and original interval when reconciling these entries.
+
+The demo's optional site-level `overrun_profile` is a synthetic histogram of natural run lengths. **Omit this setting on site until comparable measurements exist.** For long-tailed histories this can lower the credited idle time. The reference is the mean residual time of runs still active at the same elapsed minute.
+
 The optional site setting `typical_overrun_min` is the median **total** duration of comparable natural overruns. The demo assumes 45 minutes. Omit it or use null when no commissioning evidence exists. With adequate measured support, the estimate may move either way by up to one standard error, within the observed mean. See the [calculation and validation](docs/CREDIT_AUDIT.md).
 
 **Health, from one 45-byte packet per capture**
@@ -236,11 +242,11 @@ All synthetic. Compare them with the deck before quoting either.
 | Impact model (slide 10) | 16.2 to 39.6 MWh, ₹1.39 to 4.30 lakh net, 1.7 to 8.6 months | Energy alone after fee ₹75,600 or ₹2,62,800. Illustrative ₹80,000–1,40,000 kit pays back in 12.7–22.2 or 3.7–6.4 months |
 | Health-node battery | 1.5 to 6 years | Board estimate pending measured currents at the chosen interval |
 
-The table above uses only the original cohort. See the [seven-cohort ledger study](docs/CREDIT_AUDIT.md)
+The table above uses only the original cohort. See the [eight-cohort ledger study](docs/CREDIT_AUDIT.md)
 and [operator checklist design](docs/COMPRESSOR_AND_ALERTS.md).
-Across 560 active cases, excess credit fell from 1,193.35 to 962.42 kWh and missing credit fell from 20,412.56 to 20,310.14 kWh. The worst overestimate rose from 3.23% to 3.34%.
-In the 80 cases under investigation the shortfall fell from 3,110.62 to 3,057.82 kWh. The independent holdout covers 80 different cases.
-Median switch-off workload was 160.5 cards representing 977.5 motor events.
+Across 640 active cases, excess credit fell from 1,045.14 to 904.45 kWh. Missing credit changed from 23,319.77 to 23,474.28 kWh.
+The repair studies covered 960 synthetic scenarios. One ineffective work order received credit in both releases. See the [case audit](docs/CREDIT_AUDIT.md) before quoting results.
+Across all 640 active cases the median workload was 161 checklist cards representing 979 individual motor events.
 The /api/alerts response keeps the individual open events and adds cards.
 Every motor must still be confirmed separately.
 

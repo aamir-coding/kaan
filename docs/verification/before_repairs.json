@@ -1,0 +1,90 @@
+[
+  {
+    "fraction": 0.0,
+    "n": 80,
+    "previous": {
+      "over": 54,
+      "mean_excess_kwh": 3.417189662719914,
+      "mean_shortfall_kwh": 0.0,
+      "mae_kwh": 3.417189662719914
+    },
+    "local": {
+      "over": 0,
+      "mean_excess_kwh": 0.0,
+      "mean_shortfall_kwh": 0.0,
+      "mae_kwh": 0.0
+    },
+    "with_reference": {
+      "over": 0,
+      "mean_excess_kwh": 0.0,
+      "mean_shortfall_kwh": 0.0,
+      "mae_kwh": 0.0
+    }
+  },
+  {
+    "fraction": 0.015,
+    "n": 80,
+    "previous": {
+      "over": 13,
+      "mean_excess_kwh": 0.9941656150519359,
+      "mean_shortfall_kwh": 11.981002631164081,
+      "mae_kwh": 12.975168246216016
+    },
+    "local": {
+      "over": 13,
+      "mean_excess_kwh": 0.9941656150519359,
+      "mean_shortfall_kwh": 21.59734683463671,
+      "mae_kwh": 22.591512449688647
+    },
+    "with_reference": {
+      "over": 13,
+      "mean_excess_kwh": 0.994165615051936,
+      "mean_shortfall_kwh": 21.59734683463671,
+      "mae_kwh": 22.591512449688647
+    }
+  },
+  {
+    "fraction": 0.035,
+    "n": 80,
+    "previous": {
+      "over": 13,
+      "mean_excess_kwh": 0.9941656150519457,
+      "mean_shortfall_kwh": 12.172469742521464,
+      "mae_kwh": 13.166635357573409
+    },
+    "local": {
+      "over": 13,
+      "mean_excess_kwh": 0.9941656150519457,
+      "mean_shortfall_kwh": 12.172469742521464,
+      "mae_kwh": 13.166635357573409
+    },
+    "with_reference": {
+      "over": 3,
+      "mean_excess_kwh": 0.246538899204495,
+      "mean_shortfall_kwh": 12.61902758424395,
+      "mae_kwh": 12.865566483448445
+    }
+  },
+  {
+    "fraction": 0.055,
+    "n": 80,
+    "previous": {
+      "over": 13,
+      "mean_excess_kwh": 0.9941656150519591,
+      "mean_shortfall_kwh": 12.172469742521402,
+      "mae_kwh": 13.166635357573362
+    },
+    "local": {
+      "over": 13,
+      "mean_excess_kwh": 0.9941656150519591,
+      "mean_shortfall_kwh": 12.172469742521402,
+      "mae_kwh": 13.166635357573362
+    },
+    "with_reference": {
+      "over": 13,
+      "mean_excess_kwh": 0.9941656150519591,
+      "mean_shortfall_kwh": 14.872426965822823,
+      "mae_kwh": 15.866592580874784
+    }
+  }
+]

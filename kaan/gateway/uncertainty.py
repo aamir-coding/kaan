@@ -10,7 +10,7 @@ import math
 import statistics
 
 
-def overrun(completed, elapsed, fallback, *, typical=None, evidence=None):
+def overrun(completed, elapsed, fallback, *, typical=None, profile=None, evidence=None):
     """Conditional remaining-run estimate and the allowance used for credit.
 
     The optional commissioning median describes the total unassisted run,
@@ -56,6 +56,21 @@ def overrun(completed, elapsed, fallback, *, typical=None, evidence=None):
     # by many motors can otherwise move a whole shift in one direction.
     step *= step / se
     credit = max(0., min(point, base + math.copysign(step, gap)))
+    # The median adjustment reuses the local mean/median ratio. In a
+    # long right tail both may be inflated by the same few natural runs.
+    # Bound only such estimates, using independent comparable runs that
+    # were still on at the stop. This ceiling can never add minutes.
+    if profile and deciles[-1] + elapsed > 2 * median:
+        survivors = [(int(d)-elapsed, count) for d, count in profile["minutes"].items()
+                     if int(d) > elapsed]
+        count = sum(c for _, c in survivors)
+        if count >= 30:
+            ceiling = sum(d*c for d, c in survivors) / count
+            if evidence is not None:
+                evidence.update(duration_ceiling_min=ceiling, local_p90_min=deciles[-1]+elapsed,
+                                profile_source=profile["source"], profile_survivors=count,
+                                before_ceiling_min=credit)
+            credit = min(credit, ceiling)
     if evidence is not None:
         evidence.update(typical_total_min=typical, median_total_min=median,
                         sample_se_min=se, unadjusted_min=base,
@@ -80,6 +95,29 @@ def alignment_confirmed(pre, post):
     # Rechecking after each new day creates multiple chances to accept
     # a noise excursion. Use a four-SE screen, not a claimed confidence level.
     return drop > 4*se and statistics.median(pre) > statistics.median(post)
+
+
+def sustained_small_drop(pre, post):
+    """One planned look after two blocks of seven eligible days.
+
+    The most recent pre days are stored first. Use disjoint baseline and
+    follow-up weeks so a single lucky week cannot confirm a weak signal.
+    """
+    if len(pre) < 14 or len(post) != 14:
+        return None
+    def supported(a, b, multiple):
+        delta, baseline_se = repair(a, b)
+        se = math.hypot(baseline_se, statistics.stdev(b) / math.sqrt(len(b)))
+        return delta > multiple * se and statistics.median(a) > statistics.median(b)
+
+    if not (supported(pre, post, 3)
+            and supported(pre[7:14], post[:7], 1.5)
+            and supported(pre[:7], post[7:], 1.5)):
+        return None
+    drop, baseline_se = repair(pre, post)
+    se = math.hypot(baseline_se, statistics.stdev(post)/math.sqrt(len(post)))
+    return {"review_days": len(post), "mean_drop_kw": drop, "combined_se_kw": se,
+            "limit_kw": drop - 2*se}
 
 
 def alignment_offset(pre, post, reference, evidence):
