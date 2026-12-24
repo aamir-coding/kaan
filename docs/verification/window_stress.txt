@@ -1,0 +1,12 @@
+0.0 0.0 {'previous': 36, 'current': 19}
+0.0 0.005 {'previous': 701, 'current': 587}
+0.0 0.01 {'previous': 4160, 'current': 3965}
+0.0 0.015 {'previous': 8570, 'current': 8483}
+0.0 0.035 {'previous': 10000, 'current': 10000}
+0.0 0.055 {'previous': 10000, 'current': 10000}
+0.5 0.0 {'previous': 587, 'current': 446}
+0.5 0.005 {'previous': 2344, 'current': 2035}
+0.5 0.01 {'previous': 5288, 'current': 5029}
+0.5 0.015 {'previous': 8183, 'current': 8013}
+0.5 0.035 {'previous': 10000, 'current': 10000}
+0.5 0.055 {'previous': 10000, 'current': 10000}

@@ -132,6 +132,20 @@ test_silence_cannot_make_three_hits (test_ledger_timing.SavingsTiming.test_silen
 test_silent_meter_cannot_earn_daily_shift_or_repair_credit (test_ledger_timing.SavingsTiming.test_silent_meter_cannot_earn_daily_shift_or_repair_credit) ... ok
 test_stale_ack_before_stop (test_ledger_timing.SavingsTiming.test_stale_ack_before_stop) ... ok
 test_waiting_for_stop_across_missing_data_never_confirms_it (test_ledger_timing.SavingsTiming.test_waiting_for_stop_across_missing_data_never_confirms_it) ... ok
+test_already_ended_runs_excluded (test_low_history.DurationEvidence.test_already_ended_runs_excluded) ... ok
+test_no_adjustment_inside_tolerance (test_low_history.DurationEvidence.test_no_adjustment_inside_tolerance) ... ok
+test_no_double_adjustment_for_long_tails (test_low_history.DurationEvidence.test_no_double_adjustment_for_long_tails) ... ok
+test_partial_restoration_bounded_by_observed_mean (test_low_history.DurationEvidence.test_partial_restoration_bounded_by_observed_mean) ... ok
+test_prior_profiles_and_explicit_opt_out_retain_ceiling_only (test_low_history.DurationEvidence.test_prior_profiles_and_explicit_opt_out_retain_ceiling_only) ... ok
+test_real_stop_overrides_the_estimate_after_restart (test_low_history.DurationEvidence.test_real_stop_overrides_the_estimate_after_restart) ... ok
+test_reference_dispersion_matters (test_low_history.DurationEvidence.test_reference_dispersion_matters) ... ok
+test_shorter_local_median_vetoes_restoration (test_low_history.DurationEvidence.test_shorter_local_median_vetoes_restoration) ... ok
+test_unrepresentative_and_sparse_references_ignored (test_low_history.DurationEvidence.test_unrepresentative_and_sparse_references_ignored) ... ok
+test_higher_followup_variance_still_matters (test_low_history.ShortWindow.test_higher_followup_variance_still_matters) ... ok
+test_ineffective_work_order_stays_uncredited (test_low_history.ShortWindow.test_ineffective_work_order_stays_uncredited) ... ok
+test_large_improvement_and_constant_readings (test_low_history.ShortWindow.test_large_improvement_and_constant_readings) ... ok
+test_longer_history_uses_measured_variation (test_low_history.ShortWindow.test_longer_history_uses_measured_variation) ... ok
+test_quiet_followup_cannot_erase_baseline_variation (test_low_history.ShortWindow.test_quiet_followup_cannot_erase_baseline_variation) ... ok
 test_a_clean_install_has_no_faults (test_personas.Installer.test_a_clean_install_has_no_faults) ... ok
 test_certificate_needs_no_faults_and_is_fingerprinted (test_personas.Installer.test_certificate_needs_no_faults_and_is_fingerprinted) ... ok
 test_install_mistakes_are_named_with_a_fix (test_personas.Installer.test_install_mistakes_are_named_with_a_fix) ... ok
@@ -147,6 +161,6 @@ test_late_buffered_energy_is_booked_not_lost (test_personas.Technician.test_late
 test_qr_encoder_matches_published_values (test_personas.Technician.test_qr_encoder_matches_published_values) ... ok
 
 ----------------------------------------------------------------------
-Ran 147 tests in 56.776s
+Ran 161 tests in 63.108s
 
 OK

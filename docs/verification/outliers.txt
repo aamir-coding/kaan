@@ -1,1 +1,1 @@
-0 active runs above 10% absolute error. See sims/results/outliers.csv for rows.
+No active factory cases above 10% absolute error in the nine cohorts.

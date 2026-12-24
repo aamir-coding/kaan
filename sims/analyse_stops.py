@@ -25,6 +25,19 @@ def read_trace(name):
     return json.loads((DOCS / name).read_text(encoding="utf8"))["stop_evidence"]
 
 
+def unassisted(twin, asset, off):
+    """Follow the twin until its next natural stop within the study window."""
+    day, minute = divmod(off-DAY_START, DAY)
+    settings = twin.base
+    if off >= (BASE_DAYS+6)*DAY+10*60:
+        settings = replace(settings, misaligned=settings.misaligned-{"B1"})
+    signal = twin._plan(day,settings)[0][:,twin.idx[asset]]
+    remaining = signal[minute:minute+(BASE_DAYS+KAAN_DAYS)*DAY-off]
+    until_off = np.flatnonzero(remaining < .1)
+    n = int(until_off[0]) if len(until_off) else len(remaining)
+    return n, float(remaining[:n].sum()/60)
+
+
 def stop_rows(seed):
     twin = PlantTwin(default_site(), seed=seed, health=False)
     start, end = BASE_DAYS*DAY, (BASE_DAYS+KAAN_DAYS)*DAY
@@ -41,20 +54,13 @@ def stop_rows(seed):
         old.remove(match)
         if match["ended_by"] != "limit" or item["ended_by"] != "limit":
             raise ValueError("observed restart or gap needs a separate comparison")
-        day, minute = divmod(off-DAY_START, DAY)
-        settings = twin.base
-        if off >= (BASE_DAYS+6)*DAY+10*60:
-            settings = replace(settings, misaligned=settings.misaligned-{"B1"})
-        signal = twin._plan(day,settings)[0][:,twin.idx[item["asset"]]]
-        remaining = signal[minute:minute+end-off]
-        until_off = np.flatnonzero(remaining < .1)
-        n = int(until_off[0]) if len(until_off) else len(remaining)
+        n, avoided = unassisted(twin, item["asset"], off)
         old_minutes = match["expected_end"] - off
         yield dict(seed=seed, case="moderate", asset=item["asset"], start=beginning, off=off,
                    elapsed=off-beginning, history=item["samples"],
                    before_min=old_minutes, after_min=item["minutes"],
                    unassisted_remaining_min=n, old_kwh=item["kw"]*old_minutes/60,
-                   new_kwh=item["kwh"], avoided_kwh=float(remaining[:n].sum()/60))
+                   new_kwh=item["kwh"], avoided_kwh=avoided)
     if old:
         raise ValueError("unmatched historical stop")
 

@@ -5,8 +5,7 @@ but no idle stops, meter gaps or other measures. The same perturbed power
 is used for both estimators. The no-change group tests an ineffective repair.
 """
 from random import Random
-from unittest.mock import patch
-from kaan.gateway import uncertainty
+import csv
 from statistics import mean
 import json
 from pathlib import Path
@@ -34,15 +33,11 @@ def estimate(pre, post, mode):
     m = e.mark_measure("misalignment", "B1", "maintenance")
     for i, draw in enumerate(post, start=len(pre)+1):
         e.t = i*DAY
-        if mode == "previous" and i == len(pre)+14:
-            with patch.object(uncertainty, "sustained_small_drop", return_value=None):
-                e._settle_measures(i, meter(draw))
-        else:
-            e._settle_measures(i, meter(draw))
+        e._settle_measures(i, meter(draw))
     return m["kwh"]
 
 
-def study(start, drops=(0., .015, .035, .055)):
+def study(start, archive, drops=(0., .015, .035, .055)):
     results = []
     for drop in drops:
         values, actuals = [], []
@@ -53,7 +48,11 @@ def study(start, drops=(0., .015, .035, .055)):
             post = [kw*(1-drop) for kw in uncorrected]
             actual = 14*drop*sum(uncorrected)
             actuals.append(actual)
-            values.append([estimate(pre,post,flag)-actual for flag in ("previous", "local", "with_reference")])
+            old = archive[seed,drop]
+            if abs(actual-float(old["actual_kwh"])) > 1e-8:
+                raise ValueError("archived repair does not match this scenario")
+            values.append([float(old["previous_kwh"])-actual,
+                           estimate(pre,post,"local")-actual, estimate(pre,post,"with_reference")-actual])
         row = {"fraction":drop, "n":len(values), "first_seed":start,
                "errors_kwh":values, "columns":["previous","local","with_reference"],
                "extra_credit_cases":sum(v[2]-v[0]>1e-7 for v in values),
@@ -71,10 +70,14 @@ def study(start, drops=(0., .015, .035, .055)):
 
 
 def main():
-    for start, filename in ((13000, "alignment_sensitivity"), (14000, "alignment_holdout")):
+    baseline = Path(__file__).resolve().parents[1]/"docs/verification/repair_baseline.csv"
+    with baseline.open(encoding="utf8", newline="") as f:
+        archive = {(int(r["seed"]),float(r["fraction"])):r for r in csv.DictReader(f)}
+    for start, filename in ((13000, "alignment_sensitivity"), (14000, "alignment_holdout"),
+                            (16000, "alignment_fresh")):
         Path(__file__).with_name("results").joinpath(filename+".json").write_text(
-            json.dumps(study(start), indent=2), encoding="utf8")
-    small = [row for start in (13000, 14000) for row in study(start, (.005, .01))]
+            json.dumps(study(start, archive), indent=2), encoding="utf8")
+    small = [row for start in (13000, 14000, 16000) for row in study(start, archive, (.005, .01))]
     Path(__file__).with_name("results").joinpath("alignment_small.json").write_text(
         json.dumps(small, indent=2), encoding="utf8")
 

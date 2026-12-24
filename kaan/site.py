@@ -99,14 +99,15 @@ class Site:
     def __post_init__(self):
         ref = self.overrun_profile
         if ref is not None:
-            if (not isinstance(ref, dict) or set(ref) != {"source", "minutes"}
+            if (not isinstance(ref, dict) or set(ref) - {"allow_restoration"} != {"source", "minutes"}
+                    or type(ref.get("allow_restoration", False)) is not bool
                     or not isinstance(ref["source"], str) or not ref["source"].strip()
                     or not isinstance(ref["minutes"], dict) or not ref["minutes"]
                     or any(not isinstance(k, str) or not k.isascii() or not k.isdecimal()
                            or len(k) > 4 or not 0 < int(k) < DAY or str(int(k)) != k
                            or type(count) is not int or not 0 < count <= 10**9
                            for k, count in ref["minutes"].items())):
-                raise ValueError("overrun_profile needs source and positive full-minute counts")
+                raise ValueError("overrun_profile needs source, positive full-minute counts and optional boolean allow_restoration")
         if self.typical_overrun_min is not None:
             v = self.typical_overrun_min
             if isinstance(v, bool) or not isinstance(v, (float, int)) or not 0 < v < DAY:
@@ -236,6 +237,8 @@ def default_site() -> Site:
     import json
     from pathlib import Path
     profile = json.loads(Path(__file__).with_name("demo_overruns.json").read_text(encoding="utf8"))
+    # Explicit opt-in for this simulated site only. Existing profiles keep the ceiling alone.
+    profile["allow_restoration"] = True
     return Site(assets=assets, staff=staff, recipients=recipients, typical_overrun_min=45, overrun_profile=profile, wifi_password="kaan-demo-2026")
 
 

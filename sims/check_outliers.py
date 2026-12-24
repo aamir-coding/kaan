@@ -50,7 +50,7 @@ def diagnose(row):
 def main():
     folder = Path(sim.OUT)
     rows = []
-    for name in ("sim_b.json", "sim_b_2000.json", "sim_b_3000.json", "sim_b_7000.json", "sim_b_8000.json", "sim_b_9000.json", "sim_b_10000.json", "sim_b_11000.json"):
+    for name in ("sim_b.json", "sim_b_2000.json", "sim_b_3000.json", "sim_b_7000.json", "sim_b_8000.json", "sim_b_9000.json", "sim_b_10000.json", "sim_b_11000.json", "sim_b_15000.json"):
         results = json.loads((folder / name).read_text(encoding="utf-8"))["factories"]
         for r in results:
             if r["case"] == "control" or abs(r["ledger_kwh"] - r["true_kwh"]) <= .10 * r["true_kwh"]:
@@ -60,6 +60,8 @@ def main():
             worst = max(parts, key=lambda v: abs(v[-1]))
             print(r["seed"], r["case"], "total bias %.1f kWh, largest component %s %.1f kWh" %
                   (r["ledger_kwh"] - r["true_kwh"], worst[2], worst[-1]), flush=True)
+    if not rows:
+        print("No active factory cases above 10% absolute error in the nine cohorts.")
     with (folder / "outliers.csv").open("w", newline="", encoding="utf-8") as stream:
         w = csv.writer(stream)
         w.writerow(["seed", "case", "asset_or_group", "true_kwh", "ledger_kwh", "bias_kwh"])

@@ -56,21 +56,38 @@ def overrun(completed, elapsed, fallback, *, typical=None, profile=None, evidenc
     # by many motors can otherwise move a whole shift in one direction.
     step *= step / se
     credit = max(0., min(point, base + math.copysign(step, gap)))
-    # The median adjustment reuses the local mean/median ratio. In a
-    # long right tail both may be inflated by the same few natural runs.
-    # Bound only such estimates, using independent comparable runs that
-    # were still on at the stop. This ceiling can never add minutes.
-    if profile and deciles[-1] + elapsed > 2 * median:
+    # Compare like-for-like residual lives. A large observed tail still
+    # gets the existing upper bound. For unusually short histories the
+    # subtraction of an uncertainty allowance can compound sampling error.
+    if profile:
         survivors = [(int(d)-elapsed, count) for d, count in profile["minutes"].items()
                      if int(d) > elapsed]
         count = sum(c for _, c in survivors)
         if count >= 30:
-            ceiling = sum(d*c for d, c in survivors) / count
-            if evidence is not None:
-                evidence.update(duration_ceiling_min=ceiling, local_p90_min=deciles[-1]+elapsed,
-                                profile_source=profile["source"], profile_survivors=count,
-                                before_ceiling_min=credit)
-            credit = min(credit, ceiling)
+            independent = sum(d*c for d, c in survivors) / count
+            if deciles[-1] + elapsed > 2 * median:
+                if evidence is not None:
+                    evidence.update(duration_ceiling_min=independent, local_p90_min=deciles[-1]+elapsed,
+                                    profile_source=profile["source"], profile_survivors=count,
+                                    before_ceiling_min=credit)
+                credit = min(credit, independent)
+            elif (profile.get("allow_restoration") is True and median >= typical
+                  and point < independent <= deciles[-1]):
+                # A shorter local median is evidence that this site clears
+                # sooner. Do not override that with the external mean.
+                # Use only the discrepancy beyond a conservative tolerance.
+                # Both samples have uncertainty. Restore at most one SE of
+                # the local allowance, never extrapolate beyond its mean.
+                variance = sum(c*(d-independent)**2 for d,c in survivors)/(count-1)
+                combined = math.hypot(se, math.sqrt(variance/count))
+                restore = min(se, point-credit, max(0., independent-point-2.5*combined))
+                if restore > 0:
+                    if evidence is not None:
+                        evidence.update(profile_mean_min=independent, combined_se_min=combined,
+                                        profile_source=profile["source"], profile_survivors=count,
+                                        local_p90_min=deciles[-1]+elapsed,
+                                        before_restore_min=credit, restored_min=restore)
+                    credit += restore
     if evidence is not None:
         evidence.update(typical_total_min=typical, median_total_min=median,
                         sample_se_min=se, unadjusted_min=base,
@@ -91,7 +108,13 @@ def alignment_confirmed(pre, post):
     if min(len(pre), len(post)) < 5:
         return False
     drop, baseline_se = repair(pre, post)
-    se = math.sqrt(baseline_se**2 + statistics.variance(post)/len(post))
+    # Before two five-day blocks are available, a quiet first week can
+    # make a transient dip look unusually precise. Do not assume the
+    # historical day-to-day variation disappeared at the work order.
+    variance = statistics.variance(post)
+    if len(post) < 10:
+        variance = max(variance, statistics.variance(pre))
+    se = math.sqrt(baseline_se**2 + variance/len(post))
     # Rechecking after each new day creates multiple chances to accept
     # a noise excursion. Use a four-SE screen, not a claimed confidence level.
     return drop > 4*se and statistics.median(pre) > statistics.median(post)

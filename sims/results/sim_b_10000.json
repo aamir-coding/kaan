@@ -114,7 +114,7 @@
       "nonproductive_share_pct": 7.1441894363888245
     },
     "seed_start": 10000,
-    "seconds": 157.1
+    "seconds": 156.2
   },
   "factories": [
     {
@@ -405,7 +405,7 @@
     {
       "supported_stops": 18,
       "shorter_caps": 0,
-      "longer_caps": 0,
+      "longer_caps": 2,
       "process_true_kwh": {
         "alignment_fix": 153.39918768549862,
         "after_shift": 106.10376205379991,
@@ -434,12 +434,12 @@
       "acknowledgements": 383,
       "measures": 3,
       "ledger_rows": 438,
-      "ledger_rupees": 12834.116367999999,
+      "ledger_rupees": 12834.526004,
       "seed": 10005,
       "case": "conservative",
       "true_kwh": 1528.2869025224281,
       "true_pct": 2.726787855617164,
-      "ledger_kwh": 1481.664928494,
+      "ledger_kwh": 1481.716132994,
       "sec_est_kwh": -451.5832913528886,
       "raw_est_kwh": 600.4024015431187,
       "cf_post_kwh": 56047.15083992206,
@@ -451,7 +451,7 @@
         "break_idle": 451.645613087,
         "overnight": 483.43155580200005,
         "leak_repair": 336.342413727,
-        "after_shift": 68.27522908200001,
+        "after_shift": 68.326433582,
         "peak_shift": 0.0,
         "alignment_fix": 141.97011679600004
       },
@@ -4338,7 +4338,7 @@
     {
       "supported_stops": 18,
       "shorter_caps": 0,
-      "longer_caps": 0,
+      "longer_caps": 4,
       "process_true_kwh": {
         "alignment_fix": 152.97031828570968,
         "after_shift": 95.29979870073251,
@@ -4367,12 +4367,12 @@
       "acknowledgements": 728,
       "measures": 3,
       "ledger_rows": 783,
-      "ledger_rupees": 28104.360087,
+      "ledger_rupees": 28107.857206,
       "seed": 10034,
       "case": "moderate",
       "true_kwh": 3362.04637825222,
       "true_pct": 5.832152244785405,
-      "ledger_kwh": 3312.0024634,
+      "ledger_kwh": 3312.439603168,
       "sec_est_kwh": 3344.635555691875,
       "raw_est_kwh": 3029.835760653108,
       "cf_post_kwh": 57646.752641930165,
@@ -4382,7 +4382,7 @@
       "units_ratio": 1.0054924942941204,
       "by_cause": {
         "break_idle": 956.8727257599994,
-        "after_shift": 60.976219838999995,
+        "after_shift": 61.41335960699999,
         "overnight": 1257.6092598599996,
         "leak_repair": 902.7861065029999,
         "peak_shift": 0.0,

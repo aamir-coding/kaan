@@ -22,12 +22,22 @@ sim_b_10000 40 controls clean
 sim_b_11000 conservative 40 seeds, energy percentages and all three error tables agree
 sim_b_11000 moderate 40 seeds, energy percentages and all three error tables agree
 sim_b_11000 40 controls clean
+sim_b_15000 conservative 40 seeds, energy percentages and all three error tables agree
+sim_b_15000 moderate 40 seeds, energy percentages and all three error tables agree
+sim_b_15000 40 controls clean
 0 outlier replays reconcile to both original totals
-PASS: 960 matched runs, 640 signed comparisons, no increase in individual excess credit
+PASS: 1080 matched runs, 720 signed comparisons, no increase in factory or shift subtotal excess
 PASS: independent commissioning seeds and meter-derived alignment profile
 alignment_sensitivity ineffective work orders credited (before, after) 0 0
-alignment_holdout ineffective work orders credited (before, after) 1 1
-PASS: 960 repair comparisons including 160 ineffective actions and independent input profiles
+alignment_holdout ineffective work orders credited (before, after) 1 0
+alignment_fresh ineffective work orders credited (before, after) 0 0
+PASS: 1440 repair comparisons including 240 ineffective actions and independent input profiles
 PASS: 12 case replays and independent stop duration checks
+PASS: archived rows, reference, bounds and minutes for every changed duration subtotal
+132 changed stops previous_kwh excess 73.471 shortfall 239.493
+132 changed stops kwh excess 82.851 shortfall 224.638
+PASS: full-window decision counts, independent and persistent daily noise
+PASS: sampling comparisons include mismatched duration profiles
+PASS: daily evidence for work order 14070
 PASS: unchanged compressors with and without production counts
 PASS: sample accounting, financial arithmetic and unmeasured battery status

@@ -111,11 +111,16 @@ python -m sims.sim_b_factories --seed-start 9000
 python -m sims.sim_b_factories --seed-start 10000
 python -m sims.calibrate_demo
 python -m sims.check_alignment
+python -m sims.check_alignment_window
+python -m sims.check_duration_sampling
+python -m sims.trace_ineffective
 python -m sims.sim_b_factories --seed-start 11000
+python -m sims.sim_b_factories --seed-start 15000
 python -m sims.trace_credit_cases
 python -m sims.check_compressor_no_change
 python -m sims.compare_release
 python -m sims.analyse_stops
+python -m sims.trace_recovery
 python -m sims.check_outliers                # replay simulation cases above 10% absolute error
 python -m sims.impact_model                  # the slide-10 arithmetic
 python -m sims.battery_model                 # assumed currents and radio airtime
@@ -183,11 +188,11 @@ Everyone who opens a hosted demo shares the one simulated factory, including its
 | Evening peak | a flexible load running 18:00 to 22:00 | kWh moved x the peak surcharge (rupees only) |
 | Drawing more | hourly power against the motor's own model of power vs output | daily loaded-power reduction less one baseline standard error, applied to equivalent hours and net of prior shortfalls |
 
-**Alignment repairs.** Require five or more eligible days on each side of the repair. Daily credits remain pending until a sustained drop is confirmed. After 20 eligible post-repair days without confirmation the work order expires without credit. The reference on B1 in the example comes from synthetic data. **Remove the asset's `alignment_reference` for field use** unless independent comparable data are available. The [audit](docs/CREDIT_AUDIT.md) describes the optional values and the limitations for small repairs.
+**Alignment repairs.** Require five or more eligible days on each side of the repair. Before ten follow-up days, the confirmation test uses at least the baseline variance for the post-repair sample. Daily credits remain pending until a sustained drop is confirmed. After 20 eligible post-repair days without confirmation the work order expires without credit. The reference on B1 in the example comes from synthetic data. **Remove the asset's `alignment_reference` for field use** unless independent comparable data are available. The [audit](docs/CREDIT_AUDIT.md) describes the optional values and the limitations for small repairs.
 
 A single additional review after 14 eligible days checks two non-overlapping blocks for smaller consistent reductions. Limited credit can be followed by a separate entry for the withheld difference if stronger evidence arrives by day 20. Check the evidence and original interval when reconciling these entries.
 
-The demo's optional site-level `overrun_profile` is a synthetic histogram of natural run lengths. **Omit this setting on site until comparable measurements exist.** For long-tailed histories this can lower the credited idle time. The reference is the mean residual time of runs still active at the same elapsed minute.
+The demo's optional site-level `overrun_profile` is a synthetic histogram of natural run lengths. **Omit this setting on site until comparable measurements exist.** For long-tailed histories this can lower the credited idle time. Only the demo and example configuration enable `allow_restoration` inside the profile. Leave it absent or false unless an independent survey represents local stopping patterns. In early stops with a supported median and unusually low local mean, a comparable survey may restore part of the allowance up to the raw local mean. The reference is the mean residual time of runs still active at the same elapsed minute.
 
 The optional site setting `typical_overrun_min` is the median **total** duration of comparable natural overruns. The demo assumes 45 minutes. Omit it or use null when no commissioning evidence exists. With adequate measured support, the estimate may move either way by up to one standard error, within the observed mean. See the [calculation and validation](docs/CREDIT_AUDIT.md).
 
@@ -238,15 +243,16 @@ All synthetic. Compare them with the deck before quoting either.
 | **B.** Plant twin baseline | 732 MWh/yr, compressors 24.9%, non-productive 7.1% | 736 MWh/yr, 24.4%, 6.8% |
 | **B.** Energy per unit fell (median) | 2.9% / 5.2% | 3.2% / 6.1% |
 | **B.** Before/after kWh per unit, how far off (90th pct) | 207% / 105% | 209% / 109% |
-| **B.** Per-event ledger, how far off (90th pct) | 3.6% / 4.3% | **3.55% / 2.80%** on seeds 1000–1039 |
+| **B.** Per-event ledger, how far off (90th pct) | 3.6% / 4.3% | **3.55% / 2.79%** on seeds 1000–1039 |
 | Impact model (slide 10) | 16.2 to 39.6 MWh, ₹1.39 to 4.30 lakh net, 1.7 to 8.6 months | Energy alone after fee ₹75,600 or ₹2,62,800. Illustrative ₹80,000–1,40,000 kit pays back in 12.7–22.2 or 3.7–6.4 months |
 | Health-node battery | 1.5 to 6 years | Board estimate pending measured currents at the chosen interval |
 
-The table above uses only the original cohort. See the [eight-cohort ledger study](docs/CREDIT_AUDIT.md)
+The table above uses only the original cohort. See the [nine-cohort ledger study](docs/CREDIT_AUDIT.md)
 and [operator checklist design](docs/COMPRESSOR_AND_ALERTS.md).
-Across 640 active cases, excess credit fell from 1,045.14 to 904.45 kWh. Missing credit changed from 23,319.77 to 23,474.28 kWh.
-The repair studies covered 960 synthetic scenarios. One ineffective work order received credit in both releases. See the [case audit](docs/CREDIT_AUDIT.md) before quoting results.
-Across all 640 active cases the median workload was 161 checklist cards representing 979 individual motor events.
+Across 720 active cases the earlier and updated gateways recorded 1,027.65 and 1,027.65 kWh of excess credit. Missing credit changed from 26,646.02 to 26,621.78 kWh.
+These figures use the demo’s opt-in duration policy. On the 80 fresh cases it made no difference. At individual changed stops, excess rose by 9.38 kWh. Leave restoration off for field credits pending independent validation.
+The 1,440 synthetic repair cases included 240 ineffective actions. None received credit under the new rule. Nine genuine repairs lost all credit and five received less. A larger test of the confirmation rule still found false positives, especially with correlated readings. See the [case audit](docs/CREDIT_AUDIT.md).
+Across all 720 active cases the median workload was 161 checklist cards representing 978 individual motor events.
 The /api/alerts response keeps the individual open events and adds cards.
 Every motor must still be confirmed separately.
 

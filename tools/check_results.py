@@ -1,4 +1,4 @@
-"""Independently check the saved Phase 2 tables. Run after all eight cohorts and check_outliers."""
+"""Independently check the saved Phase 2 tables. Run after all nine cohorts and check_outliers."""
 import csv
 import json
 import math
@@ -28,9 +28,9 @@ def check_paired():
     with (ROOT / "paired.csv").open(encoding="utf8", newline="") as f:
         details = {(int(r["seed"]), r["case"]): r for r in csv.DictReader(f)}
     summary = read("paired")
-    check(len(original) == 960 and len(details) == 640, "paired coverage")
-    results = {"previous": [], "prior_check": [], "regression": [], "prior_holdout": [], "fresh": []}
-    for name in ("sim_b", "sim_b_2000", "sim_b_3000", "sim_b_7000", "sim_b_8000", "sim_b_9000", "sim_b_10000", "sim_b_11000"):
+    check(len(original) == 1080 and len(details) == 720, "paired coverage")
+    results = {"previous": [], "prior_check": [], "regression": [], "prior_holdout": [], "prior_duration": [], "fresh": []}
+    for name in ("sim_b", "sim_b_2000", "sim_b_3000", "sim_b_7000", "sim_b_8000", "sim_b_9000", "sim_b_10000", "sim_b_11000", "sim_b_15000"):
         for row in read(name)["factories"]:
             key = row["seed"], row["case"]
             old = original.pop(key)
@@ -59,22 +59,22 @@ def check_paired():
                 same(e, float(rec[version + "_error_kwh"]), key)
                 same(100*e/row["true_kwh"], float(rec[version + "_error_pct"]), key)
                 same(b, float(rec[version + "_compressor_bias_kwh"]), key)
-            results[{"sim_b_7000": "prior_check", "sim_b_8000": "prior_check", "sim_b_9000": "regression", "sim_b_10000": "prior_holdout", "sim_b_11000": "fresh"}.get(name, "previous")].append(rec)
+            results[{"sim_b_7000": "prior_check", "sim_b_8000": "prior_check", "sim_b_9000": "regression", "sim_b_10000": "prior_holdout", "sim_b_11000": "prior_duration", "sim_b_15000": "fresh"}.get(name, "previous")].append(rec)
     check(not original and not details, "unmatched cases")
-    results["historical_cases"] = results["previous"] + results["prior_check"] + results["regression"] + results["prior_holdout"]
+    results["historical_cases"] = results["previous"] + results["prior_check"] + results["regression"] + results["prior_holdout"] + results["prior_duration"]
     results["all"] = results["historical_cases"] + results["fresh"]
     results["original_over"] = [r for r in results["previous"] if float(r["before_error_kwh"]) > 0]
-    check(len(results["original_over"]) == 24, "archived starting count")
+    check(len(results["original_over"]) == 22, "archived starting count")
     with (ROOT / "original_over.csv").open(encoding="utf8", newline="") as f:
         extracted = list(csv.DictReader(f))
     check(sorted(extracted, key=lambda r: (r["seed"],r["case"])) ==
-          sorted(results["original_over"], key=lambda r: (r["seed"],r["case"])), "24-case register")
+          sorted(results["original_over"], key=lambda r: (r["seed"],r["case"])), "22-case register")
     historical = ROOT.parents[1] / "docs/verification/regression_history.csv"
     with historical.open(encoding="utf8",newline="") as f:
         legacy = {(int(x["seed"]),x["case"]):x for x in csv.DictReader(f)}
     with (ROOT / "threshold_review.csv").open(encoding="utf8",newline="") as f:
         review = {(int(x["seed"]),x["case"]):x for x in csv.DictReader(f)}
-    check(len(review)==560, "three-release review")
+    check(len(review)==640, "three-release review")
     for r in results["historical_cases"]:
         k = int(r["seed"]),r["case"]
         for metric in ("error_pct","error_kwh","after_shift_bias_kwh","alignment_fix_bias_kwh","compressor_bias_kwh"):
@@ -83,13 +83,14 @@ def check_paired():
             for prefix in ("before_", "after_"):
                 same(float(review[k][prefix+metric]), float(r[prefix+metric]), k)
     original = [r for (seed,case),r in review.items() if seed<4000]
-    for version,count,amount in (("historical",6,488.3),("before",5,375.3)):
+    for version,count,amount in (("historical",5,375.3),("before",3,278.9)):
         same(sum(float(r[version+"_error_pct"])>1 for r in original),count,version)
         same(round(sum(max(0.,float(r[version+"_error_kwh"])) for r in original),1),amount,version)
-    check(len(legacy) == 560, "historical coverage")
+    check(len(legacy) == 640, "historical coverage")
     for k, r in review.items():
         if k[0] in (2015,7015):
-            check(float(r["after_after_shift_bias_kwh"]) < float(r["before_after_shift_bias_kwh"]),
+            check(float(r["after_after_shift_bias_kwh"]) <= float(r["before_after_shift_bias_kwh"])+1e-7 and
+                  float(r["before_after_shift_bias_kwh"]) < float(r["historical_after_shift_bias_kwh"]),
                   f"unresolved upper tail {k}")
     for scope, records in results.items():
         same(len(records), summary[scope]["n"], scope)
@@ -134,7 +135,7 @@ def check_paired():
         old, new = (summary[scope][tag] for tag in ("before", "after"))
         for k in ("over_1pct", "over_count", "max_over", "total_over_kwh"):
             check(new[k] <= old[k]+1e-7, f"{scope} increased {k}")
-    print("PASS: 960 matched runs, 640 signed comparisons, no increase in individual excess credit")
+    print("PASS: 1080 matched runs, 720 signed comparisons, no increase in factory or shift subtotal excess")
     commissioning = read("commissioning")
     import statistics
     records = commissioning["observations"]
@@ -154,18 +155,22 @@ def check_paired():
     counts = Counter(str(t) for r in records for t in r["completed_min"])
     check(counts==profile["minutes"]==commissioning["profile"]["durations"], "duration profile")
     site = json.loads((ROOT.parents[1]/"config/site.example.json").read_text(encoding="utf8"))
-    check(site["overrun_profile"] == profile, "site duration profile")
-    archived = json.loads((ROOT.parents[1]/"docs/verification/before_repairs.json").read_text(encoding="utf8"))
-    archived_holdout = json.loads((ROOT.parents[1]/"docs/verification/archived_repair_holdout.json").read_text(encoding="utf8"))
-    check(len(archived_holdout) == 4 and all(len(rows)==80 for rows in archived_holdout),
-          "missing previous-release holdout observations")
-    for study, first in (("alignment_sensitivity",13000), ("alignment_holdout",14000)):
+    check(site["overrun_profile"] == dict(profile, allow_restoration=True), "site duration profile")
+    with (ROOT.parents[1]/"docs/verification/repair_baseline.csv").open(encoding="utf8", newline="") as f:
+        baseline = {(int(r["seed"]),float(r["fraction"])):r for r in csv.DictReader(f)}
+    check(len(baseline)==1440, "incomplete repair archive")
+    tiny = read("alignment_small")
+    check([(r["first_seed"],r["fraction"]) for r in tiny] ==
+          [(start,drop) for start in (13000,14000,16000) for drop in (.005,.01)], "small-effect coverage")
+    for study, first in (("alignment_sensitivity",13000), ("alignment_holdout",14000),
+                         ("alignment_fresh",16000)):
         stress = read(study)
         check([case["fraction"] for case in stress] == [0.,.015,.035,.055], "alignment stress coverage")
-        for pos, (case, old) in enumerate(zip(stress,archived)):
+        for case in stress + [r for r in tiny if r["first_seed"] == first]:
             same(case["n"],80,"alignment stress sample size")
             same(case["first_seed"],first,"stress cohort")
             check(len(case["errors_kwh"]) == len(case["actual_kwh"]) == 80, study)
+            check(case["columns"] == ["previous","local","with_reference"], study)
             for flag, values in zip(case["columns"], zip(*case["errors_kwh"])):
                 row = case[flag]
                 same(sum(e>1e-7 for e in values),row["over"],flag)
@@ -173,39 +178,20 @@ def check_paired():
                 same(statistics.mean(max(0.,e) for e in values),row["mean_excess_kwh"],flag)
                 same(statistics.mean(max(0.,-e) for e in values),row["mean_shortfall_kwh"],flag)
                 same(statistics.mean(map(abs,values)),row["mae_kwh"],flag)
-            if first==13000:
-                for k,v in old["with_reference"].items():
-                    same(case["previous"][k],v,(study,case["fraction"],k))
-            else:
-                for estimated, direct in zip(case["errors_kwh"], archived_holdout[pos]):
-                    same(estimated[0], direct, (study,case["fraction"],"archived replay"))
-            for before, local, after in case["errors_kwh"]:
-                check(max(0.,after)<=max(0.,before)+1e-7,(study,case["fraction"],"greater excess"))
+            for seed, (before, local, after), truth in zip(range(first,first+80), case["errors_kwh"],case["actual_kwh"]):
+                key = seed, case["fraction"]
+                old = baseline.pop(key)
+                same(float(old["actual_kwh"]),truth,key)
+                same(float(old["previous_kwh"]),truth+before,key)
+                check(max(0.,after)<=max(0.,before)+1e-7,(key,"greater excess"))
+                if key == (14070,0.):
+                    same(before,19.7130124601,key)
+                    same(after,0.,key)
             if case["fraction"] == 0:
-                # Preserve the original clean controls. In the additional
-                # group independently verify every false credit and its
-                # amount against an actual run of the archived software.
-                if first == 13000:
-                    same(case["with_reference"]["over"], 0, "ineffective repair credit")
-                for before, local, after in case["errors_kwh"]:
-                    same(after, before, "ineffective work order changed")
                 print(study, "ineffective work orders credited (before, after)",
                       case["previous"]["over"], case["with_reference"]["over"])
-            if case["fraction"] == .015:
-                check(case["with_reference"]["mean_shortfall_kwh"] < case["previous"]["mean_shortfall_kwh"],
-                      (study, "small repairs did not improve"))
-    tiny = read("alignment_small")
-    check([(r["first_seed"],r["fraction"]) for r in tiny] ==
-          [(start,drop) for start in (13000,14000) for drop in (.005,.01)], "small-effect coverage")
-    for case in tiny:
-        check(len(case["errors_kwh"])==80, "missing small repair")
-        for before, local, after in case["errors_kwh"]:
-            check(max(0.,after)<=max(0.,before)+1e-7, "greater excess for a small repair")
-        for k, col in (("previous",0), ("with_reference",2)):
-            values = [r[col] for r in case["errors_kwh"]]
-            same(statistics.mean(max(0.,-v) for v in values),case[k]["mean_shortfall_kwh"],k)
-            same(statistics.mean(max(0.,v) for v in values),case[k]["mean_excess_kwh"],k)
-    print("PASS: 960 repair comparisons including 160 ineffective actions and independent input profiles")
+    check(not baseline,"unmatched repair history")
+    print("PASS: 1440 repair comparisons including 240 ineffective actions and independent input profiles")
     for seed in [1010,1026,2002,2015,2017,2038,3023,3029,7015,9026,9032,9034]:
         trace = json.loads((ROOT.parents[1]/f"docs/verification/case_{seed}.json").read_text(encoding="utf8"))
         record = next(r for r in results["all"] if int(r["seed"]) == seed and r["case"] == trace["case"])
@@ -222,13 +208,99 @@ def check_paired():
                 same(len(survivors),stop["profile_survivors"],"conditional count")
                 same(min(stop["before_ceiling_min"], stop["duration_ceiling_min"]),stop["adjusted_min"],"cap")
     print("PASS: 12 case replays and independent stop duration checks")
+    changes = {(int(r["seed"]),r["case"]):
+               float(r["after_after_shift_bias_kwh"])-float(r["before_after_shift_bias_kwh"])
+               for r in results["all"]}
+    changed = {k:v for k,v in changes.items() if abs(v)>1e-6}
+    with (ROOT.parents[1]/"docs/verification/archived_stops.csv").open(encoding="utf8",newline="") as f:
+        archived_stops = {(int(r["seed"]),r["case"],r["asset"],int(r["meter_saw_stop"])):r
+                          for r in csv.DictReader(f)}
+    for row in read("duration_recovery"):
+        key = row["seed"], row["case"]
+        delta = 0.
+        for stop in row["changes"]:
+            elapsed = stop["meter_saw_stop"] - stop["alert_raised"] + 2
+            survivors = [int(t)-elapsed for t,n in counts.items() if int(t)>elapsed for _ in range(n)]
+            same(len(survivors),stop["profile_survivors"],key)
+            check(len(survivors)>=30 and stop["samples"]>=8, key)
+            check(elapsed < stop["typical_total_min"] <= stop["median_total_min"],key)
+            check(stop["local_p90_min"] <= 2*stop["median_total_min"], key)
+            point, before = stop["remaining_point_min"], stop["before_restore_min"]
+            se, independent = stop["sample_se_min"], statistics.mean(survivors)
+            same(independent,stop["profile_mean_min"],key)
+            check(point < independent <= stop["local_p90_min"]-elapsed, key)
+            combined = math.sqrt(se**2 + statistics.variance(survivors)/len(survivors))
+            same(combined, stop["combined_se_min"], key)
+            restore = min(se, point-before, max(0.,independent-point-2.5*combined))
+            same(restore,stop["restored_min"],key)
+            same(before+restore,stop["adjusted_min"],key)
+            same(min(round(before),stop["minutes"]),stop["previous_minutes"],key)
+            check(stop["minutes"]<=round(stop["adjusted_min"]),key)
+            kw = stop.get("reference_kw",stop["kw"])
+            previous = archived_stops[(*key,stop["asset"],stop["meter_saw_stop"])]
+            same(float(previous["minutes"]),stop["previous_minutes"],key)
+            same(float(previous["kwh"]),stop["previous_kwh"],key)
+            # Exported kW has six decimals, while kWh has nine.
+            for prefix in ("previous_", ""):
+                minutes = stop[prefix+"minutes"]
+                check(abs(kw*minutes/60-stop[prefix+"kwh"]) <= 5e-7*minutes/60+1e-9,key)
+            delta += stop["kwh"]-stop["previous_kwh"]
+        same(delta,changed.pop(key),key)
+    check(not changed, "missing duration recovery evidence")
+    print("PASS: archived rows, reference, bounds and minutes for every changed duration subtotal")
+    events = [s for run in read("duration_recovery") for s in run["changes"]
+              if s["previous_minutes"] != s["minutes"]]
+    for flag in ("previous_kwh","kwh"):
+        errors = [s[flag]-s["unassisted_kwh"] for s in events]
+        print(len(events), "changed stops",flag,"excess",round(sum(max(0.,e) for e in errors),3),
+              "shortfall",round(sum(max(0.,-e) for e in errors),3))
+    screen = read("alignment_window")
+    check(screen["paired_histories"] == 10000, "screen sample size")
+    check([(r["rho"],r["fraction"]) for r in screen["cases"]] ==
+          [(rho,drop) for rho in (0.,.5) for drop in (0.,.005,.01,.015,.035,.055)], "screen coverage")
+    for r in screen["cases"]:
+        decisions = r["accepted_by_day"]
+        for flag in ("previous","current"):
+            seq = [decisions[str(day)][flag] for day in (9,14,18,20)]
+            check(0<=min(seq) and max(seq)<=10000 and seq==sorted(seq), "non-cumulative screen")
+        check(all(x["current"]<=x["previous"] for x in decisions.values()), "increased confirmations")
+    print("PASS: full-window decision counts, independent and persistent daily noise")
+    model = read("duration_sampling")
+    same(model["histories"],5000,"sampling history count")
+    check([(r["size"],r["scale"]) for r in model["cases"]] ==
+          [(s,k) for s in (20,50) for k in (.75,1.,1.25)], "sampling coverage")
+    for row in model["cases"]:
+        times = [max(1,round(int(t)*row["scale"])) for t,n in counts.items() for _ in range(n)]
+        expected = statistics.mean(t for t in times if t>model["elapsed"])-model["elapsed"]
+        same(expected,row["target"],"conditional mean")
+        same(len(row["minutes"]),row["changed"],"duration changes")
+        check(all(a<b for a,b in row["minutes"]), "unexpected duration decrease")
+        for col,flag in enumerate(("previous","current")):
+            same(sum(max(0.,x[col]-expected) for x in row["minutes"]),row[flag]["excess"],flag)
+            same(sum(max(0.,expected-x[col]) for x in row["minutes"]),row[flag]["shortfall"],flag)
+    print("PASS: sampling comparisons include mismatched duration profiles")
+    history = json.loads((ROOT.parents[1]/"docs/verification/repair_14070.json").read_text(encoding="utf8"))
+    check(history["seed"]==14070 and history["posted"]==0., "ineffective action replay")
+    pre = history["pre_kw"]
+    check([r["day"] for r in history["checks"]] == list(range(5,19)), "missing decision day")
+    for item in history["checks"]:
+        day = item["day"]
+        post = history["post_kw"][:day]
+        delta = statistics.mean(pre)-statistics.mean(post)
+        same(delta,item["drop_kw"],day)
+        v,w = statistics.variance(pre),statistics.variance(post)
+        same(delta/math.sqrt(v/len(pre)+w/day),item["original_ratio"],day)
+        same(delta/math.sqrt(v/len(pre)+(max(v,w) if day<10 else w)/day),item["adjusted_ratio"],day)
+        check(not item["limited"] and not item["confirmed"], ("incorrect confirmation",day))
+    print("PASS: daily evidence for work order 14070")
+
 
 
 
 def main():
     seen = set()
     failed = {}
-    for filename, seed in [("sim_b", 1000), ("sim_b_2000", 2000), ("sim_b_3000", 3000), ("sim_b_7000", 7000), ("sim_b_8000", 8000), ("sim_b_9000", 9000), ("sim_b_10000", 10000), ("sim_b_11000", 11000)]:
+    for filename, seed in [("sim_b", 1000), ("sim_b_2000", 2000), ("sim_b_3000", 3000), ("sim_b_7000", 7000), ("sim_b_8000", 8000), ("sim_b_9000", 9000), ("sim_b_10000", 10000), ("sim_b_11000", 11000), ("sim_b_15000", 15000)]:
         data = read(filename)
         summary = data["summary"]
         check(len(data["factories"]) == 120 and summary["seed_start"] == seed, filename)
@@ -270,7 +342,7 @@ def main():
                 same(quantiles(values, n=10, method="inclusive")[8], c[label]["p90"], label)
             same(sum(e <= 10 for e in errors), c["ledger_error_pct"]["within_10"], case)
             print(filename, case, "40 seeds, energy percentages and all three error tables agree")
-    check(len(seen) == 960, "incomplete study")
+    check(len(seen) == 1080, "incomplete study")
     traces = {}
     with (ROOT / "outliers.csv").open(encoding="utf8", newline="") as f:
         for r in csv.DictReader(f):

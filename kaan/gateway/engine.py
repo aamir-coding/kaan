@@ -482,6 +482,10 @@ class Engine:
             for key in ("duration_ceiling_min", "local_p90_min", "profile_source",
                         "profile_survivors", "before_ceiling_min"):
                 details[key] = info[key]
+        if "restored_min" in info:
+            for key in ("profile_mean_min", "combined_se_min", "profile_source", "profile_survivors",
+                        "local_p90_min", "before_restore_min", "restored_min"):
+                details[key] = info[key]
         if restored:
             details.update(reference_kw=reference, restored_kwh=restored * minutes / 60, repair_id=measure)
         if minutes > 0:
