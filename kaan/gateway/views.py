@@ -213,6 +213,11 @@ def _alignment_status(m):
     if "load_fit" in m:
         if m.get("load_overlap"):
             return "Production comparison blocked by overlapping work"
+        if m.get("history_pending"):
+            return f"Awaiting longer production comparison ({len(m['post'])} of 120 days)"
+        if m.get("history_closed"):
+            return ("Verified across six production blocks" if m.get("history_evidence")
+                    else "Unverified after 120 days. Insufficient consistent evidence")
         review = m.get("noise_review",{})
         if m.get("unverified_alignment"):
             reason = {
@@ -222,6 +227,8 @@ def _alignment_status(m):
                 "replication": "Too few repeats in each period",
                 "timing": "Change at repair is too small relative to normal variation",
                 "gradual": "Change does not coincide clearly with repair",
+                "persistent": "The change could reflect persistent variation",
+                "invalid_prediction": "Baseline power model needs review",
                 "uncertainty": "Measured drop is within uncertainty"
             }.get(review.get("reason"), "No repeatable production match")
             return f"Unverified after 20 days. {reason}"
@@ -251,6 +258,8 @@ def _measurement_review(m):
     """Keep indicative power-only uncertainty separate from signed amounts."""
     if m.get("cause")!="alignment_fix":
         return None
+    if m.get("history_evidence"):
+        return dict(basis="extended",**m["history_evidence"])
     if "load_fit" in m:
         return dict(basis="matched output",drift_kw=m.get("drift_kw",0.),
                     **m.get("noise_review",{}))
@@ -261,6 +270,9 @@ def _measurement_review(m):
 def _measurement_note(m, info):
     if not info:
         return ""
+    if info["basis"]=="extended":
+        return (f"120 days before and after. Estimated standard error {info['standard_error_kw']:.3f} kW. "
+                f"Average credit capped at {info['limit_kw']:.3f} kW.")
     if info["basis"]=="power only":
         return (f"Power only. Mean drop {info['mean_drop_kw']:.3f} kW, "
                 f"estimated standard error {info['adjusted_se_kw']:.3f} kW "

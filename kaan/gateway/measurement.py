@@ -69,11 +69,11 @@ def review(m, groups, strict):
         return [kw-fit["mean_kw"]-fit["slope"]*(r-fit["center"]) for r,kw in series]
 
     pre,post = residuals(before),residuals(after)
-    # An older or interrupted history cannot support a new work-date test.
-    if (not m.get("continuous_pre") or
-            any(x["day"]!=m["day0"]+j for j,x in enumerate(samples,1))):
-        if strict:
-            return groups
+    # No secondary release across a gap. Still apply the timing veto to
+    # previously eligible strict orders, so gaps cannot bypass it.
+    uninterrupted = m.get("continuous_pre") and all(
+        x["day"]==m["day0"]+j for j,x in enumerate(samples,1))
+    if not strict and not uninterrupted:
         m["noise_review"] = {"reason": "gap"}
         return None
     drift = m.get("drift_kw",0.)
@@ -88,6 +88,22 @@ def review(m, groups, strict):
     if strict:
         if evidence["step_kw"]-drift <= max(evidence["change_rms_kw"],.5*(matched-drift)):
             evidence["reason"] = "gradual"
+            return None
+        # A smooth excursion can look large in kW when the rate changes.
+        # Compare proportional fluctuations on the same fitted load curve.
+        # This stronger check only vetoes credit. It never sets the amount.
+        if fit["mean_kw"] + fit["slope"]*(fit["lo"]-fit["center"]) <= 0:
+            evidence["reason"] = "invalid_prediction"
+            return None
+        def relative(series):
+            return [kw / (fit["mean_kw"] + fit["slope"]*(r-fit["center"])) - 1
+                    for r,kw in series]
+        change = contrast(relative(before),relative(after))
+        level = fit["mean_kw"] + fit["slope"]*(after[0][0]-fit["center"])
+        evidence.update(relative_step=change["step_kw"],
+                        relative_rms=change["change_rms_kw"])
+        if change["step_kw"] - drift/level <= 4*change["change_rms_kw"]:
+            evidence["reason"] = "persistent"
             return None
         evidence["reason"] = "original"
         for level in groups.values():

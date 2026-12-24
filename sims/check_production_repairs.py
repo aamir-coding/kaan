@@ -113,7 +113,7 @@ def main():
     holdout = parser.parse_args().holdout
     rows = run(20000 if holdout else FIRST)
     name = "production_holdout" if holdout else "production"
-    with (ROOT/f"docs/verification/uncertainty/{name}_repairs.csv").open(encoding="utf8",newline="") as f:
+    with (ROOT/f"docs/verification/persistence/{name}_repairs.csv").open(encoding="utf8",newline="") as f:
         for row,old in zip(rows,csv.DictReader(f),strict=True):
             for field in ("seed","duty","sd","rho","effect","actual_kwh"):
                 if str(row[field]) != old[field]:

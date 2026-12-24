@@ -76,7 +76,7 @@ def main():
             r["credit_kwh"]=r["unconfigured_kwh"]
         write(args.record,rows)
         return
-    with (BASE/"drift.csv").open(encoding="utf8",newline="") as f:
+    with (BASE.parent/"persistence/meter_drift.csv").open(encoding="utf8",newline="") as f:
         for r,old in zip(rows,csv.DictReader(f),strict=True):
             for k in ("seed","apparent_kw","bias_kw","actual_kwh"):
                 if str(r[k])!=old[k]:

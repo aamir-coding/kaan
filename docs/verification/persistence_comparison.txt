@@ -1,0 +1,47 @@
+PASS: archived power-only replays unchanged. Historic shortfall change 1898.16 kWh
+PASS: production 2080 paired histories, no larger excess or false payment
+  0.0003 previous_kwh paid 720 excess 0 shortfall 4624.76
+  0.0003 credit_kwh paid 720 excess 0 shortfall 4624.76
+  0.01 previous_kwh paid 0 excess 0 shortfall 32233.04
+  0.01 credit_kwh paid 0 excess 0 shortfall 32233.04
+PASS: production_holdout 3120 paired histories, no larger excess or false payment
+  0.0003 previous_kwh paid 720 excess 0 shortfall 4583.38
+  0.0003 credit_kwh paid 720 excess 0 shortfall 4583.38
+  0.003 previous_kwh paid 103 excess 0 shortfall 30727.25
+  0.003 credit_kwh paid 77 excess 0 shortfall 31043.87
+  0.01 previous_kwh paid 1 excess 0 shortfall 32254.0
+  0.01 credit_kwh paid 0 excess 0 shortfall 32257.92
+PASS: production_shocks 196 paired histories, no larger excess or false payment
+  0.0003 previous_kwh paid 79 excess 0 shortfall 665.77
+  0.0003 credit_kwh paid 79 excess 0 shortfall 665.77
+  0.01 previous_kwh paid 0 excess 0 shortfall 3426.29
+  0.01 credit_kwh paid 0 excess 0 shortfall 3426.29
+PASS: stress 138000 screens, 7105 candidate pairs, no larger individual excess
+  previous_kwh paid 1816 false 6 over 20 excess 212.9466 shortfall 776370.6988
+  credit_kwh paid 1709 false 0 over 14 excess 124.0446 shortfall 777523.9798
+PASS: stress_holdout 138000 screens, 7062 candidate pairs, no larger individual excess
+  previous_kwh paid 1830 false 5 over 7 excess 65.1533 shortfall 777663.9637
+  credit_kwh paid 1705 false 0 over 2 excess 6.2559 shortfall 779197.1266
+PASS: stress_fresh 138000 screens, 7119 candidate pairs, no larger individual excess
+  previous_kwh paid 1812 false 2 over 12 excess 68.8119 shortfall 777179.1824
+  credit_kwh paid 1731 false 0 over 9 excess 33.7271 shortfall 778098.5045
+PASS: 640 bias scenarios, identical observations yield identical amounts
+  previous_kwh paid 240 false 0 over 0 excess 0.0 shortfall 17437.0595
+  unconfigured_kwh paid 480 false 80 over 160 excess 3308.627 shortfall 9062.746
+  credit_kwh paid 240 false 0 over 0 excess 0.0 shortfall 17437.0595
+PASS: 98 historical uncertainty estimates and unchanged attribution
+PASS: all short-history changes traced, 11 previous false payments now zero
+PASS: history 1920 paired 120-day comparisons, no increased individual excess
+  0.0 previous_kwh paid 0 excess 0.0 shortfall 0.0
+  0.0 credit_kwh paid 0 excess 0.0 shortfall 0.0
+  0.005 previous_kwh paid 1 excess 0.0 shortfall 85915.532
+  0.005 credit_kwh paid 9 excess 0.0 shortfall 85763.483
+  0.015 previous_kwh paid 18 excess 0.0 shortfall 256018.969
+  0.015 credit_kwh paid 279 excess 0.0 shortfall 224391.791
+PASS: extended 4932 paired 120-day comparisons, no increased individual excess
+  0.0 previous_kwh paid 11 excess 363.747 shortfall 0.0
+  0.0 credit_kwh paid 0 excess 0.0 shortfall 0.0
+  0.005 previous_kwh paid 6 excess 11.165 shortfall 55308.439
+  0.005 credit_kwh paid 1 excess 11.165 shortfall 55630.991
+  0.015 previous_kwh paid 276 excess 57.301 shortfall 875087.21
+  0.015 credit_kwh paid 335 excess 57.301 shortfall 865034.088

@@ -150,7 +150,7 @@ def check_matched():
     for name,first,scales in (("production",19000,((.0003,0.),(.01,.5))),
                               ("production_holdout",20000,((.0003,.5),(.003,.5),(.01,.8))),
                               ("production_shocks",None,())):
-        prior = table(frozen.parent/"uncertainty"/(name+("_repairs" if first else "")+".csv"))
+        prior = table(frozen.parent/"persistence"/(name+("_repairs" if first else "")+".csv"))
         rows = table(ROOT/(name+("_repairs" if first else "")+".csv"))
         if first:
             expected = {(seed,duty,sd,rho,effect) for seed in range(first,first+80)
@@ -207,6 +207,7 @@ def check_uncertainty():
             same(previous,float(b["previous_kwh"]),key)
             same(truth,float(b["actual_kwh"]),key)
             for field in columns:
+                previous = float(a[field])
                 current = float(b[field])
                 check(all(math.isfinite(v) and v>=0 for v in (previous,truth,current)),key)
                 check(max(0.,current-truth)<=max(0.,previous-truth)+1e-7,
@@ -221,10 +222,10 @@ def check_uncertainty():
               "over",sum(x>1e-7 for x in excess),"excess",round(sum(excess),4),
               "shortfall",round(total-sum(credit)+sum(excess),4))
 
-    for name in ("stress","stress_holdout"):
+    for name in ("stress","stress_holdout","stress_fresh"):
         totals = read("uncertainty_"+name)
         rows = table(ROOT/("uncertainty_"+name+".csv"))
-        compare_rows(table(base/(name+".csv")),rows,
+        compare_rows(table(base.parent/"persistence"/("uncertainty_"+name+".csv")),rows,
                      ("rho","duty","sd","effect","index"),("credit_kwh",))
         groups = {(r["rho"],r["duty"],r["sd"],r["effect"]):r for r in totals}
         check(len(groups)==len(totals)==48,name)
@@ -248,7 +249,7 @@ def check_uncertainty():
 
     rows = table(ROOT/"meter_drift.csv")
     check(len(rows)==640,"drift coverage")
-    compare_rows(table(base/"drift.csv"),rows,("seed","apparent_kw","bias_kw"),
+    compare_rows(table(base.parent/"persistence/meter_drift.csv"),rows,("seed","apparent_kw","bias_kw"),
                  ("credit_kwh","unconfigured_kwh"))
     observed = {}
     for r in rows:
@@ -276,6 +277,82 @@ def check_uncertainty():
             same(float(r[field]),size*size/weight,field)
     check(not source and len(studies)==98,"measurement history")
     print("PASS: 98 historical uncertainty estimates and unchanged attribution")
+
+
+def check_persistence():
+    """Compare every revised amount against the last version on identical inputs."""
+    base = ROOT.parents[1]/"docs/verification/persistence"
+
+    def table(file):
+        with file.open(encoding="utf8",newline="") as f:
+            return list(csv.DictReader(f))
+
+    def identity(r):
+        return int(r["seed"]),float(r["rho"]),r["duty"],float(r["effect"]),int(r["index"])
+
+    expected = {}
+    extended = set()
+    for suffix,seed in (("",20261224),("_holdout",20261225),("_fresh",20270103)):
+        for row in table(ROOT/("uncertainty_stress"+suffix+".csv")):
+            key = identity(dict(row,seed=seed))
+            if seed!=20270103 and float(row["sd"])==.01:
+                extended.add(key)
+            if float(row["effect"])==0.:
+                same(float(row["credit_kwh"]),0.,key)
+            if abs(float(row["credit_kwh"])-float(row["previous_kwh"]))>1e-7:
+                expected[key]=row
+    nulls=0
+    for t in table(ROOT/"payment_changes.csv"):
+        key=identity(t)
+        row=expected.pop(key)
+        for k in ("previous_kwh","credit_kwh","actual_kwh"):
+            same(float(t[k]),float(row[k]),key)
+        a,b,truth=(float(t[k]) for k in ("previous_kwh","credit_kwh","actual_kwh"))
+        check(b<=a and t["reason"]=="persistent",key)
+        same(float(t["excess_change"]),max(0.,b-truth)-max(0.,a-truth),key)
+        same(float(t["missed_change"]),max(0.,truth-b)-max(0.,truth-a),key)
+        ratio=float(t["fraction_step"])/float(t["fraction_rms"])
+        same(float(t["movement_ratio"]),ratio,key)
+        check(ratio<=4+1e-7,key)
+        if truth==0 and key[0]!=20270103:
+            nulls+=1
+    check(not expected and nulls==11,"untraced changes")
+    print("PASS: all short-history changes traced, 11 previous false payments now zero")
+    for name,filename in (("history","repair_history.csv"),("extended","extended.csv")):
+        old=table(base/(name+".csv"))
+        now=table(ROOT/filename)
+        keys = extended.copy() if name=="extended" else {
+            (s,rho,e) for s in range(31000,31160) for rho in (0.,.5,.8,.95) for e in (0.,.005,.015)}
+        def order(r):
+            if name=="extended":
+                return identity(r)
+            return (int(r["seed"]),float(r["rho"]),float(r["effect"]))
+        for a,b in zip(old,now,strict=True):
+            key=order(a)
+            check(key==order(b),key)
+            keys.remove(key)
+            truth=float(a["actual_kwh"])
+            same(truth,float(b["actual_kwh"]),key)
+            before,after=float(a["credit_kwh"]),float(b["credit_kwh"])
+            same(before,float(b["previous_kwh"]),key)
+            same(float(a["day20_kwh"]),float(b["previous_day20"]),key)
+            check(all(math.isfinite(v) and v>=0 for v in (before,after,truth)),key)
+            check(float(b["day20_kwh"])<=float(a["day20_kwh"])+1e-7,key)
+            check(max(0.,after-truth)<=max(0.,before-truth)+1e-7,("larger excess",key))
+            if not float(b["effect"]):
+                same(truth,0.,key)
+                same(after,0.,key)
+            if int(b["deferred"]):
+                check(0<int(b["rows"])<=120 and after>0 and float(b["day20_kwh"])==0.,key)
+        check(not keys,name)
+        print("PASS:",name,len(now),"paired 120-day comparisons, no increased individual excess")
+        for effect in (0.,.005,.015):
+            g=[r for r in now if float(r["effect"])==effect]
+            for col in ("previous_kwh","credit_kwh"):
+                errors=[float(r[col])-float(r["actual_kwh"]) for r in g]
+                print(" ",effect,col,"paid",sum(float(r[col])>0 for r in g),
+                      "excess",round(sum(max(0.,v) for v in errors),3),
+                      "shortfall",round(sum(max(0.,-v) for v in errors),3))
 
 
 def check_paired():
@@ -617,6 +694,7 @@ def main():
     check_noise()
     check_matched()
     check_uncertainty()
+    check_persistence()
     stress = read("compressor_no_change")
     for study in (stress, stress["without_output"]):
         check(len(study["sites"]) == 120, "negative-control sample size")

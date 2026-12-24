@@ -32,7 +32,7 @@ from .. import packet
 from ..bearing import iso_zone, zone_limits, zone_standard
 from ..site import BREAK, DAY, PROD, SHUT, WEEK, Site
 from .ledger import Ledger
-from . import compressor, repair_matching, uncertainty
+from . import compressor, repair_history, repair_matching, uncertainty
 
 IDLE_KINDS = ("break_idle", "after_shift", "overnight")
 ZONE_KINDS = ("misalignment", "unbalance", "vibration")
@@ -618,6 +618,7 @@ class Engine:
                 if "load_fit" in m:
                     m["continuous_pre"] = all(p is not None for p in points) and len(points)==min(20,day)
                     m["drift_kw"] = drift or 0.
+                    repair_history.freeze(m, self.days, day, a, repair_matching.point)
                 elif drift:
                     # A configured change in meter bias cannot be ignored on
                     # the fallback path, which has no drift budget.
@@ -658,9 +659,17 @@ class Engine:
         # Keep both actions, but never add two overlapping estimates on one meter.
         attributed = {}
         for m in self.measures:
-            if m.get("unverified_alignment"):
+            if m.get("unverified_alignment") or m.get("history_closed"):
                 continue
             a = m["asset"]
+            if "history_before" in m and day>m["day0"] and (
+                    a in g.incomplete or day>m["day0"]+180 or
+                    (not g.prod_minutes and g.units) or
+                    (g.prod_minutes and g.prod_min[a]!=g.prod_minutes)):
+                m.pop("history_before")
+                if m.pop("history_pending",False):
+                    m["unverified_alignment"] = True
+                    continue
             # A gap can masquerade as a drop in demand or time shifted off peak.
             if a in g.incomplete or (m["method"] == "leak_repair" and not g.incomplete.isdisjoint(self.comp)):
                 if m.get("model"):

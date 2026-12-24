@@ -16,4 +16,8 @@ OK /#/savings Checking repeated production levels (19 of 20 days)
 OK /#/savings Verified at repeated production levels Usual movement
 OK /report Verified at repeated production levels Output-adjusted change at repair Meter drift allowance
 OK matched production export and chain
+OK /#/savings 119 of 120 days
+OK /#/savings Verified across six production blocks
+OK /report Verified across six production blocks Average credit capped
+OK deferred verification and export
 Chrome 159.0.8154.108 390x844 []

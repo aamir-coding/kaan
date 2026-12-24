@@ -2,7 +2,7 @@
 
 **20 December 2026 | Earlier software comparison | Synthetic inputs only**
 
-Read the [measurement uncertainty audit](MEASUREMENT_UNCERTAINTY.md) for the current calculation. The production tables below are frozen copies. The shared verification logs now describe the updated software.
+Read the [measurement uncertainty audit](MEASUREMENT_UNCERTAINTY.md) for the subsequent study and the [persistent noise audit](PERSISTENT_NOISE_AUDIT.md) for the current calculation. The production tables below are frozen copies. The shared verification logs now describe the updated software.
 
 ## Decision
 

@@ -142,6 +142,30 @@ try:
         assert abs(sum(float(r['kwh_saved']) for r in rows)-m['kwh'])<1e-6
         assert e.ledger.verify()['ok']
         print('OK matched production export and chain')
+        from sims.check_repair_history import history
+        before,after=history(31000,0.)
+        new_gateway([])
+        with e.lock:
+            for d,(rate,kw) in enumerate(before):
+                day_reading(e,a,d,rate,kw)
+            e.t=120*DAY
+            m=e.mark_measure('misalignment','B1','Long review')
+            for d,(rate,kw) in enumerate(after[:-1],121):
+                e.t=d*DAY
+                e._settle_measures(d,day_reading(e,a,d,rate,kw*.985))
+        assert not e.ledger.rows
+        check('/#/savings','119 of 120 days')
+        with e.lock:
+            rate,kw=after[-1]
+            e.t=240*DAY
+            e._settle_measures(240,day_reading(e,a,240,rate,kw*.985))
+        check('/#/savings','Verified across six production blocks')
+        check('/report','Verified across six production blocks','Average credit capped')
+        rows=list(csv.DictReader(io.StringIO(page.request.get(base+'/api/ledger.csv').text())))
+        assert rows and all('history_review' in json.loads(r['evidence']) for r in rows)
+        assert abs(sum(float(r['kwh_saved']) for r in rows)-m['kwh'])<1e-6
+        assert e.ledger.verify()['ok']
+        print('OK deferred verification and export')
         print('Chrome',browser.version,'390x844',errors)
         assert not errors
         browser.close()

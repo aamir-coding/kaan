@@ -1,11 +1,11 @@
 lower 0.0003 320 fitted 320 replicated 240 increased excess 0
-lower 0.003 320 fitted 320 replicated 32 increased excess 0
+lower 0.003 320 fitted 320 replicated 27 increased excess 0
 lower 0.01 320 fitted 320 replicated 0 increased excess 0
 higher 0.0003 320 fitted 320 replicated 240 increased excess 0
-higher 0.003 320 fitted 320 replicated 45 increased excess 0
-higher 0.01 320 fitted 320 replicated 1 increased excess 0
+higher 0.003 320 fitted 320 replicated 31 increased excess 0
+higher 0.01 320 fitted 320 replicated 0 increased excess 0
 same_mix 0.0003 320 fitted 320 replicated 240 increased excess 0
-same_mix 0.003 320 fitted 320 replicated 26 increased excess 0
+same_mix 0.003 320 fitted 320 replicated 19 increased excess 0
 same_mix 0.01 320 fitted 320 replicated 0 increased excess 0
 out_of_range 0.0003 80 fitted 80 replicated 0 increased excess 0
 out_of_range 0.003 80 fitted 80 replicated 0 increased excess 0

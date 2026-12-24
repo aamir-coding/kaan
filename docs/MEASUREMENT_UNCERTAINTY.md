@@ -1,6 +1,8 @@
 # KAAN · Measurement uncertainty and small repairs
 
-**20 December 2026 | Gateway software | Simulated evidence only**
+**20 December 2026 | Previous release | Simulated evidence only**
+
+See the [persistent noise audit](PERSISTENT_NOISE_AUDIT.md) for the revised comparison. Historical payment tables are frozen. Shared logs and code describe the latest version.
 
 ## Decision
 
@@ -65,7 +67,7 @@ All 5,200 prior production tests were rerun. The 1,600 ineffective repairs remai
 
 The extra 99.36 kWh in the 0.3% group is separate from the historical power-only shortfall. Of the 1,440 genuine cases at 1% residual noise, 1,307 failed the original daily amount test, 96 had overlapping readings at one or more levels, and 36 lacked a sufficiently clear step. The existing 196 sensitivity cases also retained their previous amounts.
 
-[Initial production cases](../sims/results/production_repairs.csv) · [Additional cases](../sims/results/production_holdout_repairs.csv) · [Selected shock histories](../sims/results/production_shocks.csv)
+[Initial production cases](verification/persistence/production_repairs.csv) · [Additional cases](verification/persistence/production_holdout_repairs.csv) · [Selected shock histories](verification/persistence/production_shocks.csv)
 
 ### Larger stress experiment
 
@@ -88,11 +90,11 @@ Across both sets, 683 orders gained credit and 165 received less. Over-credited 
 
 **Coverage.** These are matched-settlement screens. Both releases require a positive gap between the worst pre-work and post-work pair at every rate. That necessary condition excluded 261,833 impossible payments. Both versions of the settlement function ran on the remaining **14,167 candidates**. All cases remain in denominators and true-energy totals. The 5,200 production trials above exercise the gateway and ledger separately.
 
-[First candidate table](../sims/results/uncertainty_stress.csv) · [Second candidate table](../sims/results/uncertainty_stress_holdout.csv) · [Study code](../sims/check_uncertainty.py)
+[First candidate table](verification/persistence/uncertainty_stress.csv) · [Second candidate table](verification/persistence/uncertainty_stress_holdout.csv) · [Study code](../sims/check_uncertainty.py)
 
 ### Known drift experiment
 
-The separate 640 scenarios varied the apparent kW drop and the hidden bias on 80 noise paths. The earlier gateway and the new gateway without a drift setting both paid 80 ineffective repairs. With an independently assumed **0.10 kW maximum change in bias**, false payments fell to zero and excess fell from 3,308.63 to zero kWh. Missed savings increased from 9,062.75 to 17,437.06 kWh. The bound protects against a known source of ambiguity by withholding uncertain amounts. It is not a universal setting. [Paired bias scenarios](../sims/results/meter_drift.csv)
+The separate 640 scenarios varied the apparent kW drop and the hidden bias on 80 noise paths. The earlier gateway and the new gateway without a drift setting both paid 80 ineffective repairs. With an independently assumed **0.10 kW maximum change in bias**, false payments fell to zero and excess fell from 3,308.63 to zero kWh. Missed savings increased from 9,062.75 to 17,437.06 kWh. The bound protects against a known source of ambiguity by withholding uncertain amounts. It is not a universal setting. [Paired bias scenarios](verification/persistence/meter_drift.csv)
 
 ## 4 · Pilot use
 

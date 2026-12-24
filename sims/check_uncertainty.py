@@ -77,12 +77,14 @@ def run(seed=SEED):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--record",type=Path,help="Write comparison rows when run in the archived release")
-    parser.add_argument("--holdout",action="store_true")
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--holdout",action="store_true")
+    group.add_argument("--fresh",action="store_true")
     args = parser.parse_args()
-    name = "stress_holdout" if args.holdout else "stress"
-    rows, summaries = run(SEED+1 if args.holdout else SEED)
+    name = "stress_fresh" if args.fresh else "stress_holdout" if args.holdout else "stress"
+    rows, summaries = run(20270103 if args.fresh else SEED+1 if args.holdout else SEED)
     if not args.record:
-        with (ROOT/f"docs/verification/uncertainty/{name}.csv").open(encoding="utf8",newline="") as f:
+        with (ROOT/f"docs/verification/persistence/uncertainty_{name}.csv").open(encoding="utf8",newline="") as f:
             for old,row in zip(csv.DictReader(f),rows,strict=True):
                 for k in ("rho","duty","sd","effect","index","actual_kwh"):
                     if str(row[k])!=old[k]:

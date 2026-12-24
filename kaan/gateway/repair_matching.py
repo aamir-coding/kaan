@@ -10,7 +10,7 @@ import math
 from statistics import fmean, stdev
 
 from ..site import DAY
-from . import measurement
+from . import measurement, repair_history
 
 
 def count(day, hour, units, line, sample):
@@ -121,9 +121,26 @@ def observe(m, g, day):
                 remaining_debit_kwh=m["matched_debit_kwh"], max_kw=bound)
 
 
+def _eligible_for_history(m):
+    """A higher configured drift must not open a more generous route."""
+    if not m.get("drift_kw"):
+        return True
+    # An order that would have qualified for the original short comparison
+    # absent a bias allowance cannot switch to a long comparison because
+    # the allowance made its calculated credit nonpositive.
+    shadow = dict(m, drift_kw=0.)
+    balance = 0.
+    shadow["load_samples"] = []
+    for x in m["load_samples"]:
+        hours = x["minutes"]/60
+        balance = min(0.,balance)+(x["expected_kw"]-x["margin_kw"]-x["loaded_kw"])*hours
+        shadow["load_samples"].append(dict(x,max_kw=max(0.,balance/hours)))
+    return controlled(shadow) is None
+
+
 def settle(m, g, day, asset_id, tariff):
     """Keep a single payment path for output-sensitive motors."""
-    if day <= m.get("last_load_day", m["day0"]):
+    if m.get("history_closed") or day <= m.get("last_load_day", m["day0"]):
         return []
     m["last_load_day"] = day
     m["delta"] = 0.
@@ -139,10 +156,21 @@ def settle(m, g, day, asset_id, tariff):
             m["load_samples"].append(x)
         if len(m["post"]) < 20:
             return []
-        levels = controlled(m)
+        levels = controlled(m) if not m.get("history_pending") else None
         if not levels:
+            if ("history_before" in m and not m["kwh"] and not m.get("load_overlap")
+                    and not m.get("unmatched_days") and len(m["load_samples"])==len(m["post"])
+                    and (m.get("history_pending") or _eligible_for_history(m))
+                    and m.get("noise_review",{}).get("reason") in
+                    ("timing","daily_budget","overlap","uncertainty","persistent","gradual")):
+                m["history_pending"] = True
+                if len(m["post"]) == repair_history.WINDOW:
+                    return repair_history.finish(m,day,asset_id)
+                return []
+            m.pop("history_pending",None)
             m["unverified_alignment"] = True
             return []
+        m.pop("history_before",None)
         del m["pending_alignment"]
         m["controlled_day"] = day
         m["controlled_levels"] = levels

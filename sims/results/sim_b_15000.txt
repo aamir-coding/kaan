@@ -28,4 +28,4 @@ MODERATE  (75 % switch-off probability plus repairs)
   switch-off alerts per factory (28-day median) 970, credited 75 %; all ledger hash chains valid: True
 
 CONTROL (nobody acts): true saving 0.0 kWh, ledger credited 0.0 kWh - max 0 staff actions, 0 rows, Rs 0.
-(ran in 149.1 s)
+(ran in 126.2 s)

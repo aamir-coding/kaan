@@ -4,7 +4,7 @@ KAAN (Kilowatt-Aware Asset Network) is a working software prototype for monitori
 motor electricity and screening for maintenance issues offline. The included data
 are synthetic. See [verification notes](docs/SOFTWARE_VERIFICATION.md) for the
 Phase 2 fixes, measured software results, assumptions and remaining limitations.
-See the [measurement uncertainty audit](docs/MEASUREMENT_UNCERTAINTY.md) for the latest comparison, including when small repairs still receive no credit.
+See the [persistent noise audit](docs/PERSISTENT_NOISE_AUDIT.md) for the latest comparison, including when small repairs still receive no credit.
 
 **What runs today, on a laptop, with no hardware**
 
@@ -123,6 +123,10 @@ python -m sims.trace_production
 python -m sims.check_uncertainty
 python -m sims.check_uncertainty --holdout
 python -m sims.measurement_diagnostics
+python -m sims.check_uncertainty --fresh
+python -m sims.trace_persistence
+python -m sims.check_repair_history
+python -m sims.extend_repairs
 python -m sims.check_duration_sampling
 python -m sims.trace_ineffective
 python -m sims.sim_b_factories --seed-start 11000
@@ -200,6 +204,8 @@ Everyone who opens a hosted demo shares the one simulated factory, including its
 | Drawing more | hourly power against the motor's own model of power vs output | daily loaded-power reduction less one baseline standard error, applied to equivalent hours and net of prior shortfalls |
 
 **Alignment repairs on motors that track production.** Send one synchronized hourly count on the same line throughout baseline and follow-up. KAAN checks for a reproducible power response across at least 14 complete days. It then requires 20 eligible follow-up days at repeated production levels. Each comparison must show a sustained decrease at the same rate. Credit covers observed loaded time only. Insufficient evidence can leave real savings unverified. See the [comparison rules and their limits](docs/PRODUCTION_MATCHING_AUDIT.md).
+
+**Later verification.** Clearly separated readings also need an abrupt change in power relative to expected output. When 120 complete historical production days are available at service, an unpaid order may stay pending for a single comparison after 120 follow-up production days. Six pairs of periods must show reductions, with allowance for persistence and adverse days. The [audit](docs/PERSISTENT_NOISE_AUDIT.md) describes the tradeoff for high-noise sites.
 
 **Meter uncertainty.** A change that coincides with service is stronger evidence than a gradual drift. The matched check now considers timing as well as repeated production levels. The dashboard and printable report include measurement diagnostics. The optional asset field `alignment_drift_kw` is a nonnegative upper bound in kW on the difference in meter bias across service. Establish it independently at the relevant operating loads. With a positive bound KAAN subtracts it from each matched comparison and withholds power-only alignment credit when a production comparison is unavailable. Omitting this field leaves the actual drift unknown. See the [audit and setup guidance](docs/MEASUREMENT_UNCERTAINTY.md).
 

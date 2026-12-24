@@ -2,7 +2,7 @@
 
 **20 December 2026 · Working software · Simulated inputs**
 
-The [measurement uncertainty audit](MEASUREMENT_UNCERTAINTY.md) covers the current calculation. The [production matching audit](PRODUCTION_MATCHING_AUDIT.md) records the previous release. The older power-only comparison remains available for histories with no production counter or no demonstrated output response. The two studies use different inputs. Keep their totals separate.
+The [persistent noise audit](PERSISTENT_NOISE_AUDIT.md) covers the current calculation. The [measurement uncertainty audit](MEASUREMENT_UNCERTAINTY.md) describes the preceding comparison. The [production matching audit](PRODUCTION_MATCHING_AUDIT.md) records the previous release. The older power-only comparison remains available for histories with no production counter or no demonstrated output response. The two studies use different inputs. Keep their totals separate.
 
 The initial three ledger defects have regression coverage. In the original restart case, a 6 kW motor stops at 08:06 and restarts at 08:07. KAAN records **0.10 kWh** for the observed minute. The prior version booked **0.90 kWh** through 08:15. If the motor stays off and the meter reports continuously, all nine minutes still qualify. This is an estimate of avoided use at the previous load.
 
@@ -66,7 +66,7 @@ The battery output separates the hypothetical low-power radio scenario from the 
 
 ## Reproduce and inspect
 
-From the project directory, install `requirements.txt` and put GCC and G++ on PATH for the two host firmware checks. The verification environment used Python 3.13.17, NumPy 2.5.5, SciPy 1.18.1 and GCC/G++ 16.2. The latest 13 tests check timing, serial uncertainty, drift, persistence across restart and agreement between the stress harness and gateway. The production matching suite adds 14 tests for counter coverage, repeated operating points, restart, overlap, and amounts. See the [full test record](verification/unittest.txt) for the executed count. The previous 15 regression tests cover adjacent-day dependence, delayed confirmation, the final review, follow-up evidence, checkpoint recovery, overlap with a partial payment and gap handling. The optional mobile check uses Playwright and installed Chrome at 390 × 844. It covers the savings page, report, screen for a pending second check, limited and full credit, evidence and CSV verification. Run it with `python tools/check_repair_browser.py`.
+From the project directory, install `requirements.txt` and put GCC and G++ on PATH for the two host firmware checks. The verification environment used Python 3.13.17, NumPy 2.5.5, SciPy 1.18.1 and GCC/G++ 16.2. The latest 14 tests cover proportional timing, long-history eligibility and one-time review. The preceding 13 tests check timing, serial uncertainty, drift, persistence across restart and agreement between the stress harness and gateway. The production matching suite adds 14 tests for counter coverage, repeated operating points, restart, overlap, and amounts. See the [full test record](verification/unittest.txt) for the executed count. The previous 15 regression tests cover adjacent-day dependence, delayed confirmation, the final review, follow-up evidence, checkpoint recovery, overlap with a partial payment and gap handling. The optional mobile check uses Playwright and installed Chrome at 390 × 844. It covers the savings page, report, screen for a pending second check, limited and full credit, evidence and CSV verification. Run it with `python tools/check_repair_browser.py`.
 
 ```sh
 python -m unittest discover -s tests -v
@@ -84,6 +84,10 @@ python -m sims.trace_production
 python -m sims.check_uncertainty
 python -m sims.check_uncertainty --holdout
 python -m sims.measurement_diagnostics
+python -m sims.check_uncertainty --fresh
+python -m sims.trace_persistence
+python -m sims.check_repair_history
+python -m sims.extend_repairs
 python -m sims.check_duration_sampling
 python -m sims.trace_ineffective
 python -m sims.sim_a_bearing
