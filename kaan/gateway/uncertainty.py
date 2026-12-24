@@ -18,7 +18,18 @@ def overrun(completed, elapsed, fallback):
         return max(0., fallback - elapsed), 0., 0
     if len(sample) < 3:
         return 0., 0., len(sample)
-    return statistics.fmean(sample), statistics.stdev(sample) / math.sqrt(len(sample)), len(sample)
+    # A single long run affects both the raw mean and its standard error.
+    # Compare two upper limits on credit instead of charging both losses:
+    # (1) the conditional mean less one SE, (2) the upper-fenced mean.
+    # Keep the actual durations and the raw point estimate for audit.
+    point = statistics.fmean(sample)
+    reserve = statistics.stdev(sample) / math.sqrt(len(sample))
+    if len(sample) >= 8:
+        low, _, high = statistics.quantiles(sample, n=4, method="inclusive")
+        limit = high + 1.5 * (high - low)
+        excess = statistics.fmean(max(0., v - limit) for v in sample)
+        reserve = max(reserve, excess)
+    return point, reserve, len(sample)
 
 
 def repair(pre, post):

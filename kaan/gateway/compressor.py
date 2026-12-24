@@ -88,11 +88,15 @@ def calibrate(days, rated_trim, unload_fraction):
     floor = float(np.median(low))
     if not .15 * rated_trim <= floor <= .50 * rated_trim:
         return None
-    fit = output_adjustment(observed)
-    quiet = np.array([p["quiet"] - correction(fit, p.get("rate")) for p in observed])
+    # Only the minutes with established staging give us a measured
+    # full-load denominator. Nameplate days can distort the output slope.
+    measured = [p for p in observed if p["trim_low"] is not None]
+    reference = measured if len(measured) >= 7 else observed
+    fit = output_adjustment(reference) if len(measured) >= 7 else None
+    quiet = np.array([p["quiet"] - correction(fit, p.get("rate")) for p in reference])
     level = float(np.median(quiet))
     mad = float(np.median(abs(quiet - level)))
-    return {"output_fit": fit, "before": level, "days": len(observed), "noise": max(3 * 1.4826 * mad, MIN_CHANGE),
+    return {"output_fit": fit, "before": level, "days": len(reference), "noise": max(3 * 1.4826 * mad, MIN_CHANGE),
             "trim_kw": min(floor, unload_fraction * rated_trim), "trim_days": len(low),
             "unload": unload_fraction, "recent": []}
 
@@ -115,6 +119,43 @@ def continuation(mode, kw, threshold, delta, max_minutes, before_kw):
     return np.minimum(delta, before_kw - lead[:prefix])
 
 
+def normalized_break(model, p, rate):
+    """Match pre/post observations at an output supported by both periods.
+
+    The pre-repair fit is frozen. Once seven measured post days support
+    their own stable relationship, compare the two fitted lines inside
+    their common output range. No prediction outside either range.
+    """
+    fit = model.get("output_fit")
+    adjustment = correction(fit, rate)
+    measured = p["trim_low"] is not None
+    recent = model.setdefault("break_history", [])
+    recent.append({"quiet": p["quiet"], "rate": rate, "measured": measured})
+    del recent[:-14]
+    # Keep old checkpoints usable. Only new eligible observations may
+    # extend the output comparison.
+    history = (model["recent"] + [p["quiet"] - adjustment])[-7:]
+    model["recent"] = history
+    matched = None
+    quiet = p["quiet"] - adjustment
+    reliable = [r for r in recent if r["measured"]]
+    if fit and measured and rate and len(reliable) >= 7:
+        post_fit = output_adjustment(reliable)
+        if post_fit:
+            lo = max(fit["lo"], post_fit["lo"])
+            hi = min(fit["hi"], post_fit["hi"])
+            if hi > lo:
+                matched = float(np.clip(fit["center"], lo, hi))
+                shift = correction(fit, matched) - correction(post_fit, matched)
+                # Express the post-repair measurement on the original
+                # scale, with the pre-repair level fixed at fit.center.
+                def normalize(r):
+                    return r["quiet"] - correction(post_fit, r["rate"]) - shift
+                quiet = normalize(reliable[-1])
+                history = [normalize(r) for r in reliable[-7:]]
+    return quiet, float(np.median(history)), matched
+
+
 def estimate(model, mode, kw, rated, threshold, rate=None):
     """Add the measured break drop back to each running minute, exactly once.
 
@@ -125,14 +166,12 @@ def estimate(model, mode, kw, rated, threshold, rate=None):
     p = profile(mode, kw, rated, threshold)
     if p is None:
         return None
-    adjustment = correction(model.get("output_fit"), rate)
-    p["quiet"] -= adjustment
-    model["recent"] = (model["recent"] + [p["quiet"]])[-7:]
-    post = float(np.median(model["recent"]))
+    quiet, post, matched = normalized_break(model, p, rate)
+    adjustment = p["quiet"] - quiet
     drop = model["before"] - max(post, model["unload"])
     # Apply the floor to existing checkpoints as well as newly calibrated sites.
     noise = max(MIN_CHANGE, model["noise"])
-    signal = min(drop, model["before"] - p["quiet"])
+    signal = min(drop, model["before"] - quiet)
     if signal <= noise:
         return None
     # A marginal change needs corroboration from the preceding eligible day.
@@ -152,7 +191,7 @@ def estimate(model, mode, kw, rated, threshold, rate=None):
     variable = np.where(running, np.minimum(delta, available), 0.)
     fixed = crossing * model["trim_kw"]
     return variable + fixed, {"lead_full_kw": p["full"], "before_fraction": model["before"],
-                              "output_adjustment": adjustment, "post_fraction": post, "noise_fraction": noise,
+                              "output_adjustment": adjustment, "matched_output_rate": matched, "post_fraction": post, "noise_fraction": noise,
                               "break_drop_kw": delta, "days_before": model["days"],
                               "days_after": len(model["recent"]), "trim_days_before": model["trim_days"],
                               "trim_fixed_kw": model["trim_kw"], "avoided_trim_min": int(crossing.sum()),

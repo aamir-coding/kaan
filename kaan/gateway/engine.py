@@ -477,7 +477,7 @@ class Engine:
         if minutes > 0:
             how = {"break_idle": "to the end of the break (shift calendar)",
                    "overnight": "to the next morning (shift calendar)",
-                   "after_shift": "by comparable remaining runs less one standard error, or the commissioning default"}[info["kind"]]
+                   "after_shift": "by the lower of mean less one standard error and upper-fenced mean (from 8 samples), or the commissioning default"}[info["kind"]]
             self.ledger.append(
                 asset_id=self.ids[info["asset"]], cause=info["kind"], alert_id=al["id"], t_start=t_off, t_end=exp,
                 kw_metered=info["kw"], minutes=minutes, kwh_saved=kwh, rupees_saved=rupees,
@@ -576,7 +576,7 @@ class Engine:
             vals = self._recent(day, lambda g: g.leak_kw, n=10)
         elif method == "kw_drop":
             # a long-standing fault gets a long "before" window; a new one a short window
-            vals = self._recent(day, self._day_loaded_kw(a), n=3 if cause == "repair" else 14)
+            vals = self._recent(day, self._day_loaded_kw(a), n=3 if cause == "repair" else 20)
         else:
             vals = self._recent(day, lambda g: float(g.peak_kwh[a]) if a not in g.incomplete and g.kwh[a] > 0.5 else None)
         if not vals:
@@ -586,6 +586,7 @@ class Engine:
              "kwh": 0.0, "rupees": 0.0, "delta": 0.0}
         if method == "kw_drop":
             m["before_days"] = vals
+            m["shortfall_kwh"] = 0.0
             m["pre"] = float(np.mean(vals))
         if method == "peak_shift":
             m["typical_kwh"] = float(np.median(self._recent(day, lambda g: float(g.kwh[a]) if a not in g.incomplete and g.kwh[a] > 0.5 else None) or [0]))
@@ -660,17 +661,27 @@ class Engine:
             if m.get("before_days"):
                 if len(m["before_days"]) < 2:
                     continue
-                post = float(np.mean(m["post"][-14:]))
-                point, allowance = uncertainty.repair(m["before_days"], m["post"][-14:])
-                delta = max(0., point - allowance)
+                # Today's metered load contributes once. A running mean
+                # here repeatedly credits the earliest low-load days.
+                post = float(v)
+                point, allowance = uncertainty.repair(m["before_days"], [post])
+                delta = point - allowance
+            hours = float(g.on_min[a]) / 60.0
+            debit = 0.
+            if m.get("before_days") and post > 0:
+                hours = min(hours, float(g.kwh[a]) / post)
+                if hours > 0:
+                    # Carry negative deviations into subsequent eligible
+                    # days so that zero-flooring cannot erase adverse data.
+                    debit = m.get("shortfall_kwh", 0.)
+                    balance = delta * hours - debit
+                    m["shortfall_kwh"] = max(0., -balance)
+                    delta = max(0., balance / hours)
             prior = 0.0
             if m["method"] == "kw_drop":
                 prior = attributed.get(a, 0.0)
                 attributed[a] = max(prior, delta)
                 delta = max(0.0, delta - prior)
-            hours = float(g.on_min[a]) / 60.0
-            if m.get("before_days") and post > 0:
-                hours = min(hours, float(g.kwh[a]) / post)
             kwh = delta * hours
             m["delta"] = delta
             if kwh <= 0:
@@ -682,9 +693,10 @@ class Engine:
             self.ledger.append(asset_id=self.ids[a], cause=m["cause"], alert_id=m["alert_id"],
                                t_start=day * DAY, t_end=(day + 1) * DAY, kw_metered=delta, minutes=hours * 60.0,
                                kwh_saved=kwh, rupees_saved=kwh * rate,
-                               method=f"metered drop in {what}" + (" less one baseline standard error x equivalent hours" if m.get("before_days") else " x hours run"),
+                               method=f"metered drop in {what}" + (" less one baseline standard error x equivalent hours, net of earlier shortfalls" if m.get("before_days") else " x hours run"),
                                evidence={"kw_before": round(m["pre"], 3), "kw_after": round(post, 3),
-                                         "days_before": m["pre_n"], "days_after": min(len(m["post"]), 14 if m.get("before_days") else 7),
+                                         "days_before": m["pre_n"], "days_after": 1 if m.get("before_days") else min(len(m["post"]), 7),
+                                         "debit_applied_kwh": debit,
                                          "allowance_kw": allowance, "already_attributed_kw": round(prior, 6),
                                          "ack_by": m["by"], "ack_t": m["t"]})
 

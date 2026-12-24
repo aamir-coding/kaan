@@ -1,4 +1,4 @@
-"""Independently check the saved Phase 2 tables. Run after all four cohorts and check_outliers."""
+"""Independently check the saved Phase 2 tables. Run after all five cohorts and check_outliers."""
 import csv
 import json
 import math
@@ -28,9 +28,9 @@ def check_paired():
     with (ROOT / "paired.csv").open(encoding="utf8", newline="") as f:
         details = {(int(r["seed"]), r["case"]): r for r in csv.DictReader(f)}
     summary = read("paired")
-    check(len(original) == 480 and len(details) == 320, "paired coverage")
-    results = {"previous": [], "fresh": []}
-    for name in ("sim_b", "sim_b_2000", "sim_b_3000", "sim_b_7000"):
+    check(len(original) == 600 and len(details) == 400, "paired coverage")
+    results = {"previous": [], "prior_check": [], "fresh": []}
+    for name in ("sim_b", "sim_b_2000", "sim_b_3000", "sim_b_7000", "sim_b_8000"):
         for row in read(name)["factories"]:
             key = row["seed"], row["case"]
             old = original.pop(key)
@@ -41,7 +41,9 @@ def check_paired():
                 same(float(old["ledger_kwh"]), 0, key)
                 continue
             rec = details.pop(key)
-            shift = row["restored_kwh"] + row["continuation_kwh"] + float(rec["running_adjustment_kwh"])
+            shift = row["by_cause"].get("overnight",0.) - float(old["overnight"])
+            shift += row["by_cause"].get("leak_repair",0.) - float(old["leak_repair"])
+            same(shift, sum(float(rec[k]) for k in ("restored_kwh", "continuation_kwh", "running_adjustment_kwh")), key)
             check(0 <= row["restored_kwh"] <= row["by_cause"].get("overnight", 0.) + 1e-6, key)
             same(row["comp_ledger_kwh"] - float(old["comp_ledger_kwh"]), shift, key)
             for version, data in (("before", old), ("after", row)):
@@ -50,30 +52,48 @@ def check_paired():
                 same(e, float(rec[version + "_error_kwh"]), key)
                 same(100*e/row["true_kwh"], float(rec[version + "_error_pct"]), key)
                 same(b, float(rec[version + "_compressor_bias_kwh"]), key)
-            results["fresh" if name == "sim_b_7000" else "previous"].append(rec)
+            results[{"sim_b_7000": "prior_check", "sim_b_8000": "fresh"}.get(name, "previous")].append(rec)
     check(not original and not details, "unmatched cases")
-    results["all"] = results["previous"] + results["fresh"]
+    results["all"] = results["previous"] + results["prior_check"] + results["fresh"]
     results["original_over"] = [r for r in results["previous"] if float(r["before_error_kwh"]) > 0]
-    check(len(results["original_over"]) == 58, "archived starting count")
+    check(len(results["original_over"]) == 35, "archived starting count")
+    with (ROOT / "original_over.csv").open(encoding="utf8", newline="") as f:
+        extracted = list(csv.DictReader(f))
+    check(sorted(extracted, key=lambda r: (r["seed"],r["case"])) ==
+          sorted(results["original_over"], key=lambda r: (r["seed"],r["case"])), "35-case register")
     for scope, records in results.items():
         same(len(records), summary[scope]["n"], scope)
+        if scope != "original_over":
+            grouped = summary[scope]["paired_intervals"]
+            same(grouped["seeds"] * 2, len(records), scope)
+            for key, name in (("mean_error_pct", "mean_error_pp"), ("mean_abs_pct","mean_abs_error_pp"),
+                              ("mean_error_kwh", "mean_error_kwh"), ("over_count", "over_rate_pp")):
+                change = summary[scope]["after"][key]-summary[scope]["before"][key]
+                same(grouped[name]["change"], change * (100/len(records) if key == "over_count" else 1.), name)
         for version in ("before", "after"):
             s = summary[scope][version]
             errors = [float(r[version + "_error_pct"]) for r in records]
             biases = [float(r[version + "_compressor_bias_kwh"]) for r in records]
+            same(min(errors), s["min_signed_pct"], scope)
+            same(sum(errors)/len(records), s["mean_error_pct"], scope)
+            kwh = [float(r[version + "_error_kwh"]) for r in records]
+            same(sum(kwh)/len(records), s["mean_error_kwh"], scope)
+            same(sum(abs(e) for e in kwh)/len(records), s["mae_kwh"], scope)
+            same(sum(max(0., e) for e in kwh), s["total_over_kwh"], scope)
+            same(sum(max(0., -e) for e in kwh), s["total_under_kwh"], scope)
             same(sum(e > 0 for e in errors), s["over_count"], scope)
             same(sum(e > 1 for e in errors), s["over_1pct"], scope)
             same(max(0, max(errors)), s["max_over"], scope)
             same(quantiles(list(map(abs, errors)), n=10, method="inclusive")[8], s["p90"], scope)
             same(sum(biases)/len(records), s["compressor_bias_kwh"], scope)
             same(sum(map(abs, biases))/len(records), s["compressor_mae_kwh"], scope)
-    print("PASS: 480 matched runs, 320 signed comparisons, over-credit counts and compressor subtotals")
+    print("PASS: 600 matched runs, 400 signed comparisons, over-credit counts and compressor subtotals")
 
 
 def main():
     seen = set()
     failed = {}
-    for filename, seed in [("sim_b", 1000), ("sim_b_2000", 2000), ("sim_b_3000", 3000), ("sim_b_7000", 7000)]:
+    for filename, seed in [("sim_b", 1000), ("sim_b_2000", 2000), ("sim_b_3000", 3000), ("sim_b_7000", 7000), ("sim_b_8000", 8000)]:
         data = read(filename)
         summary = data["summary"]
         check(len(data["factories"]) == 120 and summary["seed_start"] == seed, filename)
@@ -115,7 +135,7 @@ def main():
                 same(quantiles(values, n=10, method="inclusive")[8], c[label]["p90"], label)
             same(sum(e <= 10 for e in errors), c["ledger_error_pct"]["within_10"], case)
             print(filename, case, "40 seeds, energy percentages and all three error tables agree")
-    check(len(seen) == 480, "incomplete study")
+    check(len(seen) == 600, "incomplete study")
     traces = {}
     with (ROOT / "outliers.csv").open(encoding="utf8", newline="") as f:
         for r in csv.DictReader(f):

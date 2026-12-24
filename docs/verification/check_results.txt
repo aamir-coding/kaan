@@ -10,7 +10,10 @@ sim_b_3000 40 controls clean
 sim_b_7000 conservative 40 seeds, energy percentages and all three error tables agree
 sim_b_7000 moderate 40 seeds, energy percentages and all three error tables agree
 sim_b_7000 40 controls clean
+sim_b_8000 conservative 40 seeds, energy percentages and all three error tables agree
+sim_b_8000 moderate 40 seeds, energy percentages and all three error tables agree
+sim_b_8000 40 controls clean
 0 outlier replays reconcile to both original totals
-PASS: 480 matched runs, 320 signed comparisons, over-credit counts and compressor subtotals
+PASS: 600 matched runs, 400 signed comparisons, over-credit counts and compressor subtotals
 PASS: unchanged compressors with and without production counts
 PASS: sample accounting, financial arithmetic and unmeasured battery status

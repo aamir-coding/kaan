@@ -21,6 +21,22 @@ test_not_enough_evidence_or_parallel_loading (test_compressor_cards.Staging.test
 test_quiet_period_required_and_reversion_stops_credit (test_compressor_cards.Staging.test_quiet_period_required_and_reversion_stops_credit) ... ok
 test_sub_percent_change_cannot_earn_credit_even_after_an_upgrade (test_compressor_cards.Staging.test_sub_percent_change_cannot_earn_credit_even_after_an_upgrade) ... ok
 test_trim_fixed_draw_only_on_staging_crossing (test_compressor_cards.Staging.test_trim_fixed_draw_only_on_staging_crossing) ... ok
+test_different_output_ranges_compared_at_common_value (test_credit_balance.MatchedBreaks.test_different_output_ranges_compared_at_common_value) ... ok
+test_missing_current_capacity_prevents_matching (test_credit_balance.MatchedBreaks.test_missing_current_capacity_prevents_matching) ... ok
+test_no_common_support_no_matched_claim (test_credit_balance.MatchedBreaks.test_no_common_support_no_matched_claim) ... ok
+test_old_checkpoint_keeps_prior_history (test_credit_balance.MatchedBreaks.test_old_checkpoint_keeps_prior_history) ... ok
+test_rated_days_do_not_contaminate_measured_slope (test_credit_balance.MatchedBreaks.test_rated_days_do_not_contaminate_measured_slope) ... ok
+test_same_load_curve_no_invented_drop (test_credit_balance.MatchedBreaks.test_same_load_curve_no_invented_drop) ... ok
+test_sparse_measured_days_cannot_teach_slope (test_credit_balance.MatchedBreaks.test_sparse_measured_days_cannot_teach_slope) ... ok
+test_consistently_long_runs_still_qualify (test_credit_balance.RemainingDuration.test_consistently_long_runs_still_qualify) ... ok
+test_eight_eligible_runs_required_after_conditioning (test_credit_balance.RemainingDuration.test_eight_eligible_runs_required_after_conditioning) ... ok
+test_high_outlier_bounded_without_mutating_history (test_credit_balance.RemainingDuration.test_high_outlier_bounded_without_mutating_history) ... ok
+test_sampling_limit_can_bind_without_double_allowance (test_credit_balance.RemainingDuration.test_sampling_limit_can_bind_without_double_allowance) ... ok
+test_tail_limit_can_bind_without_double_allowance (test_credit_balance.RemainingDuration.test_tail_limit_can_bind_without_double_allowance) ... ok
+test_alternating_adverse_and_good_days_have_no_net_credit (test_credit_balance.RepairDays.test_alternating_adverse_and_good_days_have_no_net_credit) ... ok
+test_carry_survives_reboot_and_skips_silent_meter (test_credit_balance.RepairDays.test_carry_survives_reboot_and_skips_silent_meter) ... ok
+test_low_first_day_not_repeated (test_credit_balance.RepairDays.test_low_first_day_not_repeated) ... ok
+test_overlapping_repair_actions_still_share_one_reduction (test_credit_balance.RepairDays.test_overlapping_repair_actions_still_share_one_reduction) ... ok
 test_adjustment_is_clipped_and_optional (test_credit_risk.BreakDemandTests.test_adjustment_is_clipped_and_optional) ... ok
 test_no_adjustment_with_sparse_flat_or_unstable_baseline (test_credit_risk.BreakDemandTests.test_no_adjustment_with_sparse_flat_or_unstable_baseline) ... ok
 test_output_drop_alone_earns_nothing_and_real_reduction_survives (test_credit_risk.BreakDemandTests.test_output_drop_alone_earns_nothing_and_real_reduction_survives) ... ok
@@ -91,6 +107,6 @@ test_late_buffered_energy_is_booked_not_lost (test_personas.Technician.test_late
 test_qr_encoder_matches_published_values (test_personas.Technician.test_qr_encoder_matches_published_values) ... ok
 
 ----------------------------------------------------------------------
-Ran 91 tests in 61.188s
+Ran 107 tests in 73.450s
 
 OK

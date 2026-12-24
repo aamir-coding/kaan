@@ -284,7 +284,7 @@ class _Handler(BaseHTTPRequestHandler):
                 return self._json(rep)
             if p == "/api/sims":
                 out = {}
-                for name in ("sim_a", "sim_b", "sim_b_2000", "sim_b_3000", "sim_b_7000"):
+                for name in ("sim_a", "sim_b", "sim_b_2000", "sim_b_3000", "sim_b_7000", "sim_b_8000"):
                     f = os.path.join(RESULTS, name + ".json")
                     if os.path.isfile(f):
                         with open(f, encoding="utf-8") as fh:

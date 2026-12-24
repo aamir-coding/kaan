@@ -35,4 +35,4 @@ Each group starts fresh. Leftover packets count only toward single-capture total
         1.60            100/100             100/100             33/33
         2.00            100/100             100/100             33/33
 Synthetic captures only. Healthy data reused for calibration. No field false-alert rate inferred.
-(ran in 40.4 s)
+(ran in 37.0 s)
