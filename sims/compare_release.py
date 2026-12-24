@@ -47,12 +47,18 @@ def compare(before, now):
     result["largest_positive_source_before"] = max(
         ("compressor","alignment_fix","after_shift","break_idle"),
         key=lambda k: result["before_"+k+"_bias_kwh"]) if earlier > truth else ""
-    # This revision changes only the after-shift estimator. Reconcile all
-    # changes to its subtotal. Freeze the other boundaries independently.
-    change = cause.get("after_shift", 0.) - float(before["after_shift"])
-    if not math.isclose(current - earlier, change, abs_tol=1e-6):
+    # Attribute every ledger difference to the two revised estimates.
+    change = sum(cause.get(k, 0.) - float(before[k]) for k in ("after_shift", "alignment_fix"))
+    # Overlapping kW repairs share a daily cap. A change in the first
+    # allocation can move exactly the same amount into the other row.
+    transfer = cause.get("repair", 0.) - float(before["repair"])
+    if abs(transfer) > 1e-6 and not math.isclose(
+            transfer, float(before["alignment_fix"]) - cause.get("alignment_fix", 0.), abs_tol=1e-6):
+        raise ValueError(f"unexplained repair change: {key}")
+    result["repair_transfer_kwh"] = transfer
+    if not math.isclose(current - earlier, change + transfer, abs_tol=1e-6):
         raise ValueError(f"unexplained ledger change: {key}")
-    for k in ("overnight", "break_idle", "alignment_fix", "repair", "leak_repair"):
+    for k in ("overnight", "break_idle", "leak_repair"):
         if not math.isclose(cause.get(k, 0.), float(before[k]), abs_tol=1e-6):
             raise ValueError(f"unexpected {k} change: {key}")
     result.update({k: now[k] for k in ("supported_stops","shorter_caps","longer_caps")})
@@ -61,8 +67,28 @@ def compare(before, now):
     return result
 
 
+def isolated_effects(rows):
+    """Recombine disjoint subtotals, holding the same metered boundaries fixed."""
+    result = {}
+    for label, changes in (("previous", ()), ("duration_only", ("after_shift",)),
+                           ("alignment_only", ("alignment_fix",)), ("combined", ("after_shift", "alignment_fix"))):
+        values = []
+        for r in rows:
+            delta = sum(r[f"after_{k}_bias_kwh"] - r[f"before_{k}_bias_kwh"] for k in changes)
+            if "alignment_fix" in changes:
+                delta += r["repair_transfer_kwh"]
+            error = r["before_error_kwh"] + delta
+            if label == "combined" and not math.isclose(error, r["after_error_kwh"], abs_tol=1e-6):
+                raise ValueError("unexplained credit")
+            values.append((error, r["true_kwh"]))
+        result[label] = dict(excess=sum(max(0.,e) for e,t in values),
+                             shortfall=sum(max(0.,-e) for e,t in values),
+                             over=sum(e>0 for e,t in values), above_one=sum(100*e>t for e,t in values))
+    return result
+
+
 def summary(rows):
-    s = {"n": len(rows), "events": sum(r["raw_events"] for r in rows),
+    s = {"n": len(rows), "isolated": isolated_effects(rows), "events": sum(r["raw_events"] for r in rows),
          "cards": sum(r["cards"] for r in rows), "median_events": median(r["raw_events"] for r in rows),
          "median_cards": median(r["cards"] for r in rows), "with_staging": sum(r["staged_rows"] > 0 for r in rows)}
     for version in ("before", "after"):
@@ -85,6 +111,8 @@ def summary(rows):
             values = [r[f"{version}_{cause}_bias_kwh"] for r in rows]
             detail[cause + "_bias_kwh"] = mean(values)
             detail[cause + "_mae_kwh"] = mean(map(abs, values))
+            detail[cause + "_excess_kwh"] = sum(max(0.,v) for v in values)
+            detail[cause + "_shortfall_kwh"] = sum(max(0.,-v) for v in values)
     s["over_resolved"] = sum(r["before_error_pct"] > 0 >= r["after_error_pct"] for r in rows)
     s["new_over"] = sum(r["after_error_pct"] > 0 >= r["before_error_pct"] for r in rows)
     for k in ("supported_stops","shorter_caps","longer_caps"):
@@ -129,7 +157,7 @@ def main():
     with BEFORE.open(encoding="utf-8", newline="") as fh:
         reference = {(int(r["seed"]), r["case"]): r for r in csv.DictReader(fh)}
     rows, report = [], {}
-    for first, name in ((1000, "sim_b"), (2000, "sim_b_2000"), (3000, "sim_b_3000"), (7000, "sim_b_7000"), (8000, "sim_b_8000"), (9000, "sim_b_9000")):
+    for first, name in ((1000, "sim_b"), (2000, "sim_b_2000"), (3000, "sim_b_3000"), (7000, "sim_b_7000"), (8000, "sim_b_8000"), (9000, "sim_b_9000"), (10000, "sim_b_10000")):
         for current in json.loads((OUT / (name + ".json")).read_text(encoding="utf8"))["factories"]:
             result = compare(reference.pop((current["seed"], current["case"])), current)
             if result:
@@ -137,9 +165,10 @@ def main():
         for case in CASES:
             selection = [r for r in rows if first <= r["seed"] < first+40 and r["case"] == case]
             report[f"{first}_{case}"] = summary(selection)
-    if reference or len(rows) != 480:
+    if reference or len(rows) != 560:
         raise ValueError("incomplete paired results")
-    for name, subset in (("previous", rows[:240]), ("prior_check", rows[240:400]), ("fresh", rows[400:]), ("all", rows)):
+    for name, subset in (("previous", rows[:240]), ("prior_check", rows[240:400]), ("regression", rows[400:480]), ("historical_cases", rows[:480]),
+                         ("fresh", rows[480:]), ("all", rows)):
         report[name] = summary(subset)
         report[name]["paired_intervals"] = paired_uncertainty(subset)
     positive = [r for r in rows[:240] if r["before_error_pct"] > 0]
@@ -148,12 +177,11 @@ def main():
         writer = csv.DictWriter(f, fieldnames=list(rows[0]))
         writer.writeheader()
         writer.writerows(sorted(positive, key=lambda r: -r["before_error_pct"]))
-    # Preserve the original six-to-nine regression and explain all
-    # threshold crossings in a single three-version table.
+    # Include the earlier release so the last 80-case regression can be reconstructed.
     with BEFORE.with_name("regression_history.csv").open(encoding="utf8", newline="") as history:
         old = {(int(x["seed"]),x["case"]): x for x in csv.DictReader(history)}
     events = []
-    for r in rows[:240]:
+    for r in rows[:480]:
         prior = old[r["seed"],r["case"]]
         if not math.isclose(float(prior["after_error_pct"]),r["before_error_pct"],abs_tol=1e-6):
             raise ValueError("archived reference does not match the preceding study")
@@ -171,7 +199,7 @@ def main():
         writer.writerows(sorted(events,key=lambda r:-r["before_error_pct"]))
     for name, s in report.items():
         b, a = s["before"], s["after"]
-        print(f"{name:20} MAE compressor {b['compressor_mae_kwh']:.2f} -> {a['compressor_mae_kwh']:.2f} kWh, "
+        print(f"{name:20} MAE alignment {b['alignment_fix_mae_kwh']:.2f} -> {a['alignment_fix_mae_kwh']:.2f} kWh, "
               f"ledger P90 {b['p90']:.2f} -> {a['p90']:.2f}%, within 10% {b['within_10']} -> {a['within_10']}/{s['n']}, "
               f"over {b['over_count']} -> {a['over_count']}, median events/cards {s['median_events']:g}/{s['median_cards']:g}")
     with (OUT / "paired.csv").open("w", newline="", encoding="utf-8") as f:

@@ -1,3 +1,19 @@
+test_adverse_or_unchanged_use_cannot_trigger_savings (test_alignment_reference.AlignmentLedger.test_adverse_or_unchanged_use_cannot_trigger_savings) ... ok
+test_catch_up_never_exceeds_raw_daily_drop (test_alignment_reference.AlignmentLedger.test_catch_up_never_exceeds_raw_daily_drop) ... ok
+test_checkpoint_retains_cumulative_state (test_alignment_reference.AlignmentLedger.test_checkpoint_retains_cumulative_state) ... ok
+test_cumulative_adjustment_applied_once (test_alignment_reference.AlignmentLedger.test_cumulative_adjustment_applied_once) ... ok
+test_gap_not_counted_as_evidence (test_alignment_reference.AlignmentLedger.test_gap_not_counted_as_evidence) ... ok
+test_ineffective_work_order_expires_without_releasing_early_lows (test_alignment_reference.AlignmentLedger.test_ineffective_work_order_expires_without_releasing_early_lows) ... ok
+test_no_support_for_upward_adjustment_outside_reference_range (test_alignment_reference.AlignmentLedger.test_no_support_for_upward_adjustment_outside_reference_range) ... ok
+test_pending_across_restart_then_released_once (test_alignment_reference.AlignmentLedger.test_pending_across_restart_then_released_once) ... ok
+test_recovery_cannot_pay_on_adverse_day (test_alignment_reference.AlignmentLedger.test_recovery_cannot_pay_on_adverse_day) ... ok
+test_reference_frozen_at_ack_and_scoped (test_alignment_reference.AlignmentLedger.test_reference_frozen_at_ack_and_scoped) ... ok
+test_between_repair_spread_is_not_divided_by_count (test_alignment_reference.AlignmentReference.test_between_repair_spread_is_not_divided_by_count) ... ok
+test_bidirectional_and_preserves_limits (test_alignment_reference.AlignmentReference.test_bidirectional_and_preserves_limits) ... ok
+test_config_round_trip_and_omission (test_alignment_reference.AlignmentReference.test_config_round_trip_and_omission) ... ok
+test_reject_invalid_references (test_alignment_reference.AlignmentReference.test_reject_invalid_references) ... ok
+test_smooth_duration_step_keeps_dead_band_and_saturates (test_alignment_reference.AlignmentReference.test_smooth_duration_step_keeps_dead_band_and_saturates) ... ok
+test_unreliable_or_incompatible_data_do_not_change_point_estimate (test_alignment_reference.AlignmentReference.test_unreliable_or_incompatible_data_do_not_change_point_estimate) ... ok
 test_15_kw_is_a_screening_rule (test_audit.AuditScenarios.test_15_kw_is_a_screening_rule) ... ok
 test_gateway_replay_checks_all_features_and_excludes_partial_groups (test_audit.AuditScenarios.test_gateway_replay_checks_all_features_and_excludes_partial_groups) ... ok
 test_health_requires_distinct_running_captures (test_audit.AuditScenarios.test_health_requires_distinct_running_captures) ... ok
@@ -119,6 +135,6 @@ test_late_buffered_energy_is_booked_not_lost (test_personas.Technician.test_late
 test_qr_encoder_matches_published_values (test_personas.Technician.test_qr_encoder_matches_published_values) ... ok
 
 ----------------------------------------------------------------------
-Ran 119 tests in 56.271s
+Ran 135 tests in 145.730s
 
 OK

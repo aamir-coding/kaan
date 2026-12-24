@@ -38,6 +38,19 @@ class Asset:
     # --- nameplate-ish electrical data ---
     eff: float = 0.90
     pf_loaded: float = 0.85
+    alignment_reference: dict | None = None  # comparable repair survey, never a rated saving
+
+    def __post_init__(self):
+        ref = self.alignment_reference
+        if ref is None:
+            return
+        if (not isinstance(ref, dict) or set(ref) != {"fraction", "sd", "repairs", "source"}
+                or type(ref["repairs"]) is not int or ref["repairs"] < 5
+                or not isinstance(ref["source"], str) or not ref["source"].strip()
+                or any(type(ref[k]) not in (int, float) or not 0 < ref[k] < 1
+                       for k in ("fraction", "sd"))):
+            raise ValueError("alignment_reference needs source, >=5 repairs, fraction and sd in (0,1)")
+
     # --- used only by the plant twin (how this motor behaves in the simulated factory) ---
     load_frac: float = 0.80   # loaded shaft power as a fraction of rated
     idle_frac: float = 0.45   # draw when on with nothing to do, as a fraction of loaded draw
@@ -169,7 +182,9 @@ def default_site() -> Site:
         A("F1", "Tower fan F1", "fan", 5.5, "PN-A", role="utility", off_in_breaks=False,
           after_hours="overnight", rpm=1450, bearing="6206", eff=0.88, load_frac=0.90, fixed_share=1.0),
         A("B1", "Dust-collector blower B1", "blower", 15.0, "PN-B", critical=True, rpm=1470, bearing="6309",
-          throttled=True, eff=0.88, load_frac=0.92, idle_frac=0.95, fixed_share=1.0),
+          throttled=True, eff=0.88, load_frac=0.92, idle_frac=0.95, fixed_share=1.0,
+          alignment_reference={"fraction": 0.033942, "sd": 0.004327, "repairs": 40,
+                               "source": "synthetic B1 commissioning 12000-12039"}),
         A("B2", "Exhaust blower B2", "blower", 7.5, "PN-B", rpm=1450, bearing="6206",
           eff=0.88, load_frac=0.88, idle_frac=0.95, fixed_share=1.0),
         A("P1", "Hydraulic pack P1", "hydraulic", 11.0, "PN-B", critical=True, rpm=1460, bearing="6208",
@@ -254,7 +269,7 @@ def site_to_json(site: Site, twin: bool = False) -> dict:
         if not twin:
             for k in _TWIN_ONLY:
                 d.pop(k)
-        for k in ("node_id", "channel"):
+        for k in ("node_id", "channel", "alignment_reference"):
             if d[k] is None:
                 d.pop(k)
         assets.append(d)

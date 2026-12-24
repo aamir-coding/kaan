@@ -50,7 +50,7 @@ def diagnose(row):
 def main():
     folder = Path(sim.OUT)
     rows = []
-    for name in ("sim_b.json", "sim_b_2000.json", "sim_b_3000.json", "sim_b_7000.json", "sim_b_8000.json", "sim_b_9000.json"):
+    for name in ("sim_b.json", "sim_b_2000.json", "sim_b_3000.json", "sim_b_7000.json", "sim_b_8000.json", "sim_b_9000.json", "sim_b_10000.json"):
         results = json.loads((folder / name).read_text(encoding="utf-8"))["factories"]
         for r in results:
             if r["case"] == "control" or abs(r["ledger_kwh"] - r["true_kwh"]) <= .10 * r["true_kwh"]:

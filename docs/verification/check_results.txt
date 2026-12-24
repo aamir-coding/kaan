@@ -16,9 +16,13 @@ sim_b_8000 40 controls clean
 sim_b_9000 conservative 40 seeds, energy percentages and all three error tables agree
 sim_b_9000 moderate 40 seeds, energy percentages and all three error tables agree
 sim_b_9000 40 controls clean
+sim_b_10000 conservative 40 seeds, energy percentages and all three error tables agree
+sim_b_10000 moderate 40 seeds, energy percentages and all three error tables agree
+sim_b_10000 40 controls clean
 0 outlier replays reconcile to both original totals
-PASS: original 240 have fewer cases above 1%, less excess and no greater total kWh shortfall or worst percentage shortfall
-PASS: historical 6/240 to 9/240 transition and excess credit totals
-PASS: 720 matched runs, 480 signed comparisons, over-credit counts and compressor subtotals
+PASS: reconstructed 42.97 kWh increase and checked gross excess and gross shortfall
+PASS: 840 matched runs, 560 signed comparisons and component subtotals
+PASS: independent commissioning seeds and meter-derived alignment profile
+PASS: 12 case replays, 320 alignment stress cases and unchanged-use check
 PASS: unchanged compressors with and without production counts
 PASS: sample accounting, financial arithmetic and unmeasured battery status

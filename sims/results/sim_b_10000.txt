@@ -1,0 +1,31 @@
+Simulation B - 40 simulated 15-motor factories, 14-day baseline + 28 days with KAAN, real gateway code in the loop
+Plant twin: baseline 742 MWh/yr (range 719-771), compressors 24.2 % of energy, non-productive running 7.1 %
+
+CONSERVATIVE  (40 % switch-off probability plus repairs)
+  energy per unit fell 3.0 %  (5-95 %: 2.5-3.8 %), throughput unchanged by design
+  how far off each method was (90th percentile across factories; median in brackets):
+    KAAN per-event ledger             4.0 %  (1.2 %)   signed median -1.2 %
+    within 10%: 40/40, worst absolute error 6.54%, over-credited 7 (maximum +0.63%)
+    before/after, kWh per unit      185.6 %  (54.4 %)
+    before/after, raw kWh per day    89.9 %  (38.3 %)
+  a before/after on kWh per unit would have reported anything from -2.2 % to +7.7 % (5-95 %)
+  ledger kWh by cause (mean per factory, 4 weeks): {'overnight': 610.6, 'break_idle': 512.7, 'leak_repair': 375.0, 'alignment_fix': 137.8, 'after_shift': 86.4, 'peak_shift': 0.0}
+  mean absolute compressor error 8.9 kWh over 28 days
+  operator switch-off checklists (28-day median) 160
+  switch-off alerts per factory (28-day median) 978.5, credited 40 %; all ledger hash chains valid: True
+
+MODERATE  (75 % switch-off probability plus repairs)
+  energy per unit fell 5.8 %  (5-95 %: 5.0-6.8 %), throughput unchanged by design
+  how far off each method was (90th percentile across factories; median in brackets):
+    KAAN per-event ledger             2.6 %  (1.2 %)   signed median -1.2 %
+    within 10%: 40/40, worst absolute error 4.32%, over-credited 6 (maximum +0.71%)
+    before/after, kWh per unit       94.3 %  (27.5 %)
+    before/after, raw kWh per day    47.3 %  (19.9 %)
+  a before/after on kWh per unit would have reported anything from +1.2 % to +10.2 % (5-95 %)
+  ledger kWh by cause (mean per factory, 4 weeks): {'overnight': 1170.7, 'break_idle': 958.2, 'leak_repair': 844.5, 'after_shift': 168.6, 'alignment_fix': 134.1, 'peak_shift': 0.0}
+  mean absolute compressor error 11.9 kWh over 28 days
+  operator switch-off checklists (28-day median) 160
+  switch-off alerts per factory (28-day median) 978.5, credited 75 %; all ledger hash chains valid: True
+
+CONTROL (nobody acts): true saving 0.0 kWh, ledger credited 0.0 kWh - max 0 staff actions, 0 rows, Rs 0.
+(ran in 188.1 s)

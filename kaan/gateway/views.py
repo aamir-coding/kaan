@@ -218,6 +218,9 @@ def ledger(eng: Engine, limit: int = 300) -> dict:
             "t_co2": _f(tot["t_co2"], 3), "by_cause": {k: _f(v, 1) for k, v in sorted(L.by_cause.items(), key=lambda kv: -kv[1])},
             "verify": L.verify(), "measures": [
                 {"cause": m["cause"], "asset_id": eng.ids[m["asset"]], "since": s.label(m["t"]), "by": m["by"],
+                 "verification": ("Unverified after 20 eligible days" if m.get("unverified_alignment")
+                                  else f"Awaiting sustained drop ({len(m['post'])} eligible days)"
+                                  if "pending_alignment" in m else ""),
                  "before": _f(m["pre"], 2), "delta": _f(m["delta"], 2), "kwh": _f(m["kwh"], 1), "rupees": _f(m["rupees"], 0)}
                 for m in eng.measures]}
 

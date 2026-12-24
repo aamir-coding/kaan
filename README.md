@@ -108,6 +108,9 @@ python -m sims.sim_b_factories --seed-start 3000
 python -m sims.sim_b_factories --seed-start 7000
 python -m sims.sim_b_factories --seed-start 8000
 python -m sims.sim_b_factories --seed-start 9000
+python -m sims.sim_b_factories --seed-start 10000
+python -m sims.calibrate_demo
+python -m sims.check_alignment
 python -m sims.trace_credit_cases
 python -m sims.check_compressor_no_change
 python -m sims.compare_release
@@ -178,6 +181,8 @@ Everyone who opens a hosted demo shares the one simulated factory, including its
 | Evening peak | a flexible load running 18:00 to 22:00 | kWh moved x the peak surcharge (rupees only) |
 | Drawing more | hourly power against the motor's own model of power vs output | daily loaded-power reduction less one baseline standard error, applied to equivalent hours and net of prior shortfalls |
 
+**Alignment repairs.** Require five or more eligible days on each side of the repair. Daily credits remain pending until a sustained drop is confirmed. After 20 eligible post-repair days without confirmation the work order expires without credit. The reference on B1 in the example comes from synthetic data. **Remove the asset's `alignment_reference` for field use** unless independent comparable data are available. The [audit](docs/CREDIT_AUDIT.md) describes the optional values and the limitations for small repairs.
+
 The optional site setting `typical_overrun_min` is the median **total** duration of comparable natural overruns. The demo assumes 45 minutes. Omit it or use null when no commissioning evidence exists. With adequate measured support, the estimate may move either way by up to one standard error, within the observed mean. See the [calculation and validation](docs/CREDIT_AUDIT.md).
 
 **Health, from one 45-byte packet per capture**
@@ -227,15 +232,14 @@ All synthetic. Compare them with the deck before quoting either.
 | **B.** Plant twin baseline | 732 MWh/yr, compressors 24.9%, non-productive 7.1% | 736 MWh/yr, 24.4%, 6.8% |
 | **B.** Energy per unit fell (median) | 2.9% / 5.2% | 3.2% / 6.1% |
 | **B.** Before/after kWh per unit, how far off (90th pct) | 207% / 105% | 209% / 109% |
-| **B.** Per-event ledger, how far off (90th pct) | 3.6% / 4.3% | **3.13% / 2.75%** on seeds 1000–1039 |
+| **B.** Per-event ledger, how far off (90th pct) | 3.6% / 4.3% | **3.55% / 2.80%** on seeds 1000–1039 |
 | Impact model (slide 10) | 16.2 to 39.6 MWh, ₹1.39 to 4.30 lakh net, 1.7 to 8.6 months | Energy alone after fee ₹75,600 or ₹2,62,800. Illustrative ₹80,000–1,40,000 kit pays back in 12.7–22.2 or 3.7–6.4 months |
 | Health-node battery | 1.5 to 6 years | Board estimate pending measured currents at the chosen interval |
 
-The table above uses only the original cohort. See the [six-cohort ledger study](docs/CREDIT_AUDIT.md)
+The table above uses only the original cohort. See the [seven-cohort ledger study](docs/CREDIT_AUDIT.md)
 and [operator checklist design](docs/COMPRESSOR_AND_ALERTS.md).
-Across the original 240 active cases, the number more than 1% above simulated savings changed from 9 to 6.
-Excess kWh changed from 620.0 to 488.3. Missing kWh changed from 8866.3 to 8760.1.
-Across all 480 active cases, missing credit fell by 241.4 kWh. In the 80 fresh cases alone it increased by 43.0 kWh. See the [case analysis](docs/CREDIT_AUDIT.md) before applying the optional setting.
+Across 560 active cases, excess credit fell from 1,193.35 to 962.42 kWh and missing credit fell from 20,412.56 to 20,310.14 kWh. The worst overestimate rose from 3.23% to 3.34%.
+In the 80 cases under investigation the shortfall fell from 3,110.62 to 3,057.82 kWh. The independent holdout covers 80 different cases.
 Median switch-off workload was 160.5 cards representing 977.5 motor events.
 The /api/alerts response keeps the individual open events and adds cards.
 Every motor must still be confirmed separately.

@@ -180,6 +180,12 @@
     {
       "id": "B1",
       "name": "Dust-collector blower B1",
+      "alignment_reference": {
+        "fraction": 0.033942,
+        "sd": 0.004327,
+        "repairs": 40,
+        "source": "synthetic B1 commissioning 12000-12039"
+      },
       "kind": "blower",
       "rated_kw": 15.0,
       "panel": "PN-B",

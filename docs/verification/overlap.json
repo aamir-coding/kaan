@@ -1,0 +1,518 @@
+[
+  {
+    "case": "conservative",
+    "seed": 2024,
+    "rows": [
+      {
+        "asset_id": "B1",
+        "cause": "repair",
+        "start": 30240,
+        "kwh": 0.609313467,
+        "prior": 0.589823
+      },
+      {
+        "asset_id": "B1",
+        "cause": "repair",
+        "start": 31680,
+        "kwh": 0.628187588,
+        "prior": 0.780136
+      },
+      {
+        "asset_id": "B1",
+        "cause": "repair",
+        "start": 33120,
+        "kwh": 0.647087696,
+        "prior": 0.352832
+      },
+      {
+        "asset_id": "B1",
+        "cause": "repair",
+        "start": 34560,
+        "kwh": 0.630260201,
+        "prior": 0.376824
+      },
+      {
+        "asset_id": "B1",
+        "cause": "alignment_fix",
+        "start": 30240,
+        "kwh": 8.43501045,
+        "prior": 0.0
+      },
+      {
+        "asset_id": "B1",
+        "cause": "alignment_fix",
+        "start": 31680,
+        "kwh": 11.502249259,
+        "prior": 0.0
+      },
+      {
+        "asset_id": "B1",
+        "cause": "alignment_fix",
+        "start": 33120,
+        "kwh": 5.358636443,
+        "prior": 0.0
+      },
+      {
+        "asset_id": "B1",
+        "cause": "alignment_fix",
+        "start": 34560,
+        "kwh": 5.574195388,
+        "prior": 0.0
+      },
+      {
+        "asset_id": "B1",
+        "cause": "alignment_fix",
+        "start": 36000,
+        "kwh": 8.297148085,
+        "prior": 0.0
+      },
+      {
+        "asset_id": "B1",
+        "cause": "repair",
+        "start": 36000,
+        "kwh": 3.81723502,
+        "prior": 0.556736
+      },
+      {
+        "asset_id": "B1",
+        "cause": "alignment_fix",
+        "start": 37440,
+        "kwh": 7.017918122,
+        "prior": 0.0
+      },
+      {
+        "asset_id": "B1",
+        "cause": "repair",
+        "start": 37440,
+        "kwh": 0.011035119,
+        "prior": 0.477013
+      },
+      {
+        "asset_id": "B1",
+        "cause": "alignment_fix",
+        "start": 40320,
+        "kwh": 8.644582224,
+        "prior": 0.0
+      },
+      {
+        "asset_id": "B1",
+        "cause": "repair",
+        "start": 40320,
+        "kwh": 0.763560856,
+        "prior": 0.585026
+      },
+      {
+        "asset_id": "B1",
+        "cause": "alignment_fix",
+        "start": 41760,
+        "kwh": 8.39329263,
+        "prior": 0.0
+      },
+      {
+        "asset_id": "B1",
+        "cause": "repair",
+        "start": 41760,
+        "kwh": 0.944053062,
+        "prior": 0.561455
+      },
+      {
+        "asset_id": "B1",
+        "cause": "alignment_fix",
+        "start": 43200,
+        "kwh": 8.767726524,
+        "prior": 0.0
+      },
+      {
+        "asset_id": "B1",
+        "cause": "repair",
+        "start": 43200,
+        "kwh": 1.114865811,
+        "prior": 0.577333
+      },
+      {
+        "asset_id": "B1",
+        "cause": "alignment_fix",
+        "start": 44640,
+        "kwh": 7.237208234,
+        "prior": 0.0
+      },
+      {
+        "asset_id": "B1",
+        "cause": "repair",
+        "start": 44640,
+        "kwh": 0.092436533,
+        "prior": 0.493518
+      },
+      {
+        "asset_id": "B1",
+        "cause": "alignment_fix",
+        "start": 46080,
+        "kwh": 7.415010446,
+        "prior": 0.0
+      },
+      {
+        "asset_id": "B1",
+        "cause": "repair",
+        "start": 46080,
+        "kwh": 0.195023392,
+        "prior": 0.489783
+      },
+      {
+        "asset_id": "B1",
+        "cause": "alignment_fix",
+        "start": 47520,
+        "kwh": 7.931192637,
+        "prior": 0.0
+      },
+      {
+        "asset_id": "B1",
+        "cause": "repair",
+        "start": 47520,
+        "kwh": 0.768401643,
+        "prior": 0.547351
+      },
+      {
+        "asset_id": "B1",
+        "cause": "alignment_fix",
+        "start": 50400,
+        "kwh": 9.377979009,
+        "prior": 0.0
+      },
+      {
+        "asset_id": "B1",
+        "cause": "repair",
+        "start": 50400,
+        "kwh": 1.448269755,
+        "prior": 0.607986
+      },
+      {
+        "asset_id": "B1",
+        "cause": "alignment_fix",
+        "start": 51840,
+        "kwh": 9.85601906,
+        "prior": 0.0
+      },
+      {
+        "asset_id": "B1",
+        "cause": "repair",
+        "start": 51840,
+        "kwh": 1.701943426,
+        "prior": 0.634393
+      },
+      {
+        "asset_id": "B1",
+        "cause": "alignment_fix",
+        "start": 53280,
+        "kwh": 7.566669609,
+        "prior": 0.0
+      },
+      {
+        "asset_id": "B1",
+        "cause": "repair",
+        "start": 53280,
+        "kwh": 0.209172706,
+        "prior": 0.465231
+      },
+      {
+        "asset_id": "B1",
+        "cause": "alignment_fix",
+        "start": 54720,
+        "kwh": 7.845448773,
+        "prior": 0.0
+      },
+      {
+        "asset_id": "B1",
+        "cause": "repair",
+        "start": 54720,
+        "kwh": 0.587720717,
+        "prior": 0.528663
+      },
+      {
+        "asset_id": "B1",
+        "cause": "alignment_fix",
+        "start": 56160,
+        "kwh": 6.301551441,
+        "prior": 0.0
+      },
+      {
+        "asset_id": "B1",
+        "cause": "repair",
+        "start": 56160,
+        "kwh": 0.011772337,
+        "prior": 0.401498
+      },
+      {
+        "asset_id": "B1",
+        "cause": "alignment_fix",
+        "start": 57600,
+        "kwh": 5.26547404,
+        "prior": 0.0
+      },
+      {
+        "asset_id": "B1",
+        "cause": "repair",
+        "start": 57600,
+        "kwh": 0.011760309,
+        "prior": 0.335828
+      }
+    ]
+  },
+  {
+    "case": "moderate",
+    "seed": 2024,
+    "rows": [
+      {
+        "asset_id": "B1",
+        "cause": "repair",
+        "start": 30240,
+        "kwh": 0.609313467,
+        "prior": 0.589823
+      },
+      {
+        "asset_id": "B1",
+        "cause": "repair",
+        "start": 31680,
+        "kwh": 0.622121267,
+        "prior": 0.780136
+      },
+      {
+        "asset_id": "B1",
+        "cause": "repair",
+        "start": 33120,
+        "kwh": 0.618756822,
+        "prior": 0.352832
+      },
+      {
+        "asset_id": "B1",
+        "cause": "repair",
+        "start": 34560,
+        "kwh": 0.613373114,
+        "prior": 0.376824
+      },
+      {
+        "asset_id": "B1",
+        "cause": "alignment_fix",
+        "start": 30240,
+        "kwh": 8.43501045,
+        "prior": 0.0
+      },
+      {
+        "asset_id": "B1",
+        "cause": "alignment_fix",
+        "start": 31680,
+        "kwh": 11.391173619,
+        "prior": 0.0
+      },
+      {
+        "asset_id": "B1",
+        "cause": "alignment_fix",
+        "start": 33120,
+        "kwh": 5.124023957,
+        "prior": 0.0
+      },
+      {
+        "asset_id": "B1",
+        "cause": "alignment_fix",
+        "start": 34560,
+        "kwh": 5.424841328,
+        "prior": 0.0
+      },
+      {
+        "asset_id": "B1",
+        "cause": "alignment_fix",
+        "start": 36000,
+        "kwh": 7.98046292,
+        "prior": 0.0
+      },
+      {
+        "asset_id": "B1",
+        "cause": "repair",
+        "start": 36000,
+        "kwh": 3.722020946,
+        "prior": 0.554334
+      },
+      {
+        "asset_id": "B1",
+        "cause": "alignment_fix",
+        "start": 37440,
+        "kwh": 6.897151374,
+        "prior": 0.0
+      },
+      {
+        "asset_id": "B1",
+        "cause": "repair",
+        "start": 37440,
+        "kwh": 0.010845223,
+        "prior": 0.477013
+      },
+      {
+        "asset_id": "B1",
+        "cause": "alignment_fix",
+        "start": 40320,
+        "kwh": 8.560734936,
+        "prior": 0.0
+      },
+      {
+        "asset_id": "B1",
+        "cause": "repair",
+        "start": 40320,
+        "kwh": 0.766592784,
+        "prior": 0.584372
+      },
+      {
+        "asset_id": "B1",
+        "cause": "alignment_fix",
+        "start": 41760,
+        "kwh": 8.312507758,
+        "prior": 0.0
+      },
+      {
+        "asset_id": "B1",
+        "cause": "repair",
+        "start": 41760,
+        "kwh": 0.935830839,
+        "prior": 0.561402
+      },
+      {
+        "asset_id": "B1",
+        "cause": "alignment_fix",
+        "start": 43200,
+        "kwh": 8.456058754,
+        "prior": 0.0
+      },
+      {
+        "asset_id": "B1",
+        "cause": "repair",
+        "start": 43200,
+        "kwh": 1.076589801,
+        "prior": 0.577251
+      },
+      {
+        "asset_id": "B1",
+        "cause": "alignment_fix",
+        "start": 44640,
+        "kwh": 7.220122437,
+        "prior": 0.0
+      },
+      {
+        "asset_id": "B1",
+        "cause": "repair",
+        "start": 44640,
+        "kwh": 0.10952233,
+        "prior": 0.492353
+      },
+      {
+        "asset_id": "B1",
+        "cause": "alignment_fix",
+        "start": 46080,
+        "kwh": 7.289701871,
+        "prior": 0.0
+      },
+      {
+        "asset_id": "B1",
+        "cause": "repair",
+        "start": 46080,
+        "kwh": 0.193108855,
+        "prior": 0.489693
+      },
+      {
+        "asset_id": "B1",
+        "cause": "alignment_fix",
+        "start": 47520,
+        "kwh": 7.852876015,
+        "prior": 0.0
+      },
+      {
+        "asset_id": "B1",
+        "cause": "repair",
+        "start": 47520,
+        "kwh": 0.761429087,
+        "prior": 0.547311
+      },
+      {
+        "asset_id": "B1",
+        "cause": "alignment_fix",
+        "start": 50400,
+        "kwh": 8.828530126,
+        "prior": 0.0
+      },
+      {
+        "asset_id": "B1",
+        "cause": "repair",
+        "start": 50400,
+        "kwh": 1.386485593,
+        "prior": 0.606613
+      },
+      {
+        "asset_id": "B1",
+        "cause": "alignment_fix",
+        "start": 51840,
+        "kwh": 9.526441013,
+        "prior": 0.0
+      },
+      {
+        "asset_id": "B1",
+        "cause": "repair",
+        "start": 51840,
+        "kwh": 1.654742848,
+        "prior": 0.633842
+      },
+      {
+        "asset_id": "B1",
+        "cause": "alignment_fix",
+        "start": 53280,
+        "kwh": 7.483706696,
+        "prior": 0.0
+      },
+      {
+        "asset_id": "B1",
+        "cause": "repair",
+        "start": 53280,
+        "kwh": 0.21641832,
+        "prior": 0.464655
+      },
+      {
+        "asset_id": "B1",
+        "cause": "alignment_fix",
+        "start": 54720,
+        "kwh": 7.645776974,
+        "prior": 0.0
+      },
+      {
+        "asset_id": "B1",
+        "cause": "repair",
+        "start": 54720,
+        "kwh": 0.571293259,
+        "prior": 0.528757
+      },
+      {
+        "asset_id": "B1",
+        "cause": "alignment_fix",
+        "start": 56160,
+        "kwh": 6.097965333,
+        "prior": 0.0
+      },
+      {
+        "asset_id": "B1",
+        "cause": "repair",
+        "start": 56160,
+        "kwh": 0.011392005,
+        "prior": 0.401498
+      },
+      {
+        "asset_id": "B1",
+        "cause": "alignment_fix",
+        "start": 57600,
+        "kwh": 5.180399143,
+        "prior": 0.0
+      },
+      {
+        "asset_id": "B1",
+        "cause": "repair",
+        "start": 57600,
+        "kwh": 0.011570297,
+        "prior": 0.335828
+      }
+    ]
+  }
+]

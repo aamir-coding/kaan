@@ -1,6 +1,8 @@
-OK /report Browser test, 0.10, interquartile, shortfalls, commissioned median
-OK /#/savings Save a dated report, Browser test
-OK /#/evidence 11/33, 33/33, Second set of 40, 7000, 8000, 9000, Cases above simulated savings, Compressor mean absolute error, 0 rows
-OK individual confirmation, 3 simultaneous events on 1 checklist
-OK Hindi floor screen shows 1 checklist
-Chrome 159.0.8154.108 390x844. No uncaught page errors or HTTP 5xx.
+OK /#/savings Awaiting sustained drop (4 eligible days)
+OK /report Awaiting sustained drop four standard errors
+OK /#/savings Save a dated report Browser test
+OK /report Browser test synthetic
+OK downloaded CSV contains the five confirmed days and the correct chain head
+OK /#/evidence 11/33 33/33 9000 synthetic comparison group 0 rows
+OK held-out cohort
+Chrome 159.0.8154.108 390x844 []

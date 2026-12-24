@@ -52,6 +52,9 @@ def overrun(completed, elapsed, fallback, *, typical=None, evidence=None):
     # but cannot credit more than the unadjusted observed mean.
     gap = reference - base
     step = min(se, max(0., abs(gap) - se))
+    # Gradually admit marginal departures. A weak discrepancy shared
+    # by many motors can otherwise move a whole shift in one direction.
+    step *= step / se
     credit = max(0., min(point, base + math.copysign(step, gap)))
     if evidence is not None:
         evidence.update(typical_total_min=typical, median_total_min=median,
@@ -66,3 +69,59 @@ def repair(pre, post):
     after = statistics.fmean(post)
     v0 = statistics.variance(pre) if len(pre) > 1 else 0.
     return before - after, math.sqrt(v0 / len(pre))
+
+
+def alignment_confirmed(pre, post):
+    """Require multiple eligible days and a sustained local change before posting."""
+    if min(len(pre), len(post)) < 5:
+        return False
+    drop, baseline_se = repair(pre, post)
+    se = math.sqrt(baseline_se**2 + statistics.variance(post)/len(post))
+    # Rechecking after each new day creates multiple chances to accept
+    # a noise excursion. Use a four-SE screen, not a claimed confidence level.
+    return drop > 4*se and statistics.median(pre) > statistics.median(post)
+
+
+def alignment_offset(pre, post, reference, evidence):
+    """Bound the correction to the average observed load drop, in kW.
+
+    A reference describes *variation between repairs*, not the standard
+    error of their mean. Never substitute reference savings for a meter.
+    """
+    if len(pre) < 5 or len(post) < 5:
+        return 0.
+    before = statistics.fmean(pre)
+    observed, allowance = repair(pre, post)
+    variance = allowance**2 + statistics.variance(post)/len(post)
+    expected = reference["fraction"] * before
+    spread = reference["sd"] * before
+    evidence.update(reference=reference, observed_drop_kw=observed,
+                    local_se_kw=math.sqrt(variance), valid_post_days=len(post))
+    # A reference can support restoring the allowance only when the
+    # measured change is within the typical range of comparable repairs.
+    if (not allowance or observed <= allowance or expected-observed > 2*spread
+            or observed-expected > 3*math.sqrt(variance + spread**2)):
+        evidence["reference_supported"] = False
+        return 0.
+    weight = variance / (variance + spread**2)
+    evidence.update(reference_supported=True, reference_weight=weight)
+    # Retain the baseline allowance. An upward correction can at most
+    # restore it. A downward correction is limited by local uncertainty.
+    return max(-math.sqrt(variance), min(allowance, weight*(expected-observed)))
+
+
+def alignment_balance(measure, hours, evidence):
+    """Difference cumulative corrections so earlier days are counted once."""
+    offset = alignment_offset(measure["before_days"], measure["post"],
+                              measure["alignment_reference"], evidence)
+    total = measure.get("alignment_hours", 0.) + hours
+    previous = measure.get("offset_kwh", 0.)
+    # Do not post a catch-up on an adverse day or exceed today's raw
+    # metered drop. Unused positive corrections can wait for another day.
+    _, allowance = repair(measure["before_days"], measure["post"])
+    target = min(offset * total, previous + allowance * hours)
+    measure.update(alignment_hours=total, offset_kwh=target)
+    evidence.update(eligible_hours=total, offset_kw=offset,
+                    previous_offset_kwh=previous, offset_change_kwh=target-previous)
+    return target - previous
+

@@ -586,12 +586,17 @@ class Engine:
             vals = self._recent(day, self._day_loaded_kw(a), n=3 if cause == "repair" else 20)
         else:
             vals = self._recent(day, lambda g: float(g.peak_kwh[a]) if a not in g.incomplete and g.kwh[a] > 0.5 else None)
-        if not vals:
+        if not vals or (cause == "alignment_fix" and len(vals) < 5):
             return None
         m = {"id": len(self.measures) + 1, "method": method, "cause": cause, "asset": a, "alert_id": alert_id,
              "by": by, "t": self.t, "day0": day, "pre": float(np.median(vals)), "pre_n": len(vals), "post": [],
              "kwh": 0.0, "rupees": 0.0, "delta": 0.0}
         if method == "kw_drop":
+            ref = getattr(self.site.assets[a], "alignment_reference", None)
+            if cause == "alignment_fix":
+                m["pending_alignment"] = []
+                if ref:
+                    m["alignment_reference"] = dict(ref)
             m["before_days"] = vals
             m["shortfall_kwh"] = 0.0
             m["pre"] = float(np.mean(vals))
@@ -625,6 +630,8 @@ class Engine:
         # Keep both actions, but never add two overlapping estimates on one meter.
         attributed = {}
         for m in self.measures:
+            if m.get("unverified_alignment"):
+                continue
             a = m["asset"]
             # A gap can masquerade as a drop in demand or time shifted off peak.
             if a in g.incomplete or (m["method"] == "leak_repair" and not g.incomplete.isdisjoint(self.comp)):
@@ -675,6 +682,7 @@ class Engine:
                 delta = point - allowance
             hours = float(g.on_min[a]) / 60.0
             debit = 0.
+            alignment = {}
             if m.get("before_days") and post > 0:
                 hours = min(hours, float(g.kwh[a]) / post)
                 if hours > 0:
@@ -682,6 +690,8 @@ class Engine:
                     # days so that zero-flooring cannot erase adverse data.
                     debit = m.get("shortfall_kwh", 0.)
                     balance = delta * hours - debit
+                    if m.get("alignment_reference"):
+                        balance += uncertainty.alignment_balance(m, hours, alignment)
                     m["shortfall_kwh"] = max(0., -balance)
                     delta = max(0., balance / hours)
             prior = 0.0
@@ -691,21 +701,43 @@ class Engine:
                 delta = max(0.0, delta - prior)
             kwh = delta * hours
             m["delta"] = delta
-            if kwh <= 0:
-                continue
-            m["kwh"] += kwh
-            m["rupees"] += kwh * rate
             what = ("compressor power in breaks (no air demand)" if m["method"] == "leak_repair"
                     else "loaded power for the same duty")
-            self.ledger.append(asset_id=self.ids[a], cause=m["cause"], alert_id=m["alert_id"],
+            entry = dict(asset_id=self.ids[a], cause=m["cause"], alert_id=m["alert_id"],
                                t_start=day * DAY, t_end=(day + 1) * DAY, kw_metered=delta, minutes=hours * 60.0,
                                kwh_saved=kwh, rupees_saved=kwh * rate,
-                               method=f"metered drop in {what}" + (" less one baseline standard error x equivalent hours, net of earlier shortfalls" if m.get("before_days") else " x hours run"),
+                               method=f"metered drop in {what}" + (" less one baseline standard error x equivalent hours, net of earlier shortfalls" if m.get("before_days") else " x hours run")
+                                      + (" with cumulative alignment adjustment" if alignment else ""),
                                evidence={"kw_before": round(m["pre"], 3), "kw_after": round(post, 3),
                                          "days_before": m["pre_n"], "days_after": 1 if m.get("before_days") else min(len(m["post"]), 7),
-                                         "debit_applied_kwh": debit,
+                                         **alignment, "debit_applied_kwh": debit,
                                          "allowance_kw": allowance, "already_attributed_kw": round(prior, 6),
                                          "ack_by": m["by"], "ack_t": m["t"]})
+
+            # A work order can be genuine but ineffective. Reserve the
+            # daily amount for overlap accounting, then wait for sustained
+            # evidence before posting any of its rows. Preserve the original
+            # meter intervals, tariffs and confirmation across a restart.
+            pending = m.get("pending_alignment")
+            if pending is not None:
+                if kwh > 0:
+                    pending.append(entry)
+                if not uncertainty.alignment_confirmed(m["before_days"], m["post"]):
+                    m["delta"] = 0.
+                    if len(m["post"]) >= 20:
+                        m["unverified_alignment"] = True
+                        pending.clear()
+                    continue
+                del m["pending_alignment"]
+                entries = pending
+                for item in entries:
+                    item["evidence"].update(confirmed_day=day, confirmation_days=len(m["post"]))
+            else:
+                entries = [entry] if kwh > 0 else []
+            for item in entries:
+                self.ledger.append(**item)
+                m["kwh"] += item["kwh_saved"]
+                m["rupees"] += item["rupees_saved"]
 
     def _settle_staged(self, day: int, m: dict) -> None:
         # The confirmation minute has already been sampled. Never claim it.

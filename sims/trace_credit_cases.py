@@ -27,7 +27,8 @@ def trace(seed,case):
                 post=[dict(day=rr["t_start"]//DAY,kwh=rr["kwh_saved"],**rr['evidence']) for rr in e.ledger.rows if rr['cause']=='leak_repair'])
 if __name__=='__main__':
     for seed,case in [(2038,'conservative'),(2015,'moderate'),(3023,'conservative'),(2017,'conservative'),
-                      (1026,'conservative'),(2002,'conservative'),(3029,'conservative'),(1010,'moderate')]:
+                      (1026,'conservative'),(2002,'conservative'),(3029,'conservative'),(1010,'moderate'),
+                      (9032,'moderate'),(9026,'moderate'),(9034,'moderate'),(7015,'moderate')]:
         t=trace(seed,case)
         print(seed, *(t[k] for k in ['ledger_error_pct','compressor_error_kwh','shift_error_kwh','alignment_error_kwh','days_matched','baseline_fit']),flush=True)
         Path(f'docs/verification/case_{seed}.json').write_text(json.dumps(t,indent=2),encoding='utf8')
