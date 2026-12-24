@@ -103,9 +103,13 @@ python -m unittest discover -s tests -v      # includes two compiler checks when
 python -m sims.sim_a_bearing                 # simulation A, about 30 seconds
 python -m sims.sim_b_factories               # seeds 1000-1039
 python -m sims.sim_b_factories --seed-start 2000
+python -m sims.sim_b_factories --seed-start 3000
+python -m sims.check_compressor_no_change
+python -m sims.compare_release
 python -m sims.check_outliers                # replay simulation cases above 10% absolute error
 python -m sims.impact_model                  # the slide-10 arithmetic
-python -m sims.battery_model                 # health-node battery projection
+python -m sims.battery_model                 # assumed currents and radio airtime
+python tools/check_results.py
 python firmware/host_test/run_host_test.py   # firmware DSP against the Python reference (needs gcc)
 python firmware/host_test/check_sketches.py  # syntax-check the three sketches (needs g++)
 python tools/verify_ledger.py ledger.csv     # internal consistency only without a saved head hash
@@ -165,7 +169,7 @@ Everyone who opens a hosted demo shares the one simulated factory, including its
 | Left on in a break | motor on while the shift calendar says break | metered draw x minutes to the end of the break |
 | Left on after the shift | process motor on after the last shift | metered draw x the mean remaining run time of this site's own baseline overruns |
 | Left on overnight | utility or compressor on with the plant shut | metered draw x minutes to the next morning |
-| Air leaks | compressor power in breaks, when nobody uses air | breaks and nights: drop in that power x hours; production hours: power expected at the same output before the repair minus metered power, held between 1.0x and 1.5x the break figure |
+| Air leaks | Power during low-demand breaks | On a calibrated lead/trim pair, compare break draw and estimate avoided trim load minute by minute. Otherwise use the aggregate comparison. |
 | Evening peak | a flexible load running 18:00 to 22:00 | kWh moved x the peak surcharge (rupees only) |
 | Drawing more | hourly power against the motor's own model of power vs output | drop in loaded power after the repair x hours run |
 
@@ -216,26 +220,20 @@ All synthetic. Compare them with the deck before quoting either.
 | **B.** Plant twin baseline | 732 MWh/yr, compressors 24.9%, non-productive 7.1% | 736 MWh/yr, 24.4%, 6.8% |
 | **B.** Energy per unit fell (median) | 2.9% / 5.2% | 3.2% / 6.1% |
 | **B.** Before/after kWh per unit, how far off (90th pct) | 207% / 105% | 209% / 109% |
-| **B.** Per-event ledger, how far off (90th pct) | 3.6% / 4.3% | **7.0% / 6.4%**, typically 3% low |
+| **B.** Per-event ledger, how far off (90th pct) | 3.6% / 4.3% | **3.22% / 3.43%** on seeds 1000–1039 |
 | Impact model (slide 10) | 16.2 to 39.6 MWh, ₹1.39 to 4.30 lakh net, 1.7 to 8.6 months | Energy alone after fee ₹75,600 or ₹2,62,800. Illustrative ₹80,000–1,40,000 kit pays back in 12.7–22.2 or 3.7–6.4 months |
 | Health-node battery | 1.5 to 6 years | Board estimate pending measured currents at the chosen interval |
 
-Two things to act on:
+See [compressor estimation and operator checklists](docs/COMPRESSOR_AND_ALERTS.md)
+for the three-cohort comparison, operating assumptions and negative controls.
+The table above uses only the original cohort. Across the 240 active cases,
+compressor MAE fell from 79.6 to 40.9 kWh over 28 days. Median
+switch-off workload was 160.5 cards representing 977.5 motor events.
+The /api/alerts response keeps the individual open events and adds cards.
+Every motor must still be confirmed separately.
 
-- **Scope of the figures.** The table uses the first 40 simulated factories. A second
-  set returned 8.12% and 5.52% P90 absolute error. Cases include repairs as well as
-  switch-offs. Across 80 no-action controls there were zero actions, rows, rupees and kWh.
-  The gateway replay produced 11 alerts in 33 three-capture groups at 0.03 g and 33 in
-  33 at 0.05 g. The single-capture sensor study uses a different cutoff.
-- **How the leak credit got there.** Crediting leak repairs only from compressor power in breaks
-  read 16% low, because it cannot see a trim compressor running less. Crediting production hours
-  from a before-repair model of system power against output removed the bias but added noise. The
-  ledger now uses the break figure as a floor and lets the model lift it by at most 1.5x. The cost:
-  it over-credited in 9 and 6 of the 40 factories, by at most 5.4%, where the earlier version never
-  exceeded 1.5%.
-- **A crediting bug the simulation caught.** The first version credited a motor switched off on a
-  Saturday night all the way to Monday morning and over-credited by 15 to 45%. Overnight credits
-  now stop at the next morning. Keep that rule if the ledger is rewritten.
+The bearing replay produced 11 alerts in 33 three-capture groups at 0.03 g
+and 33 in 33 at 0.05 g. The single-capture study uses a different cutoff.
 
 The plant twin's motor loadings and air demand were tuned so its baseline matches the deck's
 stated plant (732 MWh/yr, 24.9%, 7.1%). Its outputs were not tuned.

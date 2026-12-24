@@ -8,7 +8,7 @@ import json
 import numpy as np
 
 from ..site import BREAK, DAY, MODE_NAMES, PROD, WEEK
-from . import i18n
+from . import i18n, triage
 from .engine import IDLE_KINDS, RING, ZONE_KINDS, Engine
 
 ACTION_TEXT = {
@@ -52,7 +52,8 @@ def kpis(eng: Engine) -> dict:
     today = eng.cur
     cur_day = eng.cur_day or 0
     out = {"total_kw": _f(eng.kw.sum()), "today_kwh": _f(today.kwh.sum() if today else 0, 0),
-           "today_rs": _f(today.cost.sum() if today else 0, 0), "open_alerts": sum(a["status"] == "open" for a in eng.alerts)}
+           "today_rs": _f(today.cost.sum() if today else 0, 0), "open_alerts": sum(a["status"] == "open" for a in eng.alerts),
+           "open_cards": len({triage.key(a) for a in eng.alerts if a["status"] == "open"})}
     if eng.baseline is None:
         p = _period_totals(eng, 0, cur_day + 1)
         weeks = max((eng.t + 1) / WEEK, 1 / 7)
@@ -161,6 +162,35 @@ def alert_view(eng: Engine, al: dict, lang: str) -> dict:
             "group": "energy" if al["kind"] in IDLE_KINDS + ("leak", "peak_shift", "drawing_more") else "health"}
 
 
+_CHECKLISTS = {
+    "en": ("Break checks", "After-shift checks", "Overnight checks",
+           "Check each motor separately. Confirm only after an authorised, safe stop."),
+    "hi": ("ब्रेक की जाँच", "शिफ्ट के बाद जाँच", "रात की जाँच",
+           "हर मोटर अलग से जाँचें। सुरक्षित रूप से बंद करने की अनुमति हो तभी बंद करें और पुष्टि करें।"),
+    "ta": ("இடைவேளைச் சரிபார்ப்பு", "பணி முடிந்தபின் சரிபார்ப்பு", "இரவுச் சரிபார்ப்பு",
+           "ஒவ்வொரு மோட்டாரையும் தனித்தனியாகச் சரிபார்க்கவும். அனுமதியுடன் பாதுகாப்பாக நிறுத்திய பிறகே உறுதிப்படுத்தவும்."),
+}
+
+
+def alert_cards(rows, lang):
+    """One card per simultaneous idle rule. All member actions remain independent."""
+    labels = _CHECKLISTS.get(lang, _CHECKLISTS["en"])
+    cards = []
+    for group in triage.batches(rows):
+        first = group[0]
+        if len(group) == 1:
+            cards.append({**first, "ids": [first["id"]]})
+            continue
+        title = labels[("break_idle", "after_shift", "overnight").index(first["kind"])]
+        cards.append({"ids": [a["id"] for a in group], "id": max(a["id"] for a in group),
+                      "severity": first["severity"], "kind": first["kind"], "group": "energy",
+                      "when": first["when"], "title": f"{title} · {len(group)}", "action": labels[3],
+                      "asset_id": ", ".join(a["asset_id"] for a in group),
+                      "cost": sum(a.get("cost") or 0 for a in group),
+                      "open_min": first.get("open_min"), "ack_by": None, "name": "", "location": ""})
+    return cards
+
+
 def alerts(eng: Engine, lang: str = "en", limit: int = 80) -> dict:
     open_ = [alert_view(eng, a, lang) for a in reversed(eng.alerts) if a["status"] == "open"]
     hist = []
@@ -172,7 +202,7 @@ def alerts(eng: Engine, lang: str = "en", limit: int = 80) -> dict:
     counts = {}
     for a in eng.alerts:
         counts[a["status"]] = counts.get(a["status"], 0) + 1
-    return {"open": open_, "history": hist, "counts": counts, "total": len(eng.alerts)}
+    return {"open": open_, "cards": alert_cards(open_, lang), "history": hist, "counts": counts, "total": len(eng.alerts)}
 
 
 def ledger(eng: Engine, limit: int = 300) -> dict:
@@ -404,7 +434,7 @@ def weekly(eng: Engine, week: int, lang: str = "en") -> dict:
         "saved_by_cause": {k: {"kwh": _f(v["kwh"], 0), "rupees": _f(v["rupees"], 0), "rows": v["rows"]} for k, v in by_cause.items()},
         "solar_pct": _f(100 * p["solar_kwh"] / p["kwh"], 0) if p["kwh"] > 0 else None,
         "peak_pct": _f(100 * p["peak_kwh"] / p["kwh"], 0) if p["kwh"] > 0 else None,
-        "alerts": {"raised": len(al), **counts},
+        "alerts": {"raised": len(al), "cards": len({triage.key(a) for a in al}), **counts},
         "days": [x for x in daily(eng, 400) if d0 < x["day"] <= d1],
     }
 
@@ -414,9 +444,15 @@ def overview(eng: Engine, lang: str = "en") -> dict:
         s = eng.site
         latest = None
         if eng.alerts:
-            al = eng.alerts[-1]
-            latest = {"id": al["id"], "severity": al["severity"], "kind": al["kind"],
-                      "title": i18n.render(al, s.assets[al["asset"]].name, lang)["title"]}
+            # One notification per refresh. Give simultaneous critical faults priority.
+            recent = []
+            for a in reversed(eng.alerts):
+                if a["t_raised"] != eng.alerts[-1]["t_raised"]:
+                    break
+                recent.append(alert_view(eng, a, lang))
+            card = alert_cards(recent, lang)[0]
+            latest = {"id": eng.alerts[-1]["id"], "severity": card["severity"],
+                      "kind": card["kind"], "title": card["title"]}
         return {"site": {"id": s.id, "name": s.name, "cluster": s.cluster, "unit": s.unit_name,
                          "n_assets": eng.A, "connected_kw": float(eng.rated.sum()), "tariff": s.tariff.base,
                          "co2": s.tariff.co2_kg_per_kwh, "staff": s.staff},
@@ -453,12 +489,18 @@ def floor(eng: Engine, lang: str = "en") -> dict:
         for v in open_:
             x = s.assets[eng.idx[v["asset_id"]]]
             v["location"], v["open_min"] = x.location, t - v["t"]
+        cards = alert_cards(open_, lang)
         latest = eng.alerts[-1]["id"] if eng.alerts else 0
+        # Use the sequence as a monotonic cursor even when sorting changes.
+        newest = [a for a in cards if latest and latest in a["ids"]]
+        priority = next((a for a in cards if a["severity"] == "critical"
+                         and newest and a["open_min"] == newest[0]["open_min"]), None)
         return {"site": s.name, "time": _time(eng), "kw": _f(eng.kw.sum(), 0), "idle": idle,
                 "lockup": {"show": bool(lock_window), "closes": s.label(end) if end is not None else None,
                            "after_close": bool(end is not None and t >= end), "still_on": lockup},
-                "alerts": [{k: v[k] for k in ("id", "asset_id", "name", "location", "title", "action", "severity", "open_min", "ack_by")}
-                           for v in open_[:6]],
+                "alerts": [{k: v[k] for k in ("id", "asset_id", "name", "location", "title", "action",
+                                               "severity", "open_min", "ack_by", "ids")} for v in cards[:6]],
+                "card_count": len(cards), "announce_id": priority["id"] if priority else latest,
                 "today": {"waste_kwh": _f(np_kwh, 0), "waste_rs": _f(float(today.np_cost.sum()) if today else 0, 0),
                           "saved_rs": _f(saved, 0)}, "latest_alert": latest}
 

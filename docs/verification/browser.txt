@@ -1,4 +1,6 @@
-OK /report Browser test, Simulated factory, 0.10
+OK /report Browser test, 0.10
 OK /#/savings Save a dated report, Browser test
 OK /#/evidence 11/33, 33/33, Second set of 40, 0 rows
+OK 3 concurrent events on 1 checklist, one click confirmed only the selected motor
+OK Hindi floor screen shows 1 checklist
 Chrome 159.0.8154.108 390x844. No uncaught page errors or HTTP 5xx.

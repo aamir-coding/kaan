@@ -116,8 +116,10 @@ function render(d) {
   $("#saved").textContent = rs(d.today.saved_rs);
   const al = d.alerts.map((a) => `<div class="al ${esc(a.severity)}"><div class="who">${esc(a.asset_id)}<span>${esc(a.name)}${a.location ? " · " + esc(a.location) : ""}</span></div>
       <div class="what">${esc(a.title)}</div><div class="do">${esc(a.action)}</div><div class="age">${a.ack_by ? esc(tr("confirmed", a.ack_by)) : esc(tr("open", a.open_min))}</div></div>`).join("");
-  const idle = d.idle.length ? `<h2 style="margin-top:2vmin">${esc(tr("idle"))}</h2><div class="list">${d.idle.map((x) => `<div class="pill"><b>${esc(x.id)}</b><span>${esc(x.name)}${x.location ? " · " + esc(x.location) : ""}</span></div>`).join("")}</div>` : "";
-  $("#needs").innerHTML = `<h2>${esc(tr("needs"))}</h2>${al || idle ? al + idle : `<div class="calm">${esc(tr("calm"))}</div>`}`;
+  const shown = new Set(d.alerts.flatMap(a => a.asset_id.split(", ")));
+  const remaining = d.idle.filter(x => !shown.has(x.id));
+  const idle = remaining.length ? `<h2 style="margin-top:2vmin">${esc(tr("idle"))}</h2><div class="list">${remaining.map((x) => `<div class="pill"><b>${esc(x.id)}</b><span>${esc(x.name)}${x.location ? " · " + esc(x.location) : ""}</span></div>`).join("")}</div>` : "";
+  $("#needs").innerHTML = `<h2>${esc(tr("needs"))} · ${d.card_count > d.alerts.length ? d.alerts.length + "/" : ""}${d.card_count}</h2>${al || idle ? al + idle : `<div class="calm">${esc(tr("calm"))}</div>`}`;
   const L = d.lockup, box = $("#lockup");
   box.hidden = !L.show;
   if (L.show) {
@@ -128,7 +130,7 @@ function render(d) {
         : `<div class="calm">${esc(tr("lockClear"))}</div>`);
   }
   if (lastSeen != null && d.latest_alert > lastSeen) {
-    const a = d.alerts.find((x) => x.id === d.latest_alert);
+    const a = d.alerts.find((x) => x.id === d.announce_id);
     if (a) { ding(); setTimeout(() => speak(tr("say", a)), 900); $("#needs").classList.remove("flash"); void $("#needs").offsetWidth; $("#needs").classList.add("flash"); }
   }
   lastSeen = d.latest_alert;

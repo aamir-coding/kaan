@@ -32,6 +32,7 @@ from .. import packet
 from ..bearing import iso_zone, zone_limits, zone_standard
 from ..site import BREAK, DAY, PROD, SHUT, WEEK, Site
 from .ledger import Ledger
+from . import compressor
 
 IDLE_KINDS = ("break_idle", "after_shift", "overnight")
 ZONE_KINDS = ("misalignment", "unbalance", "vibration")
@@ -109,6 +110,7 @@ class Engine:
         self.np_mask = {PROD: np.zeros(A, bool), BREAK: off_brk & ~exempt, SHUT: ~exempt}
         self.comp = np.array([i for i, a in enumerate(site.assets) if a.role == "compressor"], dtype=int)
         self.lead = int(self.comp[np.argmax(self.rated[self.comp])]) if self.comp.size else None
+        self._order_pair()
         self.flex = [i for i, a in enumerate(site.assets) if a.role == "flexible"]
         self.baseline_end = site.baseline_days * DAY
         self.ledger = Ledger(site.tariff.co2_kg_per_kwh, db)
@@ -175,6 +177,11 @@ class Engine:
         self.comm = Commissioning(site)
         if db is not None:
             db.write_site(site)
+
+    def _order_pair(self):
+        # Site files may list the smaller trim unit before the lead machine.
+        if self.comp.size == 2 and self.comp[0] != self.lead:
+            self.comp = self.comp[::-1].copy()
 
     # ================================================================== energy
     def ingest_energy_block(self, t0: int, kw: np.ndarray, pf: np.ndarray | None = None) -> None:
@@ -544,7 +551,11 @@ class Engine:
             pts = [(r, k) for (h, r, k, n) in self.comp_hours if h >= self.t - 28 * DAY and n >= 30]
             m["model"], m["model_n"], m["prod_kwh"], m["prod_min"], m["carry"] = None, len(pts), 0.0, 0, 0.0
             m["cum_model"], m["cum_floor"], m["cum_paid"] = 0.0, 0.0, 0.0
-            if len(pts) >= 40:
+            if len(self.comp) == 2:
+                profiles = [getattr(self.days.get(d), "compressor_profile", None)
+                            for d in range(max(0, day - 14), day)]
+                m["staging"] = compressor.calibrate(profiles, float(self.rated_in[self.comp[1]]), UNLOAD_FRAC)
+            if not m.get("staging") and len(pts) >= 40:
                 x, y = np.array([q[0] for q in pts]), np.array([q[1] for q in pts])
                 beta, alpha = np.polyfit(x, y, 1) if np.ptp(x) > 1e-6 else (0.0, float(np.mean(y)))
                 m["model"] = (float(alpha), float(beta))
@@ -557,6 +568,9 @@ class Engine:
             return self._create_measure(alert_kind, self.idx[asset_id], None, operator_name(by))
 
     def _settle_measures(self, day: int, g: DayAgg) -> None:
+        # Two maintenance alerts can describe the same reduction in loaded kW.
+        # Keep both actions, but never add two overlapping estimates on one meter.
+        attributed = {}
         for m in self.measures:
             a = m["asset"]
             # A gap can masquerade as a drop in demand or time shifted off peak.
@@ -565,6 +579,9 @@ class Engine:
                     m["prod_kwh"], m["prod_min"] = 0.0, 0
                 continue
             rate = float(g.cost[a] / g.kwh[a]) if g.kwh[a] > 0 else self.site.tariff.base
+            if m.get("staging") and day >= m["day0"]:
+                self._settle_staged(day, m)
+                continue
             if m["method"] == "leak_repair" and m.get("model") and day >= m["day0"]:
                 self._settle_leak(m, day, g, rate)
                 continue
@@ -592,6 +609,11 @@ class Engine:
                 continue
             post = float(np.median(m["post"][-7:]))
             delta = max(0.0, m["pre"] - post)
+            prior = 0.0
+            if m["method"] == "kw_drop":
+                prior = attributed.get(a, 0.0)
+                attributed[a] = max(prior, delta)
+                delta = max(0.0, delta - prior)
             hours = float(g.on_min[a]) / 60.0
             kwh = delta * hours
             m["delta"] = delta
@@ -607,7 +629,31 @@ class Engine:
                                method=f"metered drop in {what}, before vs after the fix, x hours run",
                                evidence={"kw_before": round(m["pre"], 3), "kw_after": round(post, 3),
                                          "days_before": m["pre_n"], "days_after": len(m["post"][-7:]),
+                                         "already_attributed_kw": round(prior, 6),
                                          "ack_by": m["by"], "ack_t": m["t"]})
+
+    def _settle_staged(self, day: int, m: dict) -> None:
+        # The confirmation minute has already been sampled. Never claim it.
+        times, mode, kw = compressor.readings(self, day, m["t"] + 1)
+        estimate = compressor.estimate(m["staging"], mode, kw, self.rated_in[self.comp], self.on_thr[self.comp])
+        if estimate is None:
+            m["delta"] = 0.0
+            return
+        power, evidence = estimate
+        kwh = float(power.sum()) / 60
+        if kwh <= 0:
+            return
+        cost = float(power @ self.site.week_rate[times % WEEK]) / 60
+        minutes = evidence["running_min"]
+        m["delta"] = evidence["break_drop_kw"]
+        m["kwh"] += kwh
+        m["rupees"] += cost
+        self.ledger.append(asset_id=self.ids[m["asset"]], cause=m["cause"], alert_id=m["alert_id"],
+                           t_start=int(times[0]), t_end=(day + 1) * DAY, kw_metered=kwh * 60 / minutes,
+                           minutes=minutes, kwh_saved=kwh, rupees_saved=cost,
+                           method="lead/trim estimate: break draw reduction plus avoided trim fixed load",
+                           evidence={**evidence, "ack_by": m["by"], "ack_t": m["t"],
+                                     "meters": [self.ids[i] for i in self.comp]})
 
     def _settle_leak(self, m: dict, day: int, g: DayAgg, rate: float) -> None:
         """One day of leak-repair credit.
@@ -674,6 +720,9 @@ class Engine:
         if not g.incomplete.isdisjoint(self.comp):
             self.leak_hits = 0
         elif self.lead is not None and g.comp_break_n >= 20:
+            if len(self.comp) == 2:
+                _, mode, kw = compressor.readings(self, day)
+                g.compressor_profile = compressor.profile(mode, kw, self.rated_in[self.comp], self.on_thr[self.comp])
             v = g.comp_break_kw / g.comp_break_n
             p_full = self.rated_in[self.lead]
             p_unl = UNLOAD_FRAC * p_full
@@ -896,6 +945,7 @@ class Engine:
 
     def __setstate__(self, d: dict) -> None:
         self.__dict__.update(d)
+        self._order_pair()
         self.lock = threading.RLock()
         self.db = None
         for k, v in (("silent", {}), ("late_booked", 0), ("stale_minutes", 0)):

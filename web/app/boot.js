@@ -10,7 +10,7 @@ const NAV = [
 ];
 const GROUP_OF = {};
 NAV.forEach(([g, items]) => items.forEach((k) => { if (typeof k === "string") GROUP_OF[k] = g; }));
-const openCount = () => (S.ov ? S.ov.kpi.open_alerts : 0);
+const openCount = () => (S.ov ? S.ov.kpi.open_cards : 0);
 
 function renderNav() {
   const cur = S.route.page, n = openCount();
@@ -98,7 +98,7 @@ function popover(anchor, html) {
 async function bellPop(anchor) {
   popover(anchor, `<h5>Open alerts</h5><div style="padding:10px 14px">${sk(60)}</div>`);
   const d = await get("/api/alerts").catch(() => null); if (!popEl || !d) return;
-  popEl.innerHTML = `<h5>Open alerts · ${d.open.length}</h5>${d.open.length ? d.open.slice(0, 6).map((a) => `<a class="mi" href="#/motors/${esc(a.asset_id)}" style="align-items:flex-start"><span class="sev ${esc(a.severity)}">${icon(a.group === "health" ? "activity" : "zap")}</span><span style="min-width:0"><b style="display:block;font-weight:600;line-height:1.3">${esc(a.title)}</b><span class="note">${esc(a.when)}</span></span></a>`).join("")
+  popEl.innerHTML = `<h5>Open cards · ${d.cards.length}</h5>${d.cards.length ? d.cards.slice(0, 6).map((a) => `<a class="mi" href="${a.ids.length > 1 ? "#/alerts" : "#/motors/" + esc(a.asset_id)}" style="align-items:flex-start"><span class="sev ${esc(a.severity)}">${icon(a.group === "health" ? "activity" : "zap")}</span><span style="min-width:0"><b style="display:block;font-weight:600;line-height:1.3">${esc(a.title)}</b><span class="note">${esc(a.when)}</span></span></a>`).join("")
     : `<div class="mi" style="color:var(--text-3)">${icon("checkc")}Nothing needs doing right now</div>`}<hr><a class="mi" href="#/alerts">${icon("bell")}All alerts<small>${icon("chev")}</small></a>`;
   popEl.style.width = "360px";
 }

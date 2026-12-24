@@ -24,7 +24,7 @@ def read(name):
 def main():
     seen = set()
     failed = {}
-    for filename, seed in [("sim_b", 1000), ("sim_b_2000", 2000)]:
+    for filename, seed in [("sim_b", 1000), ("sim_b_2000", 2000), ("sim_b_3000", 3000)]:
         data = read(filename)
         summary = data["summary"]
         check(len(data["factories"]) == 120 and summary["seed_start"] == seed, filename)
@@ -36,6 +36,10 @@ def main():
                 key = row["seed"], case
                 check(key not in seen and row["chain_ok"], key)
                 seen.add(key)
+                same(sum(row["idle_by_kind"].values()), row["alerts"], key)
+                same(sum(row["cards_by_kind"].values()), row["idle_cards"], key)
+                check(0 <= row["idle_cards"] <= row["alerts"], key)
+                check(0 <= row["trim_fixed_kwh"] <= row["by_cause"].get("leak_repair", 0) + 1e-6, key)
                 truth = row["true_kwh"]
                 same(sum(row["by_cause"].values()), row["ledger_kwh"], key)
                 if case == "control":
@@ -48,9 +52,12 @@ def main():
                 errors.append(100 * abs(row["ledger_kwh"] - truth) / truth)
                 if errors[-1] > 10:
                     failed[key] = (truth, row["ledger_kwh"])
+            same(median(row["idle_cards"] for row in rows), c["idle_cards_median"], case)
             if case == "control":
                 print(filename, "40 controls clean")
                 continue
+            same(sum(abs(r["comp_true_kwh"] - r["comp_ledger_kwh"]) for r in rows) / len(rows),
+                 c["compressor_mae_kwh"], case)
             same(median(savings), c["energy_per_unit_fall_pct"]["median"], case)
             for label, values in (("ledger_error_pct", errors), ("before_after_sec_error_pct", [
                     100 * abs(r["sec_est_kwh"] / r["true_kwh"] - 1) for r in rows]),
@@ -59,7 +66,7 @@ def main():
                 same(quantiles(values, n=10, method="inclusive")[8], c[label]["p90"], label)
             same(sum(e <= 10 for e in errors), c["ledger_error_pct"]["within_10"], case)
             print(filename, case, "40 seeds, energy percentages and all three error tables agree")
-    check(len(seen) == 240, "incomplete study")
+    check(len(seen) == 360, "incomplete study")
     traces = {}
     with (ROOT / "outliers.csv").open(encoding="utf8", newline="") as f:
         for r in csv.DictReader(f):

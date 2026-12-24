@@ -5,6 +5,22 @@ test_impact_separates_assumed_maintenance_and_tariff (test_audit.AuditScenarios.
 test_no_action_control_rejects_even_tariff_only_actions (test_audit.AuditScenarios.test_no_action_control_rejects_even_tariff_only_actions) ... ok
 test_pinned_export_preserves_small_savings_when_ledger_grows (test_audit.EvidenceAPI.test_pinned_export_preserves_small_savings_when_ledger_grows) ... ok
 test_power_batch_rejection_is_atomic (test_audit.EvidenceAPI.test_power_batch_rejection_is_atomic) ... ok
+test_bell_dashboard_and_floor_match (test_compressor_cards.OperatorCards.test_bell_dashboard_and_floor_match) ... ok
+test_different_idle_rules_do_not_merge (test_compressor_cards.OperatorCards.test_different_idle_rules_do_not_merge) ... ok
+test_only_the_selected_motor_can_earn_credit (test_compressor_cards.OperatorCards.test_only_the_selected_motor_can_earn_credit) ... ok
+test_staggered_alert_is_separate_and_critical_first (test_compressor_cards.OperatorCards.test_staggered_alert_is_separate_and_critical_first) ... ok
+test_largest_observed_drop_bounds_both_orders (test_compressor_cards.OverlappingRepairs.test_largest_observed_drop_bounds_both_orders) ... ok
+test_same_drop_cannot_be_paid_again (test_compressor_cards.OverlappingRepairs.test_same_drop_cannot_be_paid_again) ... ok
+test_baseline_noise_can_raise_minimum_change (test_compressor_cards.Staging.test_baseline_noise_can_raise_minimum_change) ... ok
+test_capacity_off_and_no_crossing (test_compressor_cards.Staging.test_capacity_off_and_no_crossing) ... ok
+test_first_day_uses_only_after_confirmation_and_survives_reboot (test_compressor_cards.Staging.test_first_day_uses_only_after_confirmation_and_survives_reboot) ... ok
+test_marginal_change_needs_another_day_and_no_backfill (test_compressor_cards.Staging.test_marginal_change_needs_another_day_and_no_backfill) ... ok
+test_meter_order_follows_lead_rather_than_site_file (test_compressor_cards.Staging.test_meter_order_follows_lead_rather_than_site_file) ... ok
+test_noise_alone_and_variable_lead_gain (test_compressor_cards.Staging.test_noise_alone_and_variable_lead_gain) ... ok
+test_not_enough_evidence_or_parallel_loading (test_compressor_cards.Staging.test_not_enough_evidence_or_parallel_loading) ... ok
+test_quiet_period_required_and_reversion_stops_credit (test_compressor_cards.Staging.test_quiet_period_required_and_reversion_stops_credit) ... ok
+test_sub_percent_change_cannot_earn_credit_even_after_an_upgrade (test_compressor_cards.Staging.test_sub_percent_change_cannot_earn_credit_even_after_an_upgrade) ... ok
+test_trim_fixed_draw_only_on_staging_crossing (test_compressor_cards.Staging.test_trim_fixed_draw_only_on_staging_crossing) ... ok
 test_offline_verifier_accepts_the_ledger_and_catches_tampering (test_kaan.Audit.test_offline_verifier_accepts_the_ledger_and_catches_tampering) ... ok
 test_report_agrees_with_the_ledger (test_kaan.Audit.test_report_agrees_with_the_ledger) ... ok
 test_ledger_tracks_the_true_saving (test_kaan.EndToEnd.test_ledger_tracks_the_true_saving) ... ok
@@ -56,6 +72,6 @@ test_late_buffered_energy_is_booked_not_lost (test_personas.Technician.test_late
 test_qr_encoder_matches_published_values (test_personas.Technician.test_qr_encoder_matches_published_values) ... ok
 
 ----------------------------------------------------------------------
-Ran 56 tests in 79.354s
+Ran 72 tests in 55.566s
 
 OK

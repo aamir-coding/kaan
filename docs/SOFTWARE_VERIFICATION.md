@@ -2,7 +2,7 @@
 
 **18 December 2026 · Working software · Simulated inputs**
 
-The three ledger defects from the audit have regression coverage. In the original restart case, a 6 kW motor stops at 08:06 and restarts at 08:07. KAAN records **0.10 kWh** for the observed minute. The prior version booked **0.90 kWh** through 08:15. If the motor stays off and the meter reports continuously, all nine minutes still qualify. This is an estimate of avoided use at the previous load.
+The initial three ledger defects have regression coverage. In the original restart case, a 6 kW motor stops at 08:06 and restarts at 08:07. KAAN records **0.10 kWh** for the observed minute. The prior version booked **0.90 kWh** through 08:15. If the motor stays off and the meter reports continuously, all nine minutes still qualify. This is an estimate of avoided use at the previous load.
 
 ## Changes by finding
 
@@ -19,20 +19,19 @@ Existing signed-off exports have not been recalculated. Recreate demo runs from 
 
 ## Energy and ledger results
 
-The same 15-motor simulation ran 80 factory seeds under two active scenarios and a control, 240 runs in total. Each uses 14 baseline days, 28 evaluation days and one extra day to settle events. Alerts counted here are switch-off alerts raised during the evaluation period. The two scenarios apply 40% or 75% switch-off probability, different leak repairs and an alignment correction. The simulation holds output fixed between the paired runs. It does not measure product quality.
+The [compressor and operator study](COMPRESSOR_AND_ALERTS.md) supersedes the original two-cohort estimates. The 360 factory runs include 240 active cases and 120 strict no-action controls. The paired comparison holds production and staff actions constant. Product quality and operator adoption remain unmeasured.
 
-| Seeds | Scenario | Median energy per unit reduction | Median absolute ledger error | P90 absolute ledger error | Within 10% | Worst absolute error |
+| Seeds | Scenario | Energy per unit reduction | Compressor MAE, kWh before → after | Ledger P90 before → after | Within 10% now | Worst error now |
 |---|---|---:|---:|---:|---:|---:|
-| 1000–1039 | Conservative | 3.23% | 2.90% | 6.96% | 38/40 | 10.70% |
-| 1000–1039 | Moderate | 6.14% | 3.04% | 6.37% | 40/40 | 7.61% |
-| 2000–2039 | Conservative | 3.13% | 2.47% | 8.12% | 38/40 | 16.47% |
-| 2000–2039 | Moderate | 5.94% | 2.65% | 5.52% | 38/40 | 14.16% |
+| 1000–1039 | Conservative | 3.23% | 60.3 → 24.2 | 6.96% → 3.22% | 40/40 | 7.52% |
+| 1000–1039 | Moderate | 6.14% | 105.0 → 58.6 | 6.37% → 3.43% | 40/40 | 4.73% |
+| 2000–2039 | Conservative | 3.13% | 56.3 → 26.7 | 8.12% → 3.74% | 40/40 | 7.55% |
+| 2000–2039 | Moderate | 5.94% | 101.9 → 57.8 | 5.52% → 3.25% | 40/40 | 5.56% |
+| 3000–3039 | Conservative | 3.22% | 60.3 → 25.5 | 7.28% → 3.53% | 40/40 | 6.44% |
+| 3000–3039 | Moderate | 6.01% | 94.0 → 52.5 | 5.18% → 4.02% | 40/40 | 4.70% |
 
-The denominator for error is the simulated saving, calculated by subtracting intervention consumption from the paired no-action consumption. P90 uses the 90th percentile of absolute percentage errors. The original cohort's **209.42% and 108.62%** comparison uses before/after **kWh per unit**. Raw **kWh per day** gives **137.94% and 61.73%**. These comparisons use synthetic motor loads.
 
-**154 of 160 active runs** were within 10%. All six misses were low. The largest discrepancy in each came from the two compressors combined. In seed 2038 the conservative case estimated 376.36 kWh of compressor savings against 650.43 kWh in the twin. Total ledger error was −16.47%. Some runs also over-credited, reaching +8.50% in the second cohort. The model parameters were left unchanged. The next validation should independently meter both compressors and record air demand and production. The breakdown identifies where the error sits, without establishing its physical cause.
-
-The original cohort produced a median 976.5 switch-off alerts per factory in 28 days, roughly 35 per day. The simulation assumes response probabilities, so it cannot establish that operators would handle that volume.
+The original cohort's **209.42% and 108.62%** comparison uses before/after **kWh per unit**. Raw **kWh per day** gives **137.94% and 61.73%**. These figures are P90 absolute percentage errors against paired simulated savings.
 
 ## Bearing results
 
@@ -54,13 +53,16 @@ The battery output separates the hypothetical low-power radio scenario from the 
 
 ## Reproduce and inspect
 
-From the project directory, install `requirements.txt` and put GCC and G++ on PATH for the two host firmware checks. The verification environment used Python 3.12.14, NumPy 2.3.5, SciPy 1.18.1 and portable GCC/G++ 16.2. The 56 tests include 19 additions. A mobile Chrome check at 390 × 844 exercised the report, matching CSV, ledger and evidence page.
+From the project directory, install `requirements.txt` and put GCC and G++ on PATH for the two host firmware checks. The verification environment used Python 3.12.14, NumPy 2.3.5, SciPy 1.18.1 and portable GCC/G++ 16.2. All 72 tests passed without skips. Sixteen new tests cover compressor behavior, overlapping repairs and checklists. A mobile Chrome check at 390 × 844 exercised the report, matching CSV, ledger and evidence page.
 
 ```sh
 python -m unittest discover -s tests -v
 python -m sims.sim_a_bearing
 python -m sims.sim_b_factories --workers 6
 python -m sims.sim_b_factories --seed-start 2000 --workers 6
+python -m sims.sim_b_factories --seed-start 3000 --workers 6
+python -m sims.check_compressor_no_change
+python -m sims.compare_release
 python -m sims.impact_model
 python -m sims.battery_model
 python -m sims.check_outliers

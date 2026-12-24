@@ -29,7 +29,8 @@ from concurrent.futures import ProcessPoolExecutor
 
 import numpy as np
 
-from kaan.gateway.engine import Engine
+from kaan.gateway.engine import Engine, IDLE_KINDS
+from kaan.gateway.triage import batches
 from kaan.site import DAY, default_site
 from kaan.twin.plant import PlantTwin
 from kaan.twin.runner import DirectLink, Runner
@@ -86,8 +87,21 @@ def run_factory(args) -> dict:
         if t0 <= row["t_start"] < t1:
             by_cause[row["cause"]] = by_cause.get(row["cause"], 0.0) + row["kwh_saved"]
     idle_alerts = [a for a in eng.alerts if t0 <= a["t_raised"] < t1
-                   and a["kind"] in ("break_idle", "after_shift", "overnight")]
+                   and a["kind"] in IDLE_KINDS]
+    cards = batches(idle_alerts)
+    if sorted(a["id"] for group in cards for a in group) != sorted(a["id"] for a in idle_alerts):
+        raise AssertionError("checklist lost or duplicated an event")
+    # Meter boundary is both compressors. Include verified overnight switch-offs.
+    comp_ids = {eng.ids[i] for i in eng.comp}
+    comp_rows = [row for row in eng.ledger.rows if row["asset_id"] in comp_ids and t0 <= row["t_start"] < t1]
+    true_comp = sum(tw.comp_cf_by_day[d] - float(eng.days[d].kwh[eng.comp].sum()) for d in post)
     result = {
+        "idle_cards": len(cards), "largest_card": max(map(len, cards), default=0),
+        "idle_by_kind": {k: sum(a["kind"] == k for a in idle_alerts) for k in IDLE_KINDS},
+        "cards_by_kind": {k: sum(g[0]["kind"] == k for g in cards) for k in IDLE_KINDS},
+        "comp_true_kwh": true_comp, "comp_ledger_kwh": sum(r["kwh_saved"] for r in comp_rows),
+        "trim_fixed_kwh": sum(r["evidence"].get("trim_fixed_kwh", 0) for r in comp_rows),
+        "staged_rows": sum("meters" in r["evidence"] for r in comp_rows),
         "staff_actions": len(staff.log), "scheduled": len(staff.queue),
         "acknowledgements": sum(a["ack_t"] is not None for a in eng.alerts),
         "measures": len(eng.measures), "ledger_rows": len(eng.ledger.rows),
@@ -124,7 +138,8 @@ def summarise(rows: list[dict]) -> dict:
                                   "chains_ok": all(r["chain_ok"] for r in rs),
                                   "true_kwh_max": float(max(abs(r["true_kwh"]) for r in rs)),
                                   "ledger_kwh_max": float(max(r["ledger_kwh"] for r in rs)),
-                                  "alerts_median": float(np.median([r["alerts"] for r in rs]))}
+                                  "idle_cards_median": float(np.median([r["idle_cards"] for r in rs])),
+            "alerts_median": float(np.median([r["alerts"] for r in rs]))}
             continue
         tp = np.array([r["true_pct"] for r in rs])
         tk = np.array([r["true_kwh"] for r in rs])
@@ -139,6 +154,7 @@ def summarise(rows: list[dict]) -> dict:
         out["cases"][case] = {
             "energy_per_unit_fall_pct": {"median": float(np.median(tp)), "p5": float(np.quantile(tp, 0.05)),
                                          "p95": float(np.quantile(tp, 0.95))},
+            "compressor_mae_kwh": float(np.mean([abs(r["comp_ledger_kwh"] - r["comp_true_kwh"]) for r in rs])),
             "true_kwh_median_4wk": float(np.median(tk)),
             "ledger_error_pct": {"median": float(np.median(e_led)), "p90": float(np.quantile(e_led, 0.9)),
                                  "within_10": int(np.sum(e_led <= 10)), "worst": float(np.max(e_led)),
@@ -147,6 +163,7 @@ def summarise(rows: list[dict]) -> dict:
             "before_after_sec_error_pct": {"median": float(np.median(e_sec)), "p90": float(np.quantile(e_sec, 0.9))},
             "before_after_raw_error_pct": {"median": float(np.median(e_raw)), "p90": float(np.quantile(e_raw, 0.9))},
             "before_after_sec_reported_pct_range": [float(np.quantile(sec_pct, 0.05)), float(np.quantile(sec_pct, 0.95))],
+            "idle_cards_median": float(np.median([r["idle_cards"] for r in rs])),
             "alerts_median": float(np.median([r["alerts"] for r in rs])),
             "acted_share": float(np.mean([r["acted"] / max(r["alerts"], 1) for r in rs])),
             "ledger_kwh_by_cause_mean": {k: round(v, 1) for k, v in sorted(causes.items(), key=lambda kv: -kv[1])},
@@ -178,6 +195,8 @@ def report(s: dict) -> str:
               f"  a before/after on kWh per unit would have reported anything from "
               f"{c['before_after_sec_reported_pct_range'][0]:+.1f} % to {c['before_after_sec_reported_pct_range'][1]:+.1f} % (5-95 %)",
               f"  ledger kWh by cause (mean per factory, 4 weeks): {c['ledger_kwh_by_cause_mean']}",
+              f"  mean absolute compressor error {c['compressor_mae_kwh']:.1f} kWh over 28 days",
+              f"  operator switch-off checklists (28-day median) {c['idle_cards_median']:g}",
               f"  switch-off alerts per factory (28-day median) {c['alerts_median']:g}, credited {100 * c['acted_share']:.0f} %; "
               f"all ledger hash chains valid: {c['chains_ok']}", ""]
     k = s["cases"]["control"]

@@ -4,5 +4,8 @@ sim_b 40 controls clean
 sim_b_2000 conservative 40 seeds, energy percentages and all three error tables agree
 sim_b_2000 moderate 40 seeds, energy percentages and all three error tables agree
 sim_b_2000 40 controls clean
-6 outlier replays reconcile to both original totals
+sim_b_3000 conservative 40 seeds, energy percentages and all three error tables agree
+sim_b_3000 moderate 40 seeds, energy percentages and all three error tables agree
+sim_b_3000 40 controls clean
+0 outlier replays reconcile to both original totals
 PASS: sample accounting, financial arithmetic and unmeasured battery status

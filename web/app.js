@@ -281,9 +281,15 @@ function alertCard(a) {
 }
 async function renderAlerts() {
   const d = await get(`/api/alerts?lang=${S.lang}`), c = d.counts || {};
-  const open = d.open.length ? `<div class="stack">${d.open.map(alertCard).join("")}</div>` : `<div class="empty">${esc(tr("noAlerts"))}</div>`;
+  const members = new Map(d.open.map(a => [a.id, a]));
+  const open = d.cards.length ? `<div class="stack">${d.cards.map(card => card.ids.length === 1 ? alertCard(members.get(card.id)) :
+    `<article class="alert warn"><h3>${esc(card.title)}</h3><p>${esc(card.action)}</p>${card.ids.map(id => {
+      const a = members.get(id);
+      return `<details data-det="${id}" ${S.open.has(id) ? "open" : ""}><summary>${esc(a.asset_id)} · ${esc(a.name)} · ${rs(a.cost || 0)}</summary><p>${esc(a.body)}</p><p>${esc(a.action)}</p>
+      <button class="btn" data-ack="${id}" ${a.ack_by ? "disabled" : ""}>${esc(a.ack_by || tr("doneOff"))}</button></details>`;
+    }).join("")}</article>`).join("")}</div>` : `<div class="empty">${esc(tr("noAlerts"))}</div>`;
   put("#tab-alerts", `
-    <div class="head"><h2>${d.open.length} open</h2><p>${n0(d.total)} raised so far: ${n0(c.acted || 0)} acted on and credited, ${n0(c.missed || 0)} missed, ${n0(c.unconfirmed || 0)} stopped without confirmation. An alert needs three readings in a row.</p></div>
+    <div class="head"><h2>${d.cards.length} cards · ${d.open.length} open</h2><p>${n0(d.total)} raised so far: ${n0(c.acted || 0)} acted on and credited, ${n0(c.missed || 0)} missed, ${n0(c.unconfirmed || 0)} stopped without confirmation. An alert needs three readings in a row.</p></div>
     ${open}
     <div class="plate"><h2>Recently closed</h2>${d.history.length ? `<ul class="hist">${d.history.slice(0, 40).map(histRow).join("")}</ul>` : `<p class="note" style="margin-top:8px">Nothing closed yet.</p>`}</div>`);
 }
@@ -386,8 +392,8 @@ function renderChrome(o) {
   $("#site-name").textContent = `${o.site.name}, ${o.site.cluster}`;
   const tm = o.time;
   $("#phase").textContent = tm.phase === "baseline" ? `Baseline, day ${Math.min(tm.day, tm.baseline_days)} of ${tm.baseline_days}` : `Week ${tm.week}, day ${tm.day}`;
-  const b = $("#alert-badge"); b.hidden = !o.kpi.open_alerts; b.textContent = o.kpi.open_alerts;
-  document.title = (o.kpi.open_alerts ? `(${o.kpi.open_alerts}) ` : "") + "KAAN gateway";
+  const b = $("#alert-badge"); b.hidden = !o.kpi.open_cards; b.textContent = o.kpi.open_cards;
+  document.title = (o.kpi.open_cards ? `(${o.kpi.open_cards}) ` : "") + "KAAN gateway";
   $("#who").textContent = S.who ? S.who : "Add your name";
   const la = o.latest_alert;                          // tell whoever has the app open that something new came in
   if (la && S.lastAlert != null && la.id > S.lastAlert && Date.now() - S.lastToast > 4000 && S.tab !== "alerts") {

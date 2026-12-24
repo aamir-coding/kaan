@@ -1,6 +1,1 @@
-1014 conservative total bias -189.9 kWh, largest component compressors -163.0 kWh
-1033 conservative total bias -161.8 kWh, largest component compressors -163.6 kWh
-2000 conservative total bias -204.8 kWh, largest component compressors -210.0 kWh
-2038 conservative total bias -310.9 kWh, largest component compressors -274.1 kWh
-2000 moderate total bias -344.9 kWh, largest component compressors -348.7 kWh
-2038 moderate total bias -474.8 kWh, largest component compressors -479.4 kWh
+0 active runs above 10% absolute error. See sims/results/outliers.csv for rows.

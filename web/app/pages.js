@@ -235,18 +235,40 @@ page("motors", {
 });
 
 /* ================================================================== alerts */
+function checklist(card, members) {
+  if (card.ids.length === 1) return alertCard(members.get(card.id));
+  return `<article class="card alert-card warn checklist">
+    <div class="meta"><span class="sev warn">${icon("zap")}</span><span>${esc(card.when)}</span>
+      ${card.cost ? pill("≈ " + rs(card.cost), "warn") : ""}</div>
+    <h3>${esc(card.title)}</h3><p class="body">${esc(card.action)}</p>
+    <ul class="list">${card.ids.map(id => {
+      const a = members.get(id);
+      return `<li style="padding:12px 0;border-top:1px solid var(--line)">
+        <div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:8px">
+          <a href="#/motors/${esc(a.asset_id)}"><b>${esc(a.asset_id)}</b> · ${esc(a.name)}</a>
+          <div class="row">${a.cost ? pill(rs(a.cost), "warn") : ""}
+          ${a.ack_by ? pill(a.ack_by + " ✓", "blue") : `<button class="btn primary" data-ack="${a.id}" aria-label="${esc(t("doneOff"))} · ${esc(a.asset_id)}">${icon("check")}${esc(t("doneOff"))}</button>`}</div>
+        </div>
+        <details data-det="${id}" ${S.open.has(id) || S.ui.openAll ? "open" : ""}><summary>${esc(t("fix"))}</summary>
+          <p class="body">${esc(a.body)}</p><p class="do">${esc(a.action)}</p>
+          <ol>${(a.steps || []).map(step => `<li>${esc(step)}</li>`).join("")}</ol></details>
+        </li>`;
+    }).join("")}</ul></article>`;
+}
+
 function renderAlerts(d) {
+  const members = new Map(d.open.map(a => [a.id, a]));
   const u = S.ui.a, c = d.counts || {}, g = (a) => u.grp === "all" || a.group === u.grp;
   put("#a-stats",
-    stat("Open now", n0(d.open.length), "An alert needs three readings in a row", { ico: "bell", tone: d.open.length ? "red" : "green" }) +
+    stat("Open cards", n0(d.cards.length), `${n0(d.open.length)} individual motor alerts`, { ico: "bell", tone: d.open.length ? "red" : "green" }) +
     stat("Acted on and credited", n0(c.acted || 0), `${n0(c.verifying || 0)} more awaiting the end of the off interval`, { ico: "checkc", tone: "green" }) +
     stat("Missed", n0(c.missed || 0), `${n0(c.unconfirmed || 0)} more stopped without anyone confirming`, { ico: "warn", tone: "amber" }) +
     stat("Raised so far", n0(d.total), "Energy and health alerts together", { ico: "activity", tone: "blue" }));
-  put("#a-view", `<button data-av="open" aria-pressed="${u.view === "open"}">Open <span class="c">${d.open.filter(g).length}</span></button><button data-av="history" aria-pressed="${u.view === "history"}">History <span class="c">${d.history.filter(g).length}</span></button>`);
+  put("#a-view", `<button data-av="open" aria-pressed="${u.view === "open"}">Open <span class="c">${d.cards.filter(g).length}</span></button><button data-av="history" aria-pressed="${u.view === "history"}">History <span class="c">${d.history.filter(g).length}</span></button>`);
   put("#a-grp", [["all", "All"], ["energy", "Energy"], ["health", "Health"]].map(([k, l]) => `<button data-ag="${k}" aria-pressed="${u.grp === k}">${l}</button>`).join(""));
   if (u.view === "open") {
-    const L = d.open.filter(g);
-    put("#a-list", L.length ? `<div class="stack">${L.map((a) => alertCard(a)).join("")}</div>` : `<div class="card">${emptyState(t("noAlerts"), t("noAlertsSub"))}</div>`);
+    const L = d.cards.filter(g);
+    put("#a-list", L.length ? `<div class="stack">${L.map(a => checklist(a, members)).join("")}</div>` : `<div class="card">${emptyState(t("noAlerts"), t("noAlertsSub"))}</div>`);
   } else {
     const L = d.history.filter(g);
     put("#a-list", card("", L.length ? `<ul class="list">${L.map(histItem).join("")}</ul>` : emptyState("Nothing closed yet", "", "clock"), { flush: true }));
@@ -255,7 +277,7 @@ function renderAlerts(d) {
 page("alerts", {
   group: "operate", ico: "bell", every: 2,
   mount() {
-    return pageHead(esc(t("alerts")), "Every alert says what is wrong, what it costs, and what to do with your hands. Tap Done after taking action. KAAN then checks meter readings before it credits savings.") +
+    return pageHead(esc(t("alerts")), "Simultaneous idle alerts share a checklist. Confirm each motor separately after a safe stop. Health warnings stay separate.") +
       `<div class="grid g4" id="a-stats">${sk(108).repeat(4)}</div>
        <div class="toolbar mt24"><div class="seg" id="a-view" role="group" aria-label="Open or history"></div><div class="seg" id="a-grp" role="group" aria-label="Kind"></div></div>
        <div id="a-list">${sk(200)}</div>`;
@@ -322,7 +344,7 @@ page("savings", {
        ${card("How a saving gets credited", `<div class="keys">
          <div><span class="n">1</span><b>A person says it is done.</b><p>The technician taps Done on the alert. No tap, no credit, even if the motor stops.</p></div>
          <div><span class="n">2</span><b>The meter agrees.</b><p>The stop and confirmation must be within 15 minutes of each other. Credit ends at the first restart, missing reading or expected end.</p></div>
-         <div><span class="n">3</span><b>Fixes are measured.</b><p>Leak repairs and alignment fixes are credited from the drop in metered power for the same duty, day by day.</p></div></div>`, { ico: "info", cls: "mt16" })}
+         <div><span class="n">3</span><b>Fixes are measured.</b><p>For a staged compressor pair, KAAN estimates the drop in break demand and the fixed draw avoided when the second unit stays off. Alignment fixes use measured changes in loaded power.</p></div></div>`, { ico: "info", cls: "mt16" })}
        <div class="grid g2 mt16"><div id="l-cause"></div><div id="l-measure"></div></div>
        <section class="card mt16"><div class="card-h"><h2>${icon("db")}Ledger rows</h2><div class="searchbox" style="width:min(320px,100%)">${icon("search")}<input class="input" id="l-q" type="search" placeholder="Filter by motor, cause, person or hash" value="${esc(S.ui.lq)}" aria-label="Filter ledger rows"></div></div>
          <div class="card-b flush" id="l-rows">${sk(200)}</div><div class="card-f" id="l-more"></div></section>`;
@@ -350,7 +372,7 @@ async function loadWeek() {
     <dt>Energy per unit</dt><dd>${f1(w.sec, 3)} kWh</dd>
     ${w.sec_verified_index != null && !w.is_baseline ? `<dt>Energy per unit, ledger estimate</dt><dd>${f1(w.sec_verified_index)}</dd><dt>Same, from a raw before and after</dt><dd>${f1(w.sec_raw_index)}</dd>` : ""}
     <dt>CO₂ from this week's energy</dt><dd>${f1(w.t_co2, 2)} t</dd><dt>Energy in solar hours</dt><dd>${w.solar_pct ?? "–"}%</dd><dt>Energy in the evening peak</dt><dd>${w.peak_pct ?? "–"}%</dd>
-    <dt>Alerts raised</dt><dd>${n0(w.alerts.raised)}</dd><dt>Acted on and credited</dt><dd>${n0(w.alerts.acted || 0)}</dd></dl>
+    <dt>Operator cards</dt><dd>${n0(w.alerts.cards)}</dd><dt>Individual alerts</dt><dd>${n0(w.alerts.raised)}</dd><dt>Acted on and credited</dt><dd>${n0(w.alerts.acted || 0)}</dd></dl>
     ${w.sec_raw_index != null && !w.is_baseline ? `<p class="note mt12">The raw before and after moves with the order book and the weather, so it can show a gain or loss that is not real. The verified index counts only ledger rows.</p>` : ""}`, { ico: "list" }));
   const sc = Object.entries(w.saved_by_cause || {});
   put("#r-leaks", card("Biggest leaks this week", table(["Motor", { t: "kWh", r: 1 }, { t: "₹", r: 1 }], (w.waste_top || []).map((x) => `<tr><td><a href="#/motors/${esc(x.asset_id)}">${esc(x.name)}</a></td><td class="r">${n0(x.kwh)}</td><td class="r">${rs(x.rupees)}</td></tr>`), { empty: "No waste this week." }), { ico: "warn", flush: true }));
@@ -491,6 +513,8 @@ page("evidence", {
           `<tr><td>Ledger · median signed error</td><td class="r">${f1(c.ledger_error_pct.signed_median)}%</td><td class="r">${f1(m.ledger_error_pct.signed_median)}%</td></tr>`,
           `<tr><td>Before/after kWh per day · P90 error</td><td class="r">${f1(c.before_after_raw_error_pct.p90)}%</td><td class="r">${f1(m.before_after_raw_error_pct.p90)}%</td></tr>`,
           `<tr><td>Before/after kWh per unit · P90 error</td><td class="r">${f1(c.before_after_sec_error_pct.p90, 0)}%</td><td class="r">${f1(m.before_after_sec_error_pct.p90, 0)}%</td></tr>`])}</div>
+        <p class="note mt8">Over 28 days the conservative scenario had a median of ${c.alerts_median} individual switch-off alerts and ${c.idle_cards_median} checklist cards. Each motor still needs its own confirmation.</p>
+        ${S.ui.sims.sim_b_3000 ? `<p class="note mt8">Fresh set of 40 factories (seeds 3000–3039). P90 ledger errors were ${["conservative", "moderate"].map(k => f1(S.ui.sims.sim_b_3000.cases[k].ledger_error_pct.p90) + "%").join(" and ")}.</p>` : ""}
         ${S.ui.sims.sim_b_2000 ? `<p class="note mt8">Second set of 40 factories (seeds 2000–2039). P90 ledger errors were ${["conservative", "moderate"].map(k => f1(S.ui.sims.sim_b_2000.cases[k].ledger_error_pct.p90) + "%").join(" and ")} in the same scenario order.</p>` : ""}
         <p class="note mt8">Output was fixed by design. The two scenarios also include leak and alignment repairs. With all staff actions disabled, the ledger recorded ${b.cases.control.ledger_rows_max ?? "–"} rows and ${f1(b.cases.control.ledger_kwh_max)} kWh.</p><img class="fig" src="/results/sim_b.svg" alt="Error of each measurement method">`;
     }

@@ -90,7 +90,7 @@ fetch("/api/mv_report", { cache: "no-store" }).then((r) => r.json()).then((d) =>
       <li><strong>Confirmation.</strong> The operator name is self-reported. The simulator also uses staff roles. A motor that stops with nobody confirming is logged and not credited.</li>
       <li><strong>Idle stops.</strong> The panel node must see the motor stop within ${d.rules.ack_window_min} minutes of the confirmation. A meter that goes silent confirms nothing.</li>
       <li><strong>Observed off time.</strong> A restart or meter gap ends credit immediately. Otherwise credit runs to the end of the break, to the next morning, or for the remaining run time of this plant's own baseline overruns. A motor left on before a holiday is credited only to the next morning.</li>
-      <li><strong>Other estimates.</strong> Repair and leak savings use daily comparisons. Shifting load earns only a tariff credit, with zero kWh saved.</li>
+      <li><strong>Other estimates.</strong> Repair and leak savings use daily comparisons. Where meters show a staged compressor pair, the estimate includes avoided trim load on qualifying production minutes. Shifting load earns only a tariff credit, with zero kWh saved.</li>
     </ol>
 
     ${d.measures.length ? `<h2>Repairs measured before and after</h2>` + table([["Repair"], ["Motor"], ["Since"], ["Confirmed by"], ["kW before", "r"], ["kW drop", "r"], ["kWh", "r"]], d.measures.map((m) => `<tr><td>${esc(CAUSE[m.cause] || m.cause)}</td><td>${esc(m.asset_id)}</td><td>${esc(m.since)}</td><td>${esc(m.by)}</td><td class="r">${f(m.before, 2)}</td><td class="r">${f(m.delta, 2)}</td><td class="r">${f(m.kwh)}</td></tr>`)) : ""}
@@ -98,6 +98,7 @@ fetch("/api/mv_report", { cache: "no-store" }).then((r) => r.json()).then((d) =>
     <h2>Every alert, including the ones that saved nothing</h2>
     ${d.alerts.length ? table([["Alert"], ["Raised", "r"], ["Credited or done", "r"], ["Missed", "r"], ["Stopped, not confirmed", "r"], ["Verifying", "r"], ["Cleared", "r"], ["Open", "r"]], d.alerts.map((a) => `<tr><td>${esc(KIND[a.kind] || a.kind)}</td><td class="r">${n0(a.raised)}</td><td class="r">${n0((a.acted || 0) + (a.done || 0))}</td><td class="r">${n0(a.missed || 0)}</td><td class="r">${n0(a.unconfirmed || 0)}</td><td class="r">${n0(a.verifying || 0)}</td><td class="r">${n0(a.resolved || 0)}</td><td class="r">${n0(a.open || 0)}</td></tr>`)) : `<p>No alerts yet.</p>`}
 
+    <p>Counts above are individual motor events. The operator queue combines simultaneous idle events into checklists. Each motor retains its own acknowledgement.</p>
     <h2>Who confirmed the savings</h2>
     ${d.people.length ? table([["Name"], ["Ledger rows", "r"]], d.people.map((p) => `<tr><td>${esc(p.name)}</td><td class="r">${n0(p.rows)}</td></tr>`)) : `<p>Nobody yet.</p>`}
 
