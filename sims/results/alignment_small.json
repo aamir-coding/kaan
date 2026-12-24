@@ -240,7 +240,7 @@
         -20.155986210136213
       ],
       [
-        -10.522781176142837,
+        -9.651033027411703,
         -9.651033027411703,
         -9.651033027411703
       ],
@@ -410,14 +410,14 @@
       "local",
       "with_reference"
     ],
-    "extra_credit_cases": 1,
+    "extra_credit_cases": 0,
     "larger_excess_cases": 0,
     "previous": {
       "over": 2,
       "credited": 4,
       "mean_excess_kwh": 0.4232676198690891,
-      "mean_shortfall_kwh": 19.375456694935348,
-      "mae_kwh": 19.79872431480444
+      "mean_shortfall_kwh": 19.364559843076208,
+      "mae_kwh": 19.787827462945298
     },
     "local": {
       "over": 2,
@@ -652,7 +652,7 @@
         -40.28044721894001
       ],
       [
-        -29.95608563182435,
+        -28.730043343667408,
         -28.730043343667408,
         -28.730043343667408
       ],
@@ -912,7 +912,7 @@
         -2.9726862511202796
       ],
       [
-        -24.72276567575134,
+        -24.1613549939122,
         -24.1613549939122,
         -24.1613549939122
       ],
@@ -927,14 +927,14 @@
       "local",
       "with_reference"
     ],
-    "extra_credit_cases": 2,
+    "extra_credit_cases": 0,
     "larger_excess_cases": 0,
     "previous": {
       "over": 11,
       "credited": 27,
       "mean_excess_kwh": 0.8965502799414821,
-      "mean_shortfall_kwh": 30.016305923176258,
-      "mae_kwh": 30.91285620311774
+      "mean_shortfall_kwh": 29.993962761051307,
+      "mae_kwh": 30.89051304099279
     },
     "local": {
       "over": 11,
@@ -1916,7 +1916,7 @@
         -40.54047973139683
       ],
       [
-        -27.557580020409226,
+        -25.68695735310317,
         -25.68695735310317,
         -25.68695735310317
       ],
@@ -1961,14 +1961,14 @@
       "local",
       "with_reference"
     ],
-    "extra_credit_cases": 1,
+    "extra_credit_cases": 0,
     "larger_excess_cases": 0,
     "previous": {
       "over": 12,
       "credited": 31,
       "mean_excess_kwh": 1.0925095462103154,
-      "mean_shortfall_kwh": 29.72515765336068,
-      "mae_kwh": 30.817667199570995
+      "mean_shortfall_kwh": 29.701774870019353,
+      "mae_kwh": 30.79428441622967
     },
     "local": {
       "over": 12,
@@ -2705,7 +2705,7 @@
         -40.41339531768325
       ],
       [
-        -25.660171049135535,
+        -25.192619066620775,
         -25.192619066620775,
         -25.192619066620775
       ],
@@ -2995,14 +2995,14 @@
       "local",
       "with_reference"
     ],
-    "extra_credit_cases": 1,
+    "extra_credit_cases": 0,
     "larger_excess_cases": 0,
     "previous": {
       "over": 15,
       "credited": 33,
       "mean_excess_kwh": 1.4138002688382925,
-      "mean_shortfall_kwh": 28.11824166460647,
-      "mae_kwh": 29.53204193344476
+      "mean_shortfall_kwh": 28.112397264825034,
+      "mae_kwh": 29.526197533663325
     },
     "local": {
       "over": 15,

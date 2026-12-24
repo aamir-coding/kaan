@@ -1,0 +1,18 @@
+PASS: archived power-only replays unchanged. Historic shortfall change 1898.16 kWh
+PASS: production 2080 paired histories, no larger excess or false payment
+  0.0003 previous_kwh paid 397 excess 171435.75 shortfall 23015.73
+  0.0003 credit_kwh paid 720 excess 0 shortfall 4624.76
+  0.01 previous_kwh paid 393 excess 173908.19 shortfall 23038.14
+  0.01 credit_kwh paid 0 excess 0 shortfall 32233.04
+PASS: production_holdout 3120 paired histories, no larger excess or false payment
+  0.0003 previous_kwh paid 396 excess 171174.75 shortfall 23016.1
+  0.0003 credit_kwh paid 720 excess 0 shortfall 4583.38
+  0.003 previous_kwh paid 396 excess 171831.92 shortfall 23016.96
+  0.003 credit_kwh paid 86 excess 0 shortfall 30826.61
+  0.01 previous_kwh paid 391 excess 178873.54 shortfall 23172.17
+  0.01 credit_kwh paid 1 excess 0 shortfall 32254.0
+PASS: production_shocks 196 paired histories, no larger excess or false payment
+  0.0003 previous_kwh paid 0 excess 0 shortfall 3423.78
+  0.0003 credit_kwh paid 79 excess 0 shortfall 665.77
+  0.01 previous_kwh paid 0 excess 0 shortfall 3426.29
+  0.01 credit_kwh paid 0 excess 0 shortfall 3426.29

@@ -159,6 +159,20 @@ test_floor_screen_lock_up_list (test_personas.Technician.test_floor_screen_lock_
 test_labels_link_every_motor (test_personas.Technician.test_labels_link_every_motor) ... ok
 test_late_buffered_energy_is_booked_not_lost (test_personas.Technician.test_late_buffered_energy_is_booked_not_lost) ... ok
 test_qr_encoder_matches_published_values (test_personas.Technician.test_qr_encoder_matches_published_values) ... ok
+test_cannot_keep_crediting_on_rebound_or_uncovered_output (test_production_matching.ProductionRepairTests.test_cannot_keep_crediting_on_rebound_or_uncovered_output) ... ok
+test_duplicate_or_incomplete_baseline_excluded (test_production_matching.ProductionRepairTests.test_duplicate_or_incomplete_baseline_excluded) ... ok
+test_falling_output_cannot_verify_ineffective_repair (test_production_matching.ProductionRepairTests.test_falling_output_cannot_verify_ineffective_repair) ... ok
+test_high_output_no_raw_drop_and_no_synthetic_reference (test_production_matching.ProductionRepairTests.test_high_output_no_raw_drop_and_no_synthetic_reference) ... ok
+test_missing_counters_do_not_fall_back_after_fit (test_production_matching.ProductionRepairTests.test_missing_counters_do_not_fall_back_after_fit) ... ok
+test_old_checkpoint_without_matches_uses_power_only (test_production_matching.ProductionRepairTests.test_old_checkpoint_without_matches_uses_power_only) ... ok
+test_out_of_range_work_never_paid (test_production_matching.ProductionRepairTests.test_out_of_range_work_never_paid) ... ok
+test_output_independent_motor_uses_prior_verifier (test_production_matching.ProductionRepairTests.test_output_independent_motor_uses_prior_verifier) ... ok
+test_overlap_blocks_extra_releases (test_production_matching.ProductionRepairTests.test_overlap_blocks_extra_releases) ... ok
+test_partial_sensitive_history_cannot_bypass_verification (test_production_matching.ProductionRepairTests.test_partial_sensitive_history_cannot_bypass_verification) ... ok
+test_posting_waits_for_complete_replication_and_preserves_money (test_production_matching.ProductionRepairTests.test_posting_waits_for_complete_replication_and_preserves_money) ... ok
+test_real_minutes_and_counters (test_production_matching.ProductionRepairTests.test_real_minutes_and_counters) ... ok
+test_repeated_levels_must_span_both_halves (test_production_matching.ProductionRepairTests.test_repeated_levels_must_span_both_halves) ... ok
+test_wrong_line_blocks_verification (test_production_matching.ProductionRepairTests.test_wrong_line_blocks_verification) ... ok
 test_adjacent_pairs_do_not_cross_work_order (test_repair_persistence.Persistence.test_adjacent_pairs_do_not_cross_work_order) ... ok
 test_alternation_cannot_lower_the_original_hurdle (test_repair_persistence.Persistence.test_alternation_cannot_lower_the_original_hurdle) ... ok
 test_clustered_first_week_waits_for_replication (test_repair_persistence.Persistence.test_clustered_first_week_waits_for_replication) ... ok
@@ -176,6 +190,6 @@ test_missing_observations_do_not_count (test_repair_persistence.Reconciliation.t
 test_no_repeat_release_on_restart_or_promotion (test_repair_persistence.Reconciliation.test_no_repeat_release_on_restart_or_promotion) ... ok
 
 ----------------------------------------------------------------------
-Ran 176 tests in 75.670s
+Ran 190 tests in 132.277s
 
 OK

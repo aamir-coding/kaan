@@ -117,6 +117,31 @@ try:
         assert e.ledger.verify()['ok']
         print('OK reconciliation export and chain')
 
+        from sims.check_production_repairs import series, day_reading
+        readings=list(series(23000,'higher',.0003,.5))
+        new_gateway([])
+        with e.lock:
+            for d,(rate,kw) in enumerate(readings[:18]):
+                day_reading(e,a,d,rate,kw)
+            e.t=18*DAY
+            m=e.mark_measure('misalignment','B1','Production check')
+            for d,(rate,kw) in enumerate(readings[18:-1],19):
+                e.t=d*DAY
+                e._settle_measures(d,day_reading(e,a,d,rate,kw*.99))
+        assert not e.ledger.rows
+        check('/#/savings','Checking repeated production levels (19 of 20 days)')
+        with e.lock:
+            rate,kw=readings[-1]
+            e.t=38*DAY
+            e._settle_measures(38,day_reading(e,a,38,rate,kw*.99))
+        check('/#/savings','Verified at repeated production levels')
+        check('/report','Verified at repeated production levels')
+        response=page.request.get(base+'/api/ledger.csv')
+        rows=list(csv.DictReader(io.StringIO(response.text())))
+        assert len(rows)==20 and all('matched_trial' in json.loads(r['evidence']) for r in rows)
+        assert abs(sum(float(r['kwh_saved']) for r in rows)-m['kwh'])<1e-6
+        assert e.ledger.verify()['ok']
+        print('OK matched production export and chain')
         print('Chrome',browser.version,'390x844',errors)
         assert not errors
         browser.close()

@@ -32,7 +32,7 @@ from .. import packet
 from ..bearing import iso_zone, zone_limits, zone_standard
 from ..site import BREAK, DAY, PROD, SHUT, WEEK, Site
 from .ledger import Ledger
-from . import compressor, uncertainty
+from . import compressor, repair_matching, uncertainty
 
 IDLE_KINDS = ("break_idle", "after_shift", "overnight")
 ZONE_KINDS = ("misalignment", "unbalance", "vibration")
@@ -61,6 +61,11 @@ class DayAgg:
         self.incomplete: set[int] = set()  # no full-day comparison for these meters
         self.units = 0.0
         self.prod_minutes = 0
+        self.matched_hours = set()
+        self.match_line = None
+        self.match_invalid = False
+        self.matched_minutes = 0
+        self.matched_units = 0.
         self.comp_break_kw = 0.0
         self.comp_break_n = 0
         self.leak_kw = None       # compressor power in breaks, above the unloaded level
@@ -604,6 +609,12 @@ class Engine:
             ref = getattr(self.site.assets[a], "alignment_reference", None)
             if cause == "alignment_fix":
                 m["pending_alignment"] = []
+                # Use the same days and ordering as the frozen loaded kW sample.
+                points = [repair_matching.point(self.days[d],a)
+                          for d in range(day-1,max(-1,day-21),-1)
+                          if d in self.days and self._day_loaded_kw(a)(self.days[d]) is not None]
+                repair_matching.prepare(m, points)
+
                 if ref:
                     m["alignment_reference"] = dict(ref)
             m["before_days"] = vals
@@ -674,9 +685,18 @@ class Engine:
             v = g.leak_kw if m["method"] == "leak_repair" else self._day_loaded_kw(a)(g)
             if v is None and m.get("before_days"):
                 continue
+            if "load_fit" in m and day <= m.get("last_load_day", m["day0"]):
+                continue
             if v is not None:
                 m["post"].append(float(v))
             if not m["post"]:
+                continue
+            if "load_fit" in m:
+                if any(other is not m and other["asset"] == a and other["method"] == "kw_drop"
+                       for other in self.measures):
+                    m["load_overlap"] = True
+                entries = repair_matching.settle(m, g, day, self.ids[a], rate)
+                self._post_repair(m, entries)
                 continue
             post = float(np.median(m["post"][-7:]))
             delta = max(0.0, m["pre"] - post)
@@ -742,8 +762,8 @@ class Engine:
                 if not strong and "limited_alignment" not in m:
                     m["delta"] = 0.
                     if len(m["post"]) >= 20:
-                        m["unverified_alignment"] = True
                         pending.clear()
+                        m["unverified_alignment"] = True
                     continue
                 del m["pending_alignment"]
                 entries = pending
@@ -785,10 +805,13 @@ class Engine:
                         entries.extend(uncertainty.reconcile_limited(m, day, pending_kwh))
                     if len(m["post"]) >= 20:
                         m.pop("alignment_holdback", None)
-            for item in entries:
-                self.ledger.append(**item)
-                m["kwh"] += item["kwh_saved"]
-                m["rupees"] += item["rupees_saved"]
+            self._post_repair(m,entries)
+
+    def _post_repair(self, m, entries):
+        for item in entries:
+            self.ledger.append(**item)
+            m["kwh"] += item["kwh_saved"]
+            m["rupees"] += item["rupees_saved"]
 
     def _settle_staged(self, day: int, m: dict) -> None:
         # The confirmation minute has already been sampled. Never claim it.
@@ -974,6 +997,7 @@ class Engine:
             if self.db is not None:
                 self.db.insert_production(hour_start, line, units)
             st = self.hours.pop(hour_start, None)
+            repair_matching.count(self.days[day], hour_start,units,line,st)
             if st is None or st[2] < 30:
                 return
             kw_sum, on_min, prod_minutes = st

@@ -103,9 +103,94 @@ def check_noise():
     print("PASS: holdout traces agree with signed changes and cumulative limits")
 
 
+def check_matched():
+    """Compare to the immediately preceding release, separate from older studies."""
+    frozen = ROOT.parents[1]/"docs/verification/matched"
+
+    def table(file):
+        with file.open(encoding="utf8", newline="") as f:
+            return list(csv.DictReader(f))
+
+    # The original screen’s archived comparison goes back two releases.
+    check(read("alignment_window")==json.loads((frozen/"alignment_window.json").read_text(
+        encoding="utf8")), "power-only decision counts changed")
+    for name in ("noise_repairs.csv","noise_holdout_repairs.csv","screen_replays.csv"):
+        check(table(frozen/name)==table(ROOT/name),("power-only change",name))
+
+    delta = {}
+    for r in table(frozen/"screen_replays.csv"):
+        truth, old, now = (float(r[k]) for k in ("actual_kwh","previous_kwh","credit_kwh"))
+        if float(r["rho"])==.5 and abs(now-old)>1e-7:
+            delta[(r["index"],r["effect"])] = truth,old,now
+    changed = table(ROOT/"correlated_attribution.csv")
+    selected = set()
+    for r in changed:
+        key = r["index"],r["effect"]
+        truth,old,now = delta.pop(key)
+        for k,v in (("truth_kwh",truth),("old_kwh",old),("protected_kwh",now),
+                    ("shortfall_change",max(0.,truth-now)-max(0.,truth-old)),
+                    ("excess_change",max(0.,now-truth)-max(0.,old-truth))):
+            same(float(r[k]),v,key)
+        if now<old:
+            selected.add(key)
+    check(not delta and len(selected)==98 and len(changed)==101,"historic coverage")
+    total = sum(float(r["shortfall_change"]) for r in changed)
+    same(round(total,2),1898.16,"historical change")
+    alternatives = read("power_only_alternatives")
+    nulls = [r for r in alternatives if r["effect"]==0]
+    check(len(nulls)==9 and all(r["n"]==10000 for r in nulls),"insufficient null screens")
+    for field in ("relaxed_indices","extended_indices"):
+        check(any(r[field] for r in nulls),("missing evidence against relaxation",field))
+        for r in alternatives:
+            check(all(0<=i<r["n"] for i in r[field]),field)
+            if r["effect"]>0:
+                check(all((str(i),str(r["effect"])) in selected for i in r[field]),field)
+    print("PASS: archived power-only replays unchanged. Historic shortfall change",round(total,2),"kWh")
+
+    for name,first,scales in (("production",19000,((.0003,0.),(.01,.5))),
+                              ("production_holdout",20000,((.0003,.5),(.003,.5),(.01,.8))),
+                              ("production_shocks",None,())):
+        prior = table(frozen/(name+"_baseline.csv"))
+        rows = table(ROOT/(name+("_repairs" if first else "")+".csv"))
+        if first:
+            expected = {(seed,duty,sd,rho,effect) for seed in range(first,first+80)
+                        for duty in ("higher","lower","same_mix","out_of_range") for sd,rho in scales
+                        for effect in (0.,.005,.01,.015) if duty!="out_of_range" or effect==0}
+            fields = ("seed","duty","sd","rho","effect")
+        else:
+            expected = {(i,e,str(sd)) for i,e in selected for sd in (.0003,.01)}
+            fields = ("index","effect","sd")
+        for row,old in zip(rows,prior,strict=True):
+            key = tuple(row[k] for k in fields)
+            check(key==tuple(old[k] for k in fields),key)
+            expected.remove((int(key[0]),key[1],*map(float,key[2:])) if first else key)
+            truth,before,after = (float(row[k]) for k in ("actual_kwh","previous_kwh","credit_kwh"))
+            same(truth,float(old["actual_kwh"]),key)
+            same(before,float(old["credit_kwh"]),key)
+            check(all(math.isfinite(v) and v>=0 for v in (truth,before,after)),key)
+            check(max(0.,after-truth)<=max(0.,before-truth)+1e-7,("added excess",key))
+            if float(row["effect"])==0:
+                same(truth,0.,key)
+                same(after,0.,key)
+            # No accepted positive case may rely on an unreplicated raw drop.
+            if first:
+                check(row["fitted"]=="1" and old["fitted"]=="0",key)
+                same(int(row["replicated"]),int(after>0),key)
+                same(int(row["rows"]),20*int(after>0),key)
+        check(not expected,("incomplete comparison",name))
+        print("PASS:",name,len(rows),"paired histories, no larger excess or false payment")
+        for sd in sorted({float(r["sd"]) for r in rows}):
+            group = [r for r in rows if float(r["sd"])==sd]
+            for field in ("previous_kwh","credit_kwh"):
+                errors = [float(r[field])-float(r["actual_kwh"]) for r in group]
+                print(" ",sd,field,"paid",sum(float(r[field])>0 for r in group),
+                      "excess",round(sum(max(0,v) for v in errors),2),
+                      "shortfall",round(sum(max(0,-v) for v in errors),2))
+
+
 def check_paired():
     """Rebuild the signed comparison directly from frozen and current totals."""
-    with (ROOT.parents[1] / "docs/verification/factory_baseline.csv").open(encoding="utf8", newline="") as f:
+    with (ROOT.parents[1] / "docs/verification/matched/factory.csv").open(encoding="utf8", newline="") as f:
         original = {(int(r["seed"]), r["case"]): r for r in csv.DictReader(f)}
     with (ROOT / "paired.csv").open(encoding="utf8", newline="") as f:
         details = {(int(r["seed"]), r["case"]): r for r in csv.DictReader(f)}
@@ -151,7 +236,7 @@ def check_paired():
         extracted = list(csv.DictReader(f))
     check(sorted(extracted, key=lambda r: (r["seed"],r["case"])) ==
           sorted(results["original_over"], key=lambda r: (r["seed"],r["case"])), "22-case register")
-    historical = ROOT.parents[1] / "docs/verification/prior_paired.csv"
+    historical = ROOT.parents[1] / "docs/verification/matched/paired.csv"
     with historical.open(encoding="utf8",newline="") as f:
         legacy = {(int(x["seed"]),x["case"]):x for x in csv.DictReader(f)}
     with (ROOT / "threshold_review.csv").open(encoding="utf8",newline="") as f:
@@ -238,7 +323,7 @@ def check_paired():
     check(counts==profile["minutes"]==commissioning["profile"]["durations"], "duration profile")
     site = json.loads((ROOT.parents[1]/"config/site.example.json").read_text(encoding="utf8"))
     check(site["overrun_profile"] == dict(profile, allow_restoration=True), "site duration profile")
-    with (ROOT.parents[1]/"docs/verification/alignment_baseline.csv").open(encoding="utf8", newline="") as f:
+    with (ROOT.parents[1]/"docs/verification/matched/repairs.csv").open(encoding="utf8", newline="") as f:
         baseline = {(int(r["seed"]),float(r["fraction"])):r for r in csv.DictReader(f)}
     check(len(baseline)==1440, "incomplete repair archive")
     tiny = read("alignment_small")
@@ -439,6 +524,7 @@ def main():
     print(len(traces), "outlier replays reconcile to both original totals")
     check_paired()
     check_noise()
+    check_matched()
     stress = read("compressor_no_change")
     for study in (stress, stress["without_output"]):
         check(len(study["sites"]) == 120, "negative-control sample size")

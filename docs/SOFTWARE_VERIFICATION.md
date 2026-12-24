@@ -1,6 +1,8 @@
 # KAAN software verification
 
-**19 December 2026 · Working software · Simulated inputs**
+**20 December 2026 · Working software · Simulated inputs**
+
+The [production matching audit](PRODUCTION_MATCHING_AUDIT.md) covers the current alignment calculation. The older power-only comparison remains available for histories with no production counter or no demonstrated output response. The two studies use different inputs. Keep their totals separate.
 
 The initial three ledger defects have regression coverage. In the original restart case, a 6 kW motor stops at 08:06 and restarts at 08:07. KAAN records **0.10 kWh** for the observed minute. The prior version booked **0.90 kWh** through 08:15. If the motor stays off and the meter reports continuously, all nine minutes still qualify. This is an estimate of avoided use at the previous load.
 
@@ -64,7 +66,7 @@ The battery output separates the hypothetical low-power radio scenario from the 
 
 ## Reproduce and inspect
 
-From the project directory, install `requirements.txt` and put GCC and G++ on PATH for the two host firmware checks. The verification environment used Python 3.13.17, NumPy 2.5.5, SciPy 1.18.1 and GCC/G++ 16.2. All 176 tests passed with no skips. Fifteen new tests cover adjacent-day dependence, delayed confirmation, the final review, follow-up evidence, checkpoint recovery, overlap with a partial payment and gap handling. The optional mobile check uses Playwright and installed Chrome at 390 × 844. It covers the savings page, report, screen for a pending second check, limited and full credit, evidence and CSV verification. Run it with `python tools/check_repair_browser.py`.
+From the project directory, install `requirements.txt` and put GCC and G++ on PATH for the two host firmware checks. The verification environment used Python 3.13.17, NumPy 2.5.5, SciPy 1.18.1 and GCC/G++ 16.2. The production matching suite adds 14 tests for counter coverage, repeated operating points, restart, overlap, and amounts. See the [full test record](verification/unittest.txt) for the executed count. The previous 15 regression tests cover adjacent-day dependence, delayed confirmation, the final review, follow-up evidence, checkpoint recovery, overlap with a partial payment and gap handling. The optional mobile check uses Playwright and installed Chrome at 390 × 844. It covers the savings page, report, screen for a pending second check, limited and full credit, evidence and CSV verification. Run it with `python tools/check_repair_browser.py`.
 
 ```sh
 python -m unittest discover -s tests -v
@@ -75,6 +77,10 @@ python -m sims.check_repair_noise
 python -m sims.check_repair_noise --holdout
 python -m sims.check_screen_energy
 python -m sims.trace_repair_noise
+python -m sims.review_power_only
+python -m sims.check_production_repairs
+python -m sims.check_production_repairs --holdout
+python -m sims.trace_production
 python -m sims.check_duration_sampling
 python -m sims.trace_ineffective
 python -m sims.sim_a_bearing

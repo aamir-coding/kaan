@@ -1,0 +1,118 @@
+[
+  {
+    "seed": 20261220,
+    "rho": 0.0,
+    "effect": 0.0,
+    "n": 10000,
+    "relaxed_indices": [],
+    "extended_indices": []
+  },
+  {
+    "seed": 20261220,
+    "rho": 0.5,
+    "effect": 0.0,
+    "n": 10000,
+    "relaxed_indices": [],
+    "extended_indices": []
+  },
+  {
+    "seed": 20261220,
+    "rho": 0.5,
+    "effect": 0.005,
+    "n": 10000,
+    "relaxed_indices": [
+      8552
+    ],
+    "extended_indices": []
+  },
+  {
+    "seed": 20261220,
+    "rho": 0.5,
+    "effect": 0.01,
+    "n": 10000,
+    "relaxed_indices": [
+      3103,
+      4382
+    ],
+    "extended_indices": [
+      3103,
+      7154
+    ]
+  },
+  {
+    "seed": 20261220,
+    "rho": 0.5,
+    "effect": 0.015,
+    "n": 10000,
+    "relaxed_indices": [
+      847,
+      1707
+    ],
+    "extended_indices": []
+  },
+  {
+    "seed": 20261220,
+    "rho": 0.8,
+    "effect": 0.0,
+    "n": 10000,
+    "relaxed_indices": [
+      8590
+    ],
+    "extended_indices": [
+      5573,
+      9796
+    ]
+  },
+  {
+    "seed": 20261221,
+    "rho": 0.0,
+    "effect": 0.0,
+    "n": 10000,
+    "relaxed_indices": [],
+    "extended_indices": []
+  },
+  {
+    "seed": 20261221,
+    "rho": 0.5,
+    "effect": 0.0,
+    "n": 10000,
+    "relaxed_indices": [
+      2119
+    ],
+    "extended_indices": []
+  },
+  {
+    "seed": 20261221,
+    "rho": 0.8,
+    "effect": 0.0,
+    "n": 10000,
+    "relaxed_indices": [],
+    "extended_indices": [
+      2583
+    ]
+  },
+  {
+    "seed": 20261222,
+    "rho": 0.0,
+    "effect": 0.0,
+    "n": 10000,
+    "relaxed_indices": [],
+    "extended_indices": []
+  },
+  {
+    "seed": 20261222,
+    "rho": 0.5,
+    "effect": 0.0,
+    "n": 10000,
+    "relaxed_indices": [],
+    "extended_indices": []
+  },
+  {
+    "seed": 20261222,
+    "rho": 0.8,
+    "effect": 0.0,
+    "n": 10000,
+    "relaxed_indices": [],
+    "extended_indices": []
+  }
+]

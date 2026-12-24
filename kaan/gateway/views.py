@@ -206,13 +206,25 @@ def alerts(eng: Engine, lang: str = "en", limit: int = 80) -> dict:
 
 
 def _alignment_status(m):
+    if m.get("load_baseline_insufficient"):
+        return "Unverified. Collect a consistent production baseline"
+    if "load_fit" in m:
+        if m.get("load_overlap"):
+            return "Production comparison blocked by overlapping work"
+        if m.get("unverified_alignment"):
+            return "Unverified after 20 days. No repeatable production match"
+        if "controlled_day" in m:
+            return "Verified at repeated production levels"
+        if m.get("unmatched_days"):
+            return "Missing or unmatched production. Credit withheld"
+        return f"Checking repeated production levels ({len(m['post'])} of 20 days)"
     limited = m.get("limited_alignment")
     if limited:
         if "reconciled_day" in limited:
             return "Limited credit reviewed after 18 eligible days"
         return "Limited credit after two 7-day checks"
     if m.get("unverified_alignment"):
-        return "Unverified after 20 eligible days"
+        return "Unverified after 20 eligible days. Check production rate and motor duty"
     if "pending_alignment" not in m:
         return ""
     before, after = m["before_days"], m["post"]

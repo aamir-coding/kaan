@@ -1,0 +1,366 @@
+{
+  "seed": 20261220,
+  "paired_histories": 10000,
+  "cases": [
+    {
+      "rho": 0.0,
+      "fraction": 0.0,
+      "accepted_by_day": {
+        "9": {
+          "previous": 5,
+          "current": 5,
+          "previous_strong": 5,
+          "current_strong": 5
+        },
+        "14": {
+          "previous": 18,
+          "current": 18,
+          "previous_strong": 10,
+          "current_strong": 10
+        },
+        "18": {
+          "previous": 18,
+          "current": 18,
+          "previous_strong": 10,
+          "current_strong": 10
+        },
+        "20": {
+          "previous": 19,
+          "current": 19,
+          "previous_strong": 11,
+          "current_strong": 11
+        }
+      }
+    },
+    {
+      "rho": 0.0,
+      "fraction": 0.005,
+      "accepted_by_day": {
+        "9": {
+          "previous": 92,
+          "current": 86,
+          "previous_strong": 92,
+          "current_strong": 86
+        },
+        "14": {
+          "previous": 570,
+          "current": 567,
+          "previous_strong": 227,
+          "current_strong": 224
+        },
+        "18": {
+          "previous": 581,
+          "current": 579,
+          "previous_strong": 283,
+          "current_strong": 281
+        },
+        "20": {
+          "previous": 587,
+          "current": 587,
+          "previous_strong": 308,
+          "current_strong": 308
+        }
+      }
+    },
+    {
+      "rho": 0.0,
+      "fraction": 0.01,
+      "accepted_by_day": {
+        "9": {
+          "previous": 864,
+          "current": 822,
+          "previous_strong": 864,
+          "current_strong": 822
+        },
+        "14": {
+          "previous": 3781,
+          "current": 3774,
+          "previous_strong": 2164,
+          "current_strong": 2154
+        },
+        "18": {
+          "previous": 3881,
+          "current": 3874,
+          "previous_strong": 2713,
+          "current_strong": 2704
+        },
+        "20": {
+          "previous": 3965,
+          "current": 3965,
+          "previous_strong": 2961,
+          "current_strong": 2961
+        }
+      }
+    },
+    {
+      "rho": 0.0,
+      "fraction": 0.015,
+      "accepted_by_day": {
+        "9": {
+          "previous": 3625,
+          "current": 3438,
+          "previous_strong": 3625,
+          "current_strong": 3438
+        },
+        "14": {
+          "previous": 8219,
+          "current": 8213,
+          "previous_strong": 6689,
+          "current_strong": 6676
+        },
+        "18": {
+          "previous": 8386,
+          "current": 8384,
+          "previous_strong": 7558,
+          "current_strong": 7550
+        },
+        "20": {
+          "previous": 8483,
+          "current": 8483,
+          "previous_strong": 7871,
+          "current_strong": 7871
+        }
+      }
+    },
+    {
+      "rho": 0.0,
+      "fraction": 0.035,
+      "accepted_by_day": {
+        "9": {
+          "previous": 10000,
+          "current": 9597,
+          "previous_strong": 10000,
+          "current_strong": 9597
+        },
+        "14": {
+          "previous": 10000,
+          "current": 10000,
+          "previous_strong": 10000,
+          "current_strong": 10000
+        },
+        "18": {
+          "previous": 10000,
+          "current": 10000,
+          "previous_strong": 10000,
+          "current_strong": 10000
+        },
+        "20": {
+          "previous": 10000,
+          "current": 10000,
+          "previous_strong": 10000,
+          "current_strong": 10000
+        }
+      }
+    },
+    {
+      "rho": 0.0,
+      "fraction": 0.055,
+      "accepted_by_day": {
+        "9": {
+          "previous": 10000,
+          "current": 9587,
+          "previous_strong": 10000,
+          "current_strong": 9587
+        },
+        "14": {
+          "previous": 10000,
+          "current": 10000,
+          "previous_strong": 10000,
+          "current_strong": 10000
+        },
+        "18": {
+          "previous": 10000,
+          "current": 10000,
+          "previous_strong": 10000,
+          "current_strong": 10000
+        },
+        "20": {
+          "previous": 10000,
+          "current": 10000,
+          "previous_strong": 10000,
+          "current_strong": 10000
+        }
+      }
+    },
+    {
+      "rho": 0.5,
+      "fraction": 0.0,
+      "accepted_by_day": {
+        "9": {
+          "previous": 162,
+          "current": 85,
+          "previous_strong": 162,
+          "current_strong": 85
+        },
+        "14": {
+          "previous": 419,
+          "current": 386,
+          "previous_strong": 298,
+          "current_strong": 258
+        },
+        "18": {
+          "previous": 430,
+          "current": 394,
+          "previous_strong": 338,
+          "current_strong": 296
+        },
+        "20": {
+          "previous": 446,
+          "current": 429,
+          "previous_strong": 359,
+          "current_strong": 340
+        }
+      }
+    },
+    {
+      "rho": 0.5,
+      "fraction": 0.005,
+      "accepted_by_day": {
+        "9": {
+          "previous": 751,
+          "current": 363,
+          "previous_strong": 751,
+          "current_strong": 363
+        },
+        "14": {
+          "previous": 1910,
+          "current": 1816,
+          "previous_strong": 1444,
+          "current_strong": 1307
+        },
+        "18": {
+          "previous": 1988,
+          "current": 1893,
+          "previous_strong": 1661,
+          "current_strong": 1530
+        },
+        "20": {
+          "previous": 2035,
+          "current": 2001,
+          "previous_strong": 1749,
+          "current_strong": 1713
+        }
+      }
+    },
+    {
+      "rho": 0.5,
+      "fraction": 0.01,
+      "accepted_by_day": {
+        "9": {
+          "previous": 2375,
+          "current": 1060,
+          "previous_strong": 2375,
+          "current_strong": 1060
+        },
+        "14": {
+          "previous": 4654,
+          "current": 4471,
+          "previous_strong": 3915,
+          "current_strong": 3624
+        },
+        "18": {
+          "previous": 4884,
+          "current": 4677,
+          "previous_strong": 4460,
+          "current_strong": 4169
+        },
+        "20": {
+          "previous": 5029,
+          "current": 5002,
+          "previous_strong": 4670,
+          "current_strong": 4639
+        }
+      }
+    },
+    {
+      "rho": 0.5,
+      "fraction": 0.015,
+      "accepted_by_day": {
+        "9": {
+          "previous": 4835,
+          "current": 2030,
+          "previous_strong": 4835,
+          "current_strong": 2030
+        },
+        "14": {
+          "previous": 7638,
+          "current": 7457,
+          "previous_strong": 6989,
+          "current_strong": 6697
+        },
+        "18": {
+          "previous": 7878,
+          "current": 7711,
+          "previous_strong": 7578,
+          "current_strong": 7340
+        },
+        "20": {
+          "previous": 8013,
+          "current": 8002,
+          "previous_strong": 7783,
+          "current_strong": 7771
+        }
+      }
+    },
+    {
+      "rho": 0.5,
+      "fraction": 0.035,
+      "accepted_by_day": {
+        "9": {
+          "previous": 9955,
+          "current": 3783,
+          "previous_strong": 9955,
+          "current_strong": 3783
+        },
+        "14": {
+          "previous": 10000,
+          "current": 9999,
+          "previous_strong": 10000,
+          "current_strong": 9997
+        },
+        "18": {
+          "previous": 10000,
+          "current": 10000,
+          "previous_strong": 10000,
+          "current_strong": 10000
+        },
+        "20": {
+          "previous": 10000,
+          "current": 10000,
+          "previous_strong": 10000,
+          "current_strong": 10000
+        }
+      }
+    },
+    {
+      "rho": 0.5,
+      "fraction": 0.055,
+      "accepted_by_day": {
+        "9": {
+          "previous": 10000,
+          "current": 3740,
+          "previous_strong": 10000,
+          "current_strong": 3740
+        },
+        "14": {
+          "previous": 10000,
+          "current": 10000,
+          "previous_strong": 10000,
+          "current_strong": 10000
+        },
+        "18": {
+          "previous": 10000,
+          "current": 10000,
+          "previous_strong": 10000,
+          "current_strong": 10000
+        },
+        "20": {
+          "previous": 10000,
+          "current": 10000,
+          "previous_strong": 10000,
+          "current_strong": 10000
+        }
+      }
+    }
+  ]
+}

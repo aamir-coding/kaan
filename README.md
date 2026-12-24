@@ -4,7 +4,7 @@ KAAN (Kilowatt-Aware Asset Network) is a working software prototype for monitori
 motor electricity and screening for maintenance issues offline. The included data
 are synthetic. See [verification notes](docs/SOFTWARE_VERIFICATION.md) for the
 Phase 2 fixes, measured software results, assumptions and remaining limitations.
-See the [savings ledger audit](docs/CREDIT_AUDIT.md) for the matched before-and-after study.
+See the [production matching audit](docs/PRODUCTION_MATCHING_AUDIT.md) for the current comparison, including when small repairs still receive no credit.
 
 **What runs today, on a laptop, with no hardware**
 
@@ -116,6 +116,10 @@ python -m sims.check_repair_noise
 python -m sims.check_repair_noise --holdout
 python -m sims.check_screen_energy
 python -m sims.trace_repair_noise
+python -m sims.review_power_only
+python -m sims.check_production_repairs
+python -m sims.check_production_repairs --holdout
+python -m sims.trace_production
 python -m sims.check_duration_sampling
 python -m sims.trace_ineffective
 python -m sims.sim_b_factories --seed-start 11000
@@ -192,7 +196,9 @@ Everyone who opens a hosted demo shares the one simulated factory, including its
 | Evening peak | a flexible load running 18:00 to 22:00 | kWh moved x the peak surcharge (rupees only) |
 | Drawing more | hourly power against the motor's own model of power vs output | daily loaded-power reduction less one baseline standard error, applied to equivalent hours and net of prior shortfalls |
 
-**Alignment repairs.** Require five or more eligible days on each side of the repair. Before ten follow-up days, the confirmation test uses at least the baseline variance for the post-repair sample. Daily credits remain pending until a sustained drop is confirmed. After 20 eligible post-repair days without confirmation the work order expires without credit. The reference on B1 in the example comes from synthetic data. **Remove the asset's `alignment_reference` for field use** unless independent comparable data are available. The [audit](docs/CREDIT_AUDIT.md) describes the optional values and the limitations for small repairs.
+**Alignment repairs on motors that track production.** Send one synchronized hourly count on the same line throughout baseline and follow-up. KAAN checks for a reproducible power response across at least 14 complete days. It then requires 20 eligible follow-up days at repeated production levels. Each comparison must show a sustained decrease at the same rate. Credit covers observed loaded time only. Insufficient evidence can leave real savings unverified. See the [comparison rules and their limits](docs/PRODUCTION_MATCHING_AUDIT.md).
+
+**Power-only alignment repairs.** Require five or more eligible days on each side of the repair. Before ten follow-up days, the confirmation test uses at least the baseline variance for the post-repair sample. Daily credits remain pending until a sustained drop is confirmed. After 20 eligible post-repair days without confirmation the work order expires without credit. The reference on B1 in the example comes from synthetic data. **Remove the asset's `alignment_reference` for field use** unless independent comparable data are available. The [audit](docs/CREDIT_AUDIT.md) describes the optional values and the limitations for small repairs.
 
 When daily readings move together, strong confirmation requires replication. The day-14 limited review checks two separate weeks. Day 18 can release a fraction of withheld energy within the existing limit if another four-day comparison supports it. Day 20 allows a final review only when the original strong test was met at least once. Only an outstanding difference can be released. Check the evidence and original interval when reconciling these entries.
 

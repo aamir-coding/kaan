@@ -7,7 +7,7 @@ from statistics import median, quantiles, mean
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "sims" / "results"
-BEFORE = ROOT / "docs" / "verification" / "factory_baseline.csv"
+BEFORE = ROOT / "docs" / "verification" / "matched" / "factory.csv"
 CASES = ("conservative", "moderate")
 
 
@@ -178,7 +178,7 @@ def main():
         writer.writeheader()
         writer.writerows(sorted(positive, key=lambda r: -r["before_error_pct"]))
     # Keep three generations of matched data for the same nine groups.
-    with BEFORE.with_name("prior_paired.csv").open(encoding="utf8", newline="") as history:
+    with BEFORE.with_name("paired.csv").open(encoding="utf8", newline="") as history:
         old = {(int(x["seed"]),x["case"]): x for x in csv.DictReader(history)}
     events = []
     for r in rows:

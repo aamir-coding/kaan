@@ -1,5 +1,7 @@
 # KAAN repair verification under correlated noise
 
+This is the preceding release's comparison. See [production matching and missed repair savings](PRODUCTION_MATCHING_AUDIT.md) for the latest investigation. The shared test logs and factory comparison now reflect the latest rerun.
+
 **20 December 2026 · Matched software comparison · Synthetic meter histories**
 
 ## Decision
