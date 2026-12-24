@@ -1,0 +1,7 @@
+20261224 138000 screened 7105 replayed. All outcomes match.
+20261225 138000 screened 7062 replayed. All outcomes match.
+20270103 138000 screened 7119 replayed. All outcomes match.
+0.0 {'n': 120000, 'eligible': 1082, 'paid': 0, 'shadow_paid': 0, 'extra_overpaid': 0, 'excess': 0.0, 'shadow_excess': 0.0, 'missed': 0.0, 'shadow_missed': 0.0}
+0.005 {'n': 6000, 'eligible': 200, 'paid': 5, 'shadow_paid': 5, 'extra_overpaid': 0, 'excess': 7.524, 'shadow_excess': 5.196, 'missed': 134301.218, 'shadow_missed': 134313.121}
+0.015 {'n': 6000, 'eligible': 1122, 'paid': 140, 'shadow_paid': 127, 'extra_overpaid': 3, 'excess': 19.959, 'shadow_excess': 25.989, 'missed': 400028.007, 'shadow_missed': 400156.076}
+0.01 {'n': 6000, 'eligible': 4489, 'paid': 1586, 'shadow_paid': 1432, 'extra_overpaid': 2, 'excess': 6.244, 'shadow_excess': 3.204, 'missed': 243769.28, 'shadow_missed': 247924.778}

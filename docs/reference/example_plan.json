@@ -1,0 +1,53 @@
+{
+  "order": "SYNTHETIC-1",
+  "asset": "demo",
+  "reference": "REF-1",
+  "site_meter": "SITE-1",
+  "calibration": "DEMO-CAL",
+  "protocol": "DEMO-A",
+  "controlled": true,
+  "shaft_meter": "SHAFT-1",
+  "dates": [
+    "2026-12-06",
+    "2026-12-07",
+    "2026-12-08",
+    "2026-12-09",
+    "2026-12-11",
+    "2026-12-12",
+    "2026-12-13",
+    "2026-12-14"
+  ],
+  "work_start": "2026-12-10",
+  "work_end": "2026-12-10",
+  "bound_source": "Simulated bounds only. Replace before any field use.",
+  "points": {
+    "A": {
+      "rate": 1.0,
+      "rate_tol": 0.001,
+      "rpm": 1480,
+      "rpm_tol": 2,
+      "temperature_c": 50,
+      "temperature_c_tol": 1,
+      "torque_nm": 65.0,
+      "shaft_error_fraction": 0.0001,
+      "kw_per_fraction": 13.0,
+      "residual_kw": 0.00195,
+      "meter_kw": 0.0078,
+      "duty_kw": 0.0052
+    },
+    "B": {
+      "rate": 3.0,
+      "rate_tol": 0.001,
+      "rpm": 1480,
+      "rpm_tol": 2,
+      "temperature_c": 50,
+      "temperature_c_tol": 1,
+      "torque_nm": 95.0,
+      "shaft_error_fraction": 0.0001,
+      "kw_per_fraction": 19.0,
+      "residual_kw": 0.00285,
+      "meter_kw": 0.0114,
+      "duty_kw": 0.0076
+    }
+  }
+}

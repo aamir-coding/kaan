@@ -1,0 +1,15 @@
+0.0 11 extended day 20 0
+sensor paid 0 truth, excess, missed kWh 0.0 0 0
+shared paid 0 truth, excess, missed kWh 0.0 0 0
+0.005 18 extended day 20 0
+sensor paid 17 truth, excess, missed kWh 381.15 0 203.918
+shared paid 1 truth, excess, missed kWh 377.557 2.458 358.479
+0.015 64 extended day 20 4
+sensor paid 64 truth, excess, missed kWh 4121.25 0 724.729
+shared paid 3 truth, excess, missed kWh 4089.331 0 3960.47
+per-reading bound 0.05% selected supported [0, 18, 64] fresh at 0, .25, .5, 1.5%, then measured and hidden shifts [0, 1000, 1000, 1000, 0, 1000]
+per-reading bound 0.10% selected supported [0, 18, 64] fresh at 0, .25, .5, 1.5%, then measured and hidden shifts [0, 603, 1000, 1000, 0, 1000]
+per-reading bound 0.15% selected supported [0, 18, 64] fresh at 0, .25, .5, 1.5%, then measured and hidden shifts [0, 38, 993, 1000, 0, 993]
+per-reading bound 0.25% selected supported [0, 4, 64] fresh at 0, .25, .5, 1.5%, then measured and hidden shifts [0, 0, 166, 1000, 0, 166]
+per-reading bound 0.50% selected supported [0, 0, 59] fresh at 0, .25, .5, 1.5%, then measured and hidden shifts [0, 0, 0, 917, 0, 0]
+Reference review passed. All inputs simulated. No ledger entries.

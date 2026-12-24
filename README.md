@@ -4,7 +4,8 @@ KAAN (Kilowatt-Aware Asset Network) is a working software prototype for monitori
 motor electricity and screening for maintenance issues offline. The included data
 are synthetic. See [verification notes](docs/SOFTWARE_VERIFICATION.md) for the
 Phase 2 fixes, measured software results, assumptions and remaining limitations.
-See the [persistent noise audit](docs/PERSISTENT_NOISE_AUDIT.md) for the latest comparison, including when small repairs still receive no credit.
+See the [persistent noise audit](docs/PERSISTENT_NOISE_AUDIT.md) for the gateway timing checks and missed small repairs.
+The [reference meter investigation](docs/REFERENCE_INVESTIGATION.md) includes a read-only controlled-run reviewer, simulated results and a bench recording template.
 
 **What runs today, on a laptop, with no hardware**
 
