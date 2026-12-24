@@ -8,7 +8,7 @@ import json
 import numpy as np
 
 from ..site import BREAK, DAY, MODE_NAMES, PROD, WEEK
-from . import i18n, triage
+from . import i18n, triage, uncertainty
 from .engine import IDLE_KINDS, RING, ZONE_KINDS, Engine
 
 ACTION_TEXT = {
@@ -205,6 +205,22 @@ def alerts(eng: Engine, lang: str = "en", limit: int = 80) -> dict:
     return {"open": open_, "cards": alert_cards(open_, lang), "history": hist, "counts": counts, "total": len(eng.alerts)}
 
 
+def _alignment_status(m):
+    limited = m.get("limited_alignment")
+    if limited:
+        if "reconciled_day" in limited:
+            return "Limited credit reviewed after 18 eligible days"
+        return "Limited credit after two 7-day checks"
+    if m.get("unverified_alignment"):
+        return "Unverified after 20 eligible days"
+    if "pending_alignment" not in m:
+        return ""
+    before, after = m["before_days"], m["post"]
+    if len(after) >= 5 and uncertainty._strong_drop(before, after):
+        return f"Daily readings move together. Awaiting a second check ({len(after)} eligible days)"
+    return f"Awaiting sustained drop ({len(after)} eligible days)"
+
+
 def ledger(eng: Engine, limit: int = 300) -> dict:
     s = eng.site
     L = eng.ledger
@@ -218,10 +234,7 @@ def ledger(eng: Engine, limit: int = 300) -> dict:
             "t_co2": _f(tot["t_co2"], 3), "by_cause": {k: _f(v, 1) for k, v in sorted(L.by_cause.items(), key=lambda kv: -kv[1])},
             "verify": L.verify(), "measures": [
                 {"cause": m["cause"], "asset_id": eng.ids[m["asset"]], "since": s.label(m["t"]), "by": m["by"],
-                 "verification": ("Limited credit after two 7-day checks" if m.get("limited_alignment")
-                                  else "Unverified after 20 eligible days" if m.get("unverified_alignment")
-                                  else f"Awaiting sustained drop ({len(m['post'])} eligible days)"
-                                  if "pending_alignment" in m else ""),
+                 "verification": _alignment_status(m),
                  "before": _f(m["pre"], 2), "delta": _f(m["delta"], 2), "kwh": _f(m["kwh"], 1), "rupees": _f(m["rupees"], 0)}
                 for m in eng.measures]}
 

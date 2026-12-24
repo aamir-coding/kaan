@@ -112,6 +112,10 @@ python -m sims.sim_b_factories --seed-start 10000
 python -m sims.calibrate_demo
 python -m sims.check_alignment
 python -m sims.check_alignment_window
+python -m sims.check_repair_noise
+python -m sims.check_repair_noise --holdout
+python -m sims.check_screen_energy
+python -m sims.trace_repair_noise
 python -m sims.check_duration_sampling
 python -m sims.trace_ineffective
 python -m sims.sim_b_factories --seed-start 11000
@@ -190,7 +194,7 @@ Everyone who opens a hosted demo shares the one simulated factory, including its
 
 **Alignment repairs.** Require five or more eligible days on each side of the repair. Before ten follow-up days, the confirmation test uses at least the baseline variance for the post-repair sample. Daily credits remain pending until a sustained drop is confirmed. After 20 eligible post-repair days without confirmation the work order expires without credit. The reference on B1 in the example comes from synthetic data. **Remove the asset's `alignment_reference` for field use** unless independent comparable data are available. The [audit](docs/CREDIT_AUDIT.md) describes the optional values and the limitations for small repairs.
 
-A single additional review after 14 eligible days checks two non-overlapping blocks for smaller consistent reductions. Limited credit can be followed by a separate entry for the withheld difference if stronger evidence arrives by day 20. Check the evidence and original interval when reconciling these entries.
+When daily readings move together, strong confirmation requires replication. The day-14 limited review checks two separate weeks. Day 18 can release a fraction of withheld energy within the existing limit if another four-day comparison supports it. Day 20 allows a final review only when the original strong test was met at least once. Only an outstanding difference can be released. Check the evidence and original interval when reconciling these entries.
 
 The demo's optional site-level `overrun_profile` is a synthetic histogram of natural run lengths. **Omit this setting on site until comparable measurements exist.** For long-tailed histories this can lower the credited idle time. Only the demo and example configuration enable `allow_restoration` inside the profile. Leave it absent or false unless an independent survey represents local stopping patterns. In early stops with a supported median and unusually low local mean, a comparable survey may restore part of the allowance up to the raw local mean. The reference is the mean residual time of runs still active at the same elapsed minute.
 
@@ -249,9 +253,8 @@ All synthetic. Compare them with the deck before quoting either.
 
 The table above uses only the original cohort. See the [nine-cohort ledger study](docs/CREDIT_AUDIT.md)
 and [operator checklist design](docs/COMPRESSOR_AND_ALERTS.md).
-Across 720 active cases the earlier and updated gateways recorded 1,027.65 and 1,027.65 kWh of excess credit. Missing credit changed from 26,646.02 to 26,621.78 kWh.
-These figures use the demo’s opt-in duration policy. On the 80 fresh cases it made no difference. At individual changed stops, excess rose by 9.38 kWh. Leave restoration off for field credits pending independent validation.
-The 1,440 synthetic repair cases included 240 ineffective actions. None received credit under the new rule. Nine genuine repairs lost all credit and five received less. A larger test of the confirmation rule still found false positives, especially with correlated readings. See the [case audit](docs/CREDIT_AUDIT.md).
+Across 720 active factory cases, total excess was 1,027.65 kWh, and P90 absolute error was 3.06%. All 360 controls earned zero. The demo uses the opt-in duration adjustment. Leave it disabled for field use until independently validated.
+The [repair audit](docs/CREDIT_AUDIT.md) compares matched work orders under independent and correlated noise. At correlation 0.5 the 20-day screen accepted 429 of 10,000 ineffective repairs, down from 446. The stricter checks can still miss genuine repairs. No field measurements were used.
 Across all 720 active cases the median workload was 161 checklist cards representing 978 individual motor events.
 The /api/alerts response keeps the individual open events and adds cards.
 Every motor must still be confirmed separately.

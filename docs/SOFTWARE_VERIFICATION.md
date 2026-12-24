@@ -19,26 +19,26 @@ Existing signed-off exports have not been recalculated. Recreate demo runs from 
 
 ## Energy and ledger results
 
-The [savings ledger audit](CREDIT_AUDIT.md) covers nine sets of 40 factories with two action scenarios and one no-action control per seed. Each row below compares 40 matched scenarios in the preceding and revised releases. The last 40 factories were reserved for evaluation. All 1,080 runs use simulated inputs.
+The [savings ledger audit](CREDIT_AUDIT.md) covers nine sets of 40 factories with two action scenarios and a no-action control per seed. Each row compares 40 matched simulated scenarios from the December 19 and December 20 software. All factory groups are regressions. The fresh validation set for this change uses repair histories 18000–18239. The factory study ends before the final day-20 review for the alignment work order. The longer repair studies exercise that path.
 
 | Seeds | Scenario | Median energy per unit reduction | Above +1% | Excess kWh | Missing kWh | P90 absolute error |
 |---|---|---:|---:|---:|---:|---:|
-| 1000–1039 | Conservative | 3.23% | 0 → 0 | 7.8 → 7.8 | 1,222.2 → 1,218.1 | 3.55 → 3.55% |
-| 1000–1039 | Moderate | 6.14% | 0 → 0 | 63.2 → 63.2 | 1,740.7 → 1,740.4 | 2.80 → 2.79% |
-| 2000–2039 | Conservative | 3.13% | 1 → 1 | 52.3 → 52.3 | 1,158.5 → 1,156.4 | 2.78 → 2.78% |
-| 2000–2039 | Moderate | 5.94% | 0 → 0 | 51.1 → 51.1 | 1,811.4 → 1,808.4 | 2.40 → 2.40% |
-| 3000–3039 | Conservative | 3.22% | 1 → 1 | 34.1 → 34.1 | 1,257.8 → 1,257.4 | 3.74 → 3.74% |
+| 1000–1039 | Conservative | 3.23% | 0 → 0 | 7.8 → 7.8 | 1,218.1 → 1,218.1 | 3.55 → 3.55% |
+| 1000–1039 | Moderate | 6.14% | 0 → 0 | 63.2 → 63.2 | 1,740.4 → 1,740.4 | 2.79 → 2.79% |
+| 2000–2039 | Conservative | 3.13% | 1 → 1 | 52.3 → 52.3 | 1,156.4 → 1,156.4 | 2.78 → 2.78% |
+| 2000–2039 | Moderate | 5.94% | 0 → 0 | 51.1 → 51.1 | 1,808.4 → 1,808.4 | 2.40 → 2.40% |
+| 3000–3039 | Conservative | 3.22% | 1 → 1 | 34.1 → 34.1 | 1,257.4 → 1,257.4 | 3.74 → 3.74% |
 | 3000–3039 | Moderate | 6.01% | 1 → 1 | 70.6 → 70.6 | 1,546.1 → 1,546.1 | 2.37 → 2.37% |
 | 7000–7039 | Conservative | 3.12% | 4 → 4 | 146.7 → 146.7 | 1,239.1 → 1,239.1 | 3.60 → 3.60% |
-| 7000–7039 | Moderate | 6.02% | 2 → 2 | 117.6 → 117.6 | 1,832.1 → 1,827.9 | 2.60 → 2.60% |
-| 8000–8039 | Conservative | 3.38% | 0 → 0 | 25.8 → 25.8 | 1,004.6 → 1,004.5 | 2.74 → 2.74% |
-| 8000–8039 | Moderate | 6.10% | 0 → 0 | 25.6 → 25.6 | 1,800.4 → 1,796.8 | 2.35 → 2.35% |
-| 9000–9039 | Conservative | 3.33% | 2 → 2 | 88.7 → 88.7 | 1,183.4 → 1,183.1 | 3.34 → 3.34% |
-| 9000–9039 | Moderate | 6.17% | 1 → 1 | 44.2 → 44.2 | 1,878.7 → 1,876.6 | 2.61 → 2.56% |
-| 10000–10039 | Conservative | 3.01% | 0 → 0 | 43.1 → 43.1 | 1,061.7 → 1,061.6 | 3.97 → 3.97% |
-| 10000–10039 | Moderate | 5.81% | 0 → 0 | 56.8 → 56.8 | 1,715.6 → 1,715.1 | 2.70 → 2.70% |
-| 11000–11039 | Conservative | 3.26% | 1 → 1 | 48.5 → 48.5 | 1,171.5 → 1,171.1 | 3.34 → 3.34% |
-| 11000–11039 | Moderate | 6.07% | 0 → 0 | 28.6 → 28.6 | 1,850.7 → 1,847.5 | 2.77 → 2.77% |
+| 7000–7039 | Moderate | 6.02% | 2 → 2 | 117.6 → 117.6 | 1,827.9 → 1,827.9 | 2.60 → 2.60% |
+| 8000–8039 | Conservative | 3.38% | 0 → 0 | 25.8 → 25.8 | 1,004.5 → 1,004.5 | 2.74 → 2.74% |
+| 8000–8039 | Moderate | 6.10% | 0 → 0 | 25.6 → 25.6 | 1,796.8 → 1,796.8 | 2.35 → 2.35% |
+| 9000–9039 | Conservative | 3.33% | 2 → 2 | 88.7 → 88.7 | 1,183.1 → 1,183.1 | 3.34 → 3.34% |
+| 9000–9039 | Moderate | 6.17% | 1 → 1 | 44.2 → 44.2 | 1,876.6 → 1,876.6 | 2.56 → 2.56% |
+| 10000–10039 | Conservative | 3.01% | 0 → 0 | 43.1 → 43.1 | 1,061.6 → 1,061.6 | 3.97 → 3.97% |
+| 10000–10039 | Moderate | 5.81% | 0 → 0 | 56.8 → 56.8 | 1,715.1 → 1,715.1 | 2.70 → 2.70% |
+| 11000–11039 | Conservative | 3.26% | 1 → 1 | 48.5 → 48.5 | 1,171.1 → 1,171.1 | 3.34 → 3.34% |
+| 11000–11039 | Moderate | 6.07% | 0 → 0 | 28.6 → 28.6 | 1,847.5 → 1,847.5 | 2.77 → 2.77% |
 | 15000–15039 | Conservative | 3.19% | 0 → 0 | 36.0 → 36.0 | 1,249.7 → 1,249.7 | 3.78 → 3.78% |
 | 15000–15039 | Moderate | 6.01% | 0 → 0 | 87.2 → 87.2 | 1,922.1 → 1,922.1 | 3.37 → 3.37% |
 
@@ -64,13 +64,17 @@ The battery output separates the hypothetical low-power radio scenario from the 
 
 ## Reproduce and inspect
 
-From the project directory, install `requirements.txt` and put GCC and G++ on PATH for the two host firmware checks. The verification environment used Python 3.13.17, NumPy 2.5.5, SciPy 1.18.1 and GCC/G++ 16.2. All 161 tests passed with no skips. Fourteen new tests cover the local median, bounds on restoration, sample support, reload, restart, noise floors and an ineffective work order. A mobile Chrome check at 390 × 844 covered the report, savings ledger, limited and confirmed alignment states, CSV and evidence screen.
+From the project directory, install `requirements.txt` and put GCC and G++ on PATH for the two host firmware checks. The verification environment used Python 3.13.17, NumPy 2.5.5, SciPy 1.18.1 and GCC/G++ 16.2. All 176 tests passed with no skips. Fifteen new tests cover adjacent-day dependence, delayed confirmation, the final review, follow-up evidence, checkpoint recovery, overlap with a partial payment and gap handling. The optional mobile check uses Playwright and installed Chrome at 390 × 844. It covers the savings page, report, screen for a pending second check, limited and full credit, evidence and CSV verification. Run it with `python tools/check_repair_browser.py`.
 
 ```sh
 python -m unittest discover -s tests -v
 python -m sims.calibrate_demo
 python -m sims.check_alignment
 python -m sims.check_alignment_window
+python -m sims.check_repair_noise
+python -m sims.check_repair_noise --holdout
+python -m sims.check_screen_energy
+python -m sims.trace_repair_noise
 python -m sims.check_duration_sampling
 python -m sims.trace_ineffective
 python -m sims.sim_a_bearing

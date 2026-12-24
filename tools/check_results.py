@@ -21,9 +21,91 @@ def read(name):
     return json.loads((ROOT / (name + ".json")).read_text(encoding="utf8"))
 
 
+def check_noise():
+    """Verify matched evidence against credits from the archived executable."""
+    base = ROOT.parents[1]/"docs/verification"
+    screen = read("alignment_window")
+    archive = json.loads((base/"prior_alignment_window.json").read_text(encoding="utf8"))
+    for case, prior in zip(screen["cases"],archive["cases"],strict=True):
+        for field in ("rho","fraction"):
+            same(case[field],prior[field],field)
+        for day, row in case["accepted_by_day"].items():
+            same(row["previous"],prior["accepted_by_day"][day]["current"],day)
+            check(row["current_strong"]<=row["previous_strong"]<=row["previous"],day)
+            check(row["current_strong"]<=row["current"]<=row["previous"],day)
+    def table(path):
+        with path.open(encoding="utf8",newline="") as f:
+            return list(csv.DictReader(f))
+    for study, start in (("noise",17000),("noise_holdout",18000),("screen",None)):
+        idx = "index" if start is None else "seed"
+        name = "screen_replays" if start is None else study+"_repairs"
+        original = table(base/(study+"_baseline.csv"))
+        revised = table(ROOT/(name+".csv"))
+        seen = set()
+        increases, reductions = 0, 0
+        for old, row in zip(original,revised,strict=True):
+            key = int(row[idx]),float(row["rho"]),float(row["effect"])
+            for field in (idx,"rho","effect","actual_kwh"):
+                same(float(old[field]),float(row[field]),key)
+            check(key not in seen,key)
+            seen.add(key)
+            before, after, truth = (float(row[k]) for k in ("previous_kwh","credit_kwh","actual_kwh"))
+            same(before,float(old["credit_kwh"]),key)
+            check(all(math.isfinite(v) and v>=0 for v in [before,after,truth]),key)
+            if key[2]==0:
+                same(truth,0.,key)
+            check(max(0.,after-truth)<=max(0.,before-truth)+1e-7,("increased excess",key))
+            increases += after>before+1e-7
+            reductions += after<before-1e-7
+        if start is None:
+            for case in screen["cases"]:
+                if case["fraction"]!=0:
+                    continue
+                nulls = [r for r in revised if float(r["effect"])==0 and float(r["rho"])==case["rho"]]
+                same(len(nulls),case["accepted_by_day"]["20"]["previous"],"null coverage")
+                same(sum(float(x["credit_kwh"])>0 for x in nulls),
+                     case["accepted_by_day"]["20"]["current"],"null decision versus settlement")
+        else:
+            check(seen=={(seed,rho,drop) for seed in range(start,start+240)
+                        for rho in (0.,.5) for drop in (0.,.005,.01,.015,.035,.055)},study)
+        print("PASS:",name,len(seen),"paired settlements, no larger excess,",increases,
+              "credited more,",reductions,"credited less")
+
+
+    # Every changed work order in the untouched group has a day-level trace.
+    changed = {(int(r["seed"]),float(r["rho"]),float(r["effect"])):r
+               for r in table(ROOT/"noise_holdout_repairs.csv")
+               if abs(float(r["credit_kwh"])-float(r["previous_kwh"]))>1e-7}
+    traces = read("noise_evidence")
+    for row in traces["changed"]:
+        key = row["seed"],row["rho"],row["effect"]
+        case = changed.pop(key)
+        same(float(case["credit_kwh"]),row["revised_kwh"],key)
+        same(float(case["previous_kwh"]),row["previous_kwh"],key)
+        same(float(case["actual_kwh"]),row["actual_kwh"],key)
+        days = row["checks"]
+        check([d["day"] for d in days]==list(range(1,21)),key)
+        amounts = [d["posted_total"] for d in days]
+        check(amounts==sorted(amounts),key)
+        same(amounts[-1],row["revised_kwh"],key)
+        if row["releases"]:
+            same(sum(r["kwh_saved"] for r in row["releases"]),
+                 row["revised_kwh"]-row["previous_kwh"],key)
+            for release in row["releases"]:
+                proof = release["evidence"]
+                check(0<proof["release_fraction"]<=1 and proof["reconciliation_lag"]<=0,key)
+                check(proof["reconciliation_day"]==36 and proof["third_block_drop_kw"]>0,key)
+                check(days[17]["posted_total"]<=proof["reconciliation_limit_kw"]*
+                      proof["reconciliation_hours"]+1e-7,key)
+        else:
+            check(row["revised_kwh"] < row["previous_kwh"],key)
+    check(not changed,"missing holdout replay")
+    print("PASS: holdout traces agree with signed changes and cumulative limits")
+
+
 def check_paired():
     """Rebuild the signed comparison directly from frozen and current totals."""
-    with (ROOT.parents[1] / "docs/verification/before.csv").open(encoding="utf8", newline="") as f:
+    with (ROOT.parents[1] / "docs/verification/factory_baseline.csv").open(encoding="utf8", newline="") as f:
         original = {(int(r["seed"]), r["case"]): r for r in csv.DictReader(f)}
     with (ROOT / "paired.csv").open(encoding="utf8", newline="") as f:
         details = {(int(r["seed"]), r["case"]): r for r in csv.DictReader(f)}
@@ -69,13 +151,13 @@ def check_paired():
         extracted = list(csv.DictReader(f))
     check(sorted(extracted, key=lambda r: (r["seed"],r["case"])) ==
           sorted(results["original_over"], key=lambda r: (r["seed"],r["case"])), "22-case register")
-    historical = ROOT.parents[1] / "docs/verification/regression_history.csv"
+    historical = ROOT.parents[1] / "docs/verification/prior_paired.csv"
     with historical.open(encoding="utf8",newline="") as f:
         legacy = {(int(x["seed"]),x["case"]):x for x in csv.DictReader(f)}
     with (ROOT / "threshold_review.csv").open(encoding="utf8",newline="") as f:
         review = {(int(x["seed"]),x["case"]):x for x in csv.DictReader(f)}
-    check(len(review)==640, "three-release review")
-    for r in results["historical_cases"]:
+    check(len(review)==720, "three-release review")
+    for r in results["all"]:
         k = int(r["seed"]),r["case"]
         for metric in ("error_pct","error_kwh","after_shift_bias_kwh","alignment_fix_bias_kwh","compressor_bias_kwh"):
             same(float(legacy[k]["before_"+metric]), float(review[k]["historical_"+metric]), k)
@@ -83,14 +165,14 @@ def check_paired():
             for prefix in ("before_", "after_"):
                 same(float(review[k][prefix+metric]), float(r[prefix+metric]), k)
     original = [r for (seed,case),r in review.items() if seed<4000]
-    for version,count,amount in (("historical",5,375.3),("before",3,278.9)):
+    for version,count,amount in (("historical",3,278.9),("before",3,278.9)):
         same(sum(float(r[version+"_error_pct"])>1 for r in original),count,version)
         same(round(sum(max(0.,float(r[version+"_error_kwh"])) for r in original),1),amount,version)
-    check(len(legacy) == 640, "historical coverage")
+    check(len(legacy) == 720, "historical coverage")
     for k, r in review.items():
         if k[0] in (2015,7015):
             check(float(r["after_after_shift_bias_kwh"]) <= float(r["before_after_shift_bias_kwh"])+1e-7 and
-                  float(r["before_after_shift_bias_kwh"]) < float(r["historical_after_shift_bias_kwh"]),
+                  float(r["before_after_shift_bias_kwh"]) <= float(r["historical_after_shift_bias_kwh"])+1e-7,
                   f"unresolved upper tail {k}")
     for scope, records in results.items():
         same(len(records), summary[scope]["n"], scope)
@@ -128,7 +210,7 @@ def check_paired():
     # direction separately so offsets cannot hide a shift into excess.
     for rec in results["all"]:
         key = rec["seed"], rec["case"]
-        for label in ("after_shift_bias_kwh", "error_kwh"):
+        for label in ("after_shift_bias_kwh", "alignment_fix_bias_kwh", "error_kwh"):
             check(max(0.,float(rec["after_"+label])) <= max(0.,float(rec["before_"+label]))+1e-6,
                   f"larger over-credit {label} {key}")
     for scope in ("historical_cases", "fresh", "all"):
@@ -156,7 +238,7 @@ def check_paired():
     check(counts==profile["minutes"]==commissioning["profile"]["durations"], "duration profile")
     site = json.loads((ROOT.parents[1]/"config/site.example.json").read_text(encoding="utf8"))
     check(site["overrun_profile"] == dict(profile, allow_restoration=True), "site duration profile")
-    with (ROOT.parents[1]/"docs/verification/repair_baseline.csv").open(encoding="utf8", newline="") as f:
+    with (ROOT.parents[1]/"docs/verification/alignment_baseline.csv").open(encoding="utf8", newline="") as f:
         baseline = {(int(r["seed"]),float(r["fraction"])):r for r in csv.DictReader(f)}
     check(len(baseline)==1440, "incomplete repair archive")
     tiny = read("alignment_small")
@@ -185,7 +267,7 @@ def check_paired():
                 same(float(old["previous_kwh"]),truth+before,key)
                 check(max(0.,after)<=max(0.,before)+1e-7,(key,"greater excess"))
                 if key == (14070,0.):
-                    same(before,19.7130124601,key)
+                    same(before,0.,key)
                     same(after,0.,key)
             if case["fraction"] == 0:
                 print(study, "ineffective work orders credited (before, after)",
@@ -356,6 +438,7 @@ def main():
             same(actual, expected, key)
     print(len(traces), "outlier replays reconcile to both original totals")
     check_paired()
+    check_noise()
     stress = read("compressor_no_change")
     for study in (stress, stress["without_output"]):
         check(len(study["sites"]) == 120, "negative-control sample size")

@@ -7,4 +7,9 @@ OK /report Browser test synthetic
 OK downloaded CSV contains the limited credit and released difference and the correct chain head
 OK /#/evidence 11/33 33/33 9000 synthetic comparison group 3,205 0 rows
 OK held-out cohort
+OK /#/savings Awaiting a second check
+OK /report Awaiting a second check
+OK /#/savings Limited credit reviewed after 18 eligible days
+OK /report Limited credit reviewed after 18 eligible days outstanding balance
+OK reconciliation export and chain
 Chrome 159.0.8154.108 390x844 []

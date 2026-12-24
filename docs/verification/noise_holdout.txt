@@ -1,0 +1,12 @@
+0.0 0.0 increased excess 0 credited 1 1
+0.0 0.005 increased excess 0 credited 26 26
+0.0 0.01 increased excess 0 credited 104 104
+0.0 0.015 increased excess 0 credited 202 202
+0.0 0.035 increased excess 0 credited 240 240
+0.0 0.055 increased excess 0 credited 240 240
+0.5 0.0 increased excess 0 credited 17 14
+0.5 0.005 increased excess 0 credited 54 53
+0.5 0.01 increased excess 0 credited 124 123
+0.5 0.015 increased excess 0 credited 197 197
+0.5 0.035 increased excess 0 credited 240 240
+0.5 0.055 increased excess 0 credited 240 240

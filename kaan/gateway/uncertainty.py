@@ -103,7 +103,46 @@ def repair(pre, post):
     return before - after, math.sqrt(v0 / len(pre))
 
 
-def alignment_confirmed(pre, post):
+def lag_one(pre, post):
+    """Pooled adjacent-day dependence, without crossing the work order.
+
+    Center each eligible series separately. A genuine step between two
+    constant levels must not itself look like correlated noise.
+    """
+    cross = total = 0.
+    for data in (pre, post):
+        avg = statistics.fmean(data)
+        residual = [v - avg for v in data]
+        cross += sum(x*y for x,y in zip(residual,residual[1:]))
+        total += sum(x*x for x in residual)
+    return cross/total if total > 1e-20 else 0.
+
+
+def _supported(a, b, multiple):
+    drop, baseline_se = repair(a, b)
+    se = math.hypot(baseline_se, statistics.stdev(b) / math.sqrt(len(b)))
+    return drop > multiple*se and statistics.median(a) > statistics.median(b)
+
+
+def _persistent(pre, post, evidence):
+    """Require replication across two disjoint periods when daily lows cluster."""
+    lag = lag_one(pre, post)
+    # A screening heuristic, not a significance test. Each series loses
+    # one adjacent pair at its boundary. Never lower the original hurdle.
+    flag = lag > 1/math.sqrt(len(pre)+len(post)-2)
+    if evidence is not None:
+        evidence.update(lag_one=lag, split_required=flag)
+    if not flag:
+        return True
+    if min(len(pre),len(post)) < 10:
+        return False
+    # Baseline newest first, follow-up oldest first.
+    i,j = len(pre)//2, len(post)//2
+    return (_supported(pre[i:],post[:j],1.5) and _supported(pre[:i],post[j:],1.5)
+            and _supported(pre,post,3.5))
+
+
+def _strong_drop(pre, post):
     """Require multiple eligible days and a sustained local change before posting."""
     if min(len(pre), len(post)) < 5:
         return False
@@ -120,6 +159,28 @@ def alignment_confirmed(pre, post):
     return drop > 4*se and statistics.median(pre) > statistics.median(post)
 
 
+def alignment_confirmed(pre, post, evidence=None):
+    """Require replication for persistent readings, with one final review."""
+    if _strong_drop(pre, post) and _persistent(pre,post,evidence):
+        return True
+    # A serially correlated, genuine step can miss the initial split if
+    # one short baseline block was atypical. At expiry compare both halves
+    # to the entire locked baseline. This can only confirm work that met
+    # the original four-SE test during the same 20 eligible days.
+    if len(post) != 20 or len(pre) < 5:
+        return False
+    if not (_supported(pre,post,2.5) and _supported(pre,post[:10],0)
+            and _supported(pre,post[10:],0)):
+        return False
+    for end in range(5,21):
+        if _strong_drop(pre,post[:end]):
+            if evidence is not None:
+                evidence.update(final_review=True, original_hit_day=end,
+                                lag_one=lag_one(pre,post), split_required=True)
+            return True
+    return False
+
+
 def sustained_small_drop(pre, post):
     """One planned look after two blocks of seven eligible days.
 
@@ -128,19 +189,68 @@ def sustained_small_drop(pre, post):
     """
     if len(pre) < 14 or len(post) != 14:
         return None
-    def supported(a, b, multiple):
-        delta, baseline_se = repair(a, b)
-        se = math.hypot(baseline_se, statistics.stdev(b) / math.sqrt(len(b)))
-        return delta > multiple * se and statistics.median(a) > statistics.median(b)
-
-    if not (supported(pre, post, 3)
-            and supported(pre[7:14], post[:7], 1.5)
-            and supported(pre[:7], post[7:], 1.5)):
+    # This route already requires two disjoint baseline and follow-up
+    # weeks. Applying another split to the same readings suppresses
+    # genuine small repairs without adding new meter evidence.
+    if not (_supported(pre, post, 3)
+            and _supported(pre[7:14], post[:7], 1.5)
+            and _supported(pre[:7], post[7:], 1.5)):
         return None
+    proof = {"lag_one": lag_one(pre,post), "split_required": True}
     drop, baseline_se = repair(pre, post)
     se = math.hypot(baseline_se, statistics.stdev(post)/math.sqrt(len(post)))
-    return {"review_days": len(post), "mean_drop_kw": drop, "combined_se_kw": se,
+    return {**proof, "review_days": len(post), "mean_drop_kw": drop, "combined_se_kw": se,
             "limit_kw": drop - 2*se}
+
+
+def reconcile_limited(measure, day, pending_kwh):
+    """One reconciliation on the 18th eligible day, only for limited work.
+
+    Use fresh days to test whether the original cap is sustained. Allocate
+    unused capacity only to previously withheld metered intervals. Neither
+    an unconfirmed repair nor a missing day can earn credit here.
+    """
+    pre, post = measure["before_days"], measure["post"]
+    limited = measure["limited_alignment"]
+    held = measure.get("alignment_holdback")
+    if len(post) != 18 or not held or limited.get("reconciled_day") is not None:
+        return []
+    if "limited_hours" not in measure or measure.get("shortfall_kwh", 0.) > 0:
+        return []
+    lag = lag_one(pre, post)
+    if lag > 0 or limited.get("lag_one", 1.) > 0:
+        return []
+    # The weekly contrasts used 14 baseline readings. Require a third
+    # contrast with four other baseline days and four fresh follow-up days.
+    # Also check the new week against the complete baseline so a single
+    # unusually high baseline block cannot authorize a release.
+    if (len(pre) < 18 or not _supported(pre[14:18], post[14:], 2)
+            or not _supported(pre,post[14:],1.5) or not _supported(pre,post,3)):
+        return []
+    drop, baseline_se = repair(pre,post)
+    se = math.hypot(baseline_se, statistics.stdev(post)/math.sqrt(len(post)))
+    cap = min(limited["limit_kw"], drop-2*se)
+    capacity = cap*measure["limited_hours"]-measure["kwh"]-pending_kwh
+    withheld = sum(r["kwh_saved"] for r in held)
+    if capacity <= 1e-8 or withheld <= 1e-8:
+        return []
+    fraction = min(1., capacity/withheld)
+    limited["reconciled_day"] = day
+    rows = []
+    for item in held:
+        proof = dict(item["evidence"], reconciliation_day=day, reconciliation_lag=lag,
+                     reconciliation_limit_kw=cap, reconciliation_hours=measure["limited_hours"],
+                     third_block_drop_kw=repair(pre[14:18],post[14:])[0],
+                     release_fraction=fraction)
+        extra = dict(item, evidence=proof, method=item["method"]+" after follow-up review")
+        for unit in ("kw_metered","kwh_saved","rupees_saved"):
+            extra[unit] = item[unit]*fraction
+            item[unit] -= extra[unit]
+        item["evidence"]["partial_kw"] += extra["kw_metered"]
+        rows.append(extra)
+    if fraction == 1.:
+        measure.pop("alignment_holdback")
+    return rows
 
 
 def alignment_offset(pre, post, reference, evidence):

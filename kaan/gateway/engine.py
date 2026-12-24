@@ -727,15 +727,18 @@ class Engine:
             # daily amount for overlap accounting, then wait for sustained
             # evidence before posting any of its rows. Preserve the original
             # meter intervals, tariffs and confirmation across a restart.
+            confirmation = {}
             pending = m.get("pending_alignment")
             if pending is not None:
                 if kwh > 0:
                     pending.append(entry)
-                strong = uncertainty.alignment_confirmed(m["before_days"], m["post"])
+                strong = uncertainty.alignment_confirmed(m["before_days"], m["post"], confirmation)
                 if not strong:
                     review = uncertainty.sustained_small_drop(m["before_days"], m["post"])
                     if review:
+                        confirmation = {}
                         m["limited_alignment"] = review
+                        m["limited_hours"] = sum(x["minutes"]/60 for x in pending)
                 if not strong and "limited_alignment" not in m:
                     m["delta"] = 0.
                     if len(m["post"]) >= 20:
@@ -745,20 +748,23 @@ class Engine:
                 del m["pending_alignment"]
                 entries = pending
                 for item in entries:
-                    item["evidence"].update(confirmed_day=day, confirmation_days=len(m["post"]))
+                    item["evidence"].update(confirmed_day=day, confirmation_days=len(m["post"]), **confirmation)
             else:
                 entries = [entry] if kwh > 0 else []
             limited = m.get("limited_alignment")
             if limited:
-                if uncertainty.alignment_confirmed(m["before_days"], m["post"]):
+                if uncertainty.alignment_confirmed(m["before_days"], m["post"], confirmation):
                     del m["limited_alignment"]
                     held = m.pop("alignment_holdback", [])
                     for item in held:
-                        item["evidence"]["strong_confirmation_day"] = day
+                        item["evidence"].update(strong_confirmation_day=day, **confirmation)
                     entries = held + entries
                 else:
-                    # Hold the difference for the original confirmation
-                    # window. Each interval can be topped up at most once.
+                    # Preserve only the outstanding difference. A partial
+                    # reconciliation and a later confirmation cannot
+                    # release the same metered kWh twice.
+                    if pending is None and "limited_hours" in m:
+                        m["limited_hours"] += sum(x["minutes"]/60 for x in entries)
                     m["delta"] = min(m["delta"], limited["limit_kw"])
                     for item in entries:
                         factor = min(1., limited["limit_kw"] / item["kw_metered"])
@@ -773,6 +779,10 @@ class Engine:
                         for unit in ("kw_metered", "kwh_saved", "rupees_saved"):
                             item[unit] *= factor
                         item["method"] += " capped by two-block review"
+                    if len(m["post"]) == 18 and "limited_hours" in m:
+                        # Current capped entries have not been posted yet.
+                        pending_kwh = sum(x["kwh_saved"] for x in entries)
+                        entries.extend(uncertainty.reconcile_limited(m, day, pending_kwh))
                     if len(m["post"]) >= 20:
                         m.pop("alignment_holdback", None)
             for item in entries:

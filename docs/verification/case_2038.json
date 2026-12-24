@@ -463,7 +463,9 @@
       "ack_by": "maintenance",
       "ack_t": 29399,
       "confirmed_day": 25,
-      "confirmation_days": 5
+      "confirmation_days": 5,
+      "lag_one": -0.056235146204590906,
+      "split_required": false
     },
     {
       "day": 22,
@@ -482,7 +484,9 @@
       "ack_by": "maintenance",
       "ack_t": 29399,
       "confirmed_day": 25,
-      "confirmation_days": 5
+      "confirmation_days": 5,
+      "lag_one": -0.056235146204590906,
+      "split_required": false
     },
     {
       "day": 23,
@@ -501,7 +505,9 @@
       "ack_by": "maintenance",
       "ack_t": 29399,
       "confirmed_day": 25,
-      "confirmation_days": 5
+      "confirmation_days": 5,
+      "lag_one": -0.056235146204590906,
+      "split_required": false
     },
     {
       "day": 24,
@@ -520,7 +526,9 @@
       "ack_by": "maintenance",
       "ack_t": 29399,
       "confirmed_day": 25,
-      "confirmation_days": 5
+      "confirmation_days": 5,
+      "lag_one": -0.056235146204590906,
+      "split_required": false
     },
     {
       "day": 25,
@@ -550,7 +558,9 @@
       "ack_by": "maintenance",
       "ack_t": 29399,
       "confirmed_day": 25,
-      "confirmation_days": 5
+      "confirmation_days": 5,
+      "lag_one": -0.056235146204590906,
+      "split_required": false
     },
     {
       "day": 26,

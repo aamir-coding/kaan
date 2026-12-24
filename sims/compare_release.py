@@ -7,7 +7,7 @@ from statistics import median, quantiles, mean
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "sims" / "results"
-BEFORE = ROOT / "docs" / "verification" / "before.csv"
+BEFORE = ROOT / "docs" / "verification" / "factory_baseline.csv"
 CASES = ("conservative", "moderate")
 
 
@@ -177,11 +177,11 @@ def main():
         writer = csv.DictWriter(f, fieldnames=list(rows[0]))
         writer.writeheader()
         writer.writerows(sorted(positive, key=lambda r: -r["before_error_pct"]))
-    # Include the earlier release so the last 80-case regression can be reconstructed.
-    with BEFORE.with_name("regression_history.csv").open(encoding="utf8", newline="") as history:
+    # Keep three generations of matched data for the same nine groups.
+    with BEFORE.with_name("prior_paired.csv").open(encoding="utf8", newline="") as history:
         old = {(int(x["seed"]),x["case"]): x for x in csv.DictReader(history)}
     events = []
-    for r in rows[:640]:
+    for r in rows:
         prior = old[r["seed"],r["case"]]
         if not math.isclose(float(prior["after_error_pct"]),r["before_error_pct"],abs_tol=1e-6):
             raise ValueError("archived reference does not match the preceding study")

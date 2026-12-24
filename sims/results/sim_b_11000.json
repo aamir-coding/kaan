@@ -114,7 +114,7 @@
       "nonproductive_share_pct": 7.106458387031141
     },
     "seed_start": 11000,
-    "seconds": 157.1
+    "seconds": 207.8
   },
   "factories": [
     {
@@ -1991,8 +1991,8 @@
         "after_shift": 94.14563983400001,
         "peak_shift": 0.0,
         "leak_repair": 328.9156165280001,
-        "alignment_fix": 135.18994949199998,
-        "overnight": 310.541719554
+        "overnight": 310.541719554,
+        "alignment_fix": 135.18994949199998
       },
       "alerts": 971,
       "acted": 375,
@@ -2162,8 +2162,8 @@
         "after_shift": 112.85207634,
         "leak_repair": 384.710821999,
         "peak_shift": 0.0,
-        "alignment_fix": 159.314234366,
-        "overnight": 804.66378785
+        "overnight": 804.66378785,
+        "alignment_fix": 159.314234366
       },
       "alerts": 966,
       "acted": 399,

@@ -4,7 +4,7 @@
     "isolated": {
       "previous": {
         "excess": 7.761082006643392,
-        "shortfall": 1222.1693542604203,
+        "shortfall": 1218.0675615634202,
         "over": 4,
         "above_one": 0
       },
@@ -16,7 +16,7 @@
       },
       "alignment_only": {
         "excess": 7.761082006643392,
-        "shortfall": 1222.1693542604203,
+        "shortfall": 1218.0675615634202,
         "over": 4,
         "above_one": 0
       },
@@ -45,17 +45,17 @@
       "over_1pct": 0,
       "over_2pct": 0,
       "total_over_kwh": 7.761082006643392,
-      "mean_error_kwh": -30.360206806344422,
-      "mae_kwh": 30.74826090667659,
-      "mean_error_pct": -1.575116991646475,
+      "mean_error_kwh": -30.25766198891942,
+      "mae_kwh": 30.64571608925159,
+      "mean_error_pct": -1.5700172149577245,
       "min_signed_pct": -3.851149994331676,
-      "total_under_kwh": 1222.1693542604203,
-      "mean_abs_pct": 1.5994424378958647,
+      "total_under_kwh": 1218.0675615634202,
+      "mean_abs_pct": 1.5943426612071143,
       "compressor_over_count": 21,
-      "after_shift_bias_kwh": -17.24373183509198,
-      "after_shift_mae_kwh": 20.837122150404404,
+      "after_shift_bias_kwh": -17.14118701766698,
+      "after_shift_mae_kwh": 20.734577332979402,
       "after_shift_excess_kwh": 71.86780630624844,
-      "after_shift_shortfall_kwh": 761.6170797099277,
+      "after_shift_shortfall_kwh": 757.5152870129277,
       "alignment_fix_bias_kwh": -13.52179828806399,
       "alignment_fix_mae_kwh": 14.88925611654552,
       "alignment_fix_excess_kwh": 27.349156569630566,
@@ -106,7 +106,7 @@
     "above_one_resolved": 0,
     "new_above_one": 0,
     "shortfall_increased": 0,
-    "shortfall_decreased": 1,
+    "shortfall_decreased": 0,
     "compressor_improved": 0
   },
   "1000_moderate": {
@@ -114,25 +114,25 @@
     "isolated": {
       "previous": {
         "excess": 63.17012312092993,
-        "shortfall": 1740.7320255979948,
+        "shortfall": 1740.382345256995,
         "over": 3,
         "above_one": 0
       },
       "duration_only": {
         "excess": 63.17012312092993,
-        "shortfall": 1740.3823452569948,
+        "shortfall": 1740.382345256995,
         "over": 3,
         "above_one": 0
       },
       "alignment_only": {
         "excess": 63.17012312092993,
-        "shortfall": 1740.7320255979948,
+        "shortfall": 1740.382345256995,
         "over": 3,
         "above_one": 0
       },
       "combined": {
         "excess": 63.17012312092993,
-        "shortfall": 1740.3823452569948,
+        "shortfall": 1740.382345256995,
         "over": 3,
         "above_one": 0
       }
@@ -143,7 +143,7 @@
     "median_cards": 161.0,
     "with_staging": 40,
     "before": {
-      "p90": 2.795790917256935,
+      "p90": 2.7869698505382723,
       "median": 1.0273325459888762,
       "worst": 3.5507417109722548,
       "over_count": 3,
@@ -155,17 +155,17 @@
       "over_1pct": 0,
       "over_2pct": 0,
       "total_over_kwh": 63.17012312092993,
-      "mean_error_kwh": -41.93904756192662,
-      "mae_kwh": 45.09755371797312,
-      "mean_error_pct": -1.1855177012167313,
+      "mean_error_kwh": -41.930305553401624,
+      "mae_kwh": 45.08881170944812,
+      "mean_error_pct": -1.1852726715856574,
       "min_signed_pct": -3.5507417109722548,
-      "total_under_kwh": 1740.7320255979948,
-      "mean_abs_pct": 1.2684889345944745,
+      "total_under_kwh": 1740.382345256995,
+      "mean_abs_pct": 1.2682439049634004,
       "compressor_over_count": 23,
-      "after_shift_bias_kwh": -27.59620687211615,
-      "after_shift_mae_kwh": 34.48322842816323,
+      "after_shift_bias_kwh": -27.587464863591148,
+      "after_shift_mae_kwh": 34.47448641963823,
       "after_shift_excess_kwh": 137.74043112094168,
-      "after_shift_shortfall_kwh": 1241.5887060055877,
+      "after_shift_shortfall_kwh": 1241.2390256645876,
       "alignment_fix_bias_kwh": -17.277816261638986,
       "alignment_fix_mae_kwh": 18.070634785917917,
       "alignment_fix_excess_kwh": 15.856370485578651,
@@ -216,7 +216,7 @@
     "above_one_resolved": 0,
     "new_above_one": 0,
     "shortfall_increased": 0,
-    "shortfall_decreased": 1,
+    "shortfall_decreased": 0,
     "compressor_improved": 0
   },
   "2000_conservative": {
@@ -224,25 +224,25 @@
     "isolated": {
       "previous": {
         "excess": 52.31714077645847,
-        "shortfall": 1158.472738105724,
+        "shortfall": 1156.429319466724,
         "over": 5,
         "above_one": 1
       },
       "duration_only": {
         "excess": 52.31714077645847,
-        "shortfall": 1156.4293194667239,
+        "shortfall": 1156.429319466724,
         "over": 5,
         "above_one": 1
       },
       "alignment_only": {
         "excess": 52.31714077645847,
-        "shortfall": 1158.472738105724,
+        "shortfall": 1156.429319466724,
         "over": 5,
         "above_one": 1
       },
       "combined": {
         "excess": 52.31714077645847,
-        "shortfall": 1156.4293194667239,
+        "shortfall": 1156.429319466724,
         "over": 5,
         "above_one": 1
       }
@@ -265,17 +265,17 @@
       "over_1pct": 1,
       "over_2pct": 0,
       "total_over_kwh": 52.31714077645847,
-      "mean_error_kwh": -27.653889933231635,
-      "mae_kwh": 30.26974697205456,
-      "mean_error_pct": -1.5048391754120511,
+      "mean_error_kwh": -27.60280446725664,
+      "mae_kwh": 30.218661506079563,
+      "mean_error_pct": -1.5020979464291293,
       "min_signed_pct": -6.539141102538405,
-      "total_under_kwh": 1158.472738105724,
-      "mean_abs_pct": 1.6574756236661188,
+      "total_under_kwh": 1156.429319466724,
+      "mean_abs_pct": 1.6547343946831967,
       "compressor_over_count": 27,
-      "after_shift_bias_kwh": -11.434060630409812,
-      "after_shift_mae_kwh": 15.83873420418966,
+      "after_shift_bias_kwh": -11.382975164434812,
+      "after_shift_mae_kwh": 15.787648738214658,
       "after_shift_excess_kwh": 88.09347147559694,
-      "after_shift_shortfall_kwh": 545.4558966919894,
+      "after_shift_shortfall_kwh": 543.4124780529894,
       "alignment_fix_bias_kwh": -16.077027313335535,
       "alignment_fix_mae_kwh": 16.402089754852724,
       "alignment_fix_excess_kwh": 6.501248830343798,
@@ -326,7 +326,7 @@
     "above_one_resolved": 0,
     "new_above_one": 0,
     "shortfall_increased": 0,
-    "shortfall_decreased": 2,
+    "shortfall_decreased": 0,
     "compressor_improved": 0
   },
   "2000_moderate": {
@@ -334,25 +334,25 @@
     "isolated": {
       "previous": {
         "excess": 51.05842468977653,
-        "shortfall": 1811.4123974507406,
+        "shortfall": 1808.3547390367407,
         "over": 2,
         "above_one": 0
       },
       "duration_only": {
         "excess": 51.05842468977653,
-        "shortfall": 1808.3547390367405,
+        "shortfall": 1808.3547390367407,
         "over": 2,
         "above_one": 0
       },
       "alignment_only": {
         "excess": 51.05842468977653,
-        "shortfall": 1811.4123974507406,
+        "shortfall": 1808.3547390367407,
         "over": 2,
         "above_one": 0
       },
       "combined": {
         "excess": 51.05842468977653,
-        "shortfall": 1808.3547390367405,
+        "shortfall": 1808.3547390367407,
         "over": 2,
         "above_one": 0
       }
@@ -375,17 +375,17 @@
       "over_1pct": 0,
       "over_2pct": 0,
       "total_over_kwh": 51.05842468977653,
-      "mean_error_kwh": -44.0088493190241,
-      "mae_kwh": 46.56177055351293,
-      "mean_error_pct": -1.312961650578756,
+      "mean_error_kwh": -43.932407858674104,
+      "mae_kwh": 46.48532909316293,
+      "mean_error_pct": -1.3104634331352922,
       "min_signed_pct": -3.6645560968235666,
-      "total_under_kwh": 1811.4123974507406,
-      "mean_abs_pct": 1.381029515965049,
+      "total_under_kwh": 1808.3547390367407,
+      "mean_abs_pct": 1.3785312985215852,
       "compressor_over_count": 25,
-      "after_shift_bias_kwh": -23.81511103655835,
-      "after_shift_mae_kwh": 29.862180133440386,
+      "after_shift_bias_kwh": -23.73866957620835,
+      "after_shift_mae_kwh": 29.785738673090385,
       "after_shift_excess_kwh": 120.94138193764073,
-      "after_shift_shortfall_kwh": 1073.5458233999748,
+      "after_shift_shortfall_kwh": 1070.4881649859747,
       "alignment_fix_bias_kwh": -19.72711380263553,
       "alignment_fix_mae_kwh": 19.72711380263553,
       "alignment_fix_excess_kwh": 0.0,
@@ -436,7 +436,7 @@
     "above_one_resolved": 0,
     "new_above_one": 0,
     "shortfall_increased": 0,
-    "shortfall_decreased": 1,
+    "shortfall_decreased": 0,
     "compressor_improved": 0
   },
   "3000_conservative": {
@@ -444,7 +444,7 @@
     "isolated": {
       "previous": {
         "excess": 34.05084834187596,
-        "shortfall": 1257.798296573133,
+        "shortfall": 1257.448063588133,
         "over": 2,
         "above_one": 1
       },
@@ -456,7 +456,7 @@
       },
       "alignment_only": {
         "excess": 34.05084834187596,
-        "shortfall": 1257.798296573133,
+        "shortfall": 1257.448063588133,
         "over": 2,
         "above_one": 1
       },
@@ -485,17 +485,17 @@
       "over_1pct": 1,
       "over_2pct": 0,
       "total_over_kwh": 34.05084834187596,
-      "mean_error_kwh": -30.593686205781427,
-      "mae_kwh": 32.296228622875226,
-      "mean_error_pct": -1.684058017681251,
+      "mean_error_kwh": -30.584930381156425,
+      "mae_kwh": 32.28747279825022,
+      "mean_error_pct": -1.6836362320451388,
       "min_signed_pct": -4.79594381614645,
-      "total_under_kwh": 1257.798296573133,
-      "mean_abs_pct": 1.7868874030186375,
+      "total_under_kwh": 1257.448063588133,
+      "mean_abs_pct": 1.786465617382525,
       "compressor_over_count": 21,
-      "after_shift_bias_kwh": -12.304106797732109,
-      "after_shift_mae_kwh": 17.268555214808764,
+      "after_shift_bias_kwh": -12.295350973107109,
+      "after_shift_mae_kwh": 17.259799390183762,
       "after_shift_excess_kwh": 99.28896834153308,
-      "after_shift_shortfall_kwh": 591.4532402508174,
+      "after_shift_shortfall_kwh": 591.1030072658175,
       "alignment_fix_bias_kwh": -15.591398812060085,
       "alignment_fix_mae_kwh": 16.819989221453756,
       "alignment_fix_excess_kwh": 24.571808187873415,
@@ -546,7 +546,7 @@
     "above_one_resolved": 0,
     "new_above_one": 0,
     "shortfall_increased": 0,
-    "shortfall_decreased": 1,
+    "shortfall_decreased": 0,
     "compressor_improved": 0
   },
   "3000_moderate": {
@@ -774,25 +774,25 @@
     "isolated": {
       "previous": {
         "excess": 117.61348445717204,
-        "shortfall": 1832.054876204174,
+        "shortfall": 1827.8774287831743,
         "over": 6,
         "above_one": 2
       },
       "duration_only": {
         "excess": 117.61348445717204,
-        "shortfall": 1827.877428783174,
+        "shortfall": 1827.8774287831743,
         "over": 6,
         "above_one": 2
       },
       "alignment_only": {
         "excess": 117.61348445717204,
-        "shortfall": 1832.054876204174,
+        "shortfall": 1827.8774287831743,
         "over": 6,
         "above_one": 2
       },
       "combined": {
         "excess": 117.61348445717204,
-        "shortfall": 1827.877428783174,
+        "shortfall": 1827.8774287831743,
         "over": 6,
         "above_one": 2
       }
@@ -804,8 +804,8 @@
     "with_staging": 40,
     "before": {
       "p90": 2.604492753153405,
-      "median": 1.3758036938136655,
-      "worst": 3.9706707897878735,
+      "median": 1.3299265218703424,
+      "worst": 3.9381514793415726,
       "over_count": 6,
       "max_over": 2.1749605088974895,
       "within_10": 40,
@@ -815,17 +815,17 @@
       "over_1pct": 2,
       "over_2pct": 1,
       "total_over_kwh": 117.61348445717204,
-      "mean_error_kwh": -42.861034793675046,
-      "mae_kwh": 48.74170901653365,
-      "mean_error_pct": -1.2419147932232564,
-      "min_signed_pct": -3.9706707897878735,
-      "total_under_kwh": 1832.054876204174,
-      "mean_abs_pct": 1.451620623850344,
+      "mean_error_kwh": -42.75659860815006,
+      "mae_kwh": 48.63727283100866,
+      "mean_error_pct": -1.2388079518649326,
+      "min_signed_pct": -3.9381514793415726,
+      "total_under_kwh": 1827.8774287831743,
+      "mean_abs_pct": 1.4485137824920205,
       "compressor_over_count": 25,
-      "after_shift_bias_kwh": -27.508880188160912,
-      "after_shift_mae_kwh": 35.49845390138671,
+      "after_shift_bias_kwh": -27.404444002635913,
+      "after_shift_mae_kwh": 35.39401771586171,
       "after_shift_excess_kwh": 159.79147426451598,
-      "after_shift_shortfall_kwh": 1260.1466817909525,
+      "after_shift_shortfall_kwh": 1255.9692343699523,
       "alignment_fix_bias_kwh": -17.161801721609695,
       "alignment_fix_mae_kwh": 17.473090499812166,
       "alignment_fix_excess_kwh": 6.2257755640494565,
@@ -876,7 +876,7 @@
     "above_one_resolved": 0,
     "new_above_one": 0,
     "shortfall_increased": 0,
-    "shortfall_decreased": 2,
+    "shortfall_decreased": 0,
     "compressor_improved": 0
   },
   "8000_conservative": {
@@ -884,25 +884,25 @@
     "isolated": {
       "previous": {
         "excess": 25.840560862711527,
-        "shortfall": 1004.5545233731125,
+        "shortfall": 1004.4692508871124,
         "over": 6,
         "above_one": 0
       },
       "duration_only": {
         "excess": 25.840560862711527,
-        "shortfall": 1004.4692508871125,
+        "shortfall": 1004.4692508871124,
         "over": 6,
         "above_one": 0
       },
       "alignment_only": {
         "excess": 25.840560862711527,
-        "shortfall": 1004.5545233731125,
+        "shortfall": 1004.4692508871124,
         "over": 6,
         "above_one": 0
       },
       "combined": {
         "excess": 25.840560862711527,
-        "shortfall": 1004.4692508871125,
+        "shortfall": 1004.4692508871124,
         "over": 6,
         "above_one": 0
       }
@@ -913,7 +913,7 @@
     "median_cards": 161.0,
     "with_staging": 40,
     "before": {
-      "p90": 2.7437235501730504,
+      "p90": 2.7379890439420635,
       "median": 1.3788277052160216,
       "worst": 3.661057205529645,
       "over_count": 6,
@@ -925,17 +925,17 @@
       "over_1pct": 0,
       "over_2pct": 0,
       "total_over_kwh": 25.840560862711527,
-      "mean_error_kwh": -24.467849062760024,
-      "mae_kwh": 25.7598771058956,
-      "mean_error_pct": -1.312441759257389,
+      "mean_error_kwh": -24.46571725061002,
+      "mae_kwh": 25.757745293745597,
+      "mean_error_pct": -1.3122824674176394,
       "min_signed_pct": -3.661057205529645,
-      "total_under_kwh": 1004.5545233731125,
-      "mean_abs_pct": 1.378614370388363,
+      "total_under_kwh": 1004.4692508871124,
+      "mean_abs_pct": 1.3784550785486134,
       "compressor_over_count": 18,
-      "after_shift_bias_kwh": -9.746011719627312,
-      "after_shift_mae_kwh": 17.839582985908955,
+      "after_shift_bias_kwh": -9.743879907477313,
+      "after_shift_mae_kwh": 17.837451173758954,
       "after_shift_excess_kwh": 161.8714253256328,
-      "after_shift_shortfall_kwh": 551.7118941107253,
+      "after_shift_shortfall_kwh": 551.6266216247253,
       "alignment_fix_bias_kwh": -14.96498332570129,
       "alignment_fix_mae_kwh": 15.964661819569862,
       "alignment_fix_excess_kwh": 19.993569877371442,
@@ -986,7 +986,7 @@
     "above_one_resolved": 0,
     "new_above_one": 0,
     "shortfall_increased": 0,
-    "shortfall_decreased": 1,
+    "shortfall_decreased": 0,
     "compressor_improved": 0
   },
   "8000_moderate": {
@@ -994,25 +994,25 @@
     "isolated": {
       "previous": {
         "excess": 25.587527825454345,
-        "shortfall": 1800.4367892611672,
+        "shortfall": 1796.778548273167,
         "over": 3,
         "above_one": 0
       },
       "duration_only": {
         "excess": 25.587527825454345,
-        "shortfall": 1796.7785482731672,
+        "shortfall": 1796.778548273167,
         "over": 3,
         "above_one": 0
       },
       "alignment_only": {
         "excess": 25.587527825454345,
-        "shortfall": 1800.4367892611672,
+        "shortfall": 1796.778548273167,
         "over": 3,
         "above_one": 0
       },
       "combined": {
         "excess": 25.587527825454345,
-        "shortfall": 1796.7785482731672,
+        "shortfall": 1796.778548273167,
         "over": 3,
         "above_one": 0
       }
@@ -1035,17 +1035,17 @@
       "over_1pct": 0,
       "over_2pct": 0,
       "total_over_kwh": 25.587527825454345,
-      "mean_error_kwh": -44.37123153589282,
-      "mae_kwh": 45.65060792716554,
-      "mean_error_pct": -1.2734160470457692,
+      "mean_error_kwh": -44.27977551119282,
+      "mae_kwh": 45.55915190246553,
+      "mean_error_pct": -1.271464262960588,
       "min_signed_pct": -4.452976975505679,
-      "total_under_kwh": 1800.4367892611672,
-      "mean_abs_pct": 1.3091496578809239,
+      "total_under_kwh": 1796.778548273167,
+      "mean_abs_pct": 1.3071978737957426,
       "compressor_over_count": 20,
-      "after_shift_bias_kwh": -26.764994644469713,
-      "after_shift_mae_kwh": 32.797939248979276,
+      "after_shift_bias_kwh": -26.673538619769715,
+      "after_shift_mae_kwh": 32.706483224279275,
       "after_shift_excess_kwh": 120.65889209019122,
-      "after_shift_shortfall_kwh": 1191.2586778689797,
+      "after_shift_shortfall_kwh": 1187.6004368809797,
       "alignment_fix_bias_kwh": -18.444990827326283,
       "alignment_fix_mae_kwh": 18.916948701544857,
       "alignment_fix_excess_kwh": 9.439157484371464,
@@ -1096,7 +1096,7 @@
     "above_one_resolved": 0,
     "new_above_one": 0,
     "shortfall_increased": 0,
-    "shortfall_decreased": 1,
+    "shortfall_decreased": 0,
     "compressor_improved": 0
   },
   "9000_conservative": {
@@ -1104,25 +1104,25 @@
     "isolated": {
       "previous": {
         "excess": 88.70698591636688,
-        "shortfall": 1183.41154800162,
+        "shortfall": 1183.1268180486197,
         "over": 7,
         "above_one": 2
       },
       "duration_only": {
         "excess": 88.70698591636688,
-        "shortfall": 1183.1268180486202,
+        "shortfall": 1183.1268180486197,
         "over": 7,
         "above_one": 2
       },
       "alignment_only": {
         "excess": 88.70698591636688,
-        "shortfall": 1183.41154800162,
+        "shortfall": 1183.1268180486197,
         "over": 7,
         "above_one": 2
       },
       "combined": {
         "excess": 88.70698591636688,
-        "shortfall": 1183.1268180486202,
+        "shortfall": 1183.1268180486197,
         "over": 7,
         "above_one": 2
       }
@@ -1145,17 +1145,17 @@
       "over_1pct": 2,
       "over_2pct": 0,
       "total_over_kwh": 88.70698591636688,
-      "mean_error_kwh": -27.36761405213133,
-      "mae_kwh": 31.802963347949674,
-      "mean_error_pct": -1.4706347268290891,
+      "mean_error_kwh": -27.36049580330632,
+      "mae_kwh": 31.795845099124666,
+      "mean_error_pct": -1.4703144019869792,
       "min_signed_pct": -4.8734387649129065,
-      "total_under_kwh": 1183.41154800162,
-      "mean_abs_pct": 1.701495577645981,
+      "total_under_kwh": 1183.1268180486197,
+      "mean_abs_pct": 1.701175252803871,
       "compressor_over_count": 23,
-      "after_shift_bias_kwh": -15.49967839203811,
-      "after_shift_mae_kwh": 18.86545211152628,
+      "after_shift_bias_kwh": -15.49256014321311,
+      "after_shift_mae_kwh": 18.858333862701283,
       "after_shift_excess_kwh": 67.31547438976344,
-      "after_shift_shortfall_kwh": 687.3026100712879,
+      "after_shift_shortfall_kwh": 687.0178801182878,
       "alignment_fix_bias_kwh": -17.399333179528867,
       "alignment_fix_mae_kwh": 17.446103102891204,
       "alignment_fix_excess_kwh": 0.9353984672467561,
@@ -1206,7 +1206,7 @@
     "above_one_resolved": 0,
     "new_above_one": 0,
     "shortfall_increased": 0,
-    "shortfall_decreased": 2,
+    "shortfall_decreased": 0,
     "compressor_improved": 0
   },
   "9000_moderate": {
@@ -1214,25 +1214,25 @@
     "isolated": {
       "previous": {
         "excess": 44.20347741929254,
-        "shortfall": 1878.6784850561417,
+        "shortfall": 1876.632058012142,
         "over": 2,
         "above_one": 1
       },
       "duration_only": {
         "excess": 44.20347741929254,
-        "shortfall": 1876.6320580121417,
+        "shortfall": 1876.632058012142,
         "over": 2,
         "above_one": 1
       },
       "alignment_only": {
         "excess": 44.20347741929254,
-        "shortfall": 1878.6784850561417,
+        "shortfall": 1876.632058012142,
         "over": 2,
         "above_one": 1
       },
       "combined": {
         "excess": 44.20347741929254,
-        "shortfall": 1876.6320580121417,
+        "shortfall": 1876.632058012142,
         "over": 2,
         "above_one": 1
       }
@@ -1243,7 +1243,7 @@
     "median_cards": 161.0,
     "with_staging": 40,
     "before": {
-      "p90": 2.6081157121782668,
+      "p90": 2.563108872220984,
       "median": 1.2712833120500036,
       "worst": 3.4619442394990423,
       "over_count": 2,
@@ -1255,17 +1255,17 @@
       "over_1pct": 1,
       "over_2pct": 0,
       "total_over_kwh": 44.20347741929254,
-      "mean_error_kwh": -45.861875190921225,
-      "mae_kwh": 48.072049061885856,
-      "mean_error_pct": -1.324255143646275,
+      "mean_error_kwh": -45.810714514821235,
+      "mae_kwh": 48.02088838578586,
+      "mean_error_pct": -1.3230049536474617,
       "min_signed_pct": -3.4619442394990423,
-      "total_under_kwh": 1878.6784850561417,
-      "mean_abs_pct": 1.3947019497244044,
+      "total_under_kwh": 1876.632058012142,
+      "mean_abs_pct": 1.3934517597255909,
       "compressor_over_count": 26,
-      "after_shift_bias_kwh": -32.543621324095476,
-      "after_shift_mae_kwh": 35.33365464735742,
+      "after_shift_bias_kwh": -32.49246064799548,
+      "after_shift_mae_kwh": 35.282493971257416,
       "after_shift_excess_kwh": 55.800666465238805,
-      "after_shift_shortfall_kwh": 1357.545519429058,
+      "after_shift_shortfall_kwh": 1355.499092385058,
       "alignment_fix_bias_kwh": -20.91921101167886,
       "alignment_fix_mae_kwh": 20.91921101167886,
       "alignment_fix_excess_kwh": 0.0,
@@ -1316,7 +1316,7 @@
     "above_one_resolved": 0,
     "new_above_one": 0,
     "shortfall_increased": 0,
-    "shortfall_decreased": 1,
+    "shortfall_decreased": 0,
     "compressor_improved": 0
   },
   "10000_conservative": {
@@ -1324,7 +1324,7 @@
     "isolated": {
       "previous": {
         "excess": 43.06985547924319,
-        "shortfall": 1061.6887039547962,
+        "shortfall": 1061.6374994547962,
         "over": 7,
         "above_one": 0
       },
@@ -1336,7 +1336,7 @@
       },
       "alignment_only": {
         "excess": 43.06985547924319,
-        "shortfall": 1061.6887039547962,
+        "shortfall": 1061.6374994547962,
         "over": 7,
         "above_one": 0
       },
@@ -1365,17 +1365,17 @@
       "over_1pct": 0,
       "over_2pct": 0,
       "total_over_kwh": 43.06985547924319,
-      "mean_error_kwh": -25.465471211888826,
-      "mae_kwh": 27.618963985850986,
-      "mean_error_pct": -1.5364499354818049,
+      "mean_error_kwh": -25.464191099388824,
+      "mae_kwh": 27.617683873350984,
+      "mean_error_pct": -1.5363661742130346,
       "min_signed_pct": -6.544166916086476,
-      "total_under_kwh": 1061.6887039547962,
-      "mean_abs_pct": 1.6671796833250014,
+      "total_under_kwh": 1061.6374994547962,
+      "mean_abs_pct": 1.6670959220562314,
       "compressor_over_count": 23,
-      "after_shift_bias_kwh": -7.944606685971232,
-      "after_shift_mae_kwh": 18.232008950471833,
+      "after_shift_bias_kwh": -7.943326573471232,
+      "after_shift_mae_kwh": 18.23072883797183,
       "after_shift_excess_kwh": 205.74804529001202,
-      "after_shift_shortfall_kwh": 523.5323127288613,
+      "after_shift_shortfall_kwh": 523.4811082288613,
       "alignment_fix_bias_kwh": -15.948293084330231,
       "alignment_fix_mae_kwh": 16.313935175019495,
       "alignment_fix_excess_kwh": 7.312841813785269,
@@ -1426,7 +1426,7 @@
     "above_one_resolved": 0,
     "new_above_one": 0,
     "shortfall_increased": 0,
-    "shortfall_decreased": 1,
+    "shortfall_decreased": 0,
     "compressor_improved": 0
   },
   "10000_moderate": {
@@ -1434,25 +1434,25 @@
     "isolated": {
       "previous": {
         "excess": 56.79048534629965,
-        "shortfall": 1715.56356984049,
+        "shortfall": 1715.1264300724902,
         "over": 6,
         "above_one": 0
       },
       "duration_only": {
         "excess": 56.79048534629965,
-        "shortfall": 1715.12643007249,
+        "shortfall": 1715.1264300724902,
         "over": 6,
         "above_one": 0
       },
       "alignment_only": {
         "excess": 56.79048534629965,
-        "shortfall": 1715.56356984049,
+        "shortfall": 1715.1264300724902,
         "over": 6,
         "above_one": 0
       },
       "combined": {
         "excess": 56.79048534629965,
-        "shortfall": 1715.12643007249,
+        "shortfall": 1715.1264300724902,
         "over": 6,
         "above_one": 0
       }
@@ -1475,17 +1475,17 @@
       "over_1pct": 0,
       "over_2pct": 0,
       "total_over_kwh": 56.79048534629965,
-      "mean_error_kwh": -41.469327112354755,
-      "mae_kwh": 44.30885137966974,
-      "mean_error_pct": -1.2974935019429468,
+      "mean_error_kwh": -41.45839861815476,
+      "mae_kwh": 44.297922885469745,
+      "mean_error_pct": -1.2971684471111429,
       "min_signed_pct": -4.317609399486399,
-      "total_under_kwh": 1715.56356984049,
-      "mean_abs_pct": 1.3866899516281241,
+      "total_under_kwh": 1715.1264300724902,
+      "mean_abs_pct": 1.3863648967963205,
       "compressor_over_count": 22,
-      "after_shift_bias_kwh": -22.082704751060756,
-      "after_shift_mae_kwh": 27.11411910242689,
+      "after_shift_bias_kwh": -22.071776256860755,
+      "after_shift_mae_kwh": 27.10319060822689,
       "after_shift_excess_kwh": 100.62828702732267,
-      "after_shift_shortfall_kwh": 983.9364770697529,
+      "after_shift_shortfall_kwh": 983.4993373017529,
       "alignment_fix_bias_kwh": -19.627698188680235,
       "alignment_fix_mae_kwh": 19.63421295585192,
       "alignment_fix_excess_kwh": 0.1302953434336871,
@@ -1536,7 +1536,7 @@
     "above_one_resolved": 0,
     "new_above_one": 0,
     "shortfall_increased": 0,
-    "shortfall_decreased": 1,
+    "shortfall_decreased": 0,
     "compressor_improved": 0
   },
   "11000_conservative": {
@@ -1544,7 +1544,7 @@
     "isolated": {
       "previous": {
         "excess": 48.46837119198722,
-        "shortfall": 1171.4770332557543,
+        "shortfall": 1171.0875068127543,
         "over": 4,
         "above_one": 1
       },
@@ -1556,7 +1556,7 @@
       },
       "alignment_only": {
         "excess": 48.46837119198722,
-        "shortfall": 1171.4770332557543,
+        "shortfall": 1171.0875068127543,
         "over": 4,
         "above_one": 1
       },
@@ -1585,17 +1585,17 @@
       "over_1pct": 1,
       "over_2pct": 0,
       "total_over_kwh": 48.46837119198722,
-      "mean_error_kwh": -28.075216551594178,
-      "mae_kwh": 30.49863511119354,
-      "mean_error_pct": -1.5164750546177486,
+      "mean_error_kwh": -28.06547839051918,
+      "mae_kwh": 30.488896950118537,
+      "mean_error_pct": -1.515919984472096,
       "min_signed_pct": -5.542561096089821,
-      "total_under_kwh": 1171.4770332557543,
-      "mean_abs_pct": 1.6484247779824228,
+      "total_under_kwh": 1171.0875068127543,
+      "mean_abs_pct": 1.6478697078367703,
       "compressor_over_count": 23,
-      "after_shift_bias_kwh": -11.030835294232887,
-      "after_shift_mae_kwh": 16.28119600865559,
+      "after_shift_bias_kwh": -11.021097133157888,
+      "after_shift_mae_kwh": 16.27145784758059,
       "after_shift_excess_kwh": 105.00721428845407,
-      "after_shift_shortfall_kwh": 546.2406260577695,
+      "after_shift_shortfall_kwh": 545.8510996147695,
       "alignment_fix_bias_kwh": -16.595062609051475,
       "alignment_fix_mae_kwh": 17.07759421532669,
       "alignment_fix_excess_kwh": 9.650632125504274,
@@ -1646,7 +1646,7 @@
     "above_one_resolved": 0,
     "new_above_one": 0,
     "shortfall_increased": 0,
-    "shortfall_decreased": 1,
+    "shortfall_decreased": 0,
     "compressor_improved": 0
   },
   "11000_moderate": {
@@ -1654,25 +1654,25 @@
     "isolated": {
       "previous": {
         "excess": 28.58415859561137,
-        "shortfall": 1850.6850886718626,
+        "shortfall": 1847.4832895738623,
         "over": 3,
         "above_one": 0
       },
       "duration_only": {
         "excess": 28.58415859561137,
-        "shortfall": 1847.4832895738625,
+        "shortfall": 1847.4832895738623,
         "over": 3,
         "above_one": 0
       },
       "alignment_only": {
         "excess": 28.58415859561137,
-        "shortfall": 1850.6850886718626,
+        "shortfall": 1847.4832895738623,
         "over": 3,
         "above_one": 0
       },
       "combined": {
         "excess": 28.58415859561137,
-        "shortfall": 1847.4832895738625,
+        "shortfall": 1847.4832895738623,
         "over": 3,
         "above_one": 0
       }
@@ -1695,17 +1695,17 @@
       "over_1pct": 0,
       "over_2pct": 0,
       "total_over_kwh": 28.58415859561137,
-      "mean_error_kwh": -45.55252325190628,
-      "mae_kwh": 46.98173118168685,
-      "mean_error_pct": -1.30650081891128,
+      "mean_error_kwh": -45.47247827445627,
+      "mae_kwh": 46.90168620423684,
+      "mean_error_pct": -1.303807990700668,
       "min_signed_pct": -3.5149573551297664,
-      "total_under_kwh": 1850.6850886718626,
-      "mean_abs_pct": 1.342623278306584,
+      "total_under_kwh": 1847.4832895738623,
+      "mean_abs_pct": 1.3399304500959721,
       "compressor_over_count": 21,
-      "after_shift_bias_kwh": -25.6825124851345,
-      "after_shift_mae_kwh": 30.842841282125768,
+      "after_shift_bias_kwh": -25.602467507684498,
+      "after_shift_mae_kwh": 30.76279630467577,
       "after_shift_excess_kwh": 103.20657593982544,
-      "after_shift_shortfall_kwh": 1130.5070753452053,
+      "after_shift_shortfall_kwh": 1127.3052762472053,
       "alignment_fix_bias_kwh": -20.36898883360147,
       "alignment_fix_mae_kwh": 20.656821311235394,
       "alignment_fix_excess_kwh": 5.756649552678454,
@@ -1756,7 +1756,7 @@
     "above_one_resolved": 0,
     "new_above_one": 0,
     "shortfall_increased": 0,
-    "shortfall_decreased": 2,
+    "shortfall_decreased": 0,
     "compressor_improved": 0
   },
   "15000_conservative": {
@@ -1984,7 +1984,7 @@
     "isolated": {
       "previous": {
         "excess": 278.921681934283,
-        "shortfall": 8736.643646783034,
+        "shortfall": 8726.740863707033,
         "over": 22,
         "above_one": 3
       },
@@ -1996,7 +1996,7 @@
       },
       "alignment_only": {
         "excess": 278.921681934283,
-        "shortfall": 8736.643646783034,
+        "shortfall": 8726.740863707033,
         "over": 22,
         "above_one": 3
       },
@@ -2025,17 +2025,17 @@
       "over_1pct": 3,
       "over_2pct": 0,
       "total_over_kwh": 278.921681934283,
-      "mean_error_kwh": -35.240508186869796,
-      "mae_kwh": 37.56485553632215,
-      "mean_error_pct": -1.3907349700256897,
+      "mean_error_kwh": -35.199246590719795,
+      "mae_kwh": 37.523593940172155,
+      "mean_error_pct": -1.3889006302953026,
       "min_signed_pct": -6.539141102538405,
-      "total_under_kwh": 8736.643646783034,
-      "mean_abs_pct": 1.4810778402889717,
+      "total_under_kwh": 8726.740863707033,
+      "mean_abs_pct": 1.4792435005585847,
       "compressor_over_count": 140,
-      "after_shift_bias_kwh": -18.432408130790638,
-      "after_shift_mae_kwh": 23.93965594418389,
+      "after_shift_bias_kwh": -18.391146534640637,
+      "after_shift_mae_kwh": 23.898394348033893,
       "after_shift_excess_kwh": 660.8697376071907,
-      "after_shift_shortfall_kwh": 5084.6476889969435,
+      "after_shift_shortfall_kwh": 5074.744905920943,
       "alignment_fix_bias_kwh": -16.875607281461537,
       "alignment_fix_mae_kwh": 17.5990204134307,
       "alignment_fix_excess_kwh": 86.80957583629979,
@@ -2086,20 +2086,20 @@
     "above_one_resolved": 0,
     "new_above_one": 0,
     "shortfall_increased": 0,
-    "shortfall_decreased": 6,
+    "shortfall_decreased": 0,
     "compressor_improved": 0,
     "paired_intervals": {
       "seeds": 120,
       "resamples": 10000,
       "mean_error_pp": {
-        "change": 0.0018343397303870615,
-        "lower": 4.185130497609176e-05,
-        "upper": 0.004469104240689089
+        "change": 0.0,
+        "lower": 0.0,
+        "upper": 0.0
       },
       "mean_abs_error_pp": {
-        "change": -0.0018343397303870615,
-        "lower": -0.004469104240689089,
-        "upper": -4.185130497609176e-05
+        "change": 0.0,
+        "lower": 0.0,
+        "upper": 0.0
       },
       "over_rate_pp": {
         "change": 0.0,
@@ -2107,9 +2107,9 @@
         "upper": 0.0
       },
       "mean_error_kwh": {
-        "change": 0.041261596149998546,
-        "lower": 0.0008111773583332631,
-        "upper": 0.10085907181249544
+        "change": 0.0,
+        "lower": 0.0,
+        "upper": 0.0
       }
     }
   },
@@ -2118,7 +2118,7 @@
     "isolated": {
       "previous": {
         "excess": 315.70362289939453,
-        "shortfall": 5876.1337663078975,
+        "shortfall": 5868.212805412897,
         "over": 26,
         "above_one": 6
       },
@@ -2130,7 +2130,7 @@
       },
       "alignment_only": {
         "excess": 315.70362289939453,
-        "shortfall": 5876.1337663078975,
+        "shortfall": 5868.212805412897,
         "over": 26,
         "above_one": 6
       },
@@ -2148,28 +2148,28 @@
     "with_staging": 160,
     "before": {
       "p90": 2.889817336951895,
-      "median": 1.3788277052160216,
+      "median": 1.3691849012414232,
       "worst": 6.265391744079152,
       "over_count": 26,
       "max_over": 2.1749605088974895,
       "within_10": 160,
-      "signed_median": -1.32844663303232,
+      "signed_median": -1.306575644450838,
       "compressor_mae_kwh": 10.690164221838996,
       "compressor_bias_kwh": 0.6648376697900964,
       "over_1pct": 6,
       "over_2pct": 2,
       "total_over_kwh": 315.70362289939453,
-      "mean_error_kwh": -34.75268839630314,
-      "mae_kwh": 38.698983682545574,
-      "mean_error_pct": -1.3273082203935258,
+      "mean_error_kwh": -34.703182390709394,
+      "mae_kwh": 38.649477676951825,
+      "mean_error_pct": -1.3260037410727121,
       "min_signed_pct": -6.265391744079152,
-      "total_under_kwh": 5876.1337663078975,
-      "mean_abs_pct": 1.5148435564875442,
+      "total_under_kwh": 5868.212805412897,
+      "mean_abs_pct": 1.5135390771667305,
       "compressor_over_count": 88,
-      "after_shift_bias_kwh": -19.35903963224707,
-      "after_shift_mae_kwh": 27.10075906459959,
+      "after_shift_bias_kwh": -19.309533626653323,
+      "after_shift_mae_kwh": 27.05125305900584,
       "after_shift_excess_kwh": 619.3375545882013,
-      "after_shift_shortfall_kwh": 3716.783895747733,
+      "after_shift_shortfall_kwh": 3708.862934852733,
       "alignment_fix_bias_kwh": -16.05174755664924,
       "alignment_fix_mae_kwh": 16.673149574305796,
       "alignment_fix_excess_kwh": 49.71216141252455,
@@ -2220,20 +2220,20 @@
     "above_one_resolved": 0,
     "new_above_one": 0,
     "shortfall_increased": 0,
-    "shortfall_decreased": 4,
+    "shortfall_decreased": 0,
     "compressor_improved": 0,
     "paired_intervals": {
       "seeds": 80,
       "resamples": 10000,
       "mean_error_pp": {
-        "change": 0.0013044793208136327,
-        "lower": 3.982295993740781e-05,
-        "upper": 0.003011429580364315
+        "change": 0.0,
+        "lower": 0.0,
+        "upper": 0.0
       },
       "mean_abs_error_pp": {
-        "change": -0.0013044793208136327,
-        "lower": -0.0030114295803643156,
-        "upper": -3.982295993740781e-05
+        "change": 0.0,
+        "lower": 0.0,
+        "upper": 0.0
       },
       "over_rate_pp": {
         "change": 0.0,
@@ -2241,9 +2241,9 @@
         "upper": 0.0
       },
       "mean_error_kwh": {
-        "change": 0.04950600559375005,
-        "lower": 0.0005329530375007607,
-        "upper": 0.1155791864623443
+        "change": 0.0,
+        "lower": 0.0,
+        "upper": 0.0
       }
     }
   },
@@ -2252,25 +2252,25 @@
     "isolated": {
       "previous": {
         "excess": 132.91046333565941,
-        "shortfall": 3062.0900330577615,
+        "shortfall": 3059.7588760607614,
         "over": 9,
         "above_one": 3
       },
       "duration_only": {
         "excess": 132.91046333565941,
-        "shortfall": 3059.758876060762,
+        "shortfall": 3059.7588760607614,
         "over": 9,
         "above_one": 3
       },
       "alignment_only": {
         "excess": 132.91046333565941,
-        "shortfall": 3062.0900330577615,
+        "shortfall": 3059.7588760607614,
         "over": 9,
         "above_one": 3
       },
       "combined": {
         "excess": 132.91046333565941,
-        "shortfall": 3059.758876060762,
+        "shortfall": 3059.7588760607614,
         "over": 9,
         "above_one": 3
       }
@@ -2293,17 +2293,17 @@
       "over_1pct": 3,
       "over_2pct": 0,
       "total_over_kwh": 132.91046333565941,
-      "mean_error_kwh": -36.61474462152628,
-      "mae_kwh": 39.93750620491777,
-      "mean_error_pct": -1.397444935237682,
+      "mean_error_kwh": -36.585605159063775,
+      "mae_kwh": 39.908366742455264,
+      "mean_error_pct": -1.3966596778172204,
       "min_signed_pct": -4.8734387649129065,
-      "total_under_kwh": 3062.0900330577615,
-      "mean_abs_pct": 1.5480987636851926,
+      "total_under_kwh": 3059.7588760607614,
+      "mean_abs_pct": 1.547313506264731,
       "compressor_over_count": 49,
-      "after_shift_bias_kwh": -24.021649858066795,
-      "after_shift_mae_kwh": 27.09955337944185,
+      "after_shift_bias_kwh": -23.992510395604295,
+      "after_shift_mae_kwh": 27.07041391697935,
       "after_shift_excess_kwh": 123.11614085500224,
-      "after_shift_shortfall_kwh": 2044.8481295003457,
+      "after_shift_shortfall_kwh": 2042.5169725033459,
       "alignment_fix_bias_kwh": -19.159272095603864,
       "alignment_fix_mae_kwh": 19.182657057285034,
       "alignment_fix_excess_kwh": 0.9353984672467561,
@@ -2354,19 +2354,19 @@
     "above_one_resolved": 0,
     "new_above_one": 0,
     "shortfall_increased": 0,
-    "shortfall_decreased": 3,
+    "shortfall_decreased": 0,
     "compressor_improved": 0,
     "paired_intervals": {
       "seeds": 40,
       "resamples": 10000,
       "mean_error_pp": {
-        "change": 0.0007852574204617214,
+        "change": 0.0,
         "lower": 0.0,
-        "upper": 0.002340433608745379
+        "upper": 0.0
       },
       "mean_abs_error_pp": {
-        "change": -0.0007852574204617214,
-        "lower": -0.002340433608745379,
+        "change": 0.0,
+        "lower": 0.0,
         "upper": 0.0
       },
       "over_rate_pp": {
@@ -2375,9 +2375,9 @@
         "upper": 0.0
       },
       "mean_error_kwh": {
-        "change": 0.02913946246250134,
+        "change": 0.0,
         "lower": 0.0,
-        "upper": 0.08712096286250244
+        "upper": 0.0
       }
     }
   },
@@ -2386,25 +2386,25 @@
     "isolated": {
       "previous": {
         "excess": 99.86034082554283,
-        "shortfall": 2777.252273795286,
+        "shortfall": 2776.7639295272866,
         "over": 13,
         "above_one": 0
       },
       "duration_only": {
         "excess": 99.86034082554283,
-        "shortfall": 2776.763929527286,
+        "shortfall": 2776.7639295272866,
         "over": 13,
         "above_one": 0
       },
       "alignment_only": {
         "excess": 99.86034082554283,
-        "shortfall": 2777.252273795286,
+        "shortfall": 2776.7639295272866,
         "over": 13,
         "above_one": 0
       },
       "combined": {
         "excess": 99.86034082554283,
-        "shortfall": 2776.763929527286,
+        "shortfall": 2776.7639295272866,
         "over": 13,
         "above_one": 0
       }
@@ -2415,7 +2415,7 @@
     "median_cards": 160.0,
     "with_staging": 80,
     "before": {
-      "p90": 3.0597903951360736,
+      "p90": 3.0567749894603473,
       "median": 1.1869167560831704,
       "worst": 6.544166916086476,
       "over_count": 13,
@@ -2427,17 +2427,17 @@
       "over_1pct": 0,
       "over_2pct": 0,
       "total_over_kwh": 99.86034082554283,
-      "mean_error_kwh": -33.467399162121794,
-      "mae_kwh": 35.963907682760365,
-      "mean_error_pct": -1.4169717187123758,
+      "mean_error_kwh": -33.461294858771794,
+      "mae_kwh": 35.957803379410365,
+      "mean_error_pct": -1.4167673106620888,
       "min_signed_pct": -6.544166916086476,
-      "total_under_kwh": 2777.252273795286,
-      "mean_abs_pct": 1.526934817476563,
+      "total_under_kwh": 2776.7639295272866,
+      "mean_abs_pct": 1.526730409426276,
       "compressor_over_count": 45,
-      "after_shift_bias_kwh": -15.013655718515993,
-      "after_shift_mae_kwh": 22.67306402644936,
+      "after_shift_bias_kwh": -15.007551415165993,
+      "after_shift_mae_kwh": 22.66695972309936,
       "after_shift_excess_kwh": 306.3763323173347,
-      "after_shift_shortfall_kwh": 1507.4687897986141,
+      "after_shift_shortfall_kwh": 1506.9804455306141,
       "alignment_fix_bias_kwh": -17.787995636505233,
       "alignment_fix_mae_kwh": 17.974074065435705,
       "alignment_fix_excess_kwh": 7.443137157218956,
@@ -2488,19 +2488,19 @@
     "above_one_resolved": 0,
     "new_above_one": 0,
     "shortfall_increased": 0,
-    "shortfall_decreased": 2,
+    "shortfall_decreased": 0,
     "compressor_improved": 0,
     "paired_intervals": {
       "seeds": 40,
       "resamples": 10000,
       "mean_error_pp": {
-        "change": 0.00020440805028697773,
+        "change": 0.0,
         "lower": 0.0,
-        "upper": 0.0005713435164758501
+        "upper": 0.0
       },
       "mean_abs_error_pp": {
-        "change": -0.00020440805028697773,
-        "lower": -0.0005713435164758501,
+        "change": 0.0,
+        "lower": 0.0,
         "upper": 0.0
       },
       "over_rate_pp": {
@@ -2509,9 +2509,9 @@
         "upper": 0.0
       },
       "mean_error_kwh": {
-        "change": 0.006104303349997053,
+        "change": 0.0,
         "lower": 0.0,
-        "upper": 0.017672853799990663
+        "upper": 0.0
       }
     }
   },
@@ -2520,25 +2520,25 @@
     "isolated": {
       "previous": {
         "excess": 77.05252978759859,
-        "shortfall": 3022.1621219276167,
+        "shortfall": 3018.5707963866166,
         "over": 7,
         "above_one": 1
       },
       "duration_only": {
         "excess": 77.05252978759859,
-        "shortfall": 3018.570796386617,
+        "shortfall": 3018.5707963866166,
         "over": 7,
         "above_one": 1
       },
       "alignment_only": {
         "excess": 77.05252978759859,
-        "shortfall": 3022.1621219276167,
+        "shortfall": 3018.5707963866166,
         "over": 7,
         "above_one": 1
       },
       "combined": {
         "excess": 77.05252978759859,
-        "shortfall": 3018.570796386617,
+        "shortfall": 3018.5707963866166,
         "over": 7,
         "above_one": 1
       }
@@ -2561,17 +2561,17 @@
       "over_1pct": 1,
       "over_2pct": 0,
       "total_over_kwh": 77.05252978759859,
-      "mean_error_kwh": -36.81386990175023,
-      "mae_kwh": 38.740183146440195,
-      "mean_error_pct": -1.4114879367645143,
+      "mean_error_kwh": -36.76897833248773,
+      "mae_kwh": 38.69529157717769,
+      "mean_error_pct": -1.409863987586382,
       "min_signed_pct": -5.542561096089821,
-      "total_under_kwh": 3022.1621219276167,
-      "mean_abs_pct": 1.4955240281445032,
+      "total_under_kwh": 3018.5707963866166,
+      "mean_abs_pct": 1.4939000789663712,
       "compressor_over_count": 44,
-      "after_shift_bias_kwh": -18.35667388968369,
-      "after_shift_mae_kwh": 23.56201864539068,
+      "after_shift_bias_kwh": -18.31178232042119,
+      "after_shift_mae_kwh": 23.51712707612818,
       "after_shift_excess_kwh": 208.2137902282795,
-      "after_shift_shortfall_kwh": 1676.7477014029748,
+      "after_shift_shortfall_kwh": 1673.1563758619748,
       "alignment_fix_bias_kwh": -18.482025721326472,
       "alignment_fix_mae_kwh": 18.86720776328104,
       "alignment_fix_excess_kwh": 15.407281678182727,
@@ -2622,19 +2622,19 @@
     "above_one_resolved": 0,
     "new_above_one": 0,
     "shortfall_increased": 0,
-    "shortfall_decreased": 3,
+    "shortfall_decreased": 0,
     "compressor_improved": 0,
     "paired_intervals": {
       "seeds": 40,
       "resamples": 10000,
       "mean_error_pp": {
-        "change": 0.0016239491781321475,
+        "change": 0.0,
         "lower": 0.0,
-        "upper": 0.004474270084541212
+        "upper": 0.0
       },
       "mean_abs_error_pp": {
-        "change": -0.0016239491781321475,
-        "lower": -0.004474270084541212,
+        "change": 0.0,
+        "lower": 0.0,
         "upper": 0.0
       },
       "over_rate_pp": {
@@ -2643,9 +2643,9 @@
         "upper": 0.0
       },
       "mean_error_kwh": {
-        "change": 0.044891569262503594,
+        "change": 0.0,
         "lower": 0.0,
-        "upper": 0.1260506821875083
+        "upper": 0.0
       }
     }
   },
@@ -2654,7 +2654,7 @@
     "isolated": {
       "previous": {
         "excess": 904.4486387824784,
-        "shortfall": 23474.281841871594,
+        "shortfall": 23450.047271094594,
         "over": 77,
         "above_one": 13
       },
@@ -2666,7 +2666,7 @@
       },
       "alignment_only": {
         "excess": 904.4486387824784,
-        "shortfall": 23474.281841871594,
+        "shortfall": 23450.047271094594,
         "over": 77,
         "above_one": 13
       },
@@ -2684,7 +2684,7 @@
     "with_staging": 640,
     "before": {
       "p90": 3.01566243045482,
-      "median": 1.3143055876856284,
+      "median": 1.3110913611277946,
       "worst": 6.544166916086476,
       "over_count": 77,
       "max_over": 2.1749605088974895,
@@ -2695,17 +2695,17 @@
       "over_1pct": 13,
       "over_2pct": 2,
       "total_over_kwh": 904.4486387824784,
-      "mean_error_kwh": -35.26536437982674,
-      "mae_kwh": 38.091766376021994,
-      "mean_error_pct": -1.3815907426973366,
+      "mean_error_kwh": -35.22749786298768,
+      "mae_kwh": 38.05389985918293,
+      "mean_error_pct": -1.3802500436371279,
       "min_signed_pct": -6.544166916086476,
-      "total_under_kwh": 23474.281841871594,
-      "mean_abs_pct": 1.5054347803935328,
+      "total_under_kwh": 23450.047271094594,
+      "mean_abs_pct": 1.5040940813333241,
       "compressor_over_count": 366,
-      "after_shift_bias_kwh": -18.925910390391568,
-      "after_shift_mae_kwh": 24.919390251629093,
+      "after_shift_bias_kwh": -18.888043873552505,
+      "after_shift_mae_kwh": 24.88152373479003,
       "after_shift_excess_kwh": 1917.9135555960086,
-      "after_shift_shortfall_kwh": 14030.49620544661,
+      "after_shift_shortfall_kwh": 14006.26163466961,
       "alignment_fix_bias_kwh": -17.26995130138983,
       "alignment_fix_mae_kwh": 17.770912409363184,
       "alignment_fix_excess_kwh": 160.30755455147278,
@@ -2756,20 +2756,20 @@
     "above_one_resolved": 0,
     "new_above_one": 0,
     "shortfall_increased": 0,
-    "shortfall_decreased": 18,
+    "shortfall_decreased": 0,
     "compressor_improved": 0,
     "paired_intervals": {
       "seeds": 320,
       "resamples": 10000,
       "mean_error_pp": {
-        "change": 0.0013406990602086622,
-        "lower": 0.0004394990306611125,
-        "upper": 0.002498573064511039
+        "change": 0.0,
+        "lower": 0.0,
+        "upper": 0.0
       },
       "mean_abs_error_pp": {
-        "change": -0.0013406990602086622,
-        "lower": -0.0024985730645110398,
-        "upper": -0.0004394990306611128
+        "change": 0.0,
+        "lower": 0.0,
+        "upper": 0.0
       },
       "over_rate_pp": {
         "change": 0.0,
@@ -2777,9 +2777,9 @@
         "upper": 0.0
       },
       "mean_error_kwh": {
-        "change": 0.03786651683906221,
-        "lower": 0.013281739160506475,
-        "upper": 0.0674858136428874
+        "change": 0.0,
+        "lower": 0.0,
+        "upper": 0.0
       }
     }
   },
@@ -2922,7 +2922,7 @@
     "isolated": {
       "previous": {
         "excess": 1027.6543294652124,
-        "shortfall": 26646.015137833896,
+        "shortfall": 26621.780567056896,
         "over": 88,
         "above_one": 13
       },
@@ -2934,7 +2934,7 @@
       },
       "alignment_only": {
         "excess": 1027.6543294652124,
-        "shortfall": 26646.015137833896,
+        "shortfall": 26621.780567056896,
         "over": 88,
         "above_one": 13
       },
@@ -2952,7 +2952,7 @@
     "with_staging": 720,
     "before": {
       "p90": 3.0631272296380603,
-      "median": 1.3143055876856284,
+      "median": 1.3110913611277946,
       "worst": 7.931466275706501,
       "over_count": 88,
       "max_over": 2.1749605088974895,
@@ -2963,17 +2963,17 @@
       "over_1pct": 13,
       "over_2pct": 2,
       "total_over_kwh": 1027.6543294652124,
-      "mean_error_kwh": -35.58105667828984,
-      "mae_kwh": 38.43565203791543,
-      "mean_error_pct": -1.4033907255177624,
+      "mean_error_kwh": -35.547397552210676,
+      "mae_kwh": 38.40199291183627,
+      "mean_error_pct": -1.4021989930197991,
       "min_signed_pct": -7.931466275706501,
-      "total_under_kwh": 26646.015137833896,
-      "mean_abs_pct": 1.5257312798940175,
+      "total_under_kwh": 26621.780567056896,
+      "mean_abs_pct": 1.5245395473960544,
       "compressor_over_count": 414,
-      "after_shift_bias_kwh": -19.284190349761836,
-      "after_shift_mae_kwh": 25.54654588648161,
+      "after_shift_bias_kwh": -19.25053122368267,
+      "after_shift_mae_kwh": 25.512886760402445,
       "after_shift_excess_kwh": 2254.447993219118,
-      "after_shift_shortfall_kwh": 16139.06504504764,
+      "after_shift_shortfall_kwh": 16114.83047427064,
       "alignment_fix_bias_kwh": -17.221909210727652,
       "alignment_fix_mae_kwh": 17.674962072552734,
       "alignment_fix_excess_kwh": 163.09903025702963,
@@ -3024,20 +3024,20 @@
     "above_one_resolved": 0,
     "new_above_one": 0,
     "shortfall_increased": 0,
-    "shortfall_decreased": 18,
+    "shortfall_decreased": 0,
     "compressor_improved": 0,
     "paired_intervals": {
       "seeds": 360,
       "resamples": 10000,
       "mean_error_pp": {
-        "change": 0.001191732497963255,
-        "lower": 0.00040048727133435574,
-        "upper": 0.0022006980797054055
+        "change": 0.0,
+        "lower": 0.0,
+        "upper": 0.0
       },
       "mean_abs_error_pp": {
-        "change": -0.001191732497963255,
-        "lower": -0.002200698079705406,
-        "upper": -0.00040048727133435607
+        "change": 0.0,
+        "lower": 0.0,
+        "upper": 0.0
       },
       "over_rate_pp": {
         "change": 0.0,
@@ -3045,9 +3045,9 @@
         "upper": 0.0
       },
       "mean_error_kwh": {
-        "change": 0.033659126079166414,
-        "lower": 0.011903768228854096,
-        "upper": 0.05985642992301972
+        "change": 0.0,
+        "lower": 0.0,
+        "upper": 0.0
       }
     }
   },

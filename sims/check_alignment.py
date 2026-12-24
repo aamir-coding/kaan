@@ -70,7 +70,7 @@ def study(start, archive, drops=(0., .015, .035, .055)):
 
 
 def main():
-    baseline = Path(__file__).resolve().parents[1]/"docs/verification/repair_baseline.csv"
+    baseline = Path(__file__).resolve().parents[1]/"docs/verification/alignment_baseline.csv"
     with baseline.open(encoding="utf8", newline="") as f:
         archive = {(int(r["seed"]),float(r["fraction"])):r for r in csv.DictReader(f)}
     for start, filename in ((13000, "alignment_sensitivity"), (14000, "alignment_holdout"),

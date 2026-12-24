@@ -1,3 +1,3 @@
-18 changed shift subtotals, 132 changed stops
-previous_kwh excess 73.47087445762722 shortfall 239.49305312465134
-kwh excess 82.85085484862722 shortfall 224.63846273865133
+0 changed shift subtotals, 0 changed stops
+previous_kwh excess 0 shortfall 0
+kwh excess 0 shortfall 0

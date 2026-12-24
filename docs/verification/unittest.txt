@@ -159,8 +159,23 @@ test_floor_screen_lock_up_list (test_personas.Technician.test_floor_screen_lock_
 test_labels_link_every_motor (test_personas.Technician.test_labels_link_every_motor) ... ok
 test_late_buffered_energy_is_booked_not_lost (test_personas.Technician.test_late_buffered_energy_is_booked_not_lost) ... ok
 test_qr_encoder_matches_published_values (test_personas.Technician.test_qr_encoder_matches_published_values) ... ok
+test_adjacent_pairs_do_not_cross_work_order (test_repair_persistence.Persistence.test_adjacent_pairs_do_not_cross_work_order) ... ok
+test_alternation_cannot_lower_the_original_hurdle (test_repair_persistence.Persistence.test_alternation_cannot_lower_the_original_hurdle) ... ok
+test_clustered_first_week_waits_for_replication (test_repair_persistence.Persistence.test_clustered_first_week_waits_for_replication) ... ok
+test_final_review_cannot_originate_a_new_claim (test_repair_persistence.Persistence.test_final_review_cannot_originate_a_new_claim) ... ok
+test_final_review_requires_prior_strong_hit_and_both_halves (test_repair_persistence.Persistence.test_final_review_requires_prior_strong_hit_and_both_halves) ... ok
+test_ineffective_correlated_repair_is_held (test_repair_persistence.Persistence.test_ineffective_correlated_repair_is_held) ... ok
+test_serial_wait_is_visible_but_does_not_promise_credit (test_repair_persistence.Persistence.test_serial_wait_is_visible_but_does_not_promise_credit) ... ok
+test_step_is_not_serial_noise (test_repair_persistence.Persistence.test_step_is_not_serial_noise) ... ok
+test_work_order_with_only_one_low_week_cannot_pass_at_expiry (test_repair_persistence.Persistence.test_work_order_with_only_one_low_week_cannot_pass_at_expiry) ... ok
+test_adverse_followup_cannot_reconcile (test_repair_persistence.Reconciliation.test_adverse_followup_cannot_reconcile) ... ok
+test_day_18_caps_energy_and_preserves_prices (test_repair_persistence.Reconciliation.test_day_18_caps_energy_and_preserves_prices) ... ok
+test_legacy_limited_work_has_no_implied_budget (test_repair_persistence.Reconciliation.test_legacy_limited_work_has_no_implied_budget) ... ok
+test_missing_baseline_block_cannot_reconcile (test_repair_persistence.Reconciliation.test_missing_baseline_block_cannot_reconcile) ... ok
+test_missing_observations_do_not_count (test_repair_persistence.Reconciliation.test_missing_observations_do_not_count) ... ok
+test_no_repeat_release_on_restart_or_promotion (test_repair_persistence.Reconciliation.test_no_repeat_release_on_restart_or_promotion) ... ok
 
 ----------------------------------------------------------------------
-Ran 161 tests in 63.108s
+Ran 176 tests in 75.670s
 
 OK
