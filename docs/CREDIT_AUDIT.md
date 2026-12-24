@@ -1,163 +1,106 @@
-# KAAN ledger error investigation
+# KAAN over-credit investigation
 
-**19 December 2026 · Synthetic data · 28 days of evaluation after 14 baseline days**
+**19 December 2026 · Software verification · Synthetic data**
 
-On the same 240 active scenarios, over-crediting changed from **35 to 29 cases**. The worst underestimate changed from **-9.36% to -6.73%**. Factory 2038 at 40% adoption was the worst underestimate in both versions. The estimate still depends on how long a motor would have continued running without a stop.
+The archived 240 active cases went from **9 to 6 above +1%**. The sum of positive errors changed from **619.99 to 488.33 kWh**. Missing credit changed from 8866.34 to 8760.05 kWh. The worst underestimate was -6.73%, in 2038 conservative.
 
-**Decision for the prototype.** Treat the result as an improvement in average accuracy and worst shortfall, with mixed results for excess credit. The average signed error moved closer to zero, but the interval for its change includes zero on these 240 runs. The number of errors above +1% rose and the total excess increased. Keep the estimates subject to review before any performance payment. Do not describe the estimator as bias-free.
+## Where the increase came from
 
-## The original 35 cases
+The comparison covers three software versions. Historical refers to the release with six cases above +1%, previous to the release with nine, and revised to the current gateway. The three newly high cases added **55.17 kWh** of excess. The other 237 offset 20.69 kWh, leaving a net increase of 34.48 kWh. The six original cases all stayed above 1% in the previous release. Their excess fell by 7.92 kWh in aggregate.
 
-15 crossed to zero or below, 20 stayed positive and 9 other cases became positive. The [case register](../sims/results/original_over.csv) preserves every original case. The [full comparison](../sims/results/paired.csv) includes all new positive cases and shortfalls.
+- [1026 conservative](verification/case_1026.json) had an unusually high measured alignment reduction. The alignment error grew from +19.40 to +35.93 kWh. Compressor error moved from −44.71 to +2.23 kWh, exposing that excess. The after-shift subtotal was already low. An adjustment to after-shift duration cannot fix this case.
+- [2002 conservative](verification/case_2002.json) had an alignment estimate that shifted from −2.36 to +11.77 kWh. Its shift and compressor errors were already +8.94 and +6.37 kWh. The old alignment shortfall had partially offset those errors.
+- [3029 conservative](verification/case_3029.json) had +36.02 kWh after-shift error in both earlier releases. The compressor and alignment shortfalls shrank by a combined 35.00 kWh. That brought the earlier overestimate into view. The same factory's moderate case contributed another 25.97 kWh of excess below the 1% threshold.
 
-| Contribution | Largest contributor in the 35 | Mean signed kWh in those cases | Mean signed kWh in original 240 | Mean absolute kWh in original 240 |
-|---|---:|---:|---:|---:|
-| After-shift | 19 | 11.80 → 11.80 | -17.69 → -17.72 | 25.36 → 25.40 |
-| Compressors | 10 | 8.29 → 6.22 | -3.26 → -0.07 | 13.06 → 8.70 |
-| Alignment | 6 | -3.45 → -9.36 | -16.15 → -16.68 | 19.58 → 19.23 |
-| Break | 0 | 0.02 → 0.02 | 0.01 → 0.01 | 0.07 → 0.07 |
+The shift, alignment and compressor columns below show **signed component errors in the previous release**. They describe the calculation that gave rise to the nine cases. The percentages show signed whole-ledger error. The table includes any case above +1% in any version of the original cohort.
 
-Among the original 35, the remaining positive differences total 486.7 kWh. Newly positive scenarios contribute 133.3 kWh. Across the original 240, excess credit changed from 585.5 to 620.0 kWh, and the number above 1% changed from 6 to 9. In contrast, the aggregate across all 400 cases improved from 1,219.5 to 1,083.2 kWh of excess credit. The reduction came from the other two cohorts. Cases with contributions of opposite signs can change direction after just one component improves.
-
-The largest contributor is the largest positive difference in kWh in each original case. Several components can be high simultaneously. The diagnostic replay attributes the blower alignment change first, then values idle stops at the repaired load. Other maintenance and utilities remain in the residual. The simulator calculates these differences after the gateway has settled the ledger. No simulated truth, case ID or factory seed enters gateway estimation.
-
-### What changed
-
-1. **After-shift duration.** A few very long natural runs raised estimates for many later interventions. In [factory 2015](verification/case_2015.json), one 326-minute baseline run was part of a 30-run sample. The prior after-shift excess in the moderate scenario was 87.5 kWh. The revised after-shift excess is still 87.5 kWh. When at least eight completed runs exceed the elapsed duration, the gateway caps their remaining durations at the upper quartile plus 1.5 times the interquartile range. The gateway compares the capped mean with the raw mean less one standard error. The lower limit applies. A single unusually long observation can raise the raw standard error as well as the mean, so applying both deductions in sequence would count some of the same uncertainty twice. Actual run data are retained. Compared with the archived rule, the extra limit changed the after-shift subtotal in 3 of the original 240. The extra limit did not remove the error in 2015. It cannot recover the unobserved duration after an operator stops a motor. Legitimately long runs can still be underestimated.
-2. **Compressor comparison.** The old slope combined days with measured lead capacity and days normalized by the nameplate. The gateway now fits the pre-repair relationship on measured days when at least seven are available. With sufficient post-repair evidence, it fits each period independently and compares at an output inside both observed ranges. The original minimum-change and confirmation gates remain. Days without an eligible paired fit use the pre-period adjustment where available or the unadjusted comparison. In [factory 2017](verification/case_2017.json), compressor error moved from +60.5 to +28.0 kWh.
-3. **Maintenance.** Reapplying a rolling post-repair mean gave the earliest readings disproportionate weight. Each eligible day's measured loaded power now enters once, using equivalent operating hours. Longstanding repairs use up to 20 eligible days within the preceding 20 calendar days. Newly detected excess draw still uses up to three days. An adverse day's shortfall offsets subsequent credit for the same measure. The allowance remains one baseline standard error. Existing rows stay intact, so later reversals cannot remove previously posted credits. In [factory 3023](verification/case_3023.json), the conservative alignment overestimate changed from +26.9 to +12.8 kWh.
-
-### Why the 9.36% underestimate occurred
-
-[Factory 2038 meter trace](verification/case_2038.json) shows 12 eligible baseline days, four without enough trim minutes to measure full-load draw. The previous model could not establish a stable output relationship. Demand increased after repair. The old model interpreted part of the higher air demand as a smaller repair. The revised model uses eight measured baseline days and finds 7 post-repair rows with support in both output ranges.
-
-| 2038 conservative | Previous error (kWh) | Revised error (kWh) |
-|---|---:|---:|
-| Compressors | -99.77 | -45.29 |
-| After-shift | -52.17 | -52.17 |
-| Alignment | -24.34 | -29.21 |
-| Entire ledger | -176.61 | -127.00 |
-
-Most of the improvement here came from the compressors. The after-shift shortfall remained 52.17 kWh. Alignment remained an underestimate. The worst revised underestimate in the original 240 was 2038 conservative at -6.73%. The largest revised over-credit was 3023 conservative at +2.38%.
-
-## Why the two limits are compared
-
-The [first trial](verification/first_trial.json) capped durations before subtracting a full standard error of the capped sample. The original 240 cases then had 27 positive errors, but the mean net shortfall rose from 36.97 to 37.43 kWh per scenario and after-shift absolute error rose from 25.36 to 27.28 kWh. The final rule uses the lower of two calculations on the same readings. It avoids accumulating the two allowances. The commissioning default, meter-gap behavior and acknowledgement requirements did not change.
-
-## Check for new bias
-
-Arrows compare the archived release with the current one. Signed error is credited energy minus simulated saving, divided by that saving for percentage metrics. Every strictly positive error counts. Shortfall is the magnitude of negative errors summed separately. No cancellation occurs in either total.
-
-| Metric | Original 240 | Prior check 80 | Fresh 80 | All 400 |
-|---|---:|---:|---:|---:|
-| Cases above truth | 35 → 29 | 19 → 20 | 14 → 14 | 68 → 63 |
-| More than 1% high | 6 → 9 | 9 → 6 | 0 → 0 | 15 → 15 |
-| More than 2% high | 3 → 3 | 4 → 2 | 0 → 0 | 7 → 5 |
-| Total over-credit, kWh | 585.5 → 620.0 | 522.1 → 366.9 | 111.8 → 96.3 | 1219.5 → 1083.2 |
-| Total shortfall, kWh | 9457.8 → 8866.3 | 3411.7 → 3133.4 | 3382.7 → 2824.5 | 16252.2 → 14824.3 |
-| Largest positive error | 2.82% → 2.38% | 3.84% → 3.26% | 0.98% → 0.79% | 3.84% → 3.26% |
-| Largest underestimate | -9.36% → -6.73% | -6.63% → -6.29% | -5.48% → -4.87% | -9.36% → -6.73% |
-| Mean signed error | -1.471% → -1.357% | -1.417% → -1.338% | -1.559% → -1.286% | -1.478% → -1.339% |
-| Mean signed error, kWh | -36.97 → -34.36 | -36.12 → -34.58 | -40.89 → -34.10 | -37.58 → -34.35 |
-| Median signed error | -1.37% → -1.26% | -1.42% → -1.37% | -1.52% → -1.27% | -1.40% → -1.27% |
-| Mean absolute error, kWh | 41.85 → 39.53 | 49.17 → 43.75 | 43.68 → 36.51 | 43.68 → 39.77 |
-| Mean absolute error | 1.67% → 1.56% | 2.01% → 1.77% | 1.69% → 1.38% | 1.74% → 1.57% |
-| Median absolute error | 1.45% → 1.31% | 1.65% → 1.68% | 1.52% → 1.27% | 1.48% → 1.33% |
-| 90th percentile absolute error | 3.34% → 3.13% | 3.92% → 3.52% | 3.90% → 2.77% | 3.68% → 3.16% |
-| Within ±10% | 240 → 240 | 80 → 80 | 80 → 80 | 400 → 400 |
-
-101 of the original 240 cases had a larger absolute error after revision. The overall ledger retains a downward bias. On the fresh 80 cases, the count of positive errors stayed at 14. The signed error moved from −1.56% to −1.29% on average. The fresh cases used the same plant model and do not demonstrate field performance. The component table shows whether a gain in one estimate masks deterioration in another. A change in the count of positive errors alone is insufficient to establish a more accurate ledger.
-
-### Sampling uncertainty
-
-Each entry is the change in percentage points followed by a 95% paired bootstrap interval. A negative signed shift means more under-crediting. A negative absolute error shift means better accuracy. Each resample keeps both scenarios from the same factory together. The comparison uses 10,000 resamples with a reproducible seed. An interval spanning zero does not establish equivalence or eliminate the possibility of further bias.
-
-| Cases | Mean signed error | Mean absolute error | Over-credit frequency |
-|---|---:|---:|---:|
-| Original 240 | +0.114 [-0.006, +0.233] | -0.110 [-0.202, -0.015] | -2.500 [-7.500, +2.500] |
-| Prior check 80 | +0.080 [-0.130, +0.287] | -0.237 [-0.420, -0.048] | +1.250 [-6.250, +7.500] |
-| Fresh 80 | +0.273 [+0.076, +0.487] | -0.304 [-0.503, -0.124] | +0.000 [-8.750, +8.750] |
-| All 400 | +0.139 [+0.045, +0.233] | -0.174 [-0.255, -0.097] | -1.250 [-5.000, +2.500] |
-
-## Five cohorts
-
-| Seeds | Case | Median SEC reduction | Compressor MAE (kWh) | Ledger absolute P90 | Cases above truth | Within 10% now | Worst error now |
+| Seed | Case | Historical | Previous | Revised | Shift kWh | Alignment kWh | Compressor kWh |
 |---|---|---:|---:|---:|---:|---:|---:|
-| 1000–1039 | Conservative | 3.23% | 14.0 → 7.7 | 3.36% → 3.32% | 4 → 3 | 40/40 | 4.05% |
-| 1000–1039 | Moderate | 6.14% | 13.6 → 8.7 | 2.78% → 2.80% | 3 → 4 | 40/40 | 3.40% |
-| 2000–2039 | Conservative | 3.13% | 13.6 → 7.5 | 3.62% → 2.88% | 8 → 5 | 40/40 | 6.73% |
-| 2000–2039 | Moderate | 5.94% | 15.2 → 9.2 | 2.69% → 2.90% | 5 → 4 | 40/40 | 3.88% |
-| 3000–3039 | Conservative | 3.22% | 11.2 → 9.0 | 4.05% → 3.79% | 7 → 5 | 40/40 | 5.34% |
-| 3000–3039 | Moderate | 6.01% | 10.8 → 10.0 | 2.44% → 2.56% | 8 → 8 | 40/40 | 3.86% |
-| 7000–7039 | Conservative | 3.12% | 20.3 → 14.5 | 4.13% → 4.08% | 11 → 12 | 40/40 | 6.29% |
-| 7000–7039 | Moderate | 6.02% | 17.6 → 12.9 | 3.48% → 3.28% | 8 → 8 | 40/40 | 3.97% |
-| 8000–8039 | Conservative | 3.38% | 12.8 → 7.0 | 3.90% → 2.79% | 9 → 8 | 40/40 | 4.31% |
-| 8000–8039 | Moderate | 6.10% | 12.2 → 8.5 | 3.13% → 2.77% | 5 → 6 | 40/40 | 4.87% |
+| 3023 | conservative | +2.51% | +2.38% | +2.18% | +16.2 | +12.8 | +9.8 |
+| 2015 | moderate | +2.21% | +2.26% | +2.18% | +87.5 | -13.7 | +9.0 |
+| 2012 | conservative | +2.82% | +2.13% | +2.13% | +19.8 | +5.5 | +5.4 |
+| 2015 | conservative | +1.69% | +1.84% | +1.84% | +47.6 | -9.8 | +1.2 |
+| 3023 | moderate | +1.76% | +1.74% | +1.68% | +23.5 | +9.7 | +16.8 |
+| 1026 | conservative | -2.97% | +1.42% | +1.42% | -17.7 | +35.9 | +2.2 |
+| 2002 | conservative | +0.63% | +1.30% | +0.89% | +8.9 | +11.8 | +6.4 |
+| 1010 | moderate | +1.22% | +1.22% | +0.78% | +63.0 | -21.2 | +5.1 |
+| 3029 | conservative | -0.83% | +1.18% | +0.03% | +36.0 | -14.0 | -1.5 |
 
-The first three cohorts reproduce the question's 240 active cases. Seeds 7000–7039 were previously evaluated. Seeds 8000–8039 were reserved for this revision. Each seed is one simulated factory with two adoption and repair scenarios and one strict no-action control. All 200 controls had zero actions, credits and energy savings. Both releases used the same plant assumptions and random draws. SEC is energy per unit of output. Production is unchanged by design.
+[All 240 case histories](../sims/results/threshold_review.csv) · [All paired cases](../sims/results/paired.csv)
 
-P90 increased in 3 of ten subgroups (1000 moderate, 2000 moderate, 3000 moderate). The two compressor no-change passes covered the same 2,880 eligible days at 120 sites, once with production counts and once without. Both credited zero. These runs cannot establish field accuracy.
+## What the gateway changed
 
-## The 35 original positive cases, largest first
+Only the duration estimate for after-shift stops changed. The strongest contributor to high credits was often the estimated natural stop time, which cannot be observed once the operator switches off the motor. The previous estimator used completed, unassisted durations longer than the elapsed time, with both sampling and upper-outlier limits. Those limits do little when many runs in a small sample are long together.
 
-| Seed | Case | Before | Revised | Largest original positive contribution |
-|---|---|---:|---:|---|
-| 2012 | conservative | +2.82% | +2.13% | After-shift, +19.8 kWh |
-| 3023 | conservative | +2.51% | +2.38% | Alignment, +26.9 kWh |
-| 2015 | moderate | +2.21% | +2.26% | After-shift, +87.5 kWh |
-| 3023 | moderate | +1.76% | +1.74% | After-shift, +23.5 kWh |
-| 2015 | conservative | +1.69% | +1.84% | After-shift, +47.6 kWh |
-| 1010 | moderate | +1.22% | +1.22% | After-shift, +63.0 kWh |
-| 1019 | moderate | +0.96% | +0.47% | After-shift, +23.1 kWh |
-| 2028 | conservative | +0.89% | -0.76% | Compressors, +26.7 kWh |
-| 2034 | moderate | +0.75% | +0.97% | After-shift, +31.4 kWh |
-| 1019 | conservative | +0.71% | -0.29% | Alignment, +7.9 kWh |
-| 2017 | conservative | +0.69% | -2.04% | Compressors, +60.5 kWh |
-| 2002 | conservative | +0.63% | +1.30% | After-shift, +8.9 kWh |
-| 1038 | conservative | +0.59% | -0.10% | Alignment, +15.4 kWh |
-| 3006 | conservative | +0.52% | -1.04% | Compressors, +23.4 kWh |
-| 3013 | moderate | +0.46% | +0.07% | Compressors, +30.3 kWh |
-| 3006 | moderate | +0.44% | -0.36% | Compressors, +24.5 kWh |
-| 3018 | moderate | +0.42% | -0.18% | After-shift, +20.3 kWh |
-| 2012 | moderate | +0.41% | +0.07% | Alignment, +11.3 kWh |
-| 3020 | conservative | +0.40% | -0.71% | After-shift, +14.6 kWh |
-| 3025 | moderate | +0.39% | +0.39% | After-shift, +19.8 kWh |
-| 3008 | moderate | +0.34% | -0.15% | Compressors, +12.6 kWh |
-| 2034 | conservative | +0.33% | +0.82% | After-shift, +3.7 kWh |
-| 3025 | conservative | +0.31% | +0.28% | After-shift, +12.9 kWh |
-| 3018 | conservative | +0.31% | -0.89% | Alignment, +3.0 kWh |
-| 3013 | conservative | +0.30% | -1.25% | Compressors, +28.9 kWh |
-| 3015 | moderate | +0.30% | +0.28% | Compressors, +28.2 kWh |
-| 1002 | moderate | +0.28% | +0.85% | After-shift, +45.3 kWh |
-| 2023 | conservative | +0.28% | -1.21% | Alignment, +23.3 kWh |
-| 2006 | moderate | +0.17% | -0.14% | After-shift, +19.2 kWh |
-| 2032 | moderate | +0.15% | +0.43% | After-shift, +33.0 kWh |
-| 2006 | conservative | +0.14% | -0.34% | After-shift, +13.3 kWh |
-| 1027 | conservative | +0.07% | +0.12% | After-shift, +11.4 kWh |
-| 1004 | conservative | +0.06% | -0.56% | Compressors, +14.4 kWh |
-| 3030 | moderate | +0.04% | +0.37% | After-shift, +4.0 kWh |
-| 3037 | conservative | +0.01% | +0.14% | Compressors, +4.9 kWh |
+1. Preserve the history-only estimate. Use an optional commissioning median of the **full** natural run length. The example site uses 45 minutes, the project's existing commissioning default. Treating this as a median is a new modeling assumption. No real site measurement supports that value yet.
+2. Require at least eight surviving observations and a reference inside their 10th–90th percentile range. Ignore it when the elapsed time reaches the reference or at least one quarter of the history has ended. The old rule also remains in force with zero sample variation or no reference.
+3. Multiply the reference by the site's observed mean-to-median ratio for total durations, then subtract elapsed time. If this estimate lies within one standard error of the history-only estimate, leave the credit alone. Otherwise move toward the nearest edge of that tolerance band by at most one standard error. The same limit applies in either direction.
+4. Bound the result between zero and the observed conditional mean. With a supported reference the adjustment may restore part of the earlier outlier allowance. Round to whole minutes. The production calendar, observed restart, first meter gap and named confirmation still govern posting. The evidence includes the reference, sample median, standard error, previous cap and revised estimate. Prior signed ledger rows are unchanged.
 
-## The nine newly positive cases
+The reference could be evaluated on 7,121 posted stops in the original 240 cases. It reduced 1,253 rounded time limits and increased 1,005. No per-seed logic, simulated counterfactuals or labels enter the estimator. The comparison verifies that other credits, simulated consumption and action counts agree across releases.
 
-The columns in kWh are revised errors relative to the simulator. A positive entry adds to the overestimate. A negative entry offsets it.
+### Configuration and limits
 
-| Seed | Scenario | Previous error | Revised error | After-shift kWh | Compressor kWh | Alignment kWh |
+Provide a representative commissioned median as `typical_overrun_min` in the site file. Use minutes, strictly between zero and 1,440. Omit it or set it to null to preserve the original history-only rule. Real sites should leave it unset until independent observations establish a typical duration for comparable shifts. A single site median can be misleading for mixed operating regimes. The matched examples here exercise the same plant model. Existing site files without a reference do not receive the adjustment automatically.
+
+## Results by direction
+
+| Metric | Original 240 | Prior checks 160 | Fresh 80 | All 480 |
+|---|---:|---:|---:|---:|
+| Above +1% | 9 → 6 | 6 → 6 | 4 → 3 | 19 → 15 |
+| Above +2% | 3 → 3 | 2 → 2 | 0 → 0 | 5 → 5 |
+| Any over-credit | 29 → 28 | 34 → 30 | 13 → 10 | 76 → 68 |
+| Excess credit, kWh | 620.0 → 488.3 | 463.2 → 440.6 | 181.1 → 149.4 | 1264.2 → 1078.4 |
+| Missing credit, kWh | 8866.3 → 8760.1 | 5957.9 → 5779.8 | 3067.7 → 3110.6 | 17891.9 → 17650.5 |
+| Worst underestimate | -6.73% → -6.73% | -6.29% → -6.30% | -5.07% → -5.00% | -6.73% → -6.73% |
+| Largest overestimate | +2.38% → +2.18% | +3.26% → +3.23% | +1.94% → +1.94% | +3.26% → +3.23% |
+| Mean signed error | -1.357% → -1.360% | -1.312% → -1.271% | -1.385% → -1.419% | -1.346% → -1.340% |
+| Mean signed error, kWh | -34.36 → -34.47 | -34.34 → -33.37 | -36.08 → -37.01 | -34.64 → -34.53 |
+| Mean absolute error, kWh | 39.53 → 38.53 | 40.13 → 38.88 | 40.61 → 40.75 | 39.91 → 39.02 |
+| Mean absolute error | 1.557% → 1.523% | 1.578% → 1.526% | 1.585% → 1.589% | 1.569% → 1.535% |
+| Median absolute error | 1.31% → 1.35% | 1.39% → 1.36% | 1.33% → 1.28% | 1.33% → 1.32% |
+| 90th percentile absolute error | 3.13% → 2.99% | 3.40% → 3.13% | 3.13% → 3.13% | 3.14% → 3.09% |
+| Within ±10% | 240 → 240 | 160 → 160 | 80 → 80 | 480 → 480 |
+| Largest individual shortfall, kWh | 142.91 → 145.22 | 167.16 → 153.06 | 121.66 → 124.67 | 167.16 → 153.06 |
+
+Positive error is credited energy minus the paired plant's actual avoided use. Excess credit sums only positive differences. Missing credit sums only the magnitudes of negative differences. The +1% count uses unrounded errors and a strict threshold. Net signed error combines the two directions and can move differently from either total.
+
+For the original 240, cases 2002 conservative, 3029 conservative and 1010 moderate fell to +1% or below. No new case crossed above the threshold. The count is back to six, though 1026 conservative remains above +1% and 1010 moderate has left that group. Shortfalls grew in 66 cases and shrank in 65. The other 109 were unchanged. Across all 480 active cases, shortfalls grew in 119 cases and shrank in 135. The other 226 were unchanged. The original cohort's largest individual shortfall in kWh increased from 142.91 to 145.22. Its worst percentage shortfall remained 6.73%. Its mean signed error also moved slightly lower because the reduction in excess kWh was larger than the reduction in missing kWh. The change does not guarantee an improvement for any particular site.
+
+The original 240 cases informed development, including a comparison of candidate duration rules. The prior checks reuse 160 cases from seeds 7000–7039 and 8000–8039. The fresh 80 from seeds 9000–9039 were held apart until the implementation was fixed. Each factory seed has a conservative case, a moderate case and a no-action control. The two active cases share a plant. All 240 controls had no actions, no credits and zero simulated savings.
+
+### Why the fresh cases need caution
+
+On the 80 fresh cases, excess fell by 31.62 kWh, while missing credit rose by 42.97 kWh. There were 532 shorter and 375 longer duration limits. Shortfalls grew by a total of 163.80 kWh across 28 cases and shrank by 120.83 kWh across 20. The other 32 were unchanged.
+
+- In 9032 moderate the after-shift overestimate fell from 44.56 to 20.45 kWh. Other categories already undercounted savings. Correcting part of the shift error therefore widened the whole-ledger shortfall by 24.11 kWh.
+- In 9026 moderate the adjustment went too far. The shift estimate went from 11.89 kWh high to 8.42 kWh low, adding 20.31 kWh to the shortfall. A typical duration can be unrepresentative even when it lies within the observed range.
+
+The combined results support testing this option where independent commissioning data exist. They do not establish that the option will reduce underestimation in a new factory. Keep the fresh sample separate in reporting.
+
+The paired change in mean absolute percentage error on the fresh sample was +0.004 [-0.052, +0.062] percentage points. The change in average signed percentage error was -0.034 [-0.100, +0.031] points. Brackets show 95% percentile intervals from 10,000 paired resamples of whole factories. These intervals describe simulated variation. They do not establish accuracy in a real factory.
+
+## Results for each scenario
+
+| Seeds | Scenario | Median energy per unit reduction | Above +1% | Excess kWh | Missing kWh | P90 absolute error |
 |---|---|---:|---:|---:|---:|---:|
-| 1026 | conservative | -2.97% | +1.42% | -17.7 | +2.2 | +35.9 |
-| 3029 | conservative | -0.83% | +1.18% | +36.0 | -1.5 | -14.0 |
-| 3029 | moderate | -0.18% | +0.76% | +56.7 | -14.4 | -16.4 |
-| 3016 | conservative | -0.49% | +0.73% | -2.4 | -0.0 | +15.3 |
-| 1002 | conservative | -0.71% | +0.60% | +15.1 | -0.1 | -1.1 |
-| 2020 | conservative | -0.12% | +0.53% | +2.3 | +5.0 | +3.5 |
-| 3016 | moderate | -0.04% | +0.42% | +2.3 | +2.8 | +11.3 |
-| 3002 | moderate | -0.36% | +0.26% | +14.1 | +7.8 | -11.6 |
-| 1026 | moderate | -1.75% | +0.05% | -32.7 | +2.0 | +31.7 |
+| 1000–1039 | Conservative | 3.23% | 1 → 1 | 36.5 → 31.3 | 1212.4 → 1192.8 | 3.32% → 3.13% |
+| 1000–1039 | Moderate | 6.14% | 1 → 0 | 101.2 → 61.0 | 1750.6 → 1676.8 | 2.80% → 2.75% |
+| 2000–2039 | Conservative | 3.13% | 3 → 2 | 125.0 → 112.2 | 1203.1 → 1196.5 | 2.88% → 2.88% |
+| 2000–2039 | Moderate | 5.94% | 1 → 1 | 137.4 → 125.9 | 1877.6 → 1837.6 | 2.90% → 2.41% |
+| 3000–3039 | Conservative | 3.22% | 2 → 1 | 81.1 → 54.6 | 1275.7 → 1284.1 | 3.79% → 3.95% |
+| 3000–3039 | Moderate | 6.01% | 1 → 1 | 138.7 → 103.3 | 1546.9 → 1572.3 | 2.56% → 2.42% |
+| 7000–7039 | Conservative | 3.12% | 4 → 4 | 190.6 → 183.9 | 1261.2 → 1231.2 | 4.08% → 3.95% |
+| 7000–7039 | Moderate | 6.02% | 2 → 2 | 176.3 → 173.5 | 1872.2 → 1792.8 | 3.28% → 3.16% |
+| 8000–8039 | Conservative | 3.38% | 0 → 0 | 49.4 → 42.6 | 991.6 → 979.2 | 2.79% → 2.80% |
+| 8000–8039 | Moderate | 6.10% | 0 → 0 | 46.8 → 40.6 | 1832.9 → 1776.6 | 2.77% → 2.26% |
+| 9000–9039 | Conservative | 3.33% | 3 → 2 | 123.8 → 101.9 | 1192.2 → 1214.3 | 3.58% → 3.60% |
+| 9000–9039 | Moderate | 6.17% | 1 → 1 | 57.3 → 47.5 | 1875.5 → 1896.4 | 2.83% → 2.80% |
 
-## Reproduce and inspect
+Each row has 40 active cases. Adoption assumptions and leak reductions differ between scenarios. Production is fixed by design. The [grouped statistics](../sims/results/paired.json) also include the signed distribution and absolute error in kWh.
 
-The previous package is KAAN_Credit_Verification.zip with SHA-256 c6e1d0d05f01a770216708f99c2bd05888852b36007fbf92cb90e6ef36d5ebd9. The [frozen comparison inputs](verification/before.csv) preserve its four prior cohorts and a run of the same software on seeds 8000–8039. The checker independently reconstructs both signs of the error and verifies identical simulated savings, compressor truth, production ratio, alert totals and staff counts.
+## Evidence and reproducibility
 
-[All test and simulation commands](SOFTWARE_VERIFICATION.md) · [Grouped results](../sims/results/paired.json) · [Numerical checks](verification/check_results.txt) · [Unit tests](verification/unittest.txt)
+The frozen baseline is KAAN_Ledger_Balance.zip, SHA-256 87e41b8be125d3152bde9726229b41b25416d7b98db1eca91b38ff7412d773a5. The [historical comparison](verification/regression_history.csv) preserves the six-to-nine regression. The [frozen totals](verification/before.csv) include the five existing cohorts plus the archived code's fresh run. No real hardware measurements were used.
 
-For a real pilot, retain the raw compressor readings, header pressure, flow and production counts. Establish the natural after-shift duration distribution without delaying necessary actions. Confirm that long runs are comparable before treating them as outliers. Reconcile repair credits over a sustained measurement period with an independent reference meter.
+[Commands and verification results](SOFTWARE_VERIFICATION.md) · [Test output](verification/unittest.txt) · [Numerical checks](verification/check_results.txt) · [Mobile browser](verification/browser_final.txt)

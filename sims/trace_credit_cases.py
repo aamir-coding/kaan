@@ -19,11 +19,15 @@ def trace(seed,case):
                 alignment_error_kwh=r['by_cause']['alignment_fix']-r['process_true_kwh']['alignment_fix'],
                 days_matched=sum(row.get('matched_output_rate') is not None for row in leak),
                 baseline_fit=m['staging']['output_fit'], mean_remaining_min=float(np.mean([x["remaining_point_min"] for x in z])),
+                stop_evidence=z,
+                repairs=[dict(day=row["t_start"]//DAY,kwh=row["kwh_saved"],**row["evidence"])
+                         for row in e.ledger.rows if row["cause"]=="alignment_fix"],
                 baseline_durations=[d for durations in e.baseline_overruns.values() for d in durations],
                 pre_profiles=[getattr(e.days[d],'compressor_profile',None) for d in range(3,17)],
                 post=[dict(day=rr["t_start"]//DAY,kwh=rr["kwh_saved"],**rr['evidence']) for rr in e.ledger.rows if rr['cause']=='leak_repair'])
 if __name__=='__main__':
-    for seed,case in [(2038,'conservative'),(2015,'moderate'),(3023,'conservative'),(2017,'conservative')]:
+    for seed,case in [(2038,'conservative'),(2015,'moderate'),(3023,'conservative'),(2017,'conservative'),
+                      (1026,'conservative'),(2002,'conservative'),(3029,'conservative'),(1010,'moderate')]:
         t=trace(seed,case)
         print(seed, *(t[k] for k in ['ledger_error_pct','compressor_error_kwh','shift_error_kwh','alignment_error_kwh','days_matched','baseline_fit']),flush=True)
         Path(f'docs/verification/case_{seed}.json').write_text(json.dumps(t,indent=2),encoding='utf8')

@@ -121,7 +121,12 @@ def run_factory(args) -> dict:
     comp_ids = {eng.ids[i] for i in eng.comp}
     comp_rows = [row for row in eng.ledger.rows if row["asset_id"] in comp_ids and t0 <= row["t_start"] < t1]
     true_comp = sum(tw.comp_cf_by_day[d] - float(eng.days[d].kwh[eng.comp].sum()) for d in post)
+    referenced = [row["evidence"] for row in eng.ledger.rows
+                  if t0 <= row["t_start"] < t1 and "adjusted_min" in row["evidence"]]
     result = {
+        "supported_stops": len(referenced),
+        "shorter_caps": sum(round(ev["adjusted_min"]) < round(ev["unadjusted_min"]) for ev in referenced),
+        "longer_caps": sum(round(ev["adjusted_min"]) > round(ev["unadjusted_min"]) for ev in referenced),
         "process_true_kwh": process_truth(tw, eng, post, fix_t),
         "restored_kwh": sum(r["evidence"].get("restored_kwh", 0) for r in comp_rows),
         "continuation_kwh": sum(r["kwh_saved"] for r in comp_rows if "continuation_from_day" in r["evidence"]),

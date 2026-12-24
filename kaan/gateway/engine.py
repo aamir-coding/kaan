@@ -351,7 +351,7 @@ class Engine:
         pool = self._overruns(a)
         return float(np.median(pool)) if len(pool) >= 3 else float(DEFAULT_OVERRUN)
 
-    def _remaining(self, a, elapsed, now):
+    def _remaining(self, a, elapsed, now, evidence=None):
         # Only completed, unassisted runs teach natural duration. Wait out
         # late acknowledgements. Pool sparse histories across the site.
         own = list(self.baseline_overruns[a])
@@ -368,7 +368,8 @@ class Engine:
             pool.append(ep["minutes"])
             if ep["asset"] == a:
                 own.append(ep["minutes"])
-        return uncertainty.overrun(own if len(own) >= 20 else pool, elapsed, DEFAULT_OVERRUN)
+        return uncertainty.overrun(own if len(own) >= 20 else pool, elapsed, DEFAULT_OVERRUN,
+                                   typical=getattr(self.site, "typical_overrun_min", None), evidence=evidence)
 
     def overrun_remaining(self, a: int, elapsed: float) -> float:
         point, allowance, _ = self._remaining(a, elapsed, self.t + 1)
@@ -421,7 +422,7 @@ class Engine:
         expected = al["expected_end"]
         extra = {}
         if kind == "after_shift":
-            point, allowance, count = self._remaining(a, t - start, t)
+            point, allowance, count = self._remaining(a, t - start, t, extra)
             expected = min(t + round(max(0., point - allowance)), self.site.next_production(t))
             extra.update(remaining_point_min=point, allowance_min=allowance, samples=count)
         elif kind == "overnight" and a == self.lead and len(self.comp) == 2 and 0 < t - start < RING:
@@ -472,12 +473,18 @@ class Engine:
         kwh = reference * minutes / 60.0
         rupees = self.site.cost(t_off, exp, reference)
         details = {k: info[k] for k in ("remaining_point_min", "allowance_min", "samples") if k in info}
+        if "adjusted_min" in info:
+            for key in ("typical_total_min", "median_total_min", "sample_se_min",
+                        "unadjusted_min", "reference_remaining_min", "adjusted_min"):
+                details[key] = info[key]
         if restored:
             details.update(reference_kw=reference, restored_kwh=restored * minutes / 60, repair_id=measure)
         if minutes > 0:
             how = {"break_idle": "to the end of the break (shift calendar)",
                    "overnight": "to the next morning (shift calendar)",
-                   "after_shift": "by the lower of mean less one standard error and upper-fenced mean (from 8 samples), or the commissioning default"}[info["kind"]]
+                   "after_shift": ("by site history and a supported commissioning reference"
+                                   if "adjusted_min" in info else
+                                   "by historical remaining time with sampling and outlier limits, or the commissioning default")}[info["kind"]]
             self.ledger.append(
                 asset_id=self.ids[info["asset"]], cause=info["kind"], alert_id=al["id"], t_start=t_off, t_end=exp,
                 kw_metered=info["kw"], minutes=minutes, kwh_saved=kwh, rupees_saved=rupees,

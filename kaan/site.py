@@ -78,9 +78,14 @@ class Site:
     gateway_url: str = "http://192.168.4.1:8000"
     wifi_ssid: str = "KAAN-GATEWAY"
     wifi_password: str = ""
+    typical_overrun_min: float | None = None  # optional commissioned median of natural run durations
 
     # ------------------------------------------------------------------ helpers
     def __post_init__(self):
+        if self.typical_overrun_min is not None:
+            v = self.typical_overrun_min
+            if isinstance(v, bool) or not isinstance(v, (float, int)) or not 0 < v < DAY:
+                raise ValueError("typical_overrun_min must be a positive number below one day or null")
         self._build_calendar()
 
     def _build_calendar(self) -> None:
@@ -201,7 +206,7 @@ def default_site() -> Site:
         {"name": "Night watchman", "phone": "+91 98XXX XX103", "lang": "ta", "send": ["overnight"]},
         {"name": "Ravi (electrician)", "phone": "+91 98XXX XX104", "lang": "hi", "send": ["bearing", "temperature", "misalignment", "unbalance", "vibration", "critical"]},
     ]
-    return Site(assets=assets, staff=staff, recipients=recipients, wifi_password="kaan-demo-2026")
+    return Site(assets=assets, staff=staff, recipients=recipients, typical_overrun_min=45, wifi_password="kaan-demo-2026")
 
 
 # ---------------------------------------------------------------------- site file (JSON)
@@ -256,6 +261,7 @@ def site_to_json(site: Site, twin: bool = False) -> dict:
     return {
         "id": site.id, "name": site.name, "cluster": site.cluster, "epoch": site.epoch,
         "baseline_days": site.baseline_days, "unit_name": site.unit_name,
+        "typical_overrun_min": site.typical_overrun_min,
         "work_days": [_DAYS[d] for d in site.work_days],
         "shifts": [[_hhmm(a), _hhmm(b)] for a, b in site.shifts],
         "breaks": [[_hhmm(a), _hhmm(b)] for a, b in site.breaks],
@@ -329,6 +335,7 @@ def site_from_json(d: dict) -> Site:
     return Site(id=d.get("id", "site"), name=d.get("name", "Site"), cluster=d.get("cluster", ""),
                 epoch=check_epoch(d.get("epoch", "2026-11-02")), baseline_days=int(d.get("baseline_days", 14)),
                 shifts=[_span(p) for p in d["shifts"]], breaks=[_span(p) for p in d.get("breaks", [])],
+                typical_overrun_min=d.get("typical_overrun_min"),
                 work_days=work, tariff=tariff, assets=assets, unit_name=d.get("unit_name", "units"),
                 staff=list(d.get("staff", [])), recipients=list(d.get("recipients", [])),
                 kit_cost_rs=float(d.get("kit_cost_rs", 80000.0)),

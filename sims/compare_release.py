@@ -47,19 +47,17 @@ def compare(before, now):
     result["largest_positive_source_before"] = max(
         ("compressor","alignment_fix","after_shift","break_idle"),
         key=lambda k: result["before_"+k+"_bias_kwh"]) if earlier > truth else ""
-    # A change in the overall ledger must reconcile to affected families.
-    leak_change = cause.get("leak_repair", 0.) - float(before["leak_repair"])
-    result["running_adjustment_kwh"] = leak_change - result["continuation_kwh"]
-    expected = result["restored_kwh"] + leak_change
-    if not math.isclose(now["comp_ledger_kwh"] - float(before["comp_ledger_kwh"]), expected, abs_tol=1e-6):
-        raise ValueError(f"unexplained compressor change: {key}")
-    for k in ("after_shift", "alignment_fix", "repair"):
-        expected += cause.get(k, 0.) - float(before[k])
-    if not math.isclose(current - earlier, expected, abs_tol=1e-6):
-        raise ValueError(f"unexplained change in ledger: {key}")
-    for k, added in (("break_idle", 0.), ("overnight", result["restored_kwh"])):
-        if not math.isclose(cause.get(k, 0.) - float(before[k]), added, abs_tol=1e-6):
-            raise ValueError(f"unexplained {k} credit: {key}")
+    # This revision changes only the after-shift estimator. Reconcile all
+    # changes to its subtotal. Freeze the other boundaries independently.
+    change = cause.get("after_shift", 0.) - float(before["after_shift"])
+    if not math.isclose(current - earlier, change, abs_tol=1e-6):
+        raise ValueError(f"unexplained ledger change: {key}")
+    for k in ("overnight", "break_idle", "alignment_fix", "repair", "leak_repair"):
+        if not math.isclose(cause.get(k, 0.), float(before[k]), abs_tol=1e-6):
+            raise ValueError(f"unexpected {k} change: {key}")
+    result.update({k: now[k] for k in ("supported_stops","shorter_caps","longer_caps")})
+    result["excess_change_kwh"] = max(0.,current-truth) - max(0.,earlier-truth)
+    result["shortfall_change_kwh"] = max(0.,truth-current) - max(0.,truth-earlier)
     return result
 
 
@@ -89,8 +87,12 @@ def summary(rows):
             detail[cause + "_mae_kwh"] = mean(map(abs, values))
     s["over_resolved"] = sum(r["before_error_pct"] > 0 >= r["after_error_pct"] for r in rows)
     s["new_over"] = sum(r["after_error_pct"] > 0 >= r["before_error_pct"] for r in rows)
-    for k in ("restored_kwh", "continuation_kwh", "running_adjustment_kwh"):
-        s["mean_" + k] = mean(r[k] for r in rows)
+    for k in ("supported_stops","shorter_caps","longer_caps"):
+        s[k] = sum(r[k] for r in rows)
+    s["above_one_resolved"] = sum(r["before_error_pct"] > 1 >= r["after_error_pct"] for r in rows)
+    s["new_above_one"] = sum(r["before_error_pct"] <= 1 < r["after_error_pct"] for r in rows)
+    s["shortfall_increased"] = sum(r["shortfall_change_kwh"] > 1e-6 for r in rows)
+    s["shortfall_decreased"] = sum(r["shortfall_change_kwh"] < -1e-6 for r in rows)
     s["compressor_improved"] = sum(abs(r["after_compressor_bias_kwh"]) < abs(r["before_compressor_bias_kwh"]) for r in rows)
     return s
 
@@ -127,7 +129,7 @@ def main():
     with BEFORE.open(encoding="utf-8", newline="") as fh:
         reference = {(int(r["seed"]), r["case"]): r for r in csv.DictReader(fh)}
     rows, report = [], {}
-    for first, name in ((1000, "sim_b"), (2000, "sim_b_2000"), (3000, "sim_b_3000"), (7000, "sim_b_7000"), (8000, "sim_b_8000")):
+    for first, name in ((1000, "sim_b"), (2000, "sim_b_2000"), (3000, "sim_b_3000"), (7000, "sim_b_7000"), (8000, "sim_b_8000"), (9000, "sim_b_9000")):
         for current in json.loads((OUT / (name + ".json")).read_text(encoding="utf8"))["factories"]:
             result = compare(reference.pop((current["seed"], current["case"])), current)
             if result:
@@ -135,9 +137,9 @@ def main():
         for case in CASES:
             selection = [r for r in rows if first <= r["seed"] < first+40 and r["case"] == case]
             report[f"{first}_{case}"] = summary(selection)
-    if reference or len(rows) != 400:
+    if reference or len(rows) != 480:
         raise ValueError("incomplete paired results")
-    for name, subset in (("previous", rows[:240]), ("prior_check", rows[240:320]), ("fresh", rows[320:]), ("all", rows)):
+    for name, subset in (("previous", rows[:240]), ("prior_check", rows[240:400]), ("fresh", rows[400:]), ("all", rows)):
         report[name] = summary(subset)
         report[name]["paired_intervals"] = paired_uncertainty(subset)
     positive = [r for r in rows[:240] if r["before_error_pct"] > 0]
@@ -146,6 +148,27 @@ def main():
         writer = csv.DictWriter(f, fieldnames=list(rows[0]))
         writer.writeheader()
         writer.writerows(sorted(positive, key=lambda r: -r["before_error_pct"]))
+    # Preserve the original six-to-nine regression and explain all
+    # threshold crossings in a single three-version table.
+    with BEFORE.with_name("regression_history.csv").open(encoding="utf8", newline="") as history:
+        old = {(int(x["seed"]),x["case"]): x for x in csv.DictReader(history)}
+    events = []
+    for r in rows[:240]:
+        prior = old[r["seed"],r["case"]]
+        if not math.isclose(float(prior["after_error_pct"]),r["before_error_pct"],abs_tol=1e-6):
+            raise ValueError("archived reference does not match the preceding study")
+        row = {k:r[k] for k in ("seed","case","true_kwh")}
+        for k in ("error_pct","error_kwh","after_shift_bias_kwh","compressor_bias_kwh","alignment_fix_bias_kwh"):
+            row["historical_"+k]=float(prior["before_"+k])
+            for v in ("before","after"):
+                row[v+"_"+k]=r[v+"_"+k]
+        row["historical_excess_increase_kwh"]=max(0.,r["before_error_kwh"])-max(0.,row["historical_error_kwh"])
+        row["current_excess_change_kwh"]=r["excess_change_kwh"]
+        events.append(row)
+    with (OUT / "threshold_review.csv").open("w",newline="",encoding="utf8") as f:
+        writer=csv.DictWriter(f, fieldnames=list(events[0]))
+        writer.writeheader()
+        writer.writerows(sorted(events,key=lambda r:-r["before_error_pct"]))
     for name, s in report.items():
         b, a = s["before"], s["after"]
         print(f"{name:20} MAE compressor {b['compressor_mae_kwh']:.2f} -> {a['compressor_mae_kwh']:.2f} kWh, "

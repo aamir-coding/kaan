@@ -107,6 +107,7 @@ python -m sims.sim_b_factories --seed-start 2000
 python -m sims.sim_b_factories --seed-start 3000
 python -m sims.sim_b_factories --seed-start 7000
 python -m sims.sim_b_factories --seed-start 8000
+python -m sims.sim_b_factories --seed-start 9000
 python -m sims.trace_credit_cases
 python -m sims.check_compressor_no_change
 python -m sims.compare_release
@@ -171,11 +172,13 @@ Everyone who opens a hosted demo shares the one simulated factory, including its
 | Rule | What it looks for | Credit when acted on |
 | --- | --- | --- |
 | Left on in a break | motor on while the shift calendar says break | metered draw x minutes to the end of the break |
-| Left on after the shift | process motor on after the last shift | metered draw over observed off time capped by the lower of mean remaining time less one standard error and the outlier-capped mean from eight samples, with a fallback for sparse history |
+| Left on after the shift | process motor on after the last shift | observed stop capped by comparable unassisted durations and, if supported, a commissioned median |
 | Left on overnight | utility or compressor on with the plant shut | observed off minutes until morning at prior draw, with a capped combined reference for a confirmed repaired lead compressor |
 | Air leaks | Power during low-demand breaks | On a calibrated lead/trim pair, compare break draw and estimate avoided trim load minute by minute. Otherwise use the aggregate comparison. |
 | Evening peak | a flexible load running 18:00 to 22:00 | kWh moved x the peak surcharge (rupees only) |
 | Drawing more | hourly power against the motor's own model of power vs output | daily loaded-power reduction less one baseline standard error, applied to equivalent hours and net of prior shortfalls |
+
+The optional site setting `typical_overrun_min` is the median **total** duration of comparable natural overruns. The demo assumes 45 minutes. Omit it or use null when no commissioning evidence exists. With adequate measured support, the estimate may move either way by up to one standard error, within the observed mean. See the [calculation and validation](docs/CREDIT_AUDIT.md).
 
 **Health, from one 45-byte packet per capture**
 
@@ -224,15 +227,15 @@ All synthetic. Compare them with the deck before quoting either.
 | **B.** Plant twin baseline | 732 MWh/yr, compressors 24.9%, non-productive 7.1% | 736 MWh/yr, 24.4%, 6.8% |
 | **B.** Energy per unit fell (median) | 2.9% / 5.2% | 3.2% / 6.1% |
 | **B.** Before/after kWh per unit, how far off (90th pct) | 207% / 105% | 209% / 109% |
-| **B.** Per-event ledger, how far off (90th pct) | 3.6% / 4.3% | **3.32% / 2.80%** on seeds 1000–1039 |
+| **B.** Per-event ledger, how far off (90th pct) | 3.6% / 4.3% | **3.13% / 2.75%** on seeds 1000–1039 |
 | Impact model (slide 10) | 16.2 to 39.6 MWh, ₹1.39 to 4.30 lakh net, 1.7 to 8.6 months | Energy alone after fee ₹75,600 or ₹2,62,800. Illustrative ₹80,000–1,40,000 kit pays back in 12.7–22.2 or 3.7–6.4 months |
 | Health-node battery | 1.5 to 6 years | Board estimate pending measured currents at the chosen interval |
 
-The table above uses only the original cohort. See the [five-cohort ledger study](docs/CREDIT_AUDIT.md)
+The table above uses only the original cohort. See the [six-cohort ledger study](docs/CREDIT_AUDIT.md)
 and [operator checklist design](docs/COMPRESSOR_AND_ALERTS.md).
-Across the original 240 active cases, compressor mean absolute error changed from
-13.06 to 8.70 kWh over 28 days. Over-crediting changed from 35 to 29 cases.
-The worst underestimate was 6.73% in these 240 simulations.
+Across the original 240 active cases, the number more than 1% above simulated savings changed from 9 to 6.
+Excess kWh changed from 620.0 to 488.3. Missing kWh changed from 8866.3 to 8760.1.
+Across all 480 active cases, missing credit fell by 241.4 kWh. In the 80 fresh cases alone it increased by 43.0 kWh. See the [case analysis](docs/CREDIT_AUDIT.md) before applying the optional setting.
 Median switch-off workload was 160.5 cards representing 977.5 motor events.
 The /api/alerts response keeps the individual open events and adds cards.
 Every motor must still be confirmed separately.

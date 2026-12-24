@@ -4,6 +4,7 @@
   "cluster": "Coimbatore foundry & engineering",
   "epoch": "2026-11-02",
   "baseline_days": 14,
+  "typical_overrun_min": 45,
   "unit_name": "castings",
   "work_days": [
     "Mon",
