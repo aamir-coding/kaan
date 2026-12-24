@@ -10,3 +10,29 @@ KAAN docs/
 
 # team handoff zips
 KAAN_team_handoff_*.zip
+
+# Machine and site data
+.venv/
+.env
+.env.*
+*.db
+*.db-*
+*.sqlite*
+*.pem
+*.key
+*.log
+*.exe
+*.zip
+*.local.json
+config/*.json
+!config/site.example.json
+bench/**/runs/
+bench/**/build/
+bench/runtime/
+bench/local/
+hardware/raw/
+submission/private/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

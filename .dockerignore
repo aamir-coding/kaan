@@ -10,3 +10,10 @@ tools
 **/__pycache__
 *.pyc
 PROJECT_STATUS.html
+
+bench
+hardware
+.env*
+.venv
+.github
+config/*.local.json
