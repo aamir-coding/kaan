@@ -1,0 +1,27 @@
+test_ack_window (__main__.Bench.test_ack_window) ... ok
+test_all_protocols (__main__.Bench.test_all_protocols) ... ok
+test_bad_packet (__main__.Bench.test_bad_packet) ... ok
+test_blank_name (__main__.Bench.test_blank_name) ... ok
+test_cancelled (__main__.Bench.test_cancelled) ... ok
+test_done_and_stop (__main__.Bench.test_done_and_stop) ... ok
+test_done_only (__main__.Bench.test_done_only) ... ok
+test_gap_after_credit (__main__.Bench.test_gap_after_credit) ... ok
+test_manifest (__main__.Bench.test_manifest) ... ok
+test_mock_usb_full (__main__.Bench.test_mock_usb_full) ... ok
+test_no_action (__main__.Bench.test_no_action) ... ok
+test_replay_gap (__main__.Bench.test_replay_gap) ... ok
+test_restart (__main__.Bench.test_restart) ... ok
+test_sensor_restart (__main__.Bench.test_sensor_restart) ... ok
+test_seq (__main__.Bench.test_seq) ... ok
+test_shop (__main__.Bench.test_shop) ... ok
+test_stop_only (__main__.Bench.test_stop_only) ... ok
+test_summary (__main__.Bench.test_summary) ... ok
+test_timeout (__main__.Bench.test_timeout) ... ok
+test_timing (__main__.Bench.test_timing) ... ok
+test_usb_loss (__main__.Bench.test_usb_loss) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 1.611s
+
+OK
+Files match the build manifest.
