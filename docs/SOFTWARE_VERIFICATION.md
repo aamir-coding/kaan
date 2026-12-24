@@ -21,7 +21,7 @@ Existing signed-off exports have not been recalculated. Recreate demo runs from 
 
 ## Energy and ledger results
 
-The [savings ledger audit](CREDIT_AUDIT.md) covers nine sets of 40 factories with two action scenarios and a no-action control per seed. Each row compares 40 matched simulated scenarios from the December 19 and December 20 software. All factory groups are regressions. The fresh validation set for this change uses repair histories 18000–18239. The factory study ends before the final day-20 review for the alignment work order. The longer repair studies exercise that path.
+The [factory results table](FACTORY_RESULTS.md) covers nine sets of 40 factories with two action scenarios and a no-action control per seed. Each row compares 40 matched simulated scenarios from the December 19 and December 20 software. All factory groups are regressions. The fresh validation set for this change uses repair histories 18000–18239. The factory study ends before the final day-20 review for the alignment work order. The longer repair studies exercise that path.
 
 | Seeds | Scenario | Median energy per unit reduction | Above +1% | Excess kWh | Missing kWh | P90 absolute error |
 |---|---|---:|---:|---:|---:|---:|

@@ -2,7 +2,7 @@
 
 **18 December 2026 · Earlier engineering findings**
 
-The [credit audit](CREDIT_AUDIT.md) contains the current results. This note documents the earlier changes to compressor staging and operator checklists. The original three sets of factory seeds are the basis for the operator counts below.
+The [pooled table](FACTORY_RESULTS.md) contains the current factory results. This note documents the earlier changes to compressor staging and operator checklists. The original three sets of factory seeds are the basis for the operator counts below.
 
 ## Compressor estimation
 

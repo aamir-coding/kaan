@@ -1,0 +1,93 @@
+[
+  {
+    "snapshot": "KAAN_Software_Verified.zip",
+    "date": "2026-12-18",
+    "sha256": "2deee307b843de62c0a4f51b069bc7b705f45fc37bc003d6f7df700c08ea7d01",
+    "commit": "20d23b7e75858f4f866845d6de537845711c6aac",
+    "title": "Settle idle savings on observed intervals and isolate no-action controls"
+  },
+  {
+    "snapshot": "KAAN_Compressors_and_Alerts.zip",
+    "date": "2026-12-18",
+    "sha256": "b4b23b1b66e973f0e96095d77e1d29a9b30bf5806e7eeb02ffffe56f59226a47",
+    "commit": "bbe9202c3f0ff952dc89ccb62188e33057600fb7",
+    "title": "Group repeated alerts and account for compressors as a system"
+  },
+  {
+    "snapshot": "KAAN_Credit_Verification.zip",
+    "date": "2026-12-18",
+    "sha256": "c6e1d0d05f01a770216708f99c2bd05888852b36007fbf92cb90e6ef36d5ebd9",
+    "commit": "ac7b6b3dcb607dc8ee7faaae3e249c62d0e21dcd",
+    "title": "Reconcile excess credits against matched factory runs"
+  },
+  {
+    "snapshot": "KAAN_Ledger_Balance.zip",
+    "date": "2026-12-19",
+    "sha256": "87e41b8be125d3152bde9726229b41b25416d7b98db1eca91b38ff7412d773a5",
+    "commit": "a548e068db4485cd2684922d490c6e2df0390759",
+    "title": "Bound repair and shift estimates using the available history"
+  },
+  {
+    "snapshot": "KAAN_Excess_Credit_Review.zip",
+    "date": "2026-12-19",
+    "sha256": "a9a298f54a98dfd8161c7a5993dfa94848bc5e1433935c830cda0426ed672def",
+    "commit": "1332d1f185afe2d488dcaefdd341ddf3c35252d0",
+    "title": "Review large positive errors and limit excess ledger credit"
+  },
+  {
+    "snapshot": "KAAN_Alignment_Review.zip",
+    "date": "2026-12-19",
+    "sha256": "713de614a4c7c5ddeaae41c1f292a8e6c79c23045a5e8b1a0d0503bb6fa4e541",
+    "commit": "f8c75914e81eccac0ff47f9e46657f5b82bb6948",
+    "title": "Match alignment savings to comparable operating windows"
+  },
+  {
+    "snapshot": "KAAN_Duration_and_Small_Repairs.zip",
+    "date": "2026-12-19",
+    "sha256": "975f0bccecf06622d80559de87842d070f1b313f236c51bd3cf9f30ab81586e7",
+    "commit": "513c88b97ebec292ab0cdd43e608d90244ca0473",
+    "title": "Refine remaining shift duration and review small alignment repairs"
+  },
+  {
+    "snapshot": "KAAN_Bias_and_Repair_Review.zip",
+    "date": "2026-12-19",
+    "sha256": "a8759783d77442190a7a5c246de8354bad1c433a00181bf800bec0c2c5ffd58b",
+    "commit": "61bf65183ac0ec80aa7503a35cd1639bcf60483f",
+    "title": "Check ineffective repairs and recover supported after-shift minutes"
+  },
+  {
+    "snapshot": "KAAN_Correlated_Noise_and_Repairs.zip",
+    "date": "2026-12-20",
+    "sha256": "fdbf364d2bbb51cb76a56e224658b71adad873393a896ec2964950c533c71515",
+    "commit": "993e768f29f02b3c9891f82f30d50870f09a1655",
+    "title": "Account for correlated readings in repair verification"
+  },
+  {
+    "snapshot": "KAAN_Production_Matched_Repairs.zip",
+    "date": "2026-12-20",
+    "sha256": "155b2ee097f114487620b2de02a2c48ccddff1547e98444a41863a1e4cf517be",
+    "commit": "cc18dc940b05a750a77e5a743eeb61264cd30761",
+    "title": "Compare repair power at matched production rates"
+  },
+  {
+    "snapshot": "KAAN_Measurement_Uncertainty.zip",
+    "date": "2026-12-20",
+    "sha256": "1a006e5cef527ad42ed27513f94490752f3078fce7c53fb746918f18bcf8566f",
+    "commit": "344ae277ba75f070ac9fad0e09b34e6c5a649135",
+    "title": "Budget measurement uncertainty before accepting small changes"
+  },
+  {
+    "snapshot": "KAAN_Persistent_Noise_Review.zip",
+    "date": "2026-12-20",
+    "sha256": "efe730d5c8b0cd55aacd5bb1e0a62472cd3cfdc1790c21bd009e007f01c7d457",
+    "commit": "6bf686fcf6cded07bd221d233a18325509624867",
+    "title": "Require persistent changes near maintenance and review longer records"
+  },
+  {
+    "snapshot": "KAAN_Reference_Investigation.zip",
+    "date": "2026-12-20",
+    "sha256": "ddd78d3200d99c4f381ff3c146e93830d007282c00c4bbc3e356760dcad23deb",
+    "commit": "fcc59e136c53b6458cc8c13aae6ab184e83adc2e",
+    "title": "Add a read-only reference experiment for controlled repair trials"
+  }
+]
