@@ -38,6 +38,7 @@ def main():
         print("Host compilers unavailable. Check the skipped count before reporting full coverage.")
     run("-m", "unittest", "discover", "-s", "tests")
     run("bench/test_station.py")
+    run("bench/test_diagnostics.py")
     run("test_bench.py", directory=ROOT / "bench" / "legacy")
     run("tools/check_results.py")
     run("tools/factory_report.py")

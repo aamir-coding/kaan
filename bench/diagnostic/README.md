@@ -1,0 +1,27 @@
+# FAN1 · diagnostic reader
+
+Use this only with an ESP32 already running [the KD1 diagnostic sketch](KAAN_Sensor_Diag/KAAN_Sensor_Diag.ino). That sketch polls an INA219 at 0x40, reads back its configuration, bus and shunt registers, and sends diagnostic frames at 115200 baud. The physical switch remains manual. The reader does not send commands, update firmware, acknowledge alerts or alter the ledger.
+
+## USB-only check
+
+Start with the external supply disconnected and the fan switch OFF. Use the specific CP210x port shown in Device Manager. Close all other tools using it. With the [bench dependencies](../requirements.txt) installed, choose a new local directory for each acquisition.
+
+```sh
+python bench/diagnostic/capture_kd1.py COM3 bench/runs/usb-check-01 --count 200
+python bench/test_diagnostics.py -v
+```
+
+The reader requests DTR and RTS deasserted, clears stale input after settling and saves the first possibly partial line separately. Opening a port can still reset some boards. Check the complete summary including flags before drawing conclusions. Keep incomplete attempts separate. Folder names, local USB ports and capture times are session-specific.
+
+| Field | Interpretation |
+|---|---|
+| Frame | `KD1,seq,uptime_ms,stage,rc,config,bus,shunt,mask*CRC16` |
+| Integrity | CRC-16 with polynomial 0x1021 and initial value 0xffff over the ASCII bytes before the asterisk. Check monotonic sequence and the 100 ms device interval separately. |
+| Configuration | 0x399B, triggered conversion. Stage and return code must both be zero. |
+| Bus | Use bits 15 through 3 at 4 mV/count. Require conversion-ready and no overflow. |
+| Shunt | Signed 16-bit value at 10 µV/count. The reported mA assume a 0.100 Ω shunt. |
+| Status | Keep out-of-range conversions visible. Negative below −5 mA, high current above 1,000 mA and bus above 13.2 V are diagnostic flags. See the source for timing and sensor errors. |
+
+A CRC confirms a frame was received consistently. A negative indicated current with no fan supply is a diagnostic finding. The sensor cannot distinguish a floating input, bias, a wiring problem or another electrical cause from these numbers alone. Do not zero out a measured offset or reverse a sign to obtain a pass. Do not use a diagnostic capture for a savings trial.
+
+The [TI INA219 datasheet](https://www.ti.com/lit/ds/symlink/ina219.pdf) describes the voltage registers. The demo and diagnostic sketches share the same conversion settings. Only the demo supplies one-second station packets. A physical test needs the separate [acceptance procedure](../../hardware/README.md).

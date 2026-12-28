@@ -32,9 +32,28 @@ def folder(root, label):
     return dest
 
 def save(dest, data):
-    f=dest/'result.tmp'
-    f.write_text(json.dumps(data,indent=2,ensure_ascii=False,allow_nan=False),encoding='utf8')
-    f.replace(dest/'result.json')
+    """Keep the previous result intact while Windows releases short file locks."""
+    payload=json.dumps(data,indent=2,ensure_ascii=False,allow_nan=False)
+    target=dest/'result.json'
+    # A new staging name avoids reusing a file that a sync client still has open.
+    staging=dest/f'result-{time.time_ns()}.tmp'
+    with staging.open('x',encoding='utf8') as stream:
+        stream.write(payload)
+    # Keep the wait bounded even when monotonic time is mocked by the bench.
+    for delay in (0, .025, .05, .1, .2, .4, .6):
+        if delay:
+            time.sleep(delay)
+        try:
+            staging.replace(target)
+            return
+        except OSError as exc:
+            if not isinstance(exc,PermissionError) and getattr(exc,'winerror',None) not in (5,32,33):
+                raise
+            last=exc
+    raise PermissionError(
+        f'Could not update {target}. Close file viewers and use a writable local folder '
+        f'outside OneDrive. Unsaved snapshot kept at {staging}.'
+    ) from last
 
 def parse(line):
     """Return (format, sequence, volts, mA, watts, device millis), or None for startup chatter."""

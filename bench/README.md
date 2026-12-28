@@ -33,6 +33,8 @@ Follow the [electrical checks](../hardware/README.md) with a technician. Close o
 
 Wait for fresh data. With 12 V present and S1 OFF, wait ten seconds and use **Record OFF**. It checks five readings. After the technician inserts the reference meter safely, run steadily and enter the meter's mA using **Compare ON** three times, about ten seconds apart. Confirm the meter's resolution and use the [record sheet](../hardware/acceptance.md). After restoring the original wiring, reconnect and choose **Begin reliability check** after five steady ON seconds. Follow the prompts for 300 seconds and ten cycles. Each state requires three matching readings. Each connection creates an inspection folder.
 
+**A KD1 line means the board is in diagnostic mode.** Close the station and use the [read-only diagnostic reader](diagnostic/README.md). These frames have their own checksum and a ten-times higher sample rate. Never count them as normal trial seconds.
+
 ## Firmware when needed
 
 Use existing compatible firmware first. Only a technician should program a confirmed classic 4 MB ESP32-WROOM-32 DevKit in normal, unencrypted development configuration. No S2, S3 or C3. Verify R100, address 0x40, 3.3 V logic, GPIO21 SDA and GPIO22 SCL. Back up existing software and data and obtain permission. An upload changes the program and can replace the partition layout. Exit the station, disconnect 12 V and other boards, and use USB power only.
