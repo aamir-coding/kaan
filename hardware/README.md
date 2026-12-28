@@ -1,6 +1,6 @@
 # FAN1 · design and acceptance
 
-**24 December 2026** · Components obtained and assembly reported complete. Physical inspection, board identification, programming, meter comparison, reliability and recorded live trials remain open. This is the proposed circuit from the 20 December design. Confirm the actual board and routing before use. Record any substitutions in the [acceptance record](acceptance.md).
+**28 December 2026** · See the [FAN1 session log](sessions/2026-12-28/README.md) for board identification and diagnostic measurements. The operator reports a prior check of the fuse and wiring. Reference comparison, endurance and recorded live trials remain open. This is the proposed circuit from the 20 December design. Confirm the actual board and routing before use. Record any substitutions in the [acceptance record](acceptance.md).
 
 The team selected a guarded DC fan to exercise one part of the product with a real load. The experiment asks whether a manual intervention, a measured stop and a named acknowledgement agree. The instrument sees the fan branch. Laptop, adapter losses and ESP32 consumption are outside the measurement boundary. The fan cannot establish bearing sensitivity, mechanical output, three-phase power, or a 0.5% repair improvement.
 

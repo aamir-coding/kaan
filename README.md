@@ -2,7 +2,7 @@
 
 **Schneider Electric Yuva Yodha 2026 · Smart Manufacturing · Phase 2 · Working software**
 
-**28 December · FAN1 lab notes.** The ESP32 and sensor are streaming diagnostic packets over USB. The indicated current at an unpowered fan requires investigation. [See the session record and raw captures](hardware/sessions/2026-12-28/README.md).
+**28 December · FAN1 lab notes.** The ESP32 and sensor streamed diagnostic packets over USB. The indicated current at an unpowered fan requires investigation. [See the session record and raw captures](hardware/sessions/2026-12-28/README.md).
 
 A monthly electricity bill cannot tell a supervisor which motor ran through lunch. KAAN attaches a cost to that missed stop, tells the technician what to check and records how much off time the meter actually observed. The gateway runs locally. People decide what to switch.
 
@@ -16,7 +16,7 @@ A monthly electricity bill cannot tell a supervisor which motor ran through lunc
 |---|---|
 | Offline gateway | A 15-motor plant twin, 176.5 kW connected, feeds the actual gateway. SQLite storage, local browser views, a savings ledger and read-only industrial interfaces. [Operating guide](docs/GATEWAY.md) |
 | Energy and maintenance | Break, shift, overnight, leak, peak and excess-load checks. Vibration, alignment, bearing and temperature screening. The first rules run immediately. A per-motor baseline adds context after 14 days. [Verification](docs/SOFTWARE_VERIFICATION.md) |
-| FAN1 | The ESP32 firmware compiled. The station passed software tests with synthetic readings. The team has the parts and reports the assembly is complete. Electrical inspection, USB measurements and filmed trials are pending. [Circuit and bill of materials](hardware/README.md) |
+| FAN1 | The ESP32 firmware compiled. The station passed software tests with synthetic readings. The team has the parts and reports the assembly is complete. USB-only diagnostics are recorded. Powered acceptance, meter comparison and filmed trials remain open. [Circuit and bill of materials](hardware/README.md) |
 | Industrial nodes | Health, panel and receiver sketches have host syntax checks. The C signal processing has a Python comparison. Target builds, calibration, field deployment and EcoStruxure interoperability remain open. [Hardware review](docs/HARDWARE_REVIEW.md) |
 
 ### A one-minute restart matters
@@ -77,6 +77,7 @@ Across **720 interventions**, the 90th percentile of absolute error relative to 
 ```sh
 python -m unittest discover -s tests -v
 python bench/test_station.py -v
+python bench/test_diagnostics.py -v
 python tools/check_results.py
 python tools/factory_report.py
 python -m sims.check_reference --check

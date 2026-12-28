@@ -24,3 +24,17 @@ The open-supply reading is below the demo firmware's −5 mA floor. The original
 [usb-switch-closed trace](usb-switch-closed.txt) · [Decoded values](usb-switch-closed.json)
 
 With USB as the sole supply, the operator observed a stationary fan. Closing the switch moved the indicated bus level by about −0.287 V. The shunt indication shifted by only 0.032 mA. We cannot identify the cause of this persistent zero-load discrepancy from the two captures.
+
+## Software rehearsal with the label rating
+
+For this separate test the simulator supplies a constant 2.16 W while running and zero while stopped. Each 960-second recording was replayed through the gateway. All five files matched the saved decisions and energy values. These are synthetic checks. Actual fan consumption is unknown.
+
+| Scenario | Simulated break Wh | Gateway estimate Wh |
+|---|---:|---:|
+| Done at 4 min, stop at 5 min | 0.180 | 0.360 |
+| Left running | 0.540 | 0 |
+| Stop only | 0.180 | 0 |
+| Done only | 0.540 | 0 |
+| Done, stop, restart after one minute | 0.504 | 0.036 |
+
+Run `python bench/test_station.py Bench.test_fan1_nameplate_rehearsals` from the repository root. The full station suite passed 22 tests and the diagnostic suite passed five.

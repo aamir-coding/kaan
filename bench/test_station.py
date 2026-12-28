@@ -52,6 +52,24 @@ class Bench(unittest.TestCase):
     def test_stop_only(self):self.trial('stop',0)
     def test_done_only(self):self.trial('done',0)
     def test_restart(self):self.trial('restart',.024)
+    def test_fan1_nameplate_rehearsals(self):
+        # Synthetic constant 12 V x 180 mA. No physical meter claim.
+        from review import check_run
+        for kind, used, estimate in [('both',.18,.36),('left',.54,0),
+                                    ('stop',.18,0),('done',.54,0),('restart',.504,.036)]:
+            with self.subTest(kind=kind):
+                t=Trial('Rehearsal',kind,2.16,'Simulation',self.home)
+                self.addCleanup(t.finish,'cleanup')
+                for i in range(N):
+                    t.step(sim(i,kind,2.16))
+                    if i==239 and kind in ('both','done','restart'):t.ack()
+                status,r=check_run(t.dest)
+                self.assertEqual(status,'MATCH')
+                self.assertEqual(r['source'],'Rehearsal')
+                self.assertEqual(r['review'],'Expected pattern')
+                self.assertAlmostEqual(r['break_Wh'],used)
+                self.assertAlmostEqual(r['estimate_Wh'],estimate)
+                self.assertTrue(t.engine.ledger.verify()['ok'])
     def test_ack_window(self):
         t=self.make()
         with self.assertRaises(ValueError):t.ack()
