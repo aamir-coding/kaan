@@ -62,3 +62,23 @@ The [FAN1 180 mA build](../../../bench/KAAN_Fan_180/KAAN_Fan_180.ino) uses ±80 
 
 - KD2 · `bb30158433fc398ca9aa18e5a3941a62207b99944b24520c5d646082905236c1`
 - FAN1 180 mA · `e1ff2a32d5f16f9b9a276ae04c2a239a0eea0c04a77f51a928ecfa24a69f7e88`
+
+With the new firmware the station recorded five one-second OFF readings at 11.74976 V and +0.10 mA on average. The operator observed a smooth start, steady rotation and coast-down. A second five-reading OFF check averaged 11.73936 V and +0.10 mA. Both OFF checks passed. The [first switch trace](first-switch.csv) covers sequences 84–177. At steady operation (154–168) the mean indicated values were 11.392 V, 180.68 mA and 2.058 W. The nameplate is not a reference instrument.
+
+At startup sequence 148 reported 10.6324 V, below the station's 10.8 V lower operating limit. The next second recovered to 11.3808 V. We stopped before endurance to investigate this excursion. The original one-second average does not resolve its duration or cause.
+
+## Startup investigation and decision
+
+**Powered acceptance paused.** The operator saw a normal second start and stop. The [interactive replay](startup.html) shows [1,200 raw readings](startup-kd3.txt) from that attempt. Download the HTML and open it locally. [Technician brief](technician.html) accompanies the trace. Leave the rig disconnected pending inspection.
+
+- The [KD3 diagnostic](../../../bench/diagnostic/KAAN_Transient/KAAN_Transient.ino) ran on the same ESP32 and INA219 at 100 Hz with 0x299B. The application SHA-256 was `4a1df71c8a63e88e2f50ee412b8e70d176e083678981e741b7a1e0a73da2dec6`. The first USB reader used a KD1 parser by mistake and rejected the tag. A fresh KD3 check validated 300 frames. The subsequent 17,528-frame recording had no missing sequence numbers, missed timing checks or device flags. Low bus voltage is checked separately.
+- The shared 12-second excerpt starts at sequence 18517. Every interval is 10 ms. The voltage was 11.708 V at 18616. Six successive readings were 8.632, 5.180, 3.824, 2.872, 2.616 and 2.560 V. It recovered to 11.196 V at 18623. The below-limit samples span 50 ms from first to last. Minimum, current peak and continuous duration between samples remain unknown. The largest sampled current was 288.6 mA.
+- A one-second average beginning with the first low KD3 sample is 10.91936 V. That would hide the dip. The earlier 10.6324 V station value came from a separate start with different sampling and alignment. Do not substitute a better-looking average or discard the first second.
+- Possible causes include an adapter response to startup demand, an intermittent or resistive connection, or an error in the measurement path. [TI's fan startup note](https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/196/TPS2592AA_2D00_APP-NOTE_2D00_DC-BRUSHLESS-SAFE-START-UP.pdf) explains the general mechanism of startup inrush. An independent measurement at multiple points is needed to distinguish the causes on FAN1.
+- Restored the 180 mA application, verified the application and partition digests, checked seven station readings on USB alone, closed COM3 and confirmed both cables removed and switch O. The diagnostic and demo firmwares have no fan control outputs.
+
+The five-minute endurance test, ten cycles, three meter comparisons and live savings trials remain open. After the technician resolves the startup issue, repeat the OFF checks, capture a fresh startup trace, compare steady current, and follow the [station procedure](../../../bench/README.md). Record real operating observations. Never use the label current as the reference value.
+
+### Software demo
+
+With the hardware disconnected, the offline station completed its 20× **Rehearsal** of Done + stop. The synthetic 16-minute record had 960 points. The gateway credited 0.360 Wh and measured 0.180 Wh simulated break consumption. Recalculation returned MATCH. All 22 station and seven diagnostic tests passed, including a comparison of every plotted point with its raw KD3 frame. These results establish no physical savings.

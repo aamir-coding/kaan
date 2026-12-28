@@ -1,0 +1,31 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KAAN FAN1 • Startup check for the electronics technician</title>
+<style>
+body{max-width:760px;margin:24px auto;padding:0 20px;color:#153638;font:16px/1.43 "Segoe UI",sans-serif}b,h2,a{color:#006658}h1{font-size:27px;margin:6px 0}h2{font-size:19px;margin:16px 0 6px}p,ol{margin:6px 0}li{margin:5px 0}ol{padding-left:22px}
+aside{border-left:4px solid #aa4816;background:#fff0df;padding:10px 14px;color:#763000;margin:12px 0}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:6px;border-bottom:1px solid #b2cac4;text-align:left}
+small{letter-spacing:.06em;font-weight:600}button{float:right;background:#075e54;color:white;padding:8px 14px;border:0;border-radius:6px}
+@page{size:A4;margin:14mm} @media print{body{padding:0;margin:0;font-size:10.5pt}h1{font-size:18pt}h2{font-size:13pt}button{display:none}table{font-size:10pt}}
+</style>
+<button onclick="window.print()">Print</button><small>KAAN &nbsp; / &nbsp; FAN1 &nbsp; · &nbsp; 28 DEC 2026</small>
+<h1>Check the 12 V supply during fan startup</h1>
+<aside>Keep the bench disconnected until a technician checks it. Please bring the assembly, original sealed adapter, data cable and this sheet. The firmware is installed. No rewiring or programming by the operator is needed.</aside>
+<p><b>Equipment</b> &nbsp; NISIKI NIS8025HS-12VDC, 12 V 0.18 A. Adapter marked 12 V 1 A, centre positive. ESP32 powered separately by USB. INA219 with R100 shunt. A manual rocker switches the fan. Both faces reported guarded.</p>
+<h2>What we observed</h2>
+<table><tr><th>Condition</th><th>Indicated readings</th></tr>
+<tr><td>Adapter on, switch O</td><td>11.750 V, +0.10 mA</td></tr>
+<tr><td>First start, one-second average</td><td>10.632 V, then 11.381 V</td></tr>
+<tr><td>Steady ON, 15 readings</td><td>11.392 V, 180.68 mA, 2.058 W</td></tr>
+<tr><td>Second start at 100 Hz</td><td>11.708 → 8.632 → 5.180 → 3.824 → 2.872 → 2.616 → 2.560 → 11.196 V</td></tr></table>
+<p>Six consecutive samples were below 10.8 V. The fan appeared to run normally. Sampling every 10 ms cannot establish the exact minimum or duration. The sensor is uncalibrated. <a href="startup.html">Open the recorded trace</a>.</p>
+<h2>Checks for the technician</h2>
+<ol>
+<li>With both sources disconnected, check the fuse rating and holder, jack and polarity, insulation, return path, solder joints, switch routing after the shunt and separation of the USB and 12 V positive rails. Confirm secure guards. Keep the mains adapter sealed.</li>
+<li>After clearance, capture the low-voltage startup waveforms at the adapter output and INA219 VIN− relative to the correct return with suitably isolated equipment. Capture current if available. Use a scope or transient recorder that resolves milliseconds. A handheld meter reading alone can miss this dip. Protect the laptop from any external supply fault.</li>
+<li>If both points sag, investigate startup demand, supply protection and cabling. If only the downstream reading sags, inspect the intervening path and ground reference. If both are stable, compare the sensor ground, register readout and module against a known-good reference. Save the traces before changing parts.</li>
+<li>Check the shunt channel independently. At OFF the original ±320 mV range read −6.61 mA. The installed ±80 mV range reads about +0.10 mA. Compare three steady ON readings to a suitable independent meter, recording range, resolution and uncertainty. Target ≤5% difference each. Never connect a current input across the supply.</li>
+</ol>
+<h2>Release record</h2>
+<p>Record the cause, correction, reference readings and repeat startup waveform. Resolve the excursion before resuming endurance or live trials. Bench targets are 11.5–12.5 V and ±2 mA at OFF, 10.8–13.2 V when running. No calibration or safety approval is implied.</p>
+<p>Technician / date __________________ &nbsp; Result and action __________________________</p>
+</html>

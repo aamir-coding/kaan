@@ -7,6 +7,7 @@ import json
 import unittest
 from diagnostic.capture_kd1 import decode, summarize
 from diagnostic.gain_review import analyze
+from diagnostic import transient_review
 from bench_core import save
 
 def sample(n=5, ms=500, shunt=200, bus=24002, flags=0, stage=0, rc=0):
@@ -14,6 +15,21 @@ def sample(n=5, ms=500, shunt=200, bus=24002, flags=0, stage=0, rc=0):
     return msg+b'*'+f'{binascii.crc_hqx(msg, 65535):04X}'.encode()
 
 class Checks(unittest.TestCase):
+    def test_real_startup_and_replay(self):
+        root=Path(__file__).resolve().parents[1]/'hardware/sessions/2026-12-28'
+        lines=(root/'startup-kd3.txt').read_bytes().splitlines()
+        data=[transient_review.decode(line) for line in lines]
+        self.assertEqual(len(data),1200)
+        for i,(seq,ms,v,ma,flags) in enumerate(data):
+            self.assertEqual((seq,ms,flags),(18517+i,185188+10*i,0))
+        self.assertEqual([i for i,item in enumerate(data) if item[2]<10.8],list(range(100,106)))
+        self.assertEqual(min(x[2] for x in data),2.56)
+        html=(root/'startup.html').read_text(encoding='utf8')
+        points,_=json.JSONDecoder().raw_decode(html.split('const d=',1)[1])
+        self.assertEqual(points,[[round(v,3),ma] for _,_,v,ma,_ in data])
+        with self.assertRaises(ValueError):
+            transient_review.decode(lines[0]+b'0')
+
     def test_range_records(self):
         root=Path(__file__).resolve().parents[1]/'hardware/sessions/2026-12-28'
         for name in ('range-usb','range-usb-repeat','range-off'):

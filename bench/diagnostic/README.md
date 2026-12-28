@@ -37,3 +37,9 @@ python bench/diagnostic/gain_review.py hardware/sessions/2026-12-28/range-off.tx
 ```
 
 The tool checks CRC, complete configuration cycles, time, sequence, flags and conversion status. See the [INA219 register tables](https://www.ti.com/lit/ds/symlink/ina219.pdf) for the shunt conversion, ADC sample counts and ranges. A change with the range setting does not identify a chip defect or establish calibration.
+
+## Startup capture
+
+[Transient diagnostic KD3](KAAN_Transient/KAAN_Transient.ino) uses the ±80 mV range and one 12-bit conversion each for the shunt and bus (0x299B). This permits 10 ms sampling. Its 750 mA range guard reports a flag, with all original values retained. It uses the same frame fields as KD1 except for the tag, timing, configuration and stricter upper current limit. It is a separate diagnostic from the station's 32-sample shunt averaging. Voltage and current conversions are sequential. Short events between conversions may be missed. A one-second station value cannot be reconstructed exactly from this mode.
+
+Run `python bench/diagnostic/transient_review.py <KD3-trace.txt>` to check a recorded trace. The summary reports consecutive-sample timing violations, hardware flags and a count of bus readings below 10.8 V. Each array shows minimum, mean and maximum. Select only a known powered interval to assess low voltage. The hardware flags do not themselves include a low bus check.

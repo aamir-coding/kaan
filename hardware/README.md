@@ -1,5 +1,7 @@
 # FAN1 · design and acceptance
 
+**FAN1 hold · 28 December.** Do not run further powered tests on this unit until the startup voltage drop is checked and resolved. See the [record and technician brief](sessions/2026-12-28/README.md). Hardware-free rehearsal remains available.
+
 **28 December 2026** · See the [FAN1 session log](sessions/2026-12-28/README.md) for board identification and diagnostic measurements. The operator reports a prior check of the fuse and wiring. Reference comparison, endurance and recorded live trials remain open. This is the proposed circuit from the 20 December design. Confirm the actual board and routing before use. Record any substitutions in the [acceptance record](acceptance.md).
 
 The team selected a guarded DC fan to exercise one part of the product with a real load. The experiment asks whether a manual intervention, a measured stop and a named acknowledgement agree. The instrument sees the fan branch. Laptop, adapter losses and ESP32 consumption are outside the measurement boundary. The fan cannot establish bearing sensitivity, mechanical output, three-phase power, or a 0.5% repair improvement.

@@ -1,5 +1,7 @@
 # FAN1 station · verify, rehearse and record
 
+**FAN1 hold · 28 December.** Do not run further powered tests on this unit until the startup voltage drop is checked and resolved. See the [record and technician brief](../hardware/sessions/2026-12-28/README.md). Hardware-free rehearsal remains available.
+
 The station runs the project's [gateway engine](../kaan/gateway/engine.py) in a separate one-asset site. Each trial begins a scheduled 15-minute break with the learning period disabled. The station supplies mean kW for each completed minute from one-second power samples. It closes the record at 16 minutes. No control signal is sent to the fan. Factory records and station records stay separate.
 
 ## Install and run from a clone
@@ -57,7 +59,7 @@ Rebuild from the repository root with Arduino CLI and the specified core install
 arduino-cli compile --fqbn esp32:esp32:esp32:FlashMode=dio,FlashFreq=40,FlashSize=4M --export-binaries bench/KAAN_Fan
 ```
 
-The stored [build log](verification/compile.txt) documents compilation. Physical flashing, calibration and operation remain pending. Only the fan sketch has this target-build evidence. The other three sketches have host checks.
+The stored [build log](verification/compile.txt) documents compilation. This is the generic pre-bench build. See the dated session for the newer profile and hardware observations. The other three sketches have host checks.
 
 ## Three separate live trials
 
