@@ -1,0 +1,29 @@
+{
+  "started": "2026-12-28T21:07:49+05:30",
+  "requested": 200,
+  "frames": 200,
+  "malformed": 0,
+  "discontinuities": 0,
+  "intervals_outside_90_110_ms": 0,
+  "converted": 200,
+  "flags": {
+    "NEGATIVE_MA": 200
+  },
+  "stats": {
+    "V": {
+      "min": 0.812,
+      "mean": 0.81874,
+      "max": 0.8240000000000001
+    },
+    "shunt_mV": {
+      "min": -0.71,
+      "mean": -0.6807,
+      "max": -0.63
+    },
+    "indicated_mA": {
+      "min": -7.1,
+      "mean": -6.807,
+      "max": -6.3
+    }
+  }
+}

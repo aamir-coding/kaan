@@ -2,13 +2,15 @@
 
 **Schneider Electric Yuva Yodha 2026 · Smart Manufacturing · Phase 2 · Working software**
 
+**28 December · FAN1 lab notes.** The ESP32 and sensor are streaming diagnostic packets over USB. The indicated current at an unpowered fan requires investigation. [See the session record and raw captures](hardware/sessions/2026-12-28/README.md).
+
 A monthly electricity bill cannot tell a supervisor which motor ran through lunch. KAAN attaches a cost to that missed stop, tells the technician what to check and records how much off time the meter actually observed. The gateway runs locally. People decide what to switch.
 
 [Try the factory](#run-the-factory) · [Run the fan station](bench/README.md) · [Inspect the results](docs/FACTORY_RESULTS.md) · [Trace the changes](docs/HISTORY.md) · [Phase 2 checklist](submission/README.md)
 
 ![The simulated factory and the fan station use the same gateway logic with separate records](submission/KAAN_architecture.png)
 
-## What works today
+## Software and pre-bench scope
 
 | Component | Evidence as of 24 December 2026 |
 |---|---|
@@ -93,4 +95,4 @@ Install GCC and G++ for both host firmware checks. The [earlier logger](bench/le
 | [bench](bench/) · [hardware](hardware/) | FAN1 station, ESP32 build, acceptance sheet and trial procedure |
 | [docs](docs/) · [submission](submission/) | Audit chronology, decisions, study reports, architecture and presentation material |
 
-This is a pre-verification checkpoint. The next milestone is a witnessed fan test with three separate trials, followed by review of the measurements and submission materials. See [project provenance](PROVENANCE.md).
+The pre-bench build is preserved in Git. Keep USB diagnostic data separate from powered acceptance and the three live trials. See [project provenance](PROVENANCE.md).
