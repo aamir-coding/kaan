@@ -1,0 +1,98 @@
+[
+  {
+    "config": "0x219b",
+    "range_mV": 40,
+    "averages": 1,
+    "n": 20,
+    "mean_V": 0.8234,
+    "mean_mA": -0.1,
+    "sd_mA": 0.0,
+    "min_mA": -0.1,
+    "max_mA": -0.1,
+    "flagged": 0
+  },
+  {
+    "config": "0x21eb",
+    "range_mV": 40,
+    "averages": 32,
+    "n": 20,
+    "mean_V": 0.823,
+    "mean_mA": -0.1,
+    "sd_mA": 0.0,
+    "min_mA": -0.1,
+    "max_mA": -0.1,
+    "flagged": 0
+  },
+  {
+    "config": "0x299b",
+    "range_mV": 80,
+    "averages": 1,
+    "n": 20,
+    "mean_V": 0.824,
+    "mean_mA": -0.17,
+    "sd_mA": 0.05568,
+    "min_mA": -0.3,
+    "max_mA": -0.1,
+    "flagged": 0
+  },
+  {
+    "config": "0x29eb",
+    "range_mV": 80,
+    "averages": 32,
+    "n": 20,
+    "mean_V": 0.8232,
+    "mean_mA": -0.125,
+    "sd_mA": 0.0433,
+    "min_mA": -0.2,
+    "max_mA": -0.1,
+    "flagged": 0
+  },
+  {
+    "config": "0x319b",
+    "range_mV": 160,
+    "averages": 1,
+    "n": 20,
+    "mean_V": 0.824,
+    "mean_mA": -3.47,
+    "sd_mA": 0.06403,
+    "min_mA": -3.6,
+    "max_mA": -3.4,
+    "flagged": 0
+  },
+  {
+    "config": "0x31eb",
+    "range_mV": 160,
+    "averages": 32,
+    "n": 20,
+    "mean_V": 0.8234,
+    "mean_mA": -3.41,
+    "sd_mA": 0.03,
+    "min_mA": -3.5,
+    "max_mA": -3.4,
+    "flagged": 0
+  },
+  {
+    "config": "0x399b",
+    "range_mV": 320,
+    "averages": 1,
+    "n": 20,
+    "mean_V": 0.8242,
+    "mean_mA": -6.835,
+    "sd_mA": 0.14239,
+    "min_mA": -7.1,
+    "max_mA": -6.6,
+    "flagged": 20
+  },
+  {
+    "config": "0x39eb",
+    "range_mV": 320,
+    "averages": 32,
+    "n": 20,
+    "mean_V": 0.8238,
+    "mean_mA": -6.755,
+    "sd_mA": 0.04975,
+    "min_mA": -6.8,
+    "max_mA": -6.7,
+    "flagged": 20
+  }
+]

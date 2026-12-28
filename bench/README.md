@@ -35,6 +35,14 @@ Wait for fresh data. With 12 V present and S1 OFF, wait ten seconds and use **Re
 
 **A KD1 line means the board is in diagnostic mode.** Close the station and use the [read-only diagnostic reader](diagnostic/README.md). These frames have their own checksum and a ten-times higher sample rate. Never count them as normal trial seconds.
 
+## FAN1 180 mA hardware profile
+
+The [180 mA sketch](KAAN_Fan_180/KAAN_Fan_180.ino) is a dedicated application for the tested 12 V, R100 unit. Select **180** in the current field. It keeps the KAAN packet format. The original saved firmware and loader still target the generic sketch. Reinstalling the generic build would restore its ±320 mV range. See the [measurements](../hardware/sessions/2026-12-28/README.md) before choosing a sketch.
+
+A nominal 180 mA across 0.100 Ω produces 18 mV. The 0x29EB configuration selects ±80 mV range and 32 internal shunt samples. It checks configuration readback, rejects readings at or above 750 mA before the nominal 800 mA rail, and retains the −5 mA floor, bus limits, signed results and station checks. No correction is subtracted. Ten triggered readings are averaged per second. This measures steady operation and cannot certify a startup transient. The firmware has no protective switching function.
+
+Build with the same board, core and layout as below using the sketch folder `bench/KAAN_Fan_180`. The new sketch is specific to this load. A passing zero check cannot qualify loaded accuracy. Keep any trials without a reference comparison labelled as uncalibrated demonstrations.
+
 ## Firmware when needed
 
 Use existing compatible firmware first. Only a technician should program a confirmed classic 4 MB ESP32-WROOM-32 DevKit in normal, unencrypted development configuration. No S2, S3 or C3. Verify R100, address 0x40, 3.3 V logic, GPIO21 SDA and GPIO22 SCL. Back up existing software and data and obtain permission. An upload changes the program and can replace the partition layout. Exit the station, disconnect 12 V and other boards, and use USB power only.

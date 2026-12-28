@@ -38,3 +38,27 @@ For this separate test the simulator supplies a constant 2.16 W while running an
 | Done, stop, restart after one minute | 0.504 | 0.036 |
 
 Run `python bench/test_station.py Bench.test_fan1_nameplate_rehearsals` from the repository root. The full station suite passed 22 tests and the diagnostic suite passed five.
+
+## Powered OFF investigation
+
+The operator confirmed an earlier fuse and wiring check, intact guards and no electrical changes. During an adapter-only check with the rocker at O the fan stayed stationary and the ESP32 LEDs remained dark. This observation does not establish USB isolation. The [next USB trace](discharge.txt) started after adapter removal. It fell from 7.296 to 2.996 V in 21.2 seconds, consistent with stored charge. The initial acquisition mistook residual voltage for a supply edge. We excluded it from the powered test.
+
+Using a 9 V rising threshold, we skipped two seconds after crossing and retained the next [100 KD1 readings](original-off.txt) at O. Their mean bus voltage was 11.74744 V (11.696–11.812 V). All 100 failed current at −6.9 to −6.2 mA, mean −6.61 mA. The fan was stationary. This was a failed test. We kept the thresholds unchanged.
+
+The [KD2 range comparison](../../../bench/diagnostic/README.md) interleaved eight settings. We repeated the USB-only measurement, then used 96 readings beginning two seconds after the 9 V threshold with the adapter connected and switch at O. Each table cell gives mean indicated mA for one conversion and for 32-sample averaging respectively.
+
+| Shunt range | [USB, 40 each](range-usb.txt) | [Repeat, 20 each](range-usb-repeat.txt) | [Powered OFF, 12 each](range-off.txt) |
+|---|---:|---:|---:|
+| ±40 mV | −0.103 / −0.100 | −0.100 / −0.100 | +0.092 / +0.100 |
+| ±80 mV | −0.160 / −0.113 | −0.170 / −0.125 | +0.033 / +0.100 |
+| ±160 mV | −3.448 / −3.403 | −3.470 / −3.410 | −3.258 / −3.200 |
+| ±320 mV | −6.795 / −6.768 | −6.835 / −6.755 | −6.608 / −6.558 |
+
+The error depends strongly on the selected range. Averaging alone leaves it in place. The cause inside the module is unresolved. We restored the original KD1 application and verified it on the ESP32. Its return to −6.73 mA over 20 USB-only frames reproduced the symptom.
+
+## Station application
+
+The [FAN1 180 mA build](../../../bench/KAAN_Fan_180/KAAN_Fan_180.ino) uses ±80 mV, leaving more startup headroom than ±40 mV. The 0.1 Ω marking implies 18 mV at the label current. We compiled with Arduino ESP32 core 2.0.17 for a classic ESP32 with DIO, 40 MHz and 4 MB flash. Each write targeted only application offset 0x10000. Partition and application checks passed after each change. Firmware SHA-256 digests for the local builds follow.
+
+- KD2 · `bb30158433fc398ca9aa18e5a3941a62207b99944b24520c5d646082905236c1`
+- FAN1 180 mA · `e1ff2a32d5f16f9b9a276ae04c2a239a0eea0c04a77f51a928ecfa24a69f7e88`

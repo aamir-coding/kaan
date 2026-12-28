@@ -25,3 +25,15 @@ The reader requests DTR and RTS deasserted, clears stale input after settling an
 A CRC confirms a frame was received consistently. A negative indicated current with no fan supply is a diagnostic finding. The sensor cannot distinguish a floating input, bias, a wiring problem or another electrical cause from these numbers alone. Do not zero out a measured offset or reverse a sign to obtain a pass. Do not use a diagnostic capture for a savings trial.
 
 The [TI INA219 datasheet](https://www.ti.com/lit/ds/symlink/ina219.pdf) describes the voltage registers. The demo and diagnostic sketches share the same conversion settings. Only the demo supplies one-second station packets. A physical test needs the separate [acceptance procedure](../../hardware/README.md).
+
+## Comparing the sensor ranges
+
+The [KD2 comparison sketch](KAAN_Gain/KAAN_Gain.ino) alternates between ±40, ±80, ±160 and ±320 mV, first using a single conversion, then 32 internal shunt samples. The range changes every 100 ms. The bus stays at 12 bits, with triggered shunt and bus conversions. The sequence number modulo eight selects the setting. KD2 uses the same wire fields as KD1 with its own tag and expected configuration. The status bits alone cannot qualify an OFF reading. In particular, −3 mA fails OFF even though it lies above −5 mA.
+
+Keep the load switched off for this comparison. Do not use KD2 to operate the station. Review an uninterrupted multiple of eight complete lines with the [analysis tool](gain_review.py). From the repository root run
+
+```sh
+python bench/diagnostic/gain_review.py hardware/sessions/2026-12-28/range-off.txt
+```
+
+The tool checks CRC, complete configuration cycles, time, sequence, flags and conversion status. See the [INA219 register tables](https://www.ti.com/lit/ds/symlink/ina219.pdf) for the shunt conversion, ADC sample counts and ranges. A change with the range setting does not identify a chip defect or establish calibration.

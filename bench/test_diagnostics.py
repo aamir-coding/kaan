@@ -6,6 +6,7 @@ from unittest.mock import patch
 import json
 import unittest
 from diagnostic.capture_kd1 import decode, summarize
+from diagnostic.gain_review import analyze
 from bench_core import save
 
 def sample(n=5, ms=500, shunt=200, bus=24002, flags=0, stage=0, rc=0):
@@ -13,6 +14,17 @@ def sample(n=5, ms=500, shunt=200, bus=24002, flags=0, stage=0, rc=0):
     return msg+b'*'+f'{binascii.crc_hqx(msg, 65535):04X}'.encode()
 
 class Checks(unittest.TestCase):
+    def test_range_records(self):
+        root=Path(__file__).resolve().parents[1]/'hardware/sessions/2026-12-28'
+        for name in ('range-usb','range-usb-repeat','range-off'):
+            raw=(root/(name+'.txt')).read_bytes().splitlines()
+            self.assertEqual(analyze(raw),json.loads((root/(name+'.json')).read_text()))
+            for invalid in (raw[1:],raw[:8]+raw[9:],raw[:-1]+[raw[-1]+b'x']):
+                with self.assertRaises(ValueError):
+                    analyze(invalid)
+        self.assertEqual(summarize((root/'original-off.txt').read_bytes().splitlines())['flags'],
+                         {'NEGATIVE_MA':100})
+
     def test_signed_shunt(self):
         item=decode(b'KD1,2378,237818,0,0,14747,1642,65470,1*DE4B')
         self.assertEqual(item[2],['NEGATIVE_MA'])

@@ -1,0 +1,27 @@
+{
+  "frames": 100,
+  "malformed": 0,
+  "discontinuities": 0,
+  "intervals_outside_90_110_ms": 0,
+  "converted": 100,
+  "flags": {
+    "NEGATIVE_MA": 100
+  },
+  "stats": {
+    "V": {
+      "min": 11.696,
+      "mean": 11.74744,
+      "max": 11.812
+    },
+    "shunt_mV": {
+      "min": -0.69,
+      "mean": -0.661,
+      "max": -0.62
+    },
+    "indicated_mA": {
+      "min": -6.8999999999999995,
+      "mean": -6.61,
+      "max": -6.2
+    }
+  }
+}
