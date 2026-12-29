@@ -1,0 +1,8 @@
+{
+  "method": "Assistant clicked Done on the live dashboard at the operator\u2019s explicit request",
+  "operator": "KAAN-01",
+  "requested_second": 240,
+  "clicked": "2026-12-29T20:05:53.345+05:30",
+  "confirmed_second": 240,
+  "observed_at": "2026-12-29T20:05:53.734+05:30"
+}

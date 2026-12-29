@@ -1,0 +1,131 @@
+{
+  "status": "COMPLETE",
+  "reason": null,
+  "source": "USB",
+  "trial": "both",
+  "origin": "",
+  "started": "2026-12-29T20:01:53.362+05:30",
+  "ended": "2026-12-29T20:17:53.118+05:30",
+  "elapsed_s": 960,
+  "operator": "KAAN-01",
+  "done_sec": 240,
+  "rated_W": 2.16,
+  "threshold_W": 0.10800000000000001,
+  "break_Wh": 0.162382531,
+  "estimate_Wh": 0.323732,
+  "review": "Expected pattern",
+  "events": [
+    [
+      60,
+      "Minute closed",
+      "waiting"
+    ],
+    [
+      120,
+      "Minute closed",
+      "waiting"
+    ],
+    [
+      180,
+      "Minute closed",
+      "open"
+    ],
+    [
+      240,
+      "Minute closed",
+      "open"
+    ],
+    [
+      240,
+      "Done",
+      "KAAN-01"
+    ],
+    [
+      300,
+      "Minute closed",
+      "open"
+    ],
+    [
+      360,
+      "Minute closed",
+      "verifying"
+    ],
+    [
+      420,
+      "Minute closed",
+      "verifying"
+    ],
+    [
+      480,
+      "Minute closed",
+      "verifying"
+    ],
+    [
+      540,
+      "Minute closed",
+      "verifying"
+    ],
+    [
+      600,
+      "Minute closed",
+      "verifying"
+    ],
+    [
+      660,
+      "Minute closed",
+      "verifying"
+    ],
+    [
+      720,
+      "Minute closed",
+      "verifying"
+    ],
+    [
+      780,
+      "Minute closed",
+      "verifying"
+    ],
+    [
+      840,
+      "Minute closed",
+      "verifying"
+    ],
+    [
+      900,
+      "Minute closed",
+      "acted"
+    ],
+    [
+      960,
+      "Minute closed",
+      "acted"
+    ]
+  ],
+  "bench_only_rows": [
+    {
+      "id": 1,
+      "asset_id": "FAN1",
+      "cause": "break_idle",
+      "alert_id": 1,
+      "t_start": 5,
+      "t_end": 15,
+      "kw_metered": 0.001942,
+      "minutes": 10.0,
+      "kwh_saved": 0.000323732,
+      "rupees_saved": 0.00259,
+      "kg_co2": 0.00022985,
+      "method": "metered draw x observed off minutes, capped to the end of the break (shift calendar)",
+      "evidence": {
+        "alert_raised": 2,
+        "ack_by": "KAAN-01",
+        "ack_t": 3,
+        "meter_saw_stop": 5,
+        "expected_end": 15,
+        "ended_by": "limit"
+      },
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "66f18107068095f9e5c5394bd8ce447c85c9f0a74c87cc740f637d1da032e9c2"
+    }
+  ],
+  "scope": "Isolated 15-minute break, baseline disabled. Ignore illustrative cost and CO2 fields."
+}

@@ -1,0 +1,101 @@
+{
+  "status": "COMPLETE",
+  "reason": null,
+  "source": "USB",
+  "trial": "stop",
+  "origin": "",
+  "started": "2026-12-29T20:19:52.228+05:30",
+  "ended": "2026-12-29T20:35:51.910+05:30",
+  "elapsed_s": 960,
+  "operator": "KAAN-01",
+  "done_sec": null,
+  "rated_W": 2.16,
+  "threshold_W": 0.10800000000000001,
+  "break_Wh": 0.163906199,
+  "estimate_Wh": 0,
+  "review": "Expected pattern",
+  "events": [
+    [
+      60,
+      "Minute closed",
+      "waiting"
+    ],
+    [
+      120,
+      "Minute closed",
+      "waiting"
+    ],
+    [
+      180,
+      "Minute closed",
+      "open"
+    ],
+    [
+      240,
+      "Minute closed",
+      "open"
+    ],
+    [
+      300,
+      "Minute closed",
+      "open"
+    ],
+    [
+      360,
+      "Minute closed",
+      "open"
+    ],
+    [
+      420,
+      "Minute closed",
+      "open"
+    ],
+    [
+      480,
+      "Minute closed",
+      "open"
+    ],
+    [
+      540,
+      "Minute closed",
+      "open"
+    ],
+    [
+      600,
+      "Minute closed",
+      "open"
+    ],
+    [
+      660,
+      "Minute closed",
+      "open"
+    ],
+    [
+      720,
+      "Minute closed",
+      "open"
+    ],
+    [
+      780,
+      "Minute closed",
+      "open"
+    ],
+    [
+      840,
+      "Minute closed",
+      "open"
+    ],
+    [
+      900,
+      "Minute closed",
+      "open"
+    ],
+    [
+      960,
+      "Minute closed",
+      "open"
+    ]
+  ],
+  "bench_only_rows": [],
+  "scope": "Isolated 15-minute break, baseline disabled. Ignore illustrative cost and CO2 fields."
+}

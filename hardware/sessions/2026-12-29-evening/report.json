@@ -1,0 +1,138 @@
+{
+  "trials": {
+    "left": {
+      "started": "2026-12-29T19:41:24.816000+05:30",
+      "ended": "2026-12-29T19:57:23.870000+05:30",
+      "samples": 960,
+      "first_packet": 60,
+      "last_packet": 1019,
+      "min_interval_s": 0.955,
+      "max_interval_s": 1.042,
+      "bus_range_V": [
+        11.2796,
+        11.4424
+      ],
+      "first_four_min_mean_W": 1.964433,
+      "alert_s": 180,
+      "done_s": null,
+      "first_sustained_off_index": null,
+      "settled_off_mA": null,
+      "settled_off_V": null,
+      "measured_Wh": 0.486669297,
+      "signed_Wh": 0.486669297,
+      "estimated_Wh": 0,
+      "ledger_rows": 0,
+      "per_minute_Wh": [
+        0.032997732,
+        0.032861429,
+        0.032582269,
+        0.032520771,
+        0.032454535,
+        0.032426278,
+        0.032401438,
+        0.032331576,
+        0.032302317,
+        0.032335325,
+        0.032330062,
+        0.032323457,
+        0.032266469,
+        0.032274708,
+        0.032260932
+      ]
+    },
+    "both": {
+      "started": "2026-12-29T20:01:53.362000+05:30",
+      "ended": "2026-12-29T20:17:53.118000+05:30",
+      "samples": 960,
+      "first_packet": 60,
+      "last_packet": 1019,
+      "min_interval_s": 0.8,
+      "max_interval_s": 1.197,
+      "bus_range_V": [
+        11.312,
+        11.7112
+      ],
+      "first_four_min_mean_W": 1.9423789,
+      "alert_s": 180,
+      "done_s": 240,
+      "first_sustained_off_index": 301,
+      "settled_off_mA": 0.099833,
+      "settled_off_V": 11.692085,
+      "measured_Wh": 0.162382531,
+      "signed_Wh": 0.162382531,
+      "estimated_Wh": 0.323732,
+      "ledger_rows": 1,
+      "per_minute_Wh": [
+        0.0326507,
+        0.032358002,
+        0.032185925,
+        0.032297298,
+        0.03237412,
+        0.000341428,
+        1.9415e-05,
+        1.9481e-05,
+        1.9484e-05,
+        1.9419e-05,
+        1.9456e-05,
+        1.949e-05,
+        1.9327e-05,
+        1.9494e-05,
+        1.9493e-05
+      ]
+    },
+    "stop": {
+      "started": "2026-12-29T20:19:52.228000+05:30",
+      "ended": "2026-12-29T20:35:51.910000+05:30",
+      "samples": 960,
+      "first_packet": 61,
+      "last_packet": 1020,
+      "min_interval_s": 0.696,
+      "max_interval_s": 1.304,
+      "bus_range_V": [
+        11.2768,
+        11.7104
+      ],
+      "first_four_min_mean_W": 1.9583335,
+      "alert_s": 180,
+      "done_s": null,
+      "first_sustained_off_index": 302,
+      "settled_off_mA": 0.099482,
+      "settled_off_V": 11.692965,
+      "measured_Wh": 0.163906199,
+      "signed_Wh": 0.163906199,
+      "estimated_Wh": 0,
+      "ledger_rows": 0,
+      "per_minute_Wh": [
+        0.032987766,
+        0.032722362,
+        0.032463549,
+        0.032381892,
+        0.032401583,
+        0.000774622,
+        1.9479e-05,
+        1.9447e-05,
+        1.942e-05,
+        1.949e-05,
+        1.9424e-05,
+        1.9102e-05,
+        1.9365e-05,
+        1.9299e-05,
+        1.9399e-05
+      ]
+    }
+  },
+  "comparison": {
+    "control_Wh": 0.486669297,
+    "action_Wh": 0.162382531,
+    "observed_difference_Wh": 0.324286766,
+    "gateway_estimate_Wh": 0.323732,
+    "estimate_minus_difference_Wh": -0.000554766,
+    "first_four_minutes_mean_W": [
+      1.964433,
+      1.942379
+    ],
+    "scope": "Same-sensor comparison over 900 s. Check matching loads and conditions independently. No calibration or causal guarantee."
+  },
+  "stop_only_difference_Wh": 0.322763098,
+  "limits": "Single fan and sensor. Difference between separate 15-minute windows. No independent calibration."
+}

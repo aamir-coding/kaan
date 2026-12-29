@@ -1,6 +1,6 @@
 # FAN1 station · verify, rehearse and record
 
-**FAN1 hold · 28 December.** Do not run further powered tests on this unit until the startup voltage drop is checked and resolved. See the [record and technician brief](../hardware/sessions/2026-12-28/README.md). Hardware-free rehearsal remains available.
+**29 December · [Physical trials and scope](../hardware/sessions/2026-12-29-evening/README.md).** The operator reported expert clearance for this demonstration after review of the startup dip. The cause remains unresolved. This limited run does not certify the device for unattended use or clear a new setup. No independent reference meter was used.
 
 The station runs the project's [gateway engine](../kaan/gateway/engine.py) in a separate one-asset site. Each trial begins a scheduled 15-minute break with the learning period disabled. The station supplies mean kW for each completed minute from one-second power samples. It closes the record at 16 minutes. No control signal is sent to the fan. Factory records and station records stay separate.
 
@@ -84,7 +84,7 @@ For completed physical trials of the same fan under comparable conditions, run t
 python bench/compare_breaks.py "path/to/USB_left" "path/to/USB_both"
 ```
 
-The tool checks the run labels, timestamps, action log, meter sequence and gateway replay. It subtracts the intervention's first 900 seconds of measured energy from the control's corresponding 900 seconds. It reports the signed result separately from ledger credit. Compare the first four minutes of power and the actual test conditions before drawing conclusions. A nonpositive result does not show a reduction. A same-sensor comparison cannot validate the accuracy of the meter. No physical pair was collected on 29 December.
+The tool checks run labels, timestamps, action log, meter sequence and gateway replay. It subtracts the intervention’s first 900 seconds of energy from the control’s corresponding 900 seconds. Compare the first four minutes of power and the actual operating conditions before interpreting that difference. Use [report_session.py](report_session.py) to verify all three runs, including the unacknowledged stop.
 
 Use **05 Results** and **Open runs**. Preserve each original `bench/runs/` folder with `serial.txt`, `readings.csv` and `result.json`. Close the station, activate the environment and run `python bench/review.py`. A MATCH means the numerical result can be reproduced. It cannot establish operator identity or meter calibration. The review CSV separates inspections from trials. **04 Replay** uses completed originals at 20×, with the original acknowledgement time. Label each replay clearly.
 

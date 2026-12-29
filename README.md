@@ -2,7 +2,7 @@
 
 **Schneider Electric Yuva Yodha 2026 · Smart Manufacturing · Phase 2 · Working software**
 
-**29 December · [Recorded FAN1 demo and evidence](hardware/sessions/2026-12-29/README.md).** FAN1 passed the revised powered OFF check and ran briefly. An indicated dip to 2.56 V at startup puts endurance and live trials on hold. [See the session record and raw captures](hardware/sessions/2026-12-28/README.md).
+**29 December · [Three physical FAN1 trials](hardware/sessions/2026-12-29-evening/README.md).** The acknowledged stop used 0.32429 Wh less than the left-running control. The gateway estimated 0.32373 Wh. A second stop without acknowledgement earned zero credit. One uncalibrated DC fan, 2,880 USB packets and an operator-authorized software click on Done.
 
 A monthly electricity bill cannot tell a supervisor which motor ran through lunch. KAAN attaches a cost to that missed stop, tells the technician what to check and records how much off time the meter actually observed. The gateway runs locally. People decide what to switch.
 
@@ -10,13 +10,13 @@ A monthly electricity bill cannot tell a supervisor which motor ran through lunc
 
 ![The simulated factory and the fan station use the same gateway logic with separate records](submission/KAAN_architecture.png)
 
-## Software and pre-bench scope
+## Software and bench evidence
 
-| Component | Evidence as of 24 December 2026 |
+| Component | Evidence as of 29 December 2026 |
 |---|---|
 | Offline gateway | A 15-motor plant twin, 176.5 kW connected, feeds the actual gateway. SQLite storage, local browser views, a savings ledger and read-only industrial interfaces. [Operating guide](docs/GATEWAY.md) |
 | Energy and maintenance | Break, shift, overnight, leak, peak and excess-load checks. Vibration, alignment, bearing and temperature screening. The first rules run immediately. A per-motor baseline adds context after 14 days. [Verification](docs/SOFTWARE_VERIFICATION.md) |
-| FAN1 | The ESP32 firmware compiled. The station passed software tests with synthetic readings. The team has the parts and reports the assembly is complete. USB, OFF and brief fan starts are recorded. Startup review, meter comparison and filmed trials remain open. [Circuit and bill of materials](hardware/README.md) |
+| FAN1 | The ESP32 and INA219 recorded three 16-minute trials. Raw traces and gateway replays are [available here](hardware/sessions/2026-12-29-evening/README.md). Startup dips remain unresolved. Reference calibration and formal ten-cycle endurance are pending. [Circuit and bill of materials](hardware/README.md) |
 | Industrial nodes | Health, panel and receiver sketches have host syntax checks. The C signal processing has a Python comparison. Target builds, calibration, field deployment and EcoStruxure interoperability remain open. [Hardware review](docs/HARDWARE_REVIEW.md) |
 
 ### A one-minute restart matters
