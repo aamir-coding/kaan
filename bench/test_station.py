@@ -75,6 +75,13 @@ class Bench(unittest.TestCase):
         result=compare(left,both)
         self.assertAlmostEqual(result['observed_difference_Wh'],.24)
         self.assertAlmostEqual(result['estimate_minus_difference_Wh'],0)
+        from report_session import report
+        control=fixture('stop',3600)
+        summary=report(left,both,control)
+        self.assertEqual(summary['trials']['both']['first_sustained_off_index'],300)
+        self.assertEqual(summary['trials']['stop']['ledger_rows'],0)
+        self.assertAlmostEqual(summary['stop_only_difference_Wh'],.24)
+        with self.assertRaises(ValueError):report(left,both,fixture('stop',2100))
         with self.assertRaises(ValueError):compare(both,left)
         with self.assertRaises(ValueError):compare(self.make('left').dest,both)
         with self.assertRaises(ValueError):compare(left,fixture('both',120))

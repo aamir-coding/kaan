@@ -9,6 +9,7 @@ from review import check_run
 
 
 def physical_run(folder, scenario):
+    require(scenario in ('left', 'both', 'stop'), 'Unknown FAN1 comparison condition')
     meta = json.loads((folder / 'result.json').read_text(encoding='utf8'))
     require(meta.get('source') == 'USB' and meta.get('trial') == scenario,
             'Expected a USB ' + scenario + ' trial, without replay or simulation')
@@ -28,9 +29,12 @@ def physical_run(folder, scenario):
             stamps.append(datetime.fromisoformat(stamp))
     require(len(stamps)==960 and all(abs((s-start).total_seconds()-i) < 3
             for i,s in enumerate(stamps,1)), 'Check sample timing')
-    expected = [] if scenario=='left' else [
+    expected = [] if scenario!='both' else [
         (result['done_sec'], f"OPERATOR DONE {result['done_sec']}s {result['operator']}")]
     require(actions == expected, 'Check the acknowledgement log')
+    if scenario!='both':
+        require(result['done_sec'] is None and result['estimate_Wh']==0 and not result['bench_only_rows'],
+                'Unexpected acknowledgement or credit in control')
     watts = read_csv(folder / 'readings.csv')
     return start, end, result, watts
 
