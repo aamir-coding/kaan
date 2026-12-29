@@ -107,8 +107,9 @@ async function list(){
   for(let v of [h.name,h.source,labels[h.trial],f(h.used,5),f(h.saved,5),h.review])row.insertCell().textContent=v
  }}
 const active=()=>state.trial&&!state.trial.result;
+const trialPage=()=>({USB:'live',Rehearsal:'practice',Replay:'replay'})[state.trial?.source];
 function go(p){
- if(active()&&p!==page)throw Error('Finish this run or cancel it first.');
+ if(active()&&p!==trialPage())throw Error('Finish this run or cancel it first.');
  if(state.port&&['practice','replay'].includes(p))throw Error('Disconnect USB in Shop check before rehearsal or replay.');
  if(page==='practice'&&p!=='practice'&&fakeRating){$('rated').value='';fakeRating=false}
  page=p;
@@ -201,7 +202,12 @@ function render(){
 }
 async function pollOnce(){
  state=await api('state');
- if(active()&&page!==({USB:'live',Rehearsal:'practice',Replay:'replay'})[state.trial.source])go(({USB:'live',Rehearsal:'practice',Replay:'replay'})[state.trial.source]);
+ if(active()){
+  if(page!==trialPage())go(trialPage());
+  $('trial').value=state.trial.trial;
+  $('by').value=state.trial.by;
+  $('rated').value=Number((state.trial.rated/.012).toFixed(6));
+ }
  render();
  if(state.trial?.result&&state.trial.dest!==oldDest){oldDest=state.trial.dest;await list()}}
 async function loop(){if(ended)return;try{if(!busy)await pollOnce()}catch(e){fail(e)}setTimeout(loop,320)}
