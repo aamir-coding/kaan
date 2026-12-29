@@ -1,0 +1,151 @@
+1
+00:00:00,000 --> 00:00:05,200
+A motor is still running through a scheduled break. What did it cost?
+
+2
+00:00:05,250 --> 00:00:10,199
+And if someone taps Done, can the owner tell whether it actually stopped?
+
+3
+00:00:10,250 --> 00:00:15,449
+We built KAAN to answer those questions, even when a factory is offline.
+
+4
+00:00:15,500 --> 00:00:22,449
+This is our physical prototype, Fan One. A twelve volt fan stands in for a single motor.
+
+5
+00:00:22,500 --> 00:00:30,449
+The blue current sensor measures the fan branch. The ESP32 sends readings to a laptop over USB.
+
+6
+00:00:30,500 --> 00:00:35,700
+The operator controls the switch. The software only observes.
+
+7
+00:00:35,750 --> 00:00:42,950
+These are thirty consecutive packets from this morning. We are replaying them at twice their original speed.
+
+8
+00:00:43,000 --> 00:00:50,200
+The fan supply was unplugged. The small readings here are sensor indications with no external supply.
+
+9
+00:00:50,250 --> 00:00:55,950
+This verifies the data link. Only a powered trace can show the fan running.
+
+10
+00:00:56,000 --> 00:01:02,700
+Here is yesterday’s powered run, starting after the fan spun up. Watch the measured watts.
+
+11
+00:01:02,750 --> 00:01:09,700
+Across fifteen steady readings the fan drew about two point zero six watts.
+
+12
+00:01:09,750 --> 00:01:16,700
+Now the operator switches it off. The current drops close to zero while the supply stays present.
+
+13
+00:01:16,750 --> 00:01:21,700
+That is how we distinguish a stop from pulling the plug.
+
+14
+00:01:21,750 --> 00:01:28,700
+The sensor reported about one hundred and eighty one milliamps while running, and a tenth of a milliamp after the stop.
+
+15
+00:01:28,750 --> 00:01:31,950
+The change in power was about two watts.
+
+16
+00:01:32,000 --> 00:01:39,700
+We measured the change. To estimate energy saved, we would also need to know how long the fan would otherwise have run.
+
+17
+00:01:39,750 --> 00:01:44,700
+During a separate start, we sampled one hundred times a second.
+
+18
+00:01:44,750 --> 00:01:52,450
+The fan looked normal, but the voltage reading fell from eleven point seven volts to two point five six before it recovered.
+
+19
+00:01:52,500 --> 00:01:59,950
+This is a diagnostic finding. We paused further powered runs, and gave this event no savings credit.
+
+20
+00:02:00,000 --> 00:02:07,450
+Here is the same operational question in our simulated factory. Which motor is still running during a break?
+
+21
+00:02:07,500 --> 00:02:12,449
+An operator can open a fix card in a local language and acknowledge the work.
+
+22
+00:02:12,500 --> 00:02:17,199
+The site gateway can serve these screens without an internet connection.
+
+23
+00:02:17,250 --> 00:02:23,199
+Now we switch to a software rehearsal using a constant two point one six watt load.
+
+24
+00:02:23,250 --> 00:02:29,949
+The scheduled break lasts fifteen minutes. Three consecutive minutes of running trigger the alert.
+
+25
+00:02:30,000 --> 00:02:37,949
+At minute four, the simulated operator acknowledges it. At minute five the simulated meter sees a stop.
+
+26
+00:02:38,000 --> 00:02:43,949
+The gateway waits to see how long that stop lasts.
+
+27
+00:02:44,000 --> 00:02:49,949
+For the first five minutes, the simulated load uses zero point one eight watt hours.
+
+28
+00:02:50,000 --> 00:02:55,949
+For the remaining ten minutes, the gateway estimates zero point three six watt hours avoided.
+
+29
+00:02:56,000 --> 00:03:01,949
+Here is the resulting ledger entry. We replayed the readings and reproduced the result.
+
+30
+00:03:02,000 --> 00:03:08,449
+What happens if the operator taps Done but the load keeps running? The gateway credits zero.
+
+31
+00:03:08,500 --> 00:03:12,199
+A stop without an acknowledgement also earns zero.
+
+32
+00:03:12,250 --> 00:03:18,449
+And if the fan restarts after just one minute, the estimate falls to one tenth of the full amount.
+
+33
+00:03:18,500 --> 00:03:23,949
+We also tested the software on seven hundred and twenty simulated interventions.
+
+34
+00:03:24,000 --> 00:03:30,199
+At the ninetieth percentile, the absolute error in estimated savings was just over three percent.
+
+35
+00:03:30,250 --> 00:03:37,949
+Thirteen interventions still exceeded true savings by more than one percent. These are simulation results.
+
+36
+00:03:38,000 --> 00:03:43,449
+The bench shows a real change in power, and a startup event that was easy to miss.
+
+37
+00:03:43,500 --> 00:03:48,949
+The software shows when an operator action deserves credit, and when it does not.
+
+38
+00:03:49,000 --> 00:03:55,949
+Our next milestone is independent measurement on a stable supply, followed by a complete recorded break trial.

@@ -1,8 +1,8 @@
 # Phase 2 · submission working file
 
-**Working Software · Smart Manufacturing · 24 December 2026**
+**Working Software · Smart Manufacturing · 29 December 2026**
 
-This is a preparation checkpoint. The application, video, slide deck and hosted deployment have not been updated through this repository. Confirm the Phase 2 cutoff in the team's authenticated portal. Keep an independent copy before editing the application.
+This is a preparation checkpoint. A 3 min 56 s local video draft uses recorded hardware and clearly labelled simulation. The application, video link, slide deck and hosted deployment still need review. Confirm the Phase 2 cutoff in the team's authenticated portal. Keep an independent copy before editing the application.
 
 ## What to use
 
@@ -13,7 +13,7 @@ This is a preparation checkpoint. The application, video, slide deck and hosted 
 | Screenshots or photos | [17 refreshed screenshots](screenshots/) of the simulated plant | Add labelled, reviewed fan photos if available. Exclude private logs and personal information. |
 | Source | [Repository](https://github.com/aamir-coding/kaan) | Private. Arrange authorized reviewer access and independently test it. Replace the previous form link. |
 | Live software | Local demo instructions and container files | Check the actual hosted version, its controls and access before listing a URL. A running older version may differ. |
-| Video · 3–5 minutes | [Recording sequence](#suggested-four-minute-demonstration) | Record and verify access from a separate account. Label simulation, live footage, time cuts and replay. |
+| Video · 3–5 minutes | [Recorded demo, script and data](../hardware/sessions/2026-12-29/README.md) | Review the voiceover and labels, upload the chosen video and verify access from a separate account. |
 | Presentation · PDF, up to 15 slides | [Historical design material](archive/) | Rebuild with current evidence and hardware outcome. The archive is superseded. |
 | Impact and rollout | [Current financial scenarios](../sims/results/impact.txt), [results](../docs/FACTORY_RESULTS.md) | Distinguish hypothetical pricing, actual bench spend and field targets. |
 | Team and registration | [Provenance](../PROVENANCE.md) and [official terms](https://www.yuvayodhatech.com/terms) | Confirm permitted assistance, attribution, team details, [Talent Community registration](https://careers.se.com/event-5999/talentcommunity/form?lang=en-US) and final receipt. |

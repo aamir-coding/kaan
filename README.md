@@ -2,7 +2,7 @@
 
 **Schneider Electric Yuva Yodha 2026 · Smart Manufacturing · Phase 2 · Working software**
 
-**28 December · FAN1 lab notes.** FAN1 passed the revised powered OFF check and ran briefly. An indicated dip to 2.56 V at startup puts endurance and live trials on hold. [See the session record and raw captures](hardware/sessions/2026-12-28/README.md).
+**29 December · [Recorded FAN1 demo and evidence](hardware/sessions/2026-12-29/README.md).** FAN1 passed the revised powered OFF check and ran briefly. An indicated dip to 2.56 V at startup puts endurance and live trials on hold. [See the session record and raw captures](hardware/sessions/2026-12-28/README.md).
 
 A monthly electricity bill cannot tell a supervisor which motor ran through lunch. KAAN attaches a cost to that missed stop, tells the technician what to check and records how much off time the meter actually observed. The gateway runs locally. People decide what to switch.
 
