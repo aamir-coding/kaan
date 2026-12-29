@@ -78,6 +78,14 @@ USB and the adapter stay connected. For an optional fourth test acknowledge and 
 
 ## Evidence
 
+For completed physical trials of the same fan under comparable conditions, run the following from the repository root with the two original run directories, control first.
+
+```powershell
+python bench/compare_breaks.py "path/to/USB_left" "path/to/USB_both"
+```
+
+The tool checks the run labels, timestamps, action log, meter sequence and gateway replay. It subtracts the intervention's first 900 seconds of measured energy from the control's corresponding 900 seconds. It reports the signed result separately from ledger credit. Compare the first four minutes of power and the actual test conditions before drawing conclusions. A nonpositive result does not show a reduction. A same-sensor comparison cannot validate the accuracy of the meter. No physical pair was collected on 29 December.
+
 Use **05 Results** and **Open runs**. Preserve each original `bench/runs/` folder with `serial.txt`, `readings.csv` and `result.json`. Close the station, activate the environment and run `python bench/review.py`. A MATCH means the numerical result can be reproduced. It cannot establish operator identity or meter calibration. The review CSV separates inspections from trials. **04 Replay** uses completed originals at 20×, with the original acknowledgement time. Label each replay clearly.
 
 The observed break energy is the sum of the first 900 watt readings divided by 3,600. Avoided energy is a counterfactual estimate from the gateway. For a steady 1.44 W fan off for ten minutes, the illustrative estimate is 0.24 Wh. A change in the device's own measured Wh between two runs is useful context. Independent accuracy requires a suitable external reference. Never extrapolate fan Wh to industrial savings.

@@ -52,6 +52,35 @@ class Bench(unittest.TestCase):
     def test_stop_only(self):self.trial('stop',0)
     def test_done_only(self):self.trial('done',0)
     def test_restart(self):self.trial('restart',.024)
+    def test_compare_two_recordings(self):
+        from compare_breaks import compare
+        from datetime import datetime, timedelta, timezone
+        # Disposable mock packets and mock timestamps for the reader only.
+        epoch=datetime(2020,1,1,tzinfo=timezone.utc)
+        def fixture(kind,offset):
+            def timestamp():
+                return (epoch+timedelta(seconds=offset+elapsed)).isoformat()
+            elapsed=0
+            with patch('bench_core.stamp',side_effect=timestamp):
+                t=self.make(kind,'USB')
+                for i in range(N):
+                    elapsed=i+1
+                    w=sim(i,kind,1.44)
+                    t.record(packet(i,w))
+                    t.step(w)
+                    if kind=='both' and i==239:t.ack()
+            return t.dest
+        left=fixture('left',0)
+        both=fixture('both',1800)
+        result=compare(left,both)
+        self.assertAlmostEqual(result['observed_difference_Wh'],.24)
+        self.assertAlmostEqual(result['estimate_minus_difference_Wh'],0)
+        with self.assertRaises(ValueError):compare(both,left)
+        with self.assertRaises(ValueError):compare(self.make('left').dest,both)
+        with self.assertRaises(ValueError):compare(left,fixture('both',120))
+        raw=both/'serial.txt'
+        raw.write_text(raw.read_text().replace('OPERATOR DONE 240s','OPERATOR DONE 241s'))
+        with self.assertRaises(ValueError):compare(left,both)
     def test_fan1_nameplate_rehearsals(self):
         # Synthetic constant 12 V x 180 mA. No physical meter claim.
         from review import check_run
