@@ -42,10 +42,11 @@ python -m pip install -r requirements.txt -r bench/requirements.txt
 python run_demo.py
 ```
 
-1. Open [localhost:8000](http://localhost:8000) and choose a role. In **Motors**, inspect blower B1's initial health warning.
-2. Open **Demo factory** and jump to day 15. The first two weeks supply the baseline. Check **Overview** for the owner's itemised waste and **Alerts** for grouped actions.
+1. Open [localhost:8000](http://localhost:8000) for the plant overview. To choose a role, use the profile menu and **Switch workspace**. In **Motors**, inspect blower B1's initial health warning.
+2. Open **Simulation** and jump to day 15. The first two weeks supply the baseline. Check **Overview** for the owner's itemised waste and **Alerts** for grouped actions.
 3. Follow the simulated staff or acknowledge an open stop alert. Watch for meter confirmation. Inspect the resulting ledger row and retain the matching report with its CSV.
-4. Stop the server with Ctrl+C. To try FAN1 separately, run `python bench/app.py` and use **03 Rehearse**. A 120 mA simulated fan gives a 48-second practice run. [Live procedure and safeguards](bench/README.md)
+4. Open [Fan trials](http://localhost:8000/#/fan1). Compare all three recorded physical trials on the same time axis. Select **Break energy** and **15:00** to compare consumption. **Export readings** downloads the original one-second power series. No USB connection is required.
+5. Stop the server with Ctrl+C. To try FAN1 separately, run `python bench/app.py` and use **Rehearse**. A 120 mA simulated fan gives a 48-second practice run. [Live procedure and safeguards](bench/README.md)
 
 ### Technician view
 

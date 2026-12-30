@@ -47,6 +47,8 @@ try:
                 page.reload(wait_until='load',timeout=60000)
             else:
                 page.goto(base+url,wait_until='load',timeout=60000)
+            if url == '/#/evidence':
+                page.locator("#e-body details > summary").first.click()
             for word in words:
                 try:
                     page.wait_for_function("word => document.body.innerText.includes(word)",arg=word,timeout=60000)

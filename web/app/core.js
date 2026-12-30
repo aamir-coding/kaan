@@ -19,7 +19,7 @@ const S = {
   ui: {},              // per-page view state (filters, tabs, selections)
   open: new Set(),     // fix-steps panels the user opened
   lastAlert: null,
-  hover: false,        // pointer over a chart: hold re-renders so the tooltip stays put
+
 };
 
 /* ------------------------------------------------------------------ helpers */
@@ -45,15 +45,24 @@ function put(sel, html) {
 }
 
 /* ------------------------------------------------------------------ gateway */
-async function get(path) {
-  const sep = path.includes("?") ? "&" : "?";
-  const r = await fetch(path + (path.startsWith("/api/") ? `${sep}lang=${S.lang}` : ""), { cache: "no-store" });
-  if (!r.ok) throw new Error(path + " " + r.status);
-  return r.json();
+async function request(path, options) {
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 10000);
+  try {
+    const r = await fetch(path, { ...options, signal: controller.signal, cache: "no-store" });
+    const data = await r.json();
+    if (!r.ok) throw Object.assign(new Error(data?.error || "Gateway returned " + r.status), {status:r.status});
+    if (options.method === "POST" && data?.ok !== true)
+      throw new Error(data?.error || "Action not confirmed. Check the current status.");
+    return data;
+  } finally { clearTimeout(timeout); }
 }
-async function post(path, body) {
-  const r = await fetch(path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body || {}) });
-  return r.json().catch(() => ({ ok: false, error: "No answer from the gateway" }));
+function get(path) {
+  const sep = path.includes("?") ? "&" : "?";
+  return request(path + (path.startsWith("/api/") ? `${sep}lang=${S.lang}` : ""), {});
+}
+function post(path, body) {
+  return request(path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body || {}) });
 }
 
 /* ------------------------------------------------------------------ icons (24px, stroked) */
@@ -120,7 +129,7 @@ const icon = (n, cls = "i") => `<svg class="${cls}" viewBox="0 0 24 24" aria-hid
 const T = {
   en: {
     g_operate: "Operate", g_prove: "Prove", g_setup: "Install & devices", g_system: "System",
-    overview: "Overview", motors: "Motors", alerts: "Alerts", floor: "Shop floor", savings: "Savings ledger", reports: "Reports",
+    fan1: "Fan trials", overview: "Overview", motors: "Motors", alerts: "Alerts", floor: "Shop floor", savings: "Savings ledger", reports: "Reports",
     opportunities: "Upgrade leads", install: "Installation", devices: "Devices", notifications: "Text messages",
     integrations: "Integrations", evidence: "Evidence", settings: "Settings", menu: "Menu", savings_s: "Savings",
     done: "Done", doneOff: "Done, switched off", fix: "How to fix it", search: "Search", open: "Open",
@@ -130,7 +139,7 @@ const T = {
   },
   hi: {
     g_operate: "संचालन", g_prove: "प्रमाण", g_setup: "इंस्टॉल और उपकरण", g_system: "सिस्टम",
-    overview: "सारांश", motors: "मोटर", alerts: "अलर्ट", floor: "शॉप फ्लोर", savings: "बचत लेजर", reports: "रिपोर्ट",
+    fan1: "पंखे के परीक्षण", overview: "सारांश", motors: "मोटर", alerts: "अलर्ट", floor: "शॉप फ्लोर", savings: "बचत लेजर", reports: "रिपोर्ट",
     opportunities: "अपग्रेड सुझाव", install: "इंस्टॉलेशन", devices: "उपकरण", notifications: "SMS संदेश",
     integrations: "इंटीग्रेशन", evidence: "प्रमाण अध्ययन", settings: "सेटिंग्स", menu: "मेनू", savings_s: "बचत",
     done: "हो गया", doneOff: "हो गया, बंद किया", fix: "कैसे ठीक करें", search: "खोजें", open: "खोलें",
@@ -140,7 +149,7 @@ const T = {
   },
   ta: {
     g_operate: "இயக்கம்", g_prove: "சான்று", g_setup: "நிறுவல் & கருவிகள்", g_system: "அமைப்பு",
-    overview: "மேலோட்டம்", motors: "மோட்டார்கள்", alerts: "அலர்ட்", floor: "தொழிற்கூடம்", savings: "சேமிப்பு லெட்ஜர்", reports: "அறிக்கைகள்",
+    fan1: "விசிறி சோதனை", overview: "மேலோட்டம்", motors: "மோட்டார்கள்", alerts: "அலர்ட்", floor: "தொழிற்கூடம்", savings: "சேமிப்பு லெட்ஜர்", reports: "அறிக்கைகள்",
     opportunities: "மேம்பாட்டு பரிந்துரை", install: "நிறுவல்", devices: "கருவிகள்", notifications: "SMS செய்திகள்",
     integrations: "இணைப்புகள்", evidence: "சான்று ஆய்வு", settings: "அமைப்புகள்", menu: "மெனு", savings_s: "சேமிப்பு",
     done: "முடிந்தது", doneOff: "முடிந்தது, நிறுத்தினேன்", fix: "சரிசெய்வது எப்படி", search: "தேடு", open: "திற",
@@ -163,7 +172,7 @@ const ROLES = {
 /* ------------------------------------------------------------------ toasts */
 let lastToast = { m: "", t: 0 };
 function toast(msg, kind = "info") {
-  if (msg === lastToast.m && Date.now() - lastToast.t < 15000) return;
+  if (kind === "info" && msg === lastToast.m && Date.now() - lastToast.t < 15000) return;
   lastToast = { m: msg, t: Date.now() };
   const el = document.createElement("div");
   el.className = "toast";
@@ -237,16 +246,18 @@ async function shareWeek() {
 /* ------------------------------------------------------------------ charts
    Small SVG charts with a hover read-out. Colours come from CSS variables, so they follow the theme. */
 const CHARTS = new Map();
-const chartW = (o) => (window.innerWidth < 768 ? 400 : o.w || 720);
+const chartW = (o) => o.w || (window.innerWidth < 768 ? 400 : 720);
 let chartSeq = 0;
 function lineChart(series, o = {}) {
   if (!series || series.length < 2) return `<div class="empty" style="padding:28px">${icon("activity")}<div class="mt8">Collecting data</div></div>`;
-  const W = chartW(o), H = o.h || (W < 500 ? 200 : 220), ml = 42, mr = 10, mt = 12, mb = 26, pw = W - ml - mr, ph = H - mt - mb;
+  const W = chartW(o), H = o.h || (W < 500 ? 200 : 220), ml = 34, mr = 19, mt = 12, mb = 26, pw = W - ml - mr, ph = H - mt - mb;
   const t0 = series[0][0], t1 = series[series.length - 1][0];
   const vals = series.map((p) => p[1]).filter((v) => v != null);
-  const max = Math.max(...vals, ...(o.lines || []).map((l) => l.v), 1e-6) * 1.12;
+  const peak = Math.max(...vals, ...(o.lines || []).map(l => l.v), 0.1);
+  const scale = 10 ** Math.floor(Math.log10(peak));
+  const max = Math.ceil(peak * 1.05 / scale * 2) * scale / 2;
   const x = (tt) => ml + ((tt - t0) / Math.max(t1 - t0, 1)) * pw, y = (v) => mt + ph - (v / max) * ph;
-  const color = o.color || "var(--chart-1)", id = "c" + ++chartSeq;
+  const color = o.color || "var(--chart-1)", id = o.chartId || "c" + ++chartSeq;
   let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.label || "chart")}">`;
   s += `<defs><linearGradient id="g${id}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" style="stop-color:${color};stop-opacity:.22"/><stop offset="1" style="stop-color:${color};stop-opacity:0"/></linearGradient></defs>`;
   if (o.modes) {
@@ -254,14 +265,14 @@ function lineChart(series, o = {}) {
     while (i < series.length) {
       const m = o.modes[i]; let j = i;
       while (j + 1 < series.length && o.modes[j + 1] === m) j++;
-      if (m) s += `<rect x="${x(series[i][0]).toFixed(1)}" y="${mt}" width="${Math.max(x(series[j][0]) - x(series[i][0]) + pw / series.length, 1).toFixed(1)}" height="${ph}" style="fill:var(${m === 1 ? "--band-break" : "--band-shut"})"/>`;
+      if (m) s += `<rect x="${x(series[i][0]).toFixed(1)}" y="${mt}" width="${(x(series[j+1]?.[0] ?? t1) - x(series[i][0])).toFixed(1)}" height="${ph}" style="fill:var(${m === 1 ? "--band-break" : "--band-shut"})"/>`;
       i = j + 1;
     }
   }
-  for (let k = 0; k <= 3; k++) {
-    const v = (max * k) / 3;
+  for (let k = 0; k <= 4; k++) {
+    const v = (max * k) / 4;
     s += `<line class="gridl" x1="${ml}" x2="${W - mr}" y1="${y(v).toFixed(1)}" y2="${y(v).toFixed(1)}"/>`;
-    s += `<text class="axis" x="${ml - 8}" y="${(y(v) + 4).toFixed(1)}" text-anchor="end">${v >= 10 ? Math.round(v) : v.toFixed(1)}</text>`;
+    s += `<text class="axis" x="${ml - 8}" y="${(y(v) + 4).toFixed(1)}" text-anchor="end">${Number(v.toFixed(2))}</text>`;
   }
   for (const l of o.lines || []) {
     s += `<line x1="${ml}" x2="${W - mr}" y1="${y(l.v).toFixed(1)}" y2="${y(l.v).toFixed(1)}" style="stroke:${l.c}" stroke-width="1.5" stroke-dasharray="5 4"/>`;
@@ -308,9 +319,15 @@ function ring(value, o = {}) {
 
 function chartHover(e) {
   const box = e.target.closest(".chart[data-chart]");
-  if (!box) { if (S.hover) { S.hover = false; $$(".chart .tip").forEach((x) => (x.hidden = true)); } return; }
+  if (!box) {
+    $$(".chart .tip:not([hidden])").forEach(tip => {
+      tip.hidden = true;
+      tip.parentNode.querySelectorAll(".cross,circle").forEach(el => el.setAttribute("visibility", "hidden"));
+    });
+    return;
+  }
   const c = CHARTS.get(box.dataset.chart); if (!c) return;
-  S.hover = true;
+
   const svg = box.querySelector("svg"), rect = svg.getBoundingClientRect(), vx = ((e.clientX - rect.left) / rect.width) * c.W;
   let best = c.series[0], bd = Infinity;
   for (const p of c.series) { const d = Math.abs(c.x(p[0]) - vx); if (d < bd && p[1] != null) { bd = d; best = p; } }
@@ -320,10 +337,12 @@ function chartHover(e) {
   dot.setAttribute("cx", px); dot.setAttribute("cy", py); dot.setAttribute("visibility", "visible");
   const tip = box.querySelector(".tip"); tip.hidden = false;
   tip.innerHTML = `<b>${f1(best[1], c.d)} ${esc(c.unit)}</b> · ${c.dayLabels ? "Day " + (Math.floor(best[0] / 1440) + 1) + " " : ""}${hhmm(best[0])}`;
-  tip.style.left = (px / c.W) * rect.width + "px"; tip.style.top = (py / svg.viewBox.baseVal.height) * rect.height + "px";
+  const half = tip.offsetWidth / 2;
+  tip.style.left = clamp(px / c.W * rect.width, half, rect.width - half) + "px"; tip.style.top = (py / svg.viewBox.baseVal.height) * rect.height + "px";
 }
 document.addEventListener("pointermove", chartHover);
-document.addEventListener("pointerleave", () => (S.hover = false));
+document.addEventListener("pointerdown", chartHover);
+document.addEventListener("pointerleave", () => chartHover({ target: document.body }));
 
 /* ------------------------------------------------------------------ shared bits of UI */
 const pill = (txt, tone = "", dot = false) => `<span class="pill ${tone}">${dot ? "<i></i>" : ""}${esc(txt)}</span>`;

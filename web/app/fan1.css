@@ -1,0 +1,117 @@
+/* Physical FAN1 recordings. The layout follows available panel width, not device type. */
+.fan1 {
+  --fn-green:#00733d;
+  --fn-blue:#1469ab;
+  --fn-ink:#596572;
+  --fn-guide:#95a5a0;
+  --fn-tint:#e8f7ea;
+  --fn-pad:clamp(16px,2vw,24px);
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:16px;
+  container-type:inline-size;
+  font-variant-numeric:tabular-nums;
+}
+[data-theme=dark] .fan1 {
+  --fn-green:#6de49b;
+  --fn-blue:#71b6fc;
+  --fn-ink:#c4ccd8;
+  --fn-tint:#153b29;
+}
+.fan1 :is(h1,h2,p) {margin:0}
+.fan1 h1 {font:650 27px/1.25 var(--font-display);letter-spacing:-.016em}
+.fan1 h2 {font:650 18px/1.3 var(--font-display)}
+.fan1 p {font-size:14px;line-height:1.55;color:var(--text-2);margin-top:5px}
+.fan1 .fn-head,.fn-sub,.fn-player,.fan1 .fn-btn {display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.fan1 .fn-head {justify-content:space-between}
+.fn-sub {font-size:13px;color:var(--text-2);margin-top:6px;gap:6px 10px}
+.fn-sub b {font-size:12px;font-weight:650;color:var(--fn-green);background:var(--fn-tint);padding:3px 8px;border-radius:4px}
+.fan1 .fn-btn {
+  font-weight:600;font-size:14px;padding:9px 14px;min-height:44px;
+  justify-content:center;border-radius:5px;
+  background:#00773c;color:white;gap:8px;transition:background-color .15s;
+}
+.fan1 .fn-btn:hover {background:#005d30}
+.fn-stats,.fn-panel {background:var(--surface);border:1px solid var(--border);border-radius:7px}
+.fn-stats {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0;padding:19px 0}
+.fn-stats>div {padding:0 var(--fn-pad)}
+.fn-stats>div+div {border-left:1px solid var(--border)}
+.fn-stats dt {font-size:14px;font-weight:600;color:var(--text-2)}
+.fn-stats dd {margin:0}
+.fn-stats dd:first-of-type {font-size:clamp(23px,3.2cqi,36px);line-height:1.35;font-weight:650;letter-spacing:-.025em}
+.fn-stats dd span {font-size:.6em;font-weight:500}
+.fn-stats>div:first-child dd:first-of-type {color:var(--fn-green)}
+.fn-caption {font-size:13px;color:var(--text-2);margin-top:4px!important}
+.fn-panel {min-width:0;padding:var(--fn-pad)}
+.fn-view {display:inline-flex;max-width:100%;background:var(--surface-2);border:1px solid var(--border);border-radius:5px}
+.fn-view button {padding:7px 14px;min-height:42px;font-size:14px;line-height:1.35;font-weight:600;border-radius:4px;color:var(--text-2)}
+.fn-view [aria-pressed=true] {background:var(--surface);color:var(--fn-green);box-shadow:inset 0 0 0 1px var(--fn-green)}
+.fn-player b {font:600 20px var(--mono)}
+.fan1 #fn-play {border:1px solid var(--border-strong);background:var(--surface);color:var(--fn-green);min-width:136px}
+.fan1 #fn-play:hover {background:var(--fn-tint)}
+.fn-legend {display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:15px}
+.fn-left {--fn-pen:var(--fn-ink)}
+.fn-both {--fn-pen:var(--fn-green)}
+.fn-stop {--fn-pen:var(--fn-blue)}
+.fn-legend button {
+  display:flex;align-items:center;gap:8px;min-height:44px;
+  padding:6px 10px;font-size:13px;flex-wrap:wrap;
+  border:1px solid var(--border);border-radius:5px;
+}
+.fn-legend i {width:20px;border-top:3px solid var(--fn-pen)}
+.fn-stop i {border-top-style:dashed}
+.fn-legend strong {color:var(--fn-pen);font-weight:650;min-width:9ch;text-align:right}
+.fn-legend [aria-pressed=false] {color:var(--text-2);background:var(--surface-2);text-decoration:line-through}
+.fn-legend [aria-disabled=true] {cursor:default}
+.fn-legend button:hover,.fn-events button:hover {border-color:var(--border-strong);background:var(--surface-2)}
+.fn-graph {margin-top:12px}
+.fn-graph canvas {display:block;width:100%;height:clamp(190px,22cqi,256px);cursor:crosshair;touch-action:pan-y}
+.fan1 .fn-seek {display:block;padding:0;border:0;background:none;height:40px;width:calc(100% - 42px);margin:0 4px 0 38px;accent-color:var(--fn-green);cursor:pointer}
+.fn-events {display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.fn-events button {border:1px solid var(--border);border-radius:5px;font-size:13px;margin:0;min-height:44px;padding:6px 8px;transition:background-color .16s}
+.fn-events b {color:var(--fn-green);margin-right:8px;font-weight:650}
+.fn-events [aria-current=step] {background:var(--fn-tint);box-shadow:inset 0 -3px var(--fn-green);font-weight:600}
+.fn-foot {display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px}
+.fn-foot h2 {margin-bottom:12px}
+.fn-foot table {width:100%;margin:0 0 12px}
+.fn-foot th,.fn-foot td {padding:10px 6px;text-align:right;line-height:1.4;white-space:normal}
+.fn-foot th:first-child {text-align:left}
+.fn-foot tbody th {color:var(--text);font-weight:500}
+.fn-foot tbody tr:nth-child(2) td:last-child {font-weight:650;color:var(--fn-green)}
+.fan1 p.fn-seen {margin-top:12px;font-size:13px}
+.fan1 p.fn-seen b {color:var(--fn-green)}
+.fan1 p.fn-caution {border-top:1px solid var(--border);margin-top:16px;padding-top:12px;font-size:13px}
+@container (max-width:800px) {
+  .fn-foot {grid-template-columns:minmax(0,1fr)}
+  .fn-legend {gap:5px}
+  .fn-legend button {flex:1 1 130px;justify-content:center}
+  .fn-events b {display:block;margin:0}
+}
+@container (max-width:640px) {
+  .fan1 .fn-head { gap:8px; }
+  .fn-head:has(#fn-download) { display:grid; grid-template-columns:1fr auto; }
+  .fn-head:has(#fn-download) > div { display:contents; }
+  .fn-head:has(#fn-download) h1 { font-size:22px; }
+  .fn-sub { grid-row:2; grid-column:1/-1; margin-top:0; }
+  #fn-download { padding:7px 10px; font-size:12px; max-width:132px; }
+  #fn-download svg { display:none; }
+  .fn-panel .fn-head p { display:none; }
+  .fn-view button {padding:6px 9px;font-size:13px}
+  .fn-stats {grid-template-columns:1fr;padding:0 15px}
+  .fn-stats>div {display:grid;grid-template-columns:1fr auto;padding:12px 0;align-items:center;gap:3px 10px}
+  .fn-stats>div+div {border-left:0;border-top:1px solid var(--border)}
+  .fn-stats dd:first-of-type {font-size:20px}
+  .fn-stats dd.fn-caption {grid-column:1/-1;font-size:12px;margin:0!important}
+  .fn-legend {gap:3px; display:grid; grid-template-columns:repeat(3,minmax(0,1fr))}
+  .fn-legend button {display:flex;justify-content:center;padding:5px 1px;gap:4px;flex-wrap:wrap;font-size:12px;overflow-wrap:anywhere}
+  .fn-legend i {flex-shrink:0;width:14px}
+  .fn-legend strong {width:100%;text-align:center;font-size:12px}
+  .fn-events {grid-template-columns:1fr 1fr}
+  .fn-player {width:100%;justify-content:space-between}
+  .fn-foot th,.fn-foot td {font-size:12px;padding:9px 3px;white-space:normal;overflow-wrap:anywhere}
+}
+@media(prefers-reduced-motion:reduce) {.fan1 * {transition:none!important}}
+@media print {
+  .fan1 .fn-btn,.fn-seek,.fn-events {display:none!important}
+  .fn-panel,.fn-stats {break-inside:avoid}
+}

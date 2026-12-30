@@ -4,7 +4,7 @@
 /* ------------------------------------------------------------------ navigation */
 const NAV = [
   ["g_operate", ["overview", "motors", "alerts", "floor"]],
-  ["g_prove", ["savings", "reports", "opportunities"]],
+  ["g_prove", ["savings", "fan1", "reports", "opportunities"]],
   ["g_setup", ["install", "devices", { href: "/labels", ico: "qr", label: "Motor labels" }, { href: "/floor", ico: "monitor", label: "Wall screen" }]],
   ["g_system", ["notifications", "integrations", "evidence", "settings"]],
 ];
@@ -13,7 +13,7 @@ NAV.forEach(([g, items]) => items.forEach((k) => { if (typeof k === "string") GR
 const openCount = () => (S.ov ? S.ov.kpi.open_cards : 0);
 
 function renderNav() {
-  const cur = S.route.page, n = openCount();
+  const cur = S.route.page, n = cur === "fan1" ? 0 : openCount();
   put("#nav", NAV.map(([g, items]) => `<h6>${esc(t(g))}</h6>` + items.map((k) => {
     if (typeof k !== "string") return `<a href="${k.href}" target="_blank" rel="noopener">${icon(k.ico)}<span>${esc(k.label)}</span>${icon("ext", "i ext")}</a>`;
     const P = PAGES[k];
@@ -29,57 +29,95 @@ function renderCrumbs() {
     ? `<span class="path"><a href="#/${r.page}">${esc(t(r.page))}</a></span><span class="path">${icon("chev").replace('class="i"', 'class="i" style="width:14px;height:14px"')}</span><b>${esc(r.arg)}</b>`
     : `<span class="path">${esc(t(g || ""))}</span><span class="path">${icon("chev").replace('class="i"', 'class="i" style="width:14px;height:14px"')}</span><b>${esc(t(r.page))}</b>`);
 }
-const drawer = (on) => { $("#side").classList.toggle("open", on); $("#scrim").classList.toggle("on", on); $("#burger").setAttribute("aria-expanded", String(on)); };
+const narrow = matchMedia("(max-width:1023px)");
+function drawer(on) {
+  const side = $("#side");
+  const wasOpen = side.classList.contains("open");
+  side.classList.toggle("open", on);
+  side.inert = narrow.matches && !on;
+  $("#scrim").classList.toggle("on", on);
+  $("#burger").setAttribute("aria-expanded", String(on));
+  $(".main").inert = $("#bottom").inert = on;
+  if (on) ($("#nav [aria-current]") || $("#nav a")).focus();
+  else if (wasOpen && narrow.matches) $("#burger").focus({preventScroll:true});
+}
+narrow.addEventListener("change", () => drawer(false));
 
 /* ------------------------------------------------------------------ routing */
 function parseHash() {
   const [p, a] = location.hash.replace(/^#\/?/, "").split("/");
-  return { page: PAGES[p] ? p : null, arg: a ? decodeURIComponent(a) : null };
+  let arg = null;
+  try { if (a) arg = decodeURIComponent(a); } catch { /* malformed deep link */ }
+  return { page: Object.hasOwn(PAGES, p) ? p : null, arg };
 }
 let tick = 0;
 function mount() {
   const r = parseHash();
   if (!r.page) { location.replace("#/" + ((ROLES[S.role] || {}).home || "overview")); return; }
-  S.route = r; S.html = {}; CHARTS.clear(); S.ui.mdData = null; S.hover = false;
+  S.route = r; S.html = {}; CHARTS.clear(); S.ui.mdData = null;
+  if (demoOpen) demoToggle();
+  document.body.dataset.page = r.page;
+  S.ui.pageFailed = false;
   const P = PAGES[r.page];
   $("#content").innerHTML = P.mount(r.arg);
   renderNav(); renderCrumbs(); drawer(false); closePop();
   window.scrollTo(0, 0);
   document.title = (openCount() ? `(${openCount()}) ` : "") + (r.arg || t(r.page)) + " · KAAN";
-  tick = 0; refresh();
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches)
+    $("#content").animate([{opacity:.5, transform:"translateY(5px)"}, {opacity:1, transform:"none"}], {duration:190,easing:"ease-out"});
+  tick = 0; chrome(); refresh();
 }
-let refreshing = false;
-async function refresh() {
-  if (refreshing) return; refreshing = true;
-  const P = PAGES[S.route.page];
-  try { if (P && P.update) await P.update(S.route.arg, 0); } catch (e) { console.debug(e); }
-  refreshing = false;
+let updateId = 0;
+async function refresh(n = 0) {
+  const id = ++updateId, route = S.route, P = PAGES[route.page];
+  try {
+    if (P?.update) await P.update(route.arg, n);
+    if (id === updateId) S.ui.pageFailed = false;
+  } catch (e) {
+    if (id === updateId) S.ui.pageFailed = true;
+    console.debug(e);
+  } finally {
+    for (const key of CHARTS.keys()) if (!$(`[data-chart="${key}"]`)) CHARTS.delete(key);
+    showStatus();
+  }
+}
+function showStatus() {
+  const msg = $("#stale"), offline = !S.online && S.route.page !== "fan1";
+  msg.hidden = !(offline || S.ui.pageFailed);
+  if (!msg.hidden) msg.textContent = (offline ? (S.ov ? "Gateway offline." : "Connecting to gateway…") : "Page update failed.") +
+    (S.ov || S.ui.pageFailed ? " Readings may be stale. Retrying…" : "");
+  document.body.classList.toggle("stale", !msg.hidden);
+  $$("[data-ack]").forEach(b => {
+    if (!msg.hidden && !b.disabled) { b.disabled = true; b.dataset.stale = "1"; }
+    if (msg.hidden && b.dataset.stale) { b.disabled = false; delete b.dataset.stale; }
+  });
 }
 window.addEventListener("hashchange", mount);
 
 /* ------------------------------------------------------------------ top bar and side */
 function chrome() {
   const o = S.ov;
+  const r = ROLES[S.role];
+  put("#me", `<span class="avatar">${esc(initials(S.who || (r ? r.label : "KAAN")))}</span><span>${esc(S.who || (r ? r.label : "Workspace"))}<small>${esc(r ? (S.who ? r.label : "Set name") : "Choose role")}</small></span>`);
   $("#conn-dot").classList.toggle("off", !S.online);
-  $("#conn-txt").textContent = S.online ? (o ? `Live · ${o.time.date.split(" ").slice(0, 3).join(" ")} ${o.time.hhmm}` : "Connected") : "Gateway not reachable. Retrying…";
+  $("#conn-txt").textContent = S.online ? "Gateway connected" : "Gateway unavailable";
+  showStatus();
+  demoChrome();
   if (!o) return;
   put("#site-pick", `<b>${esc(o.site.name)}</b><span>${esc(o.site.cluster)} · ${o.site.n_assets} motors</span>`);
   const tm = o.time, live = tm.phase === "live";
   put("#phase", live ? `<i></i>Week ${tm.week} · day ${tm.day}` : `<i></i>Baseline · day ${Math.min(tm.day, tm.baseline_days)} of ${tm.baseline_days}`);
   $("#phase").className = "phase hide-sm " + (live ? "live" : "base");
-  const n = openCount();
+  const n = S.route.page === "fan1" ? 0 : openCount();
   put("#bell", icon("bell") + (n ? `<span class="dotc">${n}</span>` : ""));
-  const r = ROLES[S.role];
-  put("#me", `<span class="avatar">${esc(initials(S.who || (r ? r.label : "?")))}</span><span>${esc(S.who || "Add your name")}<small>${esc(r ? r.label : "Choose a workspace")}</small></span>`);
   renderNav();
   document.title = (n ? `(${n}) ` : "") + (S.route.arg || t(S.route.page)) + " · KAAN";
   const la = o.latest_alert;                  // tell whoever has the app open that something new came in
-  if (la && S.lastAlert != null && la.id > S.lastAlert && S.route.page !== "alerts") {
+  if (la && S.lastAlert != null && la.id > S.lastAlert && !["alerts", "fan1"].includes(S.route.page)) {
     toast("New alert: " + la.title, la.severity === "critical" ? "bad" : "info");
     if (navigator.vibrate && navigator.userActivation && navigator.userActivation.hasBeenActive && la.severity !== "info") navigator.vibrate(120);
   }
   S.lastAlert = la ? la.id : 0;
-  demoChrome();
 }
 
 /* ------------------------------------------------------------------ popovers */
@@ -97,8 +135,10 @@ function popover(anchor, html) {
 }
 async function bellPop(anchor) {
   popover(anchor, `<h5>Open alerts</h5><div style="padding:10px 14px">${sk(60)}</div>`);
-  const d = await get("/api/alerts").catch(() => null); if (!popEl || !d) return;
-  popEl.innerHTML = `<h5>Open cards · ${d.cards.length}</h5>${d.cards.length ? d.cards.slice(0, 6).map((a) => `<a class="mi" href="${a.ids.length > 1 ? "#/alerts" : "#/motors/" + esc(a.asset_id)}" style="align-items:flex-start"><span class="sev ${esc(a.severity)}">${icon(a.group === "health" ? "activity" : "zap")}</span><span style="min-width:0"><b style="display:block;font-weight:600;line-height:1.3">${esc(a.title)}</b><span class="note">${esc(a.when)}</span></span></a>`).join("")
+  const panel = popEl;
+  const d = await get("/api/alerts").catch(() => null); if (panel !== popEl) return;
+  if (!d) { panel.innerHTML = "<h5>Could not load alerts. Try again.</h5>"; return; }
+  popEl.innerHTML = `<h5>Open cards · ${d.cards.length}</h5>${d.cards.length ? d.cards.slice(0, 6).map((a) => `<a class="mi" href="#/alerts/${a.id}" style="align-items:flex-start"><span class="sev ${esc(a.severity)}">${icon(a.group === "health" ? "activity" : "zap")}</span><span style="min-width:0"><b style="display:block;font-weight:600;line-height:1.3">${esc(a.title)}</b><span class="note">${esc(a.when)}</span></span></a>`).join("")
     : `<div class="mi" style="color:var(--text-3)">${icon("checkc")}Nothing needs doing right now</div>`}<hr><a class="mi" href="#/alerts">${icon("bell")}All alerts<small>${icon("chev")}</small></a>`;
   popEl.style.width = "360px";
 }
@@ -118,7 +158,7 @@ function cmdBuild(q) {
   q = q.trim().toLowerCase();
   const pages = Object.values(PAGES).map((P) => ({ g: "Pages", ico: P.ico, label: t(P.key), sub: t(GROUP_OF[P.key] || ""), href: "#/" + P.key }));
   const motors = (S.ov ? S.ov.assets : []).map((m) => ({ g: "Motors", ico: "motor", label: `${m.id} · ${m.name}`, sub: m.location || m.panel, href: "#/motors/" + m.id }));
-  const alerts = ((S.ui.aData && S.ui.aData.open) || []).map((a) => ({ g: "Open alerts", ico: "bell", label: a.title, sub: a.asset_id, href: "#/motors/" + a.asset_id }));
+  const alerts = ((S.ui.aData && S.ui.aData.open) || []).map((a) => ({ g: "Open alerts", ico: "bell", label: a.title, sub: a.asset_id, href: "#/alerts/" + a.id }));
   const acts = [
     { g: "Actions", ico: "share", label: "Share this week's summary", act: "share" },
     { g: "Actions", ico: S.theme === "dark" ? "sun" : "moon", label: S.theme === "dark" ? "Switch to light theme" : "Switch to dark theme", act: "theme" },
@@ -139,11 +179,17 @@ function cmdBuild(q) {
   $("#cmdk-list").innerHTML = h || `<div class="empty" style="padding:24px">No results for “${esc(q)}”</div>`;
   const sel = $("#cmdk-list [aria-selected=true]"); if (sel) sel.scrollIntoView({ block: "nearest" });
 }
-function cmdOpen() { closePop(); const d = $("#cmdk"); $("#cmdk-ico").innerHTML = icon("search"); $("#cmdk-q").value = ""; cmdSel = 0; cmdBuild(""); if (!d.open) d.showModal(); $("#cmdk-q").focus(); }
+async function cmdOpen() {
+  closePop(); const d = $("#cmdk"); $("#cmdk-ico").innerHTML = icon("search"); $("#cmdk-q").value = ""; cmdSel = 0; cmdBuild(""); if (!d.open) d.showModal(); $("#cmdk-q").focus();
+  try {
+    S.ui.aData = await get("/api/alerts");
+    if (d.open) cmdBuild($("#cmdk-q").value);
+  } catch { if (d.open) $("#cmdk-list").insertAdjacentHTML("afterbegin", "<h5>Could not refresh alerts</h5>"); }
+}
 async function cmdRun(i) {
   const x = cmdItems[i]; if (!x) return;
   $("#cmdk").close();
-  if (x.act === "share") return shareWeek();
+  if (x.act === "share") return shareWeek().catch(() => toast("Could not load this week.", "bad"));
   if (x.act === "theme") return setTheme(S.theme === "dark" ? "light" : "dark");
   if (x.act === "role") return pickRole();
   if (x.ext) return window.open(x.href, "_blank", "noopener");
@@ -170,19 +216,23 @@ async function pickRole(first = false, go = first) {
   if (!r) return;
   S.role = r; store.set("role", r); chrome();
   toast(`Workspace: ${ROLES[r].label}. KAAN will open on ${t(ROLES[r].home)}.`, "ok");
-  if (go || S.route.page === "overview") location.hash = "#/" + ROLES[r].home;
-  S.html = {}; refresh();
+  if (!first || go) location.hash = "#/" + ROLES[r].home;
+  S.html = {}; chrome(); refresh();
 }
 
 /* ------------------------------------------------------------------ demo panel (the simulator, not part of KAAN) */
 let demoOpen = false;
 function demoChrome() {
   const sim = S.ov && S.ov.sim, root = $("#demo-root");
-  if (!sim) { if (root.innerHTML) root.innerHTML = ""; return; }
-  if (!$("#demo-fab")) root.innerHTML = `<button class="demo-fab" id="demo-fab" aria-expanded="false" aria-controls="demo-panel"><span class="hz"></span><span>Demo factory</span><b id="demo-clock"></b></button><div class="demo-panel" id="demo-panel" hidden></div>`;
+  root.hidden = !sim || S.route.page === "fan1";
+  if (!sim) { demoOpen = false; if (root.innerHTML) root.innerHTML = ""; return; }
+  if (!$("#demo-fab")) root.innerHTML = `<button class="demo-fab" id="demo-fab" aria-expanded="false" aria-controls="demo-panel">${icon("flask")}<span>Simulation</span><b id="demo-clock"></b>${icon("chev")}</button><div class="demo-panel" id="demo-panel" hidden></div>`;
   const tm = S.ov.time;
-  $("#demo-clock").textContent = `Day ${tm.day} · ${tm.date.split(" ")[0]} ${tm.hhmm}${sim.jumping ? " · jumping" : ""}`;
+  $("#demo-clock").textContent = `${sim.jumping ? "Advancing" : sim.paused ? "Paused" : tm.hhmm}`;
   if (!demoOpen) return;
+  const jump = $('[data-jump="15"]');
+  jump.disabled = tm.day >= 15 || sim.jumping;
+  jump.textContent = tm.day >= 15 ? "Baseline complete" : "Go to day 15";
   const sp = sim.paused ? 0 : sim.speed;
   put("#demo-speed", [[0, "Pause"], [1, "1 min/s"], [60, "1 h/s"], [360, "6 h/s"], [720, "12 h/s"]].map(([v, l]) => `<button class="d" data-speed="${v}" aria-pressed="${v === sp}">${l}</button>`).join(""));
   if (document.activeElement !== $("#demo-adopt")) { $("#demo-adopt").value = Math.round(sim.adoption * 100); $("#demo-adopt-v").textContent = Math.round(sim.adoption * 100); }
@@ -222,24 +272,48 @@ async function demoClick(b) {
   return false;
 }
 
-/* ------------------------------------------------------------------ events */
+const pending = new Set();
 document.addEventListener("click", async (e) => {
+  if (demoOpen && !e.target.closest("#demo-root")) demoToggle();
   if (popEl && !e.target.closest(".pop") && !e.target.closest("#bell, #me")) closePop();
+  const stateLink = e.target.closest("#ov-fleet a[href='#/motors']");
+  if (stateLink) Object.assign(S.ui.m, { f: stateLink.dataset.state || "all", q: "" });
   const row = e.target.closest("tr[data-href]");
   if (row && !e.target.closest("a, button")) { location.hash = row.dataset.href; return; }
   const b = e.target.closest("button, a"); if (!b) return;
   if (b.id === "burger" || b.dataset.drawer != null) return drawer(!$("#side").classList.contains("open"));
+  if (b.closest("#side") && b.hash === location.hash) drawer(false);
   if (b.id === "search-btn") return cmdOpen();
   if (b.id === "bell") return popEl ? closePop() : bellPop(b);
   if (b.id === "me") return popEl ? closePop() : mePop(b);
-  if (await demoClick(b)) return;
-  if (await installClick(b)) return;
-  if (b.dataset.ack) {
-    if (!S.who && !(await askWho())) { toast("A name is needed. Every saving in the ledger is confirmed by a named person."); return; }
-    b.disabled = true;
-    const id = Number(b.dataset.ack), r = S.ov && S.ov.sim ? await post("/sim/act", { alert_id: id, by: S.who }) : await post("/api/ack", { id, by: S.who });
-    toast(r.ok === false ? r.error || "Already stopped. No new credit." : "Action recorded. Credit depends on subsequent meter checks.", r.ok === false ? "info" : "ok");
-    return refresh();
+  try {
+    if (await demoClick(b) || await installClick(b)) return;
+    if (b.dataset.ack) {
+      if (!S.online || S.ui.pageFailed) return toast("Wait for fresh readings before confirming.", "bad");
+      if (!S.who && !(await askWho())) return;
+      const id = Number(b.dataset.ack);
+      if (pending.has(id)) return;
+      pending.add(id);
+      b.disabled = true;
+      try {
+        if (S.ov.sim) await post("/sim/act", { alert_id: id, by: S.who });
+        else await post("/api/ack", { id, by: S.who });
+        toast("Action recorded. Credit depends on subsequent meter checks.", "ok");
+        await refresh();
+      } finally { pending.delete(id); b.disabled = false; showStatus(); }
+      return;
+    }
+  } catch (err) {
+    toast("Could not confirm. " + (err.name === "AbortError" ? "Gateway timed out. Check status before retrying." : err.message), "bad");
+    return;
+  }
+  if (b.dataset.hours) {
+    S.ui.powerHours = Number(b.dataset.hours);
+    refresh();
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches)
+      $("#ov-power").animate([{opacity:.45,transform:"scaleY(.94)"},{opacity:1,transform:"scaleY(1)"}], {duration:220,easing:"ease-out"});
+    $(`[data-hours="${S.ui.powerHours}"]`).focus({ preventScroll: true });
+    return;
   }
   if (b.dataset.share != null) { closePop(); return shareWeek().catch(() => toast("Could not build the summary.", "bad")); }
   if (b.dataset.rolePick != null) { closePop(); return pickRole(); }
@@ -252,8 +326,8 @@ document.addEventListener("click", async (e) => {
   if (b.dataset.av) { S.ui.a.view = b.dataset.av; return S.ui.aData && renderAlerts(S.ui.aData); }
   if (b.dataset.ag) { S.ui.a.grp = b.dataset.ag; return S.ui.aData && renderAlerts(S.ui.aData); }
   if (b.dataset.mdtab) { S.ui.mdTab = b.dataset.mdtab; CHARTS.clear(); return S.ui.mdData && renderMotorDetail(S.ui.mdData); }
-  if (b.dataset.week) { S.ui.week = Number(b.dataset.week); return loadWeek(); }
-  if (b.dataset.itab) { S.ui.intTab = b.dataset.itab; return PAGES.integrations.update(); }
+  if (b.dataset.week) { S.ui.week = Number(b.dataset.week); return refresh(); }
+  if (b.dataset.itab) { S.ui.intTab = b.dataset.itab; return refresh(); }
   if (b.dataset.lall != null) { S.ui.lall = !S.ui.lall; return S.ui.lData && renderLedger(S.ui.lData); }
 });
 document.addEventListener("input", (e) => {
@@ -261,7 +335,7 @@ document.addEventListener("input", (e) => {
   else if (e.target.id === "l-q") { S.ui.lq = e.target.value; if (S.ui.lData) renderLedger(S.ui.lData); }
   else if (e.target.id === "demo-adopt") $("#demo-adopt-v").textContent = e.target.value;
 });
-document.addEventListener("change", (e) => { if (e.target.id === "demo-adopt") post("/sim/adoption", { adoption: Number(e.target.value) / 100 }); });
+document.addEventListener("change", (e) => { if (e.target.id === "demo-adopt") post("/sim/adoption", { adoption: Number(e.target.value) / 100 }).catch(e => toast(e.message, "bad")); });
 document.addEventListener("toggle", (e) => { const d = e.target; if (d.dataset && d.dataset.det) (d.open ? S.open.add(Number(d.dataset.det)) : S.open.delete(Number(d.dataset.det))); }, true);
 document.addEventListener("keydown", (e) => {
   const typing = e.target.closest && e.target.closest("input, textarea, select, [contenteditable]");
@@ -281,16 +355,21 @@ async function loop() {
     S.ov = await get("/api/overview"); S.online = true;
     chrome();
     const P = PAGES[S.route.page];
-    if (P && P.update && !S.hover && tick % P.every === 0) await P.update(S.route.arg, tick);
+    if (P && (tick % P.every === 0 || S.ui.pageFailed)) await refresh(tick);
     tick++;
-  } catch (e) { S.online = false; chrome(); console.debug(e); }
-  busy = false;
+  } catch (e) {
+    S.online = false;
+    showStatus();
+    $("#conn-dot").classList.add("off");
+    $("#conn-txt").textContent = "Gateway unavailable";
+    console.debug(e);
+  } finally { busy = false; }
 }
 
 /* ------------------------------------------------------------------ start */
 (function boot() {
   $("#burger").innerHTML = icon("menu");
-  $("#search-btn").innerHTML = `${icon("search")}<span class="lbl">Search motors, alerts, pages</span><kbd>Ctrl K</kbd>`;
+  $("#search-btn").innerHTML = `${icon("search")}<span class="lbl">Search</span><kbd>Ctrl K</kbd>`;
   // links from the first dashboard and from printed labels:  /?tab=motors&asset=W1   /?tab=alerts&lang=ta   /?open=fix
   const Q = new URLSearchParams(location.search);
   if (LANGS[Q.get("lang")]) { S.lang = Q.get("lang"); store.set("lang", S.lang); }
@@ -298,8 +377,7 @@ async function loop() {
   const legacy = { today: "overview", motors: "motors", alerts: "alerts", savings: "savings", more: "devices" }[Q.get("tab")];
   if (legacy) history.replaceState(null, "", "/" + "#/" + legacy + (Q.get("asset") ? "/" + encodeURIComponent(Q.get("asset")) : ""));
   document.documentElement.lang = S.lang;
-  const deepLink = !!location.hash.replace(/^#\/?/, "");
   mount();
-  loop().then(() => { if (!S.role) pickRole(true, !deepLink); });
+  loop();
   setInterval(loop, 1000);
 })();

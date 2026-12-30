@@ -36,16 +36,18 @@ Needs Python 3.11+ with `numpy` and `scipy`. Nothing else, and no internet.
 python run_demo.py
 ```
 
-The web app opens at http://localhost:8000. On the first visit it asks who you are (owner, shift
-supervisor, technician, installer or auditor) and opens on that person's page; switch at any time from the
-avatar menu. The yellow **Demo factory** button at the bottom left is the simulator: it is the factory, not
-part of KAAN, and a real gateway has no such button.
+The web app opens at [localhost:8000](http://localhost:8000). A new browser starts on Overview.
+Select the profile icon and **Switch workspace** for the owner, supervisor, technician, installer or auditor.
+The selected workspace determines the next starting page. Direct links still open the requested page.
 
-A five-minute walk through the story in the deck:
+The **Simulation** control at the top changes the shared factory twin. It is absent on a real gateway.
+Select **Fan trials** to inspect recorded hardware separately.
+
+### Walk through the simulated factory
 
 1. **Day 1.** Open *Motors*. Dust-collector blower B1 already has an alert: vibration in zone C with
    most of it at twice running speed. The screening rule uses vibration bands and shaft harmonics.
-2. Open **Demo factory** and press **Go to day 15**. About 20 seconds later the two-week baseline is
+2. Open **Simulation** and press **Go to day 15**. About 20 seconds later the two-week baseline is
    done. *Overview* now shows the itemised "bill": which motors ran with nothing to do, in rupees.
 3. Set the speed to **1 h/s** and watch *Alerts*. Motors left on in a break raise an alert after three
    readings in a row. The simulated staff act on 75% of them (the slider). Press **Done, switched
@@ -62,10 +64,29 @@ A five-minute walk through the story in the deck:
 Switch the language (EN / हिं / த) from the avatar menu at any point: alerts and fix cards follow.
 Press **Ctrl K** (or **/**) anywhere to search motors, alerts, pages and actions.
 
+### Compare the recorded fan trials
+
+Open [Fan trials](http://localhost:8000/#/fan1) from Overview or Evidence. The chart aligns three separate
+runs by elapsed second. Select **03:00** for the alert, **04:00** for the authorized software acknowledgement
+in the second trial and **05:00** for the manual stop cue. The measured stops follow the cue. Switch to
+**Break energy** and select **15:00**. Compare the running control with both stops. Only the acknowledged
+stop earned a credit. The last minute of each recording closes the trial and stays outside the energy window.
+
+The comparison is read-only. It never sends a command to the fan, writes to the factory ledger or combines
+the factory simulation with physical readings. The result applies to one uncalibrated 12 V fan.
+[Original records and limits](../hardware/sessions/2026-12-29-evening/README.md)
+
+**Export readings** gives 960 elapsed seconds and three power columns in watts. To check the bundled values
+against the original files and recompute the ledger, run `python tools/build_fan1_web.py --check` with the
+bench requirements installed. To check the pooled factory results run `python tools/factory_report.py`.
+The optional `python tools/check_dashboard.py` requires Playwright and installed Chrome. It runs a private
+loopback fixture with a paused twin, grouped alerts and no serial connection.
+
 ### The web app
 
-One app for everyone, on a laptop or a phone: a sidebar on a PC, a bottom bar on a phone, light and dark themes,
-English, Hindi and Tamil. It is plain HTML, CSS and JavaScript served by the gateway, with no CDN or web fonts,
+The dashboard uses a sidebar on a PC and a bottom bar on phones. Light and dark themes follow the device by
+default. Navigation, alert instructions and the recorded fan comparison support English, Hindi and Tamil.
+Some technical pages and KPI labels remain in English. It is plain HTML, CSS and JavaScript served by the gateway, with no CDN or web fonts,
 so it works on the gateway's own Wi-Fi with no internet.
 
 | Group | Page | What it is for |
@@ -74,7 +95,8 @@ so it works on the gateway's own Wi-Fi with no internet.
 | | Motors | Every motor as a card or a table, with filters and search; each motor has power, health, alert history and details |
 | | Alerts | What is wrong, what it costs and what to do with your hands; **Done** credits the saving once the meter agrees |
 | | Shop floor | The supervisor's view: what to do now, what is running idle, the lock-up check at closing time |
-| Prove | Savings ledger | The hash-chained ledger with search, the chain check and a CSV download |
+| Prove | Savings ledger | Search the latest 300 rows and the first 12 hash characters. Export the full chain as CSV |
+| | Fan trials | Recorded power, cumulative break energy and CSV export |
 | | Reports | The weekly report against the baseline, with a link to the printable verification report |
 | | Upgrade leads | Motors worth a drive or a better motor, for a Schneider partner |
 | Install and devices | Installation | The electrician's checks, switch test, swap and sign-off (below) |
@@ -163,7 +185,7 @@ savings visible, runs at one simulated minute per second, and exits after day 60
   free plan sleeps after 15 idle minutes, and its small CPU share makes the first boot take a few minutes.
 - **Fly.io**: `flyctl launch --copy-config --no-deploy`, then `flyctl deploy`. `fly.toml` sets it up.
 
-Everyone who opens a hosted demo shares the one simulated factory, including its *Demo factory* controls.
+Everyone who opens a hosted demo shares the one simulated factory, including its *Simulation* controls.
 
 ## What is in the folder
 

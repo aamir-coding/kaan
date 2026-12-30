@@ -22,7 +22,7 @@ function alertCard(a, o = {}) {
   const idle = IDLE.includes(a.kind);
   const cost = a.cost ? pill(`${rs(a.cost)} ${a.cost_unit === "week" ? "a week" : a.cost_unit === "month" ? "a month to save" : "if left on"}`, idle ? "bad" : "warn") : "";
   const opened = S.open.has(a.id) || S.ui.openAll;
-  return `<article class="card alert-card ${esc(a.severity)}">
+  return `<article data-alert-id="${a.id}" class="card alert-card ${esc(a.severity)}">
     <div class="meta"><span class="sev ${esc(a.severity)}">${icon(a.group === "health" ? "activity" : "zap")}</span>
       ${o.noMotor ? "" : `<a href="#/motors/${esc(a.asset_id)}"><b>${esc(a.asset_id)}</b> · ${esc(a.name)}</a><span>·</span>`}
       <span>${esc(a.when)}</span>${cost}${a.ack_by ? pill("Confirmed by " + a.ack_by + ", waiting for the meter", "blue") : ""}</div>
@@ -78,60 +78,77 @@ page("overview", {
   group: "operate", ico: "home",
   mount() {
     return pageHead(`<span id="ov-title">${esc(t("overview"))}</span>`, `<span id="ov-sub"></span>`,
-      `<button class="btn secondary" data-share>${icon("share")}${esc(t("share"))}</button>${extBtn("/floor", "Floor screen", "monitor", "primary")}`) +
-      `<div id="ov-phase" style="margin-bottom:16px"></div>
-       <div class="grid g4" id="ov-kpi">${sk(108).repeat(4)}</div>
-       <div class="grid g-main mt16"><div id="ov-power">${sk(300)}</div><div id="ov-pay">${sk(300)}</div></div>
-       <div class="grid g2 mt16"><div id="ov-leaks"></div><div id="ov-actions"></div></div>
-       <div class="grid g-main mt16"><div id="ov-daily"></div><div id="ov-fleet"></div></div>
+      `<button class="btn secondary" data-share>${icon("share")}${esc(t("share"))}</button><a class="btn primary" href="#/fan1">${icon("activity")}${esc(t("fan1"))}${icon("chev")}</a>`) +
+      `<div class="grid g4" id="ov-kpi">${sk(114).repeat(4)}</div>
+       <div class="grid g-main mt16" id="ov-snapshot">
+         <section class="card" id="ov-load">
+           <div class="card-h"><h2>Power demand</h2>
+             <div class="seg" role="group" aria-label="Power history">${[1,6,24].map(h => `<button data-hours="${h}">${h}h</button>`).join("")}</div>
+           </div>
+           <div class="card-b"><div id="ov-power">${sk(200)}</div>
+             <div class="legend"><span><i style="background:var(--chart-1)"></i>Power (kW)</span><span><i style="background:var(--band-break);outline:1px solid var(--warn)"></i>Break</span><span><i style="background:var(--band-shut);outline:1px solid var(--border-strong)"></i>Plant shut</span></div>
+           </div>
+         </section>
+         <div id="ov-fleet">${sk(300)}</div>
+       </div>
+       <div class="grid g2 mt16"><div id="ov-actions"></div><div id="ov-leaks"></div></div>
+       <div class="grid g-main mt16"><div id="ov-daily"></div><div id="ov-pay"></div></div>
        <section class="mt24"><div class="between" style="margin-bottom:10px"><h2 style="font-size:15px" id="ov-tiles-h"></h2><button class="btn sm ghost" data-role-pick>Switch workspace</button></div><div id="ov-tiles"></div></section>`;
   },
   update() {
     const o = S.ov; if (!o) return;
-    const k = o.kpi, tm = o.time, live = tm.phase === "live", bd = tm.baseline_days, unit = o.site.unit.replace(/s$/, "");
-    put("#ov-title", esc(t("hello")) + (S.who ? ", " + esc(S.who) : ""));
-    put("#ov-sub", `${esc(o.site.name)} · ${esc(tm.date)}, ${esc(tm.hhmm)} · ${tm.mode === "production" ? "in production" : tm.mode === "break" ? "on a break" : "plant shut"}`);
-    let ph;
-    if (!live) ph = `<div class="callout">${icon("info")}<div><b>Baseline: day ${Math.min(tm.day, bd)} of ${bd}. KAAN is listening.</b> Nothing changes for two weeks, so every later saving is measured against this plant's own normal. So far, motors running with nothing to do cost about ${rs(k.waste_week_rs)} a week.</div></div>`;
-    else if (!k.saved_rs) ph = `<div class="callout">${icon("info")}<div><b>Baseline set.</b> The first savings appear when someone acts on an alert and the meter confirms it.</div></div>`;
-    else ph = `<div class="callout ok">${icon("checkc")}<div><b>${rs(k.saved_rs)} credited since day ${bd + 1}.</b> Estimated energy per ${esc(unit)} is ${f1(k.sec_index)} with no action set to 100. This estimate uses ledger credits and metered consumption.</div></div>`;
-    put("#ov-phase", ph);
-    const idx = k.sec_index;
+    const k = o.kpi, tm = o.time, live = tm.phase === "live", bd = tm.baseline_days;
+    put("#ov-title", esc(S.lang === "en" ? "Plant overview" : t("overview")));
+    put("#ov-sub", `${esc(o.site.name)} · ${esc(tm.date)}, ${esc(tm.hhmm)} <span class="plant-mode">${tm.mode === "production" ? "In production" : tm.mode === "break" ? "Shift break" : "Plant shut"}</span>`);
     put("#ov-kpi",
-      stat("Plant power now", `${f1(k.total_kw)}<small>kW</small>`, `${n0(k.today_kwh)} kWh today · ${rs(k.today_rs)}`, { ico: "zap", tone: "blue" }) +
-      stat(`Energy per ${unit}, verified`, live ? `${f1(idx)}<small>baseline 100</small>` : `100<small>measuring</small>`,
-        live ? (idx != null && idx < 100 ? `${f1(100 - idx)}% less energy for the same output` : "No verified saving yet") : (k.sec ? `${f1(k.sec, 2)} kWh per ${esc(unit)} so far` : "Waiting for production counts"), { ico: "activity", tone: "cyan" }) +
-      stat(live ? "Waste in a baseline week" : "Waste per week, so far", rs(k.waste_week_rs), `${n0(k.waste_week_kwh)} kWh running with nothing to do`, { ico: "warn", tone: "red", vcls: "bad" }) +
-      stat("Saved, verified", rs(k.saved_rs), live ? `${n0(k.saved_kwh)} kWh · ${f1(k.saved_tco2, 2)} t CO₂ · ${n0(k.ledger_rows)} ledger rows` : `Starts on day ${bd + 1}, after the baseline`, { ico: "shield", tone: "green", vcls: "good" }));
-    put("#ov-power", card("Plant power, last 24 hours",
-      lineChart(o.series.kw, { modes: o.series.mode, unit: "kW", label: "Plant power over the last 24 hours" }) +
-      `<div class="legend"><span><i style="background:var(--band-break);outline:1px solid var(--warn)"></i>Break</span><span><i style="background:var(--band-shut);outline:1px solid var(--border-strong)"></i>Plant shut</span><span><i style="background:var(--chart-1)"></i>Total kW</span></div>`,
-      { ico: "zap", right: `<span class="num" style="font:700 20px var(--font-display)">${f1(k.total_kw)} kW</span>` }));
+      stat("Plant power", `${f1(k.total_kw)}<small>kW</small>`, `${n0(k.today_kwh)} kWh today · ${rs(k.today_rs)}`, { ico: "zap", tone: "blue" }) +
+      stat("Energy index", live ? f1(k.sec_index) : "–",
+        live ? "Est. no action = 100" : `Baseline · day ${tm.day} of ${bd}`, { ico: "activity", tone: "cyan" }) +
+      stat("Weekly waste", rs(k.waste_week_rs), `${n0(k.waste_week_kwh)} kWh · ${live ? "baseline" : "projected"}`, { ico: "warn", tone: "amber" }) +
+      stat("Savings credited", rs(k.saved_rs), live ? `${n0(k.saved_kwh)} kWh · ${f1(k.saved_tco2, 2)} t CO₂` : `Starts on day ${bd + 1}`, { ico: "shield", tone: "green", vcls: "good" }));
+    const hours = S.ui.powerHours || 24, series = o.series.kw;
+    $$("[data-hours]").forEach(b => b.setAttribute("aria-pressed", Number(b.dataset.hours) === hours));
+    const start = Math.max(0, series.findIndex(([t]) => t >= tm.t - hours * 60));
+    const width = Math.max(276, Math.round($("#ov-power").clientWidth));
+    // A fixed chart key preserves the active tooltip on unchanged samples.
+    const power = $("#ov-power");
+    const oldTip = power.querySelector(".tip:not([hidden])");
+    const cursor = oldTip ? oldTip.offsetLeft : null;
+    const changed = put("#ov-power", lineChart(series.slice(start), {
+      chartId: "plant-power",
+      w: width, h: width < 450 ? 176 : 195, modes: o.series.mode.slice(start),
+      unit: "kW", tickEvery: hours === 24 ? 360 : hours === 6 ? 60 : 15,
+      label: `Power demand in kilowatts, last ${hours} hours. Latest reading ${f1(k.total_kw)} kW.`
+    }));
+    if (changed && cursor != null && power.matches(":hover") && power.querySelector(".chart")) {
+      chartHover({ target: power.querySelector(".chart"), clientX: power.getBoundingClientRect().left + cursor });
+    }
     put("#ov-pay", payCard(o.payback));
     const leaks = k.leaks || [], top = Math.max(...leaks.map((l) => l.rupees), 1);
     const leakHtml = leaks.length ? `<ul class="list">${leaks.map((l) => `<li><a class="li leak" style="display:grid" href="#/motors/${esc(l.asset_id)}"><span class="t">${esc(l.name)}</span><b>${rs(l.rupees)}</b><span class="bar thin bad"><i style="width:${((l.rupees / top) * 100).toFixed(0)}%"></i></span></a></li>`).join("")}
       ${k.leaks_other.n ? `<li><span class="grow muted">${k.leaks_other.n} other motors</span><b class="num">${rs(k.leaks_other.rupees)}</b></li>` : ""}</ul>`
       : emptyState("No waste found yet", "No motor has run with nothing to do so far.");
-    put("#ov-leaks", card("Where the money leaked", leakHtml, { ico: "rupee", flush: true,
-      sub: live ? "A baseline week, line by line. The monthly bill shows one total." : "Per week so far, line by line.",
+    put("#ov-leaks", card("Cost of idle running", leakHtml, { ico: "rupee", flush: true,
+      sub: live ? "Estimated cost per baseline week by motor." : "Per week so far, line by line.",
       foot: leaks.length ? `<span>Total a week, ${k.leaks_total.n} motors</span><b class="num" style="color:var(--text)">${rs(k.leaks_total.rupees)}</b>` : "" }));
-    const acts = (o.actions || []).length ? `<ul class="list">${o.actions.map((a) => `<li><span class="sev ${a.alert_id ? "warn" : "info"}">${icon(a.alert_id ? "wrench" : "clock")}</span><div class="grow"><div class="t">${esc(a.title)}</div><div class="s">${esc(a.sub)}</div></div>${a.alert_id ? `<a class="btn sm ghost" href="#/alerts">${esc(t("open"))}</a>` : ""}</li>`).join("")}</ul>`
+    const acts = (o.actions || []).length ? `<ul class="list">${o.actions.map((a) => `<li><span class="sev ${a.alert_id ? "warn" : "info"}">${icon(a.alert_id ? "wrench" : "clock")}</span><div class="grow"><div class="t">${esc(a.title)}</div><div class="s">${esc(a.sub)}</div></div>${a.alert_id ? `<a class="btn sm ghost" href="#/alerts/${a.alert_id}">${esc(t("open"))}</a>` : ""}</li>`).join("")}</ul>`
       : emptyState("Nothing to do yet", "KAAN ranks actions once it has seen a few days of running.", "clock");
-    put("#ov-actions", card("Today's actions", acts, { ico: "checkc", flush: true, sub: "Habits worth changing, then the open alerts that matter most." }));
+    put("#ov-actions", card("Today's actions", acts, { ico: "checkc", flush: true, sub: "Recurring waste and maintenance priorities.",
+      foot: `<span>${n0(k.open_cards)} open checklist${k.open_cards === 1 ? "" : "s"}</span><a href="#/alerts">Review alerts →</a>` }));
     put("#ov-daily", card("Day by day", barChart(o.daily, { label: "Wasted and saved energy by day" }) +
       `<div class="legend"><span><i style="background:var(--chart-3)"></i>Ran with nothing to do (kWh)</span><span><i style="background:var(--chart-2)"></i>Saved, verified (kWh)</span></div>`, { ico: "calendar" }));
     const A = o.assets, cnt = { run: 0, idle: 0, off: 0 };
     A.forEach((a) => cnt[a.state]++);
-    const need = A.filter((a) => a.open_alerts || (a.health != null && a.health < 85) || a.anomaly >= 50 || a.state === "idle").slice(0, 6);
-    const w = (n) => ((n / Math.max(A.length, 1)) * 100).toFixed(1);
-    put("#ov-fleet", card("Motor fleet", `
-      <div class="between"><div><span class="num" style="font:700 26px var(--font-display)">${A.length}</span> <span class="muted">motors, ${f1(o.site.connected_kw)} kW connected</span></div></div>
-      <div class="bar mt12" style="display:flex;gap:2px;background:transparent"><i style="width:${w(cnt.run)}%;background:var(--ok)"></i><i style="width:${w(cnt.idle)}%;background:var(--warn)"></i><i style="width:${w(cnt.off)}%;background:var(--surface-3)"></i></div>
-      <div class="legend"><span><i style="background:var(--ok)"></i>${cnt.run} running</span><span><i style="background:var(--warn)"></i>${cnt.idle} with nothing to do</span><span><i style="background:var(--surface-3)"></i>${cnt.off} off</span></div>
-      <h3 class="mt16" style="font-size:13px;color:var(--text-3);font-weight:600">Needs a look</h3>
-      ${need.length ? `<ul class="list" style="margin:4px -18px 0">${need.map((a) => `<li><a class="li" href="#/motors/${esc(a.id)}"><span class="tag ${a.state}"><span class="live"></span>${esc(a.id)}</span><span class="grow"><span class="t">${esc(a.name)}</span><br><span class="s">${[a.open_alerts ? a.open_alerts + " open alert" + (a.open_alerts > 1 ? "s" : "") : "", a.state === "idle" ? "running with nothing to do" : "", a.health != null && a.health < 85 ? "health " + n0(a.health) : "", a.anomaly >= 50 ? "unusual draw" : ""].filter(Boolean).join(" · ")}</span></span>${icon("chev")}</a></li>`).join("")}</ul>`
-        : `<p class="note mt8">All motors look normal.</p>`}`,
-    { ico: "motor", foot: `<span></span><a class="btn sm ghost" href="#/motors">All motors ${icon("chev")}</a>` }));
+    const pct = n => (100 * n / Math.max(A.length, 1)).toFixed(2) + "%";
+    const states = [["run", "Running", "var(--fleet-run)"], ["idle", "Idle", "var(--fleet-idle)"], ["off", "Off", "var(--fleet-off)"]];
+    put("#ov-fleet", card("Motor status",
+      `<div class="fleet-breakdown">
+         <div class="fleet-ring" aria-hidden="true" style="--run:${pct(cnt.run)};--idle:${pct(cnt.run + cnt.idle)}"><div><b>${A.length}</b>motors</div></div>
+         <div class="fleet-keys">${states.map(([key, label, color]) =>
+           `<a href="#/motors" data-state="${key}"><i style="background:${color}"></i>${label}<b>${cnt[key]}</b>${icon("chev")}</a>`).join("")}</div>
+       </div>`,
+      { right: `<a href="#/motors" class="fleet-all">All motors ${icon("chev")}</a>`,
+        foot: `<span>${f1(o.site.connected_kw)} kW connected</span><a class="fleet-all" href="#/alerts">${n0(k.open_alerts)} open alert${k.open_alerts === 1 ? "" : "s"} ${icon("chev")}</a>` }));
     put("#ov-tiles-h", S.role ? `Shortcuts for the ${esc(ROLES[S.role].label.toLowerCase())}` : "Shortcuts");
     put("#ov-tiles", tiles(S.role));
   },
@@ -151,7 +168,7 @@ function motorChips(m) {
 function motorsList() {
   const o = S.ov; if (!o) return;
   const u = S.ui.m, q = u.q.trim().toLowerCase(), A = o.assets;
-  put("#m-sub", `${A.length} motors · ${f1(o.site.connected_kw)} kW connected · ${A.filter((a) => a.state !== "off").length} running now. Energy is metered on every motor; the ${A.filter((a) => a.critical).length} critical ones also carry a health node.`);
+  put("#m-sub", `${A.length} motors · ${f1(o.site.connected_kw)} kW connected · ${A.filter((a) => a.state !== "off").length} on, including ${A.filter(a => a.state === "idle").length} idle. All motors have energy readings. ${A.filter(a => a.critical).length} also have health monitoring.`);
   put("#m-filters", Object.entries(MF).map(([k, [l, f]]) => `<button data-mf="${k}" aria-pressed="${u.f === k}">${l} <span class="c">${A.filter(f).length}</span></button>`).join(""));
   put("#m-view", `<button data-mv="grid" aria-pressed="${u.view === "grid"}" aria-label="Cards">${icon("grid")}</button><button data-mv="table" aria-pressed="${u.view === "table"}" aria-label="Table">${icon("list")}</button>`);
   const list = A.filter(MF[u.f][1]).filter((a) => !q || `${a.id} ${a.name} ${a.location || ""} ${a.panel} ${a.kind}`.toLowerCase().includes(q));
@@ -228,7 +245,12 @@ page("motors", {
   async update(arg, tick) {
     if (!arg) return motorsList();
     if (tick % 2 && S.ui.mdData && S.ui.mdData.id === arg) return;
-    const m = await get(`/api/asset?id=${encodeURIComponent(arg)}`).catch(() => null);
+    const route = S.route;
+    const m = await get(`/api/asset?id=${encodeURIComponent(arg)}`).catch(e => {
+      if (e.status === 404) return null;
+      throw e;
+    });
+    if (S.route !== route) return;
     if (!m || m.error) return put("#md-head", `<div class="card">${emptyState("Motor not found", "There is no motor with the ID " + arg + " on this site.", "search")}</div>`);
     S.ui.mdData = m; renderMotorDetail(m);
   },
@@ -243,7 +265,7 @@ function checklist(card, members) {
     <h3>${esc(card.title)}</h3><p class="body">${esc(card.action)}</p>
     <ul class="list">${card.ids.map(id => {
       const a = members.get(id);
-      return `<li style="padding:12px 0;border-top:1px solid var(--line)">
+      return `<li data-alert-id="${id}" style="padding:12px 0;border-top:1px solid var(--border)">
         <div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:8px">
           <a href="#/motors/${esc(a.asset_id)}"><b>${esc(a.asset_id)}</b> · ${esc(a.name)}</a>
           <div class="row">${a.cost ? pill(rs(a.cost), "warn") : ""}
@@ -269,6 +291,16 @@ function renderAlerts(d) {
   if (u.view === "open") {
     const L = d.cards.filter(g);
     put("#a-list", L.length ? `<div class="stack">${L.map(a => checklist(a, members)).join("")}</div>` : `<div class="card">${emptyState(t("noAlerts"), t("noAlertsSub"))}</div>`);
+    if (S.ui.alertTarget) {
+      const id = S.ui.alertTarget;
+      S.ui.alertTarget = null;
+      const target = $(`#a-list [data-alert-id="${id}"]`);
+      if (target) {
+        target.tabIndex = -1;
+        target.focus({ preventScroll: true });
+        target.scrollIntoView({ block: "center" });
+      } else toast("That alert is no longer open. Check History.");
+    }
   } else {
     const L = d.history.filter(g);
     put("#a-list", card("", L.length ? `<ul class="list">${L.map(histItem).join("")}</ul>` : emptyState("Nothing closed yet", "", "clock"), { flush: true }));
@@ -277,12 +309,19 @@ function renderAlerts(d) {
 page("alerts", {
   group: "operate", ico: "bell", every: 2,
   mount() {
+    S.ui.alertTarget = Number(S.route.arg);
+    if (S.ui.alertTarget) S.ui.a = { view: "open", grp: "all" };
     return pageHead(esc(t("alerts")), "Simultaneous idle alerts share a checklist. Confirm each motor separately after a safe stop. Health warnings stay separate.") +
       `<div class="grid g4" id="a-stats">${sk(108).repeat(4)}</div>
        <div class="toolbar mt24"><div class="seg" id="a-view" role="group" aria-label="Open or history"></div><div class="seg" id="a-grp" role="group" aria-label="Kind"></div></div>
        <div id="a-list">${sk(200)}</div>`;
   },
-  async update() { const d = await get("/api/alerts"); S.ui.aData = d; renderAlerts(d); },
+  async update() {
+    const route = S.route, d = await get("/api/alerts");
+    if (route !== S.route) return;
+    S.ui.aData = d;
+    renderAlerts(d);
+  },
 });
 
 /* ================================================================== shop floor */
@@ -301,8 +340,9 @@ page("floor", {
       stat("Wasted today", rs(f.today.waste_rs), `${n0(f.today.waste_kwh)} kWh with nothing to do`, { ico: "rupee", tone: "red", vcls: f.today.waste_rs ? "bad" : "" }) +
       stat("Saved today, verified", rs(f.today.saved_rs), "From ledger rows dated today", { ico: "shield", tone: "green", vcls: "good" }));
     put("#f-todo", card("What to do now", f.alerts.length ? `<ul class="list">${f.alerts.map((a) => `<li><span class="sev ${esc(a.severity)}">${icon("bell")}</span><div class="grow"><div class="t">${esc(a.title)}</div><div class="s">${esc(a.action)}</div>
-        <div class="s mt8">${icon("motor").replace('class="i"', 'class="i" style="width:13px;height:13px;vertical-align:-2px"')} <a href="#/motors/${esc(a.asset_id)}">${esc(a.asset_id)}</a>${a.location ? " · " + esc(a.location) : ""} · open ${a.open_min < 60 ? a.open_min + " min" : Math.floor(a.open_min / 60) + " h " + (a.open_min % 60) + " min"}${a.ack_by ? " · confirmed by " + esc(a.ack_by) : ""}</div></div>
-        <button class="btn sm primary" data-ack="${a.id}" ${a.ack_by ? "disabled" : ""}>${esc(t("done"))}</button></li>`).join("")}</ul>` : emptyState(t("noAlerts"), t("noAlertsSub")), { ico: "bell", flush: true }));
+        <div class="s mt8">${icon("motor").replace('class="i"', 'class="i" style="width:13px;height:13px;vertical-align:-2px"')} ${a.ids.length > 1 ? esc(a.asset_id) : `<a href="#/motors/${esc(a.asset_id)}">${esc(a.asset_id)}</a>`}${a.location ? " · " + esc(a.location) : ""} · open ${a.open_min < 60 ? a.open_min + " min" : Math.floor(a.open_min / 60) + " h " + (a.open_min % 60) + " min"}${a.ack_by ? " · confirmed by " + esc(a.ack_by) : ""}</div></div>
+        ${a.ids.length > 1 ? `<a class="btn sm primary" href="#/alerts/${a.id}">Checklist</a>` :
+          `<button class="btn sm primary" data-ack="${a.id}" ${a.ack_by ? "disabled" : ""}>${esc(t("done"))}</button>`}</li>`).join("")}</ul>` : emptyState(t("noAlerts"), t("noAlertsSub")), { ico: "bell", flush: true }));
     const L = f.lockup;
     let lock;
     if (!L.show) lock = `<p class="note">The lock-up check appears 30 minutes before closing${L.closes ? ` (last close: ${esc(L.closes)})` : ""} and stays up for eight hours after.</p>`;
@@ -346,7 +386,7 @@ page("savings", {
          <div><span class="n">2</span><b>The meter agrees.</b><p>The stop and confirmation must be within 15 minutes of each other. Credit ends at the first restart, missing reading or expected end.</p></div>
          <div><span class="n">3</span><b>Fixes are measured.</b><p>For a staged compressor pair, KAAN estimates the drop in break demand and the fixed draw avoided when the second unit stays off. After-shift estimates can use the site’s typical run duration when measured history supports it. Each new day contributes once to repair savings. Higher use offsets future credits. Both rules retain a sampling allowance. A confirmed overnight stop after a leak repair uses one combined reference.</p></div></div>`, { ico: "info", cls: "mt16" })}
        <div class="grid g2 mt16"><div id="l-cause"></div><div id="l-measure"></div></div>
-       <section class="card mt16"><div class="card-h"><h2>${icon("db")}Ledger rows</h2><div class="searchbox" style="width:min(320px,100%)">${icon("search")}<input class="input" id="l-q" type="search" placeholder="Filter by motor, cause, person or hash" value="${esc(S.ui.lq)}" aria-label="Filter ledger rows"></div></div>
+       <section class="card mt16"><div class="card-h"><h2>${icon("db")}Ledger rows</h2><p>Search the latest 300 rows by motor, cause, person or the first 12 hash characters.</p><div class="searchbox" style="width:min(320px,100%)">${icon("search")}<input class="input" id="l-q" type="search" placeholder="Filter by motor, cause, person or hash" value="${esc(S.ui.lq)}" aria-label="Filter ledger rows"></div></div>
          <div class="card-b flush" id="l-rows">${sk(200)}</div><div class="card-f" id="l-more"></div></section>`;
   },
   async update() { const d = await get("/api/ledger"); S.ui.lData = d; renderLedger(d); },
@@ -357,7 +397,9 @@ async function loadWeek() {
   const o = S.ov; if (!o) return;
   const cw = o.time.week;
   if (S.ui.week == null || S.ui.week > cw) S.ui.week = cw;
-  const w = await get(`/api/weekly?week=${S.ui.week}`);
+  const week = S.ui.week;
+  const w = await get(`/api/weekly?week=${week}`);
+  if (week !== S.ui.week || S.route.page !== "reports") return;
   const bw = Math.ceil(o.time.baseline_days / 7);
   put("#r-weeks", Array.from({ length: cw }, (_, i) => i + 1).map((n) => `<button data-week="${n}" aria-pressed="${n === S.ui.week}" class="${n <= bw ? "base" : ""}">Week ${n}</button>`).join(""));
   put("#r-title", `Week ${w.week} · ${esc(w.from)} to ${esc(w.to)} ${w.is_baseline ? pill("Baseline week: nothing was changed", "info") : w.complete ? pill("Complete", "ok") : pill("Still running", "warn", true)}`);
@@ -382,7 +424,7 @@ page("reports", {
   group: "prove", ico: "file", every: 3,
   mount() {
     return pageHead(esc(t("reports")), "The weekly report a plant head reads on Monday morning, and the verification report an auditor or lender signs off.",
-      `<button class="btn secondary no-print" onclick="window.print()">${icon("print")}Print</button><button class="btn secondary no-print" data-share>${icon("share")}${esc(t("share"))}</button>${extBtn("/report", "Verification report", "shield", "primary")}`) +
+      `<button class="btn secondary no-print" onclick="window.print()">${icon("print")}Print</button><button class="btn secondary no-print" data-share>${icon("share")}Share current week</button>${extBtn("/report", "Verification report", "shield", "primary")}`) +
       `<div class="weeks no-print" id="r-weeks"></div>
        <h2 class="mt16" style="font-size:17px;display:flex;gap:10px;align-items:center;flex-wrap:wrap" id="r-title"></h2>
        <div class="grid g4 mt16" id="r-stats">${sk(108).repeat(4)}</div>
@@ -494,12 +536,17 @@ page("integrations", {
   },
 });
 
+page("fan1", {
+  group: "prove", ico: "activity", every: 30,
+  mount: () => window.fan1Page(), update: () => window.bindFan1(),
+});
+
 /* ================================================================== evidence */
 page("evidence", {
   group: "system", ico: "flask", every: 30,
-  mount() { return pageHead(esc(t("evidence")), "The two simulations behind KAAN's claims, and the assumptions this gateway uses. Everything here comes from simulation until the bench rig and the field week replace it.") + `<div id="e-body">${sk(300)}</div>`; },
+  mount() { return pageHead(esc(t("evidence")), "Compare synthetic bearing tests and factory simulations below. The separate FAN1 trials use power readings from a physical 12 V fan.", `<a class="btn primary" href="#/fan1">${icon("activity")}View fan trials</a>`) + `<div id="e-body">${sk(300)}</div>`; },
   async update() {
-    if (!S.ui.sims) S.ui.sims = await get("/api/sims").catch(() => ({}));
+    if (!S.ui.sims) S.ui.sims = await get("/api/sims");
     const a = S.ui.sims.sim_a, b = S.ui.sims.sim_b, o = S.ov;
     const simA = a ? `<p>${n0(a.n_recordings)} synthetic recordings of a ${esc(a.bearing)} bearing at ${n0(a.rpm)} rpm. For each sensor model, we calibrated a single-capture outer-race threshold on 400 healthy recordings. All tested single captures at or above these levels crossed the threshold — ${a.full_detection_from_g.IIS3DWB} g (IIS3DWB) and ${a.full_detection_from_g.MPU6050} g (MPU6050).</p><p>${a.gateway ? "Separate gateway replay at threshold " + a.gateway.threshold + " with " + a.gateway.required_hits + " consecutive packets per group. Bearing alerts at " + a.gateway.faults.filter(r => [0.03, 0.05].includes(r.amp_g)).map(r => r.amp_g + " g: " + r.alerts + "/" + r.groups).join(", ") + ". These are synthetic groups. Field false-alert rates remain unknown." : "The chart measures single captures only."}</p><img class="fig" src="/results/sim_a.svg" alt="Detection rate against fault size for both sensors">`
       : `<p class="note">Run <span class="mono">python -m sims.sim_a_bearing</span> to produce this result.</p>`;
@@ -516,6 +563,7 @@ page("evidence", {
           `<tr><td>Before/after kWh per day · P90 error</td><td class="r">${f1(c.before_after_raw_error_pct.p90)}%</td><td class="r">${f1(m.before_after_raw_error_pct.p90)}%</td></tr>`,
           `<tr><td>Before/after kWh per unit · P90 error</td><td class="r">${f1(c.before_after_sec_error_pct.p90, 0)}%</td><td class="r">${f1(m.before_after_sec_error_pct.p90, 0)}%</td></tr>`])}</div>
         <p class="note mt8">Over 28 days the conservative scenario had a median of ${c.alerts_median} individual switch-off alerts and ${c.idle_cards_median} checklist cards. Each motor still needs its own confirmation.</p>
+        <details class="mt16"><summary>See the other eight factory groups</summary>
         ${S.ui.sims.sim_b_2000 ? `<p class="note mt8">Second set of 40 factories (seeds 2000–2039). P90 ledger errors were ${["conservative", "moderate"].map(k => f1(S.ui.sims.sim_b_2000.cases[k].ledger_error_pct.p90) + "%").join(" and ")}.</p>` : ""}
         ${S.ui.sims.sim_b_3000 ? `<p class="note mt8">Third set of 40 factories (seeds 3000–3039). P90 ledger errors were ${["conservative", "moderate"].map(k => f1(S.ui.sims.sim_b_3000.cases[k].ledger_error_pct.p90) + "%").join(" and ")}.</p>` : ""}
         ${S.ui.sims.sim_b_7000 ? `<p class="note mt8">Fourth set of 40 factories (seeds 7000–7039). P90 ledger errors were ${["conservative", "moderate"].map(k => f1(S.ui.sims.sim_b_7000.cases[k].ledger_error_pct.p90) + "%").join(" and ")}.</p>` : ""}
@@ -524,10 +572,16 @@ page("evidence", {
         ${S.ui.sims.sim_b_10000 ? `<p class="note mt8">Seventh set of 40 factories (seeds 10000–10039). P90 ledger errors were ${["conservative", "moderate"].map(k => f1(S.ui.sims.sim_b_10000.cases[k].ledger_error_pct.p90) + "%").join(" and ")}.</p>` : ""}
         ${S.ui.sims.sim_b_11000 ? `<p class="note mt8">Eighth set of 40 factories (seeds 11000–11039). P90 ledger errors were ${["conservative", "moderate"].map(k => f1(S.ui.sims.sim_b_11000.cases[k].ledger_error_pct.p90) + "%").join(" and ")}.</p>` : ""}
         ${S.ui.sims.sim_b_15000 ? `<p class="note mt8">Fresh set of 40 factories (seeds 15000–15039). P90 ledger errors were ${["conservative", "moderate"].map(k => f1(S.ui.sims.sim_b_15000.cases[k].ledger_error_pct.p90) + "%").join(" and ")}.</p>` : ""}
-        <p class="note mt8">The demo uses a synthetic comparison group of 40 other blower repairs to check alignment estimates. A separate survey of 3,205 natural stops limits long after-shift estimates and can reduce the allowance for uncertainty on shorter runs. The 15000–15039 factories were held out from development.</p>
+        </details><p class="note mt8">The demo uses a synthetic comparison group of 40 other blower repairs to check alignment estimates. A separate survey of 3,205 natural stops limits long after-shift estimates and can reduce the allowance for uncertainty on shorter runs. The 15000–15039 factories were held out from development.</p>
         <p class="note mt8">Output was fixed by design. The two scenarios also include leak and alignment repairs. With all staff actions disabled, the ledger recorded ${b.cases.control.ledger_rows_max ?? "–"} rows and ${f1(b.cases.control.ledger_kwh_max)} kWh.</p><img class="fig" src="/results/sim_b.svg" alt="Error of each measurement method">`;
     }
-    put("#e-body", `<div class="grid g2">${card("Simulation A: can a low-cost sensor hear early bearing wear?", simA, { ico: "activity" })}${card("Simulation B · How closely does the ledger estimate savings?", simB, { ico: "shield" })}</div>
+    const pool = S.ui.sims.pooled;
+    put("#e-body", `${pool ? `<div class="grid g4" style="margin-bottom:16px">
+      ${stat("Factory simulations", n0(pool.runs), `${n0(pool.factories)} factories · interventions`)}
+      ${stat("Ledger error · P90", `${f1(pool.p90, 2)}%`, "Absolute error vs simulated savings")}
+      ${stat("Overestimates", n0(pool.over), `${n0(pool.above_one)} exceeded +1%`)}
+      ${stat("Zero-credit controls", `${pool.zero_credit} / ${pool.controls}`, "All staff actions disabled")}</div>` : ""}
+      <div class="grid g2">${card("Simulation A: can a low-cost sensor hear early bearing wear?", simA, { ico: "activity" })}${card("Simulation B · How closely does the ledger estimate savings?", simB, { ico: "shield" })}</div>
       ${o ? card("What this gateway assumes", `<dl class="kv"><dt>Electricity price, all in</dt><dd>₹${f1(o.site.tariff, 2)} per kWh</dd><dt>Evening peak, 18:00 to 22:00</dt><dd>₹1.875 more per kWh</dd><dt>Grid emission factor (CEA v21)</dt><dd>${f1(o.site.co2, 3)} t CO₂ per MWh</dd><dt>Baseline</dt><dd>${o.time.baseline_days} days</dd><dt>Alert</dt><dd>Three readings in a row</dd></dl>`, { ico: "info", cls: "mt16" }) : ""}`);
   },
 });
