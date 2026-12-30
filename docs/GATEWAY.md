@@ -1,8 +1,9 @@
 # Gateway and plant twin · operating guide
 
-KAAN (Kilowatt-Aware Asset Network) is a working software prototype for monitoring
-motor electricity and screening for maintenance issues offline. The included data
-are synthetic. See [verification notes](SOFTWARE_VERIFICATION.md) for the
+KAAN (Kilowatt-Aware Asset Network) monitors motor electricity and screens for
+maintenance issues offline. The plant twin and vibration studies use synthetic
+inputs. The [Fan trials view](../hardware/sessions/2026-12-29-evening/README.md) replays recorded
+measurements from a separate physical DC fan. See [verification notes](SOFTWARE_VERIFICATION.md) for the
 Phase 2 fixes, measured software results, assumptions and remaining limitations.
 See the [persistent noise audit](PERSISTENT_NOISE_AUDIT.md) for the gateway timing checks and missed small repairs.
 The [reference meter investigation](REFERENCE_INVESTIGATION.md) includes a read-only controlled-run reviewer, simulated results and a bench recording template.
@@ -19,18 +20,18 @@ The [reference meter investigation](REFERENCE_INVESTIGATION.md) includes a read-
 - a **verification report** an auditor or lender can print, and a standalone script that re-checks
   the ledger without trusting the gateway
 
-**What still needs the bench rig**
+**What still needs an industrial test rig**
 
 - the three firmware sketches in `firmware/` (health node, panel node, LoRa receiver) are written
   and parse cleanly against stand-in library headers, but have **not been built with the real
   libraries or flashed**
-- every number here comes from synthetic signals and a simulated factory, not from a real motor
+- the factory results require independent validation on industrial equipment. The physical FAN1 test covers the idle-stop rule only
 
 ## Run it
 
 Run all commands from the repository root. See [installation](../README.md) and [the separate FAN1 station](../bench/README.md).
 
-Needs Python 3.11+ with `numpy` and `scipy`. Nothing else, and no internet.
+Use Python 3.13 with `numpy` and `scipy`. Install dependencies before going offline. The separate FAN1 station also uses `pyserial`.
 
 ```bash
 python run_demo.py
@@ -133,7 +134,7 @@ retain their source values. The application uses gateway-served HTML, CSS and Ja
 
 Each workspace opens on its own home page: the owner on *Overview*, the shift supervisor on *Shop floor*, the
 technician on *Alerts*, the installer on *Installation* and the auditor on *Savings ledger*.
-The first dashboard is kept at http://localhost:8000/classic, because the Phase 2 screenshots were taken from it.
+The earlier dashboard remains available at http://localhost:8000/classic for comparison with the archived screenshot gallery.
 
 ### Pages for each person
 
@@ -290,7 +291,7 @@ method. A peak shift can reduce costs without reducing energy.
 
 ## For the auditor or lender
 
-Open **Savings**, then *Open the verification report*. It is one printable page: the claim, the
+Open **Savings**, then *Verification report*. The printable report covers the claim, the
 baseline, every cause with how it is measured, every alert including the ones that saved nothing,
 who confirmed what, and the hash of the last ledger row.
 
@@ -374,8 +375,8 @@ codes), `/floor` (`?lang=ta`, `?gate=off`), `/m/<motor>` (the QR target), `/api/
 **OPC UA, optional, port 4840:** the same values with names under `Objects/KAAN`. Checked with an
 OPC UA client during development, but not part of the automated tests; writes are refused. Not tested against Power Monitoring Expert or a Panel Server.
 
-**The health packet** is 45 bytes, inside India's 51-byte IN865 cap at the slowest data rates. The
-layout is in `kaan/packet.py` and `firmware/common/kaan_packet.c`.
+**The health packet** is 45 bytes. The point-to-point LoRa format is defined in
+`kaan/packet.py` and `firmware/common/kaan_packet.c`. Radio performance and deployment requirements still need review.
 
 ## Firmware and bench bring-up
 
@@ -412,7 +413,7 @@ electrician (CEA Safety Regulations 2023). It only measures.
 
 - `run_gateway.py` saves its state every minute and resumes after a restart or a power cut, with
   the baseline and ledger intact. Up to a minute of readings before a hard power cut is lost. The
-  demo (`run_demo.py`) always starts from Day 1.
+  demo (`run_demo.py`) starts from Day 1 by default. The container uses `--start-day 22`.
 - Changing the site file means a new baseline (`--fresh`): motors cannot be added mid-run yet.
 - One site, one production line, one shift calendar. Holidays are not modelled.
 - The Hindi and Tamil text was written for the prototype and needs a native-speaking technician
@@ -439,8 +440,8 @@ electrician (CEA Safety Regulations 2023). It only measures.
 | | Value | Where |
 | --- | --- | --- |
 | Electricity, all-in | ₹8.00 per kWh | `kaan/site.py` |
-| Evening peak, 18:00 to 22:00 | + ₹1.875 per kWh (TN HT, 25% on ₹7.50) | `kaan/site.py` |
-| Grid emission factor | 0.710 tCO2 per MWh (CEA v21) | `kaan/site.py` |
+| Evening peak, 18:00 to 22:00 | Illustrative surcharge of ₹1.875 per kWh (25% on ₹7.50). Confirm the site tariff before using this assumption. | `kaan/site.py` |
+| Grid emission factor | 0.710 tCO₂ per MWh, Indian grid average including cross-border transfers, FY 2024–25 ([CEA v21, table 4](https://cea.nic.in/api/cdm-report-version/view-pdf/hi/78#page=19)) | `kaan/site.py` |
 | Shifts | 06:00 to 22:00, six days, six breaks a day | `kaan/site.py` |
 | Habits | left on in 70% of breaks; overruns on 35% of days; utilities on overnight 20% of nights; leaks 30% of air demand | `kaan/twin/plant.py` |
 | Baseline | 14 days, nothing changed | `kaan/site.py` |

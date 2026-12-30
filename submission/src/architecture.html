@@ -1,37 +1,38 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><title>KAAN · signal and evidence paths</title>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>KAAN | Solution architecture</title>
 <style>
-@page {size:1600px 1000px;margin:0}
-*{box-sizing:border-box}body{margin:0;width:1600px;height:1000px;padding:51px 74px;background:#f4f7f5;color:#122f3d;font:23px/1.38 "Segoe UI",Arial,sans-serif}
-header,footer,.row{display:flex;align-items:center;justify-content:space-between}
-header,footer{font-size:19px;font-weight:650;letter-spacing:2px;color:#126557}
-h1{font-size:54px;line-height:1.1;margin:30px 0 14px;letter-spacing:-1.6px}
-p{margin:0} .lede{font-size:25px;color:#415c63}
-section{margin-top:39px}.bar{height:42px;font-weight:700;font-size:21px;letter-spacing:1px;border-bottom:2px solid #bdcdc9}
-.bar span{float:right;font-weight:500;letter-spacing:0}.row{margin-top:19px}
-article{height:183px;padding:20px 25px;width:332px;background:white;border-radius:12px;border:1px solid #d0dfda}
-article b{display:block;font-size:26px;letter-spacing:-.4px;margin:0 0 9px;color:#126557}article p{font-size:20px;line-height:1.26}
-em{font-style:normal;color:#128067;font-size:31px}.focus{background:#104940;color:white;border:none}.focus b{color:#93efd0}
-.pending{background:#fff3da;border-color:#eed4aa}.pending b,.amber{color:#8c5810}
-aside{padding:17px 25px;margin-top:33px;background:#e1ece8;border-radius:10px;font-size:21px}
-footer{margin-top:26px;font-size:17px;letter-spacing:1px}
-</style>
-<header><span>KAAN &nbsp; / &nbsp; KILOWATT-AWARE ASSET NETWORK</span><span>SMART MANUFACTURING &nbsp; · &nbsp; PHASE 2</span></header>
-<h1>From motor readings to an auditable estimate</h1>
-<p class="lede">Two data paths use the same decision engine. Each keeps its own records. People operate the equipment.</p>
-<section><div class="bar">01 &nbsp; FACTORY SOFTWARE <span>Tested with a simulated 15-motor site</span></div>
+@page{size:1600px 1000px;margin:0}
+*{box-sizing:border-box}body{margin:0;width:1600px;height:1000px;padding:49px 70px;background:linear-gradient(154deg,#235440,#0a3026 82%);color:#f6fcfa;font:24px/1.3 "Franklin Gothic Book","Segoe UI",sans-serif;print-color-adjust:exact}
+header,footer,.row,.bar{display:flex;align-items:center;justify-content:space-between}
+header,footer,.bar,.k{font:700 19px Consolas,monospace;letter-spacing:1.6px;color:#68df87}
+header b{display:inline-block;width:16px;height:16px;background:#56d374;border-radius:100%;margin-right:17px}
+h1{font:700 53px "Century Gothic",sans-serif;letter-spacing:-1.5px;margin:26px 0 9px}i{font:italic 57px Georgia;color:#6ce28a}
+p{margin:0}.lede{font-size:25px;color:#daeae1}
+section{margin-top:37px}.bar{height:38px;border-bottom:1px solid #589477}.bar span{color:#d4e7dc;font-weight:400;letter-spacing:0}
+.row{margin-top:18px;align-items:stretch}article{height:186px;padding:21px 23px;width:331px;background:#0e3429;border-radius:13px;border:1px solid #41785d}
+article b{display:block;font:700 24px "Century Gothic",sans-serif;letter-spacing:-.6px;margin:0 0 12px;color:#fafdfa}
+article p{font-size:21px;color:#dfece3;line-height:1.26}em{align-self:center;color:#67d984;font:31px "Segoe UI Symbol",sans-serif}
+.focus{background:#daf7db;border-color:#daf7db}.focus b,.focus p{color:#0c3e30}
+aside{padding:18px 22px;margin-top:34px;background:#173d32;border:1px solid #659176;border-radius:10px;font-size:22px;line-height:1.35}
+aside b{color:#76e38f}footer{margin-top:29px;font-size:17px;letter-spacing:1px;color:#b8d4c6}
+</style></head><body>
+<header><span><b></b>KAAN &nbsp; / &nbsp; KILOWATT-AWARE ASSET NETWORK</span><span>SMART MANUFACTURING &nbsp; · &nbsp; PHASE 2</span></header>
+<h1>How KAAN checks <i>an energy saving</i></h1>
+<p class="lede">An operator decides when to stop a machine. The gateway checks the action against the meter before it credits a saving.</p>
+<section><div class="bar">01 &nbsp; PHYSICAL FAN BENCH <span>Three 16-minute trials &nbsp; / &nbsp; 2,880 USB records &nbsp; / &nbsp; 29 Dec 2026</span></div>
 <div class="row">
-<article><b>Plant twin</b><p>Timed power, production and vibration data. Simulated staff act on selected alerts.</p></article><em>→</em>
-<article class="focus"><b>Site gateway</b><p>Rules flag waste and health risks. A two-week baseline supports comparisons by motor.</p></article><em>→</em>
-<article><b>Operator decision</b><p>Local dashboard in English, Hindi and Tamil. A named action starts an evidence check for each motor.</p></article><em>→</em>
-<article><b>Evidence and review</b><p>SQLite events, hash-linked CSV and a separate report. Read-only Modbus and OPC UA.</p></article>
+<article><b>12 V fan and sensor</b><p>The INA219 measures voltage and current on the fan branch. The operator uses a manual rocker switch.</p></article><em>→</em>
+<article><b>ESP32 over USB</b><p>The controller averages ten readings each second and sends power, voltage, current and a sequence number.</p></article><em>→</em>
+<article class="focus"><b>Local trial station</b><p>The gateway checks for a recorded Done action and a measured stop during the 15-minute break.</p></article><em>→</em>
+<article><b>Trial record</b><p>Only the acknowledged stop earned credit, 0.32373 Wh. The raw records support replay.</p></article>
 </div></section>
-<section><div class="bar">02 &nbsp; FAN1 DEMONSTRATOR <span class="amber">Firmware compiled &nbsp; · &nbsp; Physical validation pending</span></div>
+<section><div class="bar">02 &nbsp; FACTORY SOFTWARE <span>15 simulated motors &nbsp; / &nbsp; 360 factory seeds &nbsp; / &nbsp; 720 intervention runs</span></div>
 <div class="row">
-<article class="pending"><b>Guarded 12 V fan</b><p>A manual switch changes the load. The INA219 senses bus voltage and shunt current upstream of the switch.</p></article><em>→</em>
-<article><b>ESP32 over USB</b><p>Ten conversions per second. Send sequence, volts, milliamps, watts and count. Reject gaps or supply faults.</p></article><em>→</em>
-<article class="focus"><b>Isolated station</b><p>One 16-minute trial. The engine checks operator Done and measured off time during a break.</p></article><em>→</em>
-<article><b>Experiment record</b><p>Raw log, CSV and JSON. Compare Done + stop with left running and stop only.</p></article>
+<article><b>Simulated factory</b><p>The plant model supplies motor power, vibration features, production counts and operator responses.</p></article><em>→</em>
+<article><b>Offline gateway</b><p>Rules flag waste and health risks from day one. A 14-day baseline establishes normal operation for each motor.</p></article><em>→</em>
+<article class="focus"><b>Action and evidence</b><p>The local app logs who acted. KAAN checks the stop or compares similar production periods after a repair.</p></article><em>→</em>
+<article><b>Review and export</b><p>Review the ledger in a report or read results via Modbus TCP or optional OPC UA.</p></article>
 </div></section>
-<aside><b>Planned industrial inputs</b> &nbsp; Panel metering, vibration nodes and a LoRa receiver have host checks. Board validation, calibration, EcoStruxure interoperability and factory savings remain open.</aside>
-<footer><span>LOCAL PROCESSING &nbsp; / &nbsp; ADVISORY ONLY</span><span>DESIGN STATUS &nbsp; · &nbsp; 24 DECEMBER 2026</span></footer>
-</html>
+<aside><b>Next industrial test</b> &nbsp; Replace simulated inputs with panel meters, vibration nodes and a LoRa receiver. Check readings against independent instruments, then test read-only access from EcoStruxure. The fan trial covers stop verification on one DC load.</aside>
+<footer><span>LOCAL PROCESSING &nbsp; / &nbsp; ENGLISH, HINDI AND TAMIL</span><span>ADVISORY ONLY &nbsp; / &nbsp; NO MOTOR CONTROL OUTPUT</span></footer>
+</body></html>

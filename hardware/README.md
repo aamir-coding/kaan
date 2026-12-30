@@ -26,7 +26,9 @@ Laptop USB ── ESP32 DevKit            INA219 logic header
 
 F1 is in the positive lead near the socket. S1 is the manual switch **downstream** of the sensor. In the intended wiring VIN− stays near 12 V when the fan is off. This makes a genuine stop distinguishable from lost supply. D1, C1 and C2 are parallel branches on the fused rail. D1's band and C1's positive terminal face J1+. The ESP32 receives USB power only. Keep 12 V off the logic pins. No software output drives S1.
 
-## Planned materials and budget
+## Actual spend and original plan
+
+The team reports **₹1,500** in cash spend for FAN1. The initial build cost ₹1,300 and eight spacers cost another ₹200 in total. The team reused a laptop and excluded its own labour. The table below records the earlier planning assumptions. Individual estimated prices should not be treated as receipts.
 
 | Item | Design specification | Quantity | Estimated ₹ |
 |---|---|---:|---:|
@@ -42,7 +44,7 @@ F1 is in the positive lead near the socket. S1 is the manual switch **downstream
 | Mounting | Insulated base, brackets, fasteners, spacers, cover and strain relief | 1 set | 150–350 |
 | USB | Compatible data cable | 1 | 80–180 |
 
-The eleven specified lines sum to ₹1,706–2,416. Adding ₹100–300 for local price differences and shipping gives ₹1,806–2,716 before contingency. Reconcile the final amount against receipts before quoting actual spend. The team budget was ₹3,000 including assembly.
+The eleven specified lines sum to ₹1,706–2,416. Adding ₹100–300 for local price differences and shipping gave an initial plan of ₹1,806–2,716 before contingency. The team budget was ₹3,000 including assembly.
 
 ## Verification gates
 

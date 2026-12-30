@@ -88,6 +88,9 @@ A second meter can share the same change in load. In a 138,000-history simulatio
 
 - **20 December** · The reference experiment and the fan experiment answer different questions. The initial [serial logger](../bench/legacy/README.md) preserves K-format fixtures and the comparison utility.
 - **24 December** · The [station](../bench/README.md) adds inspection, automatic rehearsal, named live trials, replay and checks against raw USB data. The [design](../hardware/README.md) records the intended electrical connections. The assembly awaits physical acceptance.
-- **Next** · Complete the [blank record](../hardware/acceptance.md). Publish a reviewed summary only after the measured trials and independent comparison. Reconcile the application with the [submission checklist](../submission/README.md).
+- **28 December** · The [equipment record](../hardware/sessions/2026-12-28/README.md) identifies the physical ESP32, current sensor and load. The recorded startup voltage transient remains unresolved.
+- **29 December** · [Three FAN1 trial records](../hardware/sessions/2026-12-29-evening/README.md) capture a running control, an acknowledged stop and a stop without acknowledgement. Only the acknowledged stop earned a ledger entry.
+- **30 December** · The [guided tour](GATEWAY.md#guided-tour) links a worked example, recorded fan measurements and simulated factory results. The [release check](RELEASE_CHECK.md) records the test totals and a replay against the saved physical session.
+- **Next** · Complete the independent reference comparison, resolve startup behaviour and review the [remaining acceptance items](../hardware/acceptance.md). Track the [submission checklist](../submission/README.md) separately.
 
 Use the [pooled factory results](FACTORY_RESULTS.md) for the current simulation. Factory runs, synthetic repair histories, clean controls, laboratory readings and the fan experiment have different denominators and ground truth.

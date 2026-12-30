@@ -1,8 +1,8 @@
 # KAAN · Kilowatt-Aware Asset Network
 
-**Schneider Electric Yuva Yodha 2026 · Smart Manufacturing · Phase 2 · Working software**
+**Schneider Electric Yuva Yodha 2026 · Smart Manufacturing · Phase 2 · Hardware Prototype**
 
-**29 December · [Three physical FAN1 trials](hardware/sessions/2026-12-29-evening/README.md).** The acknowledged stop used 0.32429 Wh less than the left-running control. The gateway estimated 0.32373 Wh. A second stop without acknowledgement earned zero credit. One uncalibrated DC fan, 2,880 USB packets and an operator-authorized software click on Done.
+**A fan stopped twice. KAAN credited one stop.** In [three recorded FAN1 trials](hardware/sessions/2026-12-29-evening/README.md), the acknowledged stop used 0.32429 Wh less than the left-running control. The gateway estimated 0.32373 Wh. A second stop without acknowledgement earned zero credit. The operator switched the fan by hand and authorised software to click Done. One uncalibrated sensor recorded all 2,880 packets.
 
 A monthly electricity bill cannot tell a supervisor which motor ran through lunch. KAAN attaches a cost to that missed stop, tells the technician what to check and records how much off time the meter actually observed. The gateway runs locally. People decide what to switch.
 
@@ -12,10 +12,10 @@ A monthly electricity bill cannot tell a supervisor which motor ran through lunc
 
 ## Software and bench evidence
 
-| Component | Evidence as of 29 December 2026 |
+| Component | Evidence as of 30 December 2026 |
 |---|---|
 | Offline gateway | A 15-motor plant twin, 176.5 kW connected, feeds the actual gateway. SQLite storage, local browser views, a savings ledger and read-only industrial interfaces. [Operating guide](docs/GATEWAY.md) |
-| Energy and maintenance | Break, shift, overnight, leak, peak and excess-load checks. Vibration, alignment, bearing and temperature screening. The first rules run immediately. A per-motor baseline adds context after 14 days. [Verification](docs/SOFTWARE_VERIFICATION.md) |
+| Energy and maintenance | Health screening starts on day one. In the simulated factory, break, shift, overnight, leak, peak and excess-load alerts start after a 14-day baseline. The isolated FAN1 site uses a scheduled break with learning disabled. [Verification](docs/SOFTWARE_VERIFICATION.md) |
 | FAN1 | The ESP32 and INA219 recorded three 16-minute trials. Raw traces and gateway replays are [available here](hardware/sessions/2026-12-29-evening/README.md). Startup dips remain unresolved. Reference calibration and formal ten-cycle endurance are pending. [Circuit and bill of materials](hardware/README.md) |
 | Industrial nodes | Health, panel and receiver sketches have host syntax checks. The C signal processing has a Python comparison. Target builds, calibration, field deployment and EcoStruxure interoperability remain open. [Hardware review](docs/HARDWARE_REVIEW.md) |
 
@@ -52,9 +52,9 @@ The tour reads the saved results without sending commands. Pick Hindi or Tamil f
 4. Open [Fan trials](http://localhost:8000/#/fan1). Compare all three recorded physical trials on the same time axis. Select **Break energy** and **15:00** to compare consumption. **Export readings** downloads the original one-second power series. No USB connection is required.
 5. Stop the server with Ctrl+C. To try FAN1 separately, run `python bench/app.py` and use **Rehearse**. A 120 mA simulated fan gives a 48-second practice run. [Live procedure and safeguards](bench/README.md)
 
-### Technician view
+### Earlier technician views
 
-The same synthetic factory is shown in English, Hindi and Tamil. The third screen opens a repair card. [All 17 screenshots](submission/screenshots/)
+The [earlier gallery](submission/screenshots/) shows the same synthetic factory in English, Hindi and Tamil. The third screen opens a repair card. Use the guided tour above for the current interface and physical trial comparison.
 
 <p align="center">
   <img src="submission/screenshots/05_phone_alert_english.png" width="28%" alt="English technician alert">
@@ -77,19 +77,20 @@ Across **720 interventions**, the 90th percentile of absolute error relative to 
 
 **Small repairs** remain the main uncertainty. Stricter timing checks withheld 11 previously paid zero-effect orders and also withheld 221 genuine short-history payments. Longer histories helped in some conditions. A second electrical meter can share the original load disturbance. [Persistence study](docs/PERSISTENT_NOISE_AUDIT.md) · [Independent reference study](docs/REFERENCE_INVESTIGATION.md)
 
+### Costs and pilot assumptions
+
+The team reports **₹1,500** spent on FAN1, including ₹200 for eight spacers. The industrial design has a different scope. A 15-motor installation is estimated at ₹77,700–1,35,800 to deliver before ongoing support. The illustrative selling price is ₹80,000–1,40,000 plus ₹300 per motor each month. These estimates need quotations and a pilot. [Scenario calculations](sims/results/impact.txt)
+
 ## Verify from a clone
 
+The [30 December validation](docs/RELEASE_CHECK.md) covers 268 automated tests, the physical session replay and checks on saved simulation outputs. To reproduce the checks, run the following in a disposable checkout. The release tool rebuilds an ignored archive of the earlier gallery.
+
 ```sh
-python -m unittest discover -s tests -v
-python bench/test_station.py -v
-python bench/test_diagnostics.py -v
-python tools/check_results.py
-python tools/factory_report.py
-python -m sims.check_reference --check
-python -m sims.check_reference_shared --check
+python tools/verify_release.py --reference
+python bench/report_session.py hardware/sessions/2026-12-29-evening/left hardware/sessions/2026-12-29-evening/both hardware/sessions/2026-12-29-evening/stop
 ```
 
-Install GCC and G++ for both host firmware checks. The [earlier logger](bench/legacy/README.md) has its own ten tests. The [reproduction guide](docs/SOFTWARE_VERIFICATION.md#reproduce-and-inspect) covers simulations that write files. Use a disposable clone when regenerating them. The [verification record](docs/VALIDATION.md) distinguishes recalculation from full regeneration.
+Install GCC and G++ for both host firmware checks. The release total includes the [earlier logger](bench/legacy/README.md) and its ten tests. The [reproduction guide](docs/SOFTWARE_VERIFICATION.md#reproduce-and-inspect) covers simulations that write files. The [pre-bench record](docs/VALIDATION.md) preserves the earlier checks.
 
 ## Source map
 
