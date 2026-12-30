@@ -274,6 +274,8 @@ class _Handler(BaseHTTPRequestHandler):
                 return self._json(message)
             if p == "/api/floor":
                 return self._json(views.floor(eng, lang))
+            if p in ("/phone", "/phone.html"):
+                return self._static("phone.html")
             if p in ("/floor", "/floor.html"):
                 return self._static("floor.html")
             if p in ("/setup", "/setup.html"):

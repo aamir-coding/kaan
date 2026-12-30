@@ -1,20 +1,19 @@
 /* KAAN gateway dashboard.
-   Vernacular: the starter panel. Pebble-grey enamel, DIN lettering, R-Y-B phase colours,
-   lamp indicators, and an electricity bill that finally itemises itself.
+   Shared typography and controls for the classic gateway and printed tools.
    No web fonts and no CDN: the gateway works offline. */
 :root {
-  --paper: #eef0ea;
-  --sheet: #fbfbf8;
+  --paper: #f3f6f7;
+  --sheet: #fff;
   --panel: #d9dbd3;
-  --line: #c3c7bd;
-  --ink: #22303a;
+  --line: #d8e1e4;
+  --ink: #1d3039;
   --muted: #5d6a72;
   --red: #c62828;
   --amber: #e0a100;
   --amber-ink: #8a5f00;
   --blue: #1f5fa8;
-  --green: #1e8e4e;
-  --display: Bahnschrift, "DIN Alternate", "Roboto Condensed", "Arial Narrow", sans-serif;
+  --green: #007a3d;
+  --display: var(--body);
   --body: "Segoe UI", Roboto, "Noto Sans", "Nirmala UI", "Noto Sans Devanagari", "Noto Sans Tamil", system-ui, sans-serif;
 }
 * { box-sizing: border-box; }
@@ -262,4 +261,28 @@ dialog .close { position: sticky; top: 0; float: right; margin: 10px 12px 0 0; b
   body { background: #fff; padding: 0; }
   .tab[hidden] { display: none; }
   .plate { break-inside: avoid; }
+}
+
+/* Classic route. Preserve the old tab order and URLs. */
+.sim { border-image:none; border-bottom:3px solid #3dcd58; background:#1e343f; }
+.sim button[aria-pressed=true] { background:#3dcd58; border-color:#3dcd58; color:#123322; }
+.sim-slider input { accent-color:#3dcd58; }
+.lang button[aria-pressed=true],.weekpick button[aria-pressed=true] { background:var(--green); border-color:var(--green); }
+.tabs button[aria-current=page] { color:var(--green); border-color:var(--green); }
+main .plate { border-radius:6px; box-shadow:0 2px 6px #17324108; }
+main,dialog,.sim,.top { overflow-wrap:anywhere; }
+main .head { flex-wrap:wrap; }
+main .meter,.grid2 > * { min-width:0; }
+main .meter .val { white-space:normal; }
+@media(max-width:700px){
+ .top{flex-wrap:wrap}
+ .top-right{justify-content:flex-start}
+ .lang button,.sim button { min-height:42px }
+ .tabs { grid-template-columns:repeat(5,minmax(0,1fr)) }
+ .tabs button { padding-inline:2px;font-size:12px;white-space:normal;overflow-wrap:anywhere }
+ .sim-in > * { min-width:0 }
+ .meters,.grid2 { grid-template-columns:minmax(0,1fr) }
+}
+@media(prefers-reduced-motion:no-preference){
+ .sim button,.tabs button,.lang button,.btn { transition:background .18s,color .18s,border-color .18s }
 }

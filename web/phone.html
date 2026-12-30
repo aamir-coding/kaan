@@ -4,25 +4,32 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KAAN on a phone</title>
+<link rel="icon" href="/icon.svg">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/tool-shell.css">
+<script src="/tool-shell.js"></script>
 <style>
-  /* Shows the dashboard at a real phone width on a laptop or projector:  /phone.html?src=/%3Ftab%3Dalerts&h=844 */
-  html, body { margin: 0; height: 100%; background: #dfe1da; }
-  body { display: grid; place-items: center; }
-  .phone { width: 390px; border: 11px solid #22303a; border-radius: 46px; overflow: hidden; background: #22303a;
-    box-shadow: 0 18px 40px rgba(34, 48, 58, .28); position: relative; }
-  .phone::before { content: ""; position: absolute; top: 8px; left: 50%; width: 92px; height: 20px; margin-left: -46px;
-    border-radius: 12px; background: #22303a; z-index: 2; }
-  iframe { display: block; width: 390px; border: 0; background: #eef0ea; }
+  .phone{width:min(410px,100%);border:10px solid #20333b;border-radius:32px;margin:24px auto;background:white;overflow:hidden;box-shadow:0 16px 40px #122e4220}
+  iframe{display:block;width:100%;border:0}
+  body[data-tool]{padding:0}
+  @media(max-width:440px){.phone{width:100%;margin:0;border:0;border-radius:0}.phone iframe{height:calc(100dvh - 66px)!important}}
 </style>
 </head>
-<body>
+<body data-tool>
 <div class="phone"><iframe id="f" title="KAAN dashboard at phone width"></iframe></div>
 <script>
+  aux.add([["on a phone","फ़ोन पर KAAN","கைபேசியில் KAAN"],["KAAN dashboard at phone width","फ़ोन डैशबोर्ड","கைபேசி முகப்பு"]]);
   const q = new URLSearchParams(location.search);
-  const src = q.get("src") || "/";
   const f = document.getElementById("f");
   f.style.height = Math.min(Math.max(Number(q.get("h")) || 800, 480), 3000) + "px";
-  f.src = src.startsWith("/") && !src.startsWith("//") ? src : "/";      // only ever frame this gateway's own pages
+  let page = new URL("/",location.href);
+  try {
+    const candidate = new URL(q.get("src") || "/",location.origin);
+    if (candidate.origin === location.origin && ["/","/app","/app/","/classic","/classic/","/index.html","/report","/commission","/floor","/setup","/labels"].includes(candidate.pathname))
+      page = candidate;
+  } catch {}
+  if (q.has("lang") || !page.searchParams.has("lang")) page.searchParams.set("lang",aux.lang);
+  f.src = page.href;
 </script>
 </body>
 </html>

@@ -42,9 +42,9 @@ const L = {
     listening: (d, n) => `Day ${d} of ${n}. KAAN is listening.`,
     listeningSub: (w) => `Nothing changes for two weeks, so every later saving is measured against your own plant. So far, motors running with nothing to do cost about ${w} a week.`,
     saved: (v, d) => `${v} credited since day ${d}.`,
-    savedSub: (i, u) => `Energy per ${u} stands at ${i} against a baseline of 100. This estimate uses ledger credits and metered consumption.`,
+    savedSub: (i, u) => `The energy index is ${i} with no action set to 100. This estimate uses ledger credits and metered consumption.`,
     noSave: "Baseline set. The first savings appear when someone acts on an alert.",
-    sec: "Energy per unit, verified", waste: "Waste in a baseline week", wasteSoFar: "Waste per week, so far", savedM: "Saved, verified",
+    sec: "Estimated energy index", waste: "Waste in a baseline week", wasteSoFar: "Waste per week, so far", savedM: "Saved, verified",
     noAlerts: "Nothing needs doing right now. Alerts appear here when a motor runs with nothing to do or starts to fail.",
     payTitle: "Is KAAN paying for itself?", share: "Share this week's summary" },
   hi: { today: "आज", motors: "मोटर", alerts: "अलर्ट", savings: "बचत", more: "और",
@@ -52,9 +52,9 @@ const L = {
     listening: (d, n) => `${n} में से दिन ${d}। KAAN सुन रहा है।`,
     listeningSub: (w) => `दो हफ्ते कुछ नहीं बदलता, ताकि बाद की हर बचत आपके अपने प्लांट से नापी जाए। अब तक बिना काम चलती मोटरों का खर्च हफ्ते में करीब ${w} है।`,
     saved: (v, d) => `दिन ${d} से ${v} की बचत, प्रमाण सहित।`,
-    savedSub: (i, u) => `प्रति यूनिट ऊर्जा ${i} पर है (बेसलाइन 100)। हर रुपया एक लेजर पंक्ति से जुड़ा है: एक अलर्ट, काम करने वाला व्यक्ति, और मीटर की पुष्टि।`,
+    savedSub: (i, u) => `ऊर्जा सूचकांक ${i} है (बिना कार्रवाई 100)। हर रुपया एक लेजर पंक्ति से जुड़ा है: एक अलर्ट, काम करने वाला व्यक्ति, और मीटर की पुष्टि।`,
     noSave: "बेसलाइन तैयार है। जब कोई अलर्ट पर काम करेगा, बचत यहाँ दिखेगी।",
-    sec: "प्रति यूनिट ऊर्जा, सत्यापित", waste: "बेसलाइन हफ्ते में बर्बादी", wasteSoFar: "अब तक प्रति हफ्ता बर्बादी", savedM: "बचत, सत्यापित",
+    sec: "अनुमानित ऊर्जा सूचकांक", waste: "बेसलाइन हफ्ते में बर्बादी", wasteSoFar: "अब तक प्रति हफ्ता बर्बादी", savedM: "बचत, सत्यापित",
     noAlerts: "अभी कुछ करने की ज़रूरत नहीं। जब कोई मोटर बिना काम चलेगी या खराब होने लगेगी, अलर्ट यहाँ आएगा।",
     payTitle: "क्या KAAN अपनी लागत निकाल रहा है?", share: "इस हफ्ते का सार भेजें" },
   ta: { today: "இன்று", motors: "மோட்டார்", alerts: "அலர்ட்", savings: "சேமிப்பு", more: "மேலும்",
@@ -62,9 +62,9 @@ const L = {
     listening: (d, n) => `${n}-ல் நாள் ${d}. KAAN கேட்டுக்கொண்டிருக்கிறது.`,
     listeningSub: (w) => `இரண்டு வாரங்கள் எதுவும் மாறாது; அதனால் பின்வரும் ஒவ்வொரு சேமிப்பும் உங்கள் ஆலையின் சொந்த அளவோடு ஒப்பிடப்படும். இதுவரை, வேலையின்றி ஓடும் மோட்டார்களின் செலவு வாரத்திற்கு சுமார் ${w}.`,
     saved: (v, d) => `நாள் ${d} முதல் ${v} சேமிப்பு, சான்றுடன்.`,
-    savedSub: (i, u) => `ஒரு யூனிட்டுக்கான ஆற்றல் ${i} (அடிப்படை 100). ஒவ்வொரு ரூபாயும் ஒரு லெட்ஜர் வரியுடன் இணைந்துள்ளது: ஒரு எச்சரிக்கை, செயல்பட்ட நபர், மீட்டரின் உறுதி.`,
+    savedSub: (i, u) => `ஆற்றல் குறியீடு ${i} (நடவடிக்கை இல்லையெனில் 100). ஒவ்வொரு ரூபாயும் ஒரு லெட்ஜர் வரியுடன் இணைந்துள்ளது: ஒரு எச்சரிக்கை, செயல்பட்ட நபர், மீட்டரின் உறுதி.`,
     noSave: "அடிப்படை தயார். யாராவது எச்சரிக்கையின்படி செயல்பட்டால் சேமிப்பு இங்கே தெரியும்.",
-    sec: "ஒரு யூனிட்டுக்கான ஆற்றல், சரிபார்க்கப்பட்டது", waste: "அடிப்படை வாரத்தில் வீண்", wasteSoFar: "இதுவரை வாரத்திற்கு வீண்", savedM: "சேமிப்பு, சரிபார்க்கப்பட்டது",
+    sec: "மதிப்பிட்ட ஆற்றல் குறியீடு", waste: "அடிப்படை வாரத்தில் வீண்", wasteSoFar: "இதுவரை வாரத்திற்கு வீண்", savedM: "சேமிப்பு, சரிபார்க்கப்பட்டது",
     noAlerts: "இப்போது செய்ய வேண்டியது எதுவும் இல்லை. மோட்டார் வேலையின்றி ஓடினாலோ பழுதடையத் தொடங்கினாலோ எச்சரிக்கை இங்கே வரும்.",
     payTitle: "KAAN தன் செலவை ஈட்டுகிறதா?", share: "இந்த வாரச் சுருக்கத்தைப் பகிர்" },
 };
@@ -78,11 +78,12 @@ const IDLE = ["break_idle", "after_shift", "overnight"];
 async function get(path) { const r = await fetch(path, { cache: "no-store" }); if (!r.ok) throw new Error(path + " " + r.status); return r.json(); }
 async function post(path, body) {
   const r = await fetch(path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body || {}) });
+  if (!r.ok) return {ok:false, error: aux.text("Action not confirmed. Check the current status.")};
   return r.json();
 }
-function put(id, html) { if (S.html[id] === html) return false; S.html[id] = html; $(id).innerHTML = html; return true; }
+function put(id, html) { if (S.html[id] === html) return false; S.html[id] = html; $(id).innerHTML = html; aux.localize($(id)); return true; }
 let toastTimer;
-function toast(msg) { const t = $("#toast"); t.textContent = msg; t.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => (t.hidden = true), 3200); }
+function toast(msg) { const t = $("#toast"); t.textContent = aux.text(msg); t.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => (t.hidden = true), 3200); }
 
 /* ------------------------------------------------------------------ charts */
 function areaChart(series, opt = {}) {
@@ -123,14 +124,14 @@ function dayBars(days) {
   const y = (v) => mt + ph - (v / max) * ph;
   let o = `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Wasted and saved energy by day">`;
   const nb = days.filter((d) => d.baseline).length;
-  if (nb) o += `<rect x="${ml}" y="${mt}" width="${(nb * bw).toFixed(1)}" height="${ph}" fill="#dfe1da"/><text x="${ml + 6}" y="${mt + 14}" font-size="11.5" fill="#5d6a72">baseline</text>`;
+  if (nb) o += `<rect x="${ml}" y="${mt}" width="${(nb * bw).toFixed(1)}" height="${ph}" fill="#dfe1da"/><text x="${ml + 6}" y="${mt + 14}" font-size="11.5" fill="#5d6a72">${aux.t("baseline","आधार","அடிப்படை")}</text>`;
   for (let k = 0; k <= 2; k++) { const v = (max * k) / 2;
     o += `<line x1="${ml}" x2="${W - mr}" y1="${y(v).toFixed(1)}" y2="${y(v).toFixed(1)}" stroke="#c3c7bd"/><text x="${ml - 6}" y="${(y(v) + 4).toFixed(1)}" font-size="11.5" text-anchor="end" fill="#5d6a72">${Math.round(v)}</text>`; }
   days.forEach((d, i) => {
     const x0 = ml + i * bw, w = Math.max(bw / 2 - 1.5, 1.5);
     o += `<rect x="${(x0 + 1).toFixed(1)}" y="${y(d.waste).toFixed(1)}" width="${w.toFixed(1)}" height="${(mt + ph - y(d.waste)).toFixed(1)}" fill="#c62828"/>`;
     o += `<rect x="${(x0 + 1 + w).toFixed(1)}" y="${y(d.saved).toFixed(1)}" width="${w.toFixed(1)}" height="${(mt + ph - y(d.saved)).toFixed(1)}" fill="#1e8e4e"/>`;
-    if ((d.day - 1) % 7 === 0) o += `<text x="${(x0 + bw / 2).toFixed(1)}" y="${H - 6}" font-size="11.5" text-anchor="middle" fill="#5d6a72">day ${d.day}</text>`;
+    if ((d.day - 1) % 7 === 0) o += `<text x="${(x0 + bw / 2).toFixed(1)}" y="${H - 6}" font-size="11.5" text-anchor="middle" fill="#5d6a72">${aux.t("day","दिन","நாள்")} ${d.day}</text>`;
   });
   return o + "</svg>";
 }
@@ -144,10 +145,10 @@ function renderToday(o) {
   else { lede = tr("saved", rs(k.saved_rs), bd + 1); sub = tr("savedSub", f1(k.sec_index), o.site.unit.replace(/s$/, "")); }
   const idx = k.sec_index, pct = idx == null ? null : 100 - idx;
   const m1 = live
-    ? `<div class="val num">${f1(idx)}<small>baseline 100</small></div>
+    ? `<div class="val num">${f1(idx)}<small>no action = 100</small></div>
        <div class="scale" aria-hidden="true"><i style="width:${Math.max(0, Math.min(100, (idx - 90) * 10))}%"></i><b style="left:100%"></b></div>
        <p>${pct > 0 ? f1(pct) + "% less energy for the same output, from the ledger" : "No verified saving yet"}</p>`
-    : `<div class="val num">100<small>being measured</small></div><p>${k.sec ? f1(k.sec, 2) + " kWh per " + esc(o.site.unit.replace(/s$/, "")) + " so far" : "Waiting for production counts"}</p>`;
+    : `<div class="val num">100<small>being measured</small></div><p>${k.sec ? aux.t(f1(k.sec, 2) + " kWh per " + esc(o.site.unit.replace(/s$/, "")) + " so far", `अब तक प्रति इकाई ${f1(k.sec,2)} kWh`, `இதுவரை அலகுக்கு ${f1(k.sec,2)} kWh`) : "Waiting for production counts"}</p>`;
   const leaks = k.leaks || [], top = Math.max(...leaks.map((l) => l.rupees), 1);
   const bill = leaks.length
     ? `<ol>${leaks.map((l) => `<li><span>${esc(l.name)}</span><span class="lead"></span><span class="amt">${rs(l.rupees)}</span>
@@ -233,7 +234,7 @@ async function refreshSheet() {
     const vel = (h.hist || []).map((r) => [r[0], r[1]]), env = (h.hist || []).map((r) => [r[0], r[2]]), tmp = (h.hist || []).map((r) => [r[0], r[3]]);
     const days = vel.length > 1 && vel[vel.length - 1][0] - vel[0][0] > 2880;
     health = `<div class="plate"><div class="head"><h2>Health</h2><span>${h.index == null ? "" : `<span class="chip ${h.index >= 85 ? "green" : h.index >= 60 ? "amber" : "red"}">Index ${n0(h.index)}</span>`} ${h.zone ? `<span class="chip">Zone ${h.zone}</span>` : ""} <span class="chip">${h.baseline_ready ? "Own baseline learned" : "Learning its own normal"}</span></span></div>
-      <p>Vibration velocity, mm/s RMS. Dashed lines are the zone limits from the standard.</p>
+      <p>Vibration velocity, mm/s RMS. Dashed lines show the screening thresholds.</p>
       ${areaChart(vel, { color: "#1f5fa8", fill: false, dayLabels: days, tickEvery: days ? 1440 : 360, label: "Vibration velocity", lines: [{ v: h.limits[1], c: "#8a5f00", t: "plan maintenance above " + h.limits[1] }, { v: h.limits[2], c: "#c62828", t: "damaging above " + h.limits[2] }] })}
       <p style="margin-top:14px">Bearing knock: envelope peak at the bearing's defect frequencies, against the background.</p>
       ${areaChart(env, { color: "#22303a", fill: false, dayLabels: days, tickEvery: days ? 1440 : 360, label: "Bearing envelope ratio", lines: [{ v: 3.2, c: "#c62828", t: "alert at 3.2, three captures in a row" }] })}
@@ -322,7 +323,7 @@ async function renderSavings() {
     <div class="plate"><h2>Latest rows</h2>${rows ? `<div class="tbl-wrap"><table><thead><tr><th>Row</th><th>Motor</th><th>Cause</th><th>From</th><th class="r">kW</th><th class="r">Minutes</th><th class="r">kWh</th><th class="r">₹</th><th>Confirmed by</th><th>Hash</th></tr></thead><tbody>${rows}</tbody></table></div>` : `<p class="note" style="margin-top:8px">No rows yet. The ledger starts after the two-week baseline, when someone first acts on an alert.</p>`}</div>
     <div class="plate"><div class="head"><h2>Weekly report</h2><button class="btn quiet no-print" onclick="window.print()">Print</button></div>
       <div class="weekpick">${weeks.map((n) => `<button data-week="${n}" aria-pressed="${n === S.week}">Week ${n}</button>`).join("")}</div>
-      <p style="margin-top:12px">${esc(w.from)} to ${esc(w.to)}${w.complete ? "" : ", still running"}${w.is_baseline ? ". Baseline week: nothing was changed." : ""}</p>
+      <p style="margin-top:12px">${esc(w.from)} – ${esc(w.to)}${w.complete ? "" : aux.t(", still running",", जारी",", தொடர்கிறது")}${w.is_baseline ? aux.t(". Baseline week: nothing was changed."," · आधार सप्ताह"," · அடிப்படை வாரம்") : ""}</p>
       <dl class="kv"><dt>Energy used</dt><dd>${n0(w.kwh)} kWh</dd><dt>Electricity cost</dt><dd>${rs(w.rupees)}</dd><dt>Output</dt><dd>${n0(w.units)} ${esc(o.site.unit)}</dd>
         <dt>Energy per unit</dt><dd>${f1(w.sec, 3)} kWh</dd>
         ${w.sec_verified_index != null && !w.is_baseline ? `<dt>Energy per unit, ledger estimate</dt><dd>${f1(w.sec_verified_index)}</dd><dt>Same thing from a raw before and after</dt><dd>${f1(w.sec_raw_index)}</dd>` : ""}
@@ -377,7 +378,7 @@ async function renderMore() {
     ${tools}
     ${kitHtml}
     ${sms}
-    <div class="plate"><h2>Connect to EcoStruxure</h2><p>Read-only Modbus TCP on port ${g.modbus.port}. Any Modbus client, including Power Monitoring Expert, can poll these registers. KAAN refuses every write. OPC UA: ${g.opcua.enabled ? "serving at " + esc(g.opcua.endpoint) : "not started on this gateway"}.</p>
+    <div class="plate"><h2>Connect to EcoStruxure</h2><p>Read-only Modbus TCP on port ${g.modbus.port ?? "–"}. Any Modbus client, including Power Monitoring Expert, can poll these registers. KAAN refuses every write. OPC UA: ${g.opcua.enabled ? "serving at " + esc(g.opcua.endpoint) : "not started on this gateway"}.</p>
       <div class="tbl-wrap"><table><thead><tr><th>Register</th><th>Site value</th><th class="r">Now</th></tr></thead><tbody>${site.map((r) => `<tr><td class="num">${esc(r.addr)}</td><td>${esc(r.name)}</td><td class="r">${esc(r.value)}</td></tr>`).join("")}</tbody></table></div>
       <div class="tbl-wrap"><table><thead><tr><th>Registers</th><th>Motor</th><th>State</th><th class="r">kW</th><th class="r">PF</th><th class="r">kWh</th><th class="r">Wasted kWh</th><th class="r">Saved kWh</th><th class="r">Health</th><th class="r">Anomaly</th><th class="r">mm/s</th><th>Zone</th></tr></thead>
       <tbody>${mot.map((r) => { const v = r.value; return `<tr><td class="num">${esc(r.addr)}</td><td>${esc(r.name)}</td><td>${st[v[0]]}</td><td class="r">${(v[1] / 100).toFixed(2)}</td><td class="r">${(v[2] / 1000).toFixed(2)}</td><td class="r">${n0(u32(v, 3) / 10)}</td><td class="r">${n0(u32(v, 5) / 10)}</td><td class="r">${n0(u32(v, 7) / 10)}</td><td class="r">${na(v[9], 1)}</td><td class="r">${v[10]}</td><td class="r">${na(v[11], 100)}</td><td>${z[v[12]]}</td></tr>`; }).join("")}</tbody></table></div></div>
@@ -386,7 +387,7 @@ async function renderMore() {
     <div class="plate"><h2>Simulation A: can a low-cost sensor hear early bearing wear?</h2>${simA}</div>
     <div class="plate"><h2>Simulation B: can the ledger prove a saving that a bill cannot?</h2>${simB}</div>
     <div class="plate"><h2>What this gateway assumes</h2><dl class="kv"><dt>Electricity price, all in</dt><dd>₹${f1(o.site.tariff, 2)} per kWh</dd><dt>Evening peak, 18:00 to 22:00</dt><dd>₹1.875 more per kWh</dd><dt>Grid emission factor (CEA v21)</dt><dd>${f1(o.site.co2, 3)} tCO2 per MWh</dd><dt>Baseline</dt><dd>${o.time.baseline_days} days</dd></dl>
-      <p class="note" style="margin-top:10px">Everything on this screen comes from a simulated factory until the bench rig and the field week replace it.</p></div>`);
+      <p class="note" style="margin-top:10px">${o.sim ? 'This dashboard uses a simulated factory. The physical fan trials are available separately in Bench results.' : ""} <a href="/#/fan1" class="link">Bench results</a></p></div>`);
 }
 
 /* --------------------------------------------------------------------- loop */
@@ -395,7 +396,7 @@ function renderChrome(o) {
   const tm = o.time;
   $("#phase").textContent = tm.phase === "baseline" ? `Baseline, day ${Math.min(tm.day, tm.baseline_days)} of ${tm.baseline_days}` : `Week ${tm.week}, day ${tm.day}`;
   const b = $("#alert-badge"); b.hidden = !o.kpi.open_cards; b.textContent = o.kpi.open_cards;
-  document.title = (o.kpi.open_cards ? `(${o.kpi.open_cards}) ` : "") + "KAAN gateway";
+  document.title = (o.kpi.open_cards ? `(${o.kpi.open_cards}) ` : "") + aux.t("KAAN gateway","KAAN गेटवे","KAAN நுழைவாயில்");
   $("#who").textContent = S.who ? S.who : "Add your name";
   const la = o.latest_alert;                          // tell whoever has the app open that something new came in
   if (la && S.lastAlert != null && la.id > S.lastAlert && Date.now() - S.lastToast > 4000 && S.tab !== "alerts") {
@@ -428,6 +429,7 @@ async function loop() {
     else if (S.tab === "savings" && tick % 3 === 0) await renderSavings();
     else if (S.tab === "more" && tick % 3 === 0) await renderMore();
     if ($("#sheet").open && tick % 2 === 0) await refreshSheet();
+    aux.localize(document.body);
     tick++;
   } catch (e) { /* the gateway may be restarting; try again on the next tick */ }
   busy = false;
@@ -443,7 +445,7 @@ document.addEventListener("click", async (ev) => {
   const t = ev.target.closest("button, a"); if (!t) return;
   if (t.dataset.tab) return show(t.dataset.tab);
   if (t.dataset.goto) return show(t.dataset.goto);
-  if (t.dataset.lang) { S.lang = t.dataset.lang; document.documentElement.lang = S.lang; $$("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b === t))); S.html = {}; return loop(); }
+  if (t.dataset.lang) { const u=new URL(location.href); u.searchParams.set("tab", S.tab); history.replaceState(null,"",u); return aux.change(t.dataset.lang); }
   if (t.dataset.asset) return openSheet(t.dataset.asset);
   if (t.dataset.week) { S.week = Number(t.dataset.week); tick = 0; return loop(); }
   if (t.id === "who") { await askWho(); $("#who").textContent = S.who || "Add your name"; return; }
@@ -454,8 +456,14 @@ document.addEventListener("click", async (ev) => {
   if (t.dataset.ack) {
     if (!S.who && !(await askWho())) { toast("A name is needed. Every saving in the ledger is confirmed by a named person."); return; }
     t.disabled = true;
-    const id = Number(t.dataset.ack), r = S.ov.sim ? await post("/sim/act", { alert_id: id, by: S.who }) : await post("/api/ack", { id, by: S.who });
-    toast(r.ok === false ? "It had already stopped by itself. Nothing to claim." : "Action recorded. Credit depends on subsequent meter checks.");
+    try {
+      const id = Number(t.dataset.ack);
+      const result = S.ov.sim ? await post("/sim/act", { alert_id: id, by: S.who }) : await post("/api/ack", { id, by: S.who });
+      if (result?.ok !== true) throw new Error("Action not confirmed");
+      toast("Action recorded. Credit depends on subsequent meter checks.");
+    } catch {
+      toast("Action not confirmed. Check the current status.");
+    } finally { t.disabled = false; }
     return loop();
   }
   if (t.dataset.speed != null) { const sp = Number(t.dataset.speed); await post("/sim/speed", { speed: sp || 60, paused: sp === 0 }); return loop(); }
@@ -472,7 +480,7 @@ $("#sim-toggle").addEventListener("click", (e) => { const c = $("#sim").classLis
 
 // Deep links, for bookmarks and for taking screenshots:  /?tab=alerts&lang=ta   /?tab=motors&asset=W1   /?strip=min
 const Q = new URLSearchParams(location.search);
-if (L[Q.get("lang")]) { S.lang = Q.get("lang"); document.documentElement.lang = S.lang; $$("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === S.lang))); }
+if (L[aux.lang]) { S.lang = aux.lang; document.documentElement.lang = S.lang; $$("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === S.lang))); }
 if (Q.get("strip") === "min") document.body.classList.add("strip-min");
 if (Q.get("open") === "fix") S.openAll = true;
 if (["today", "motors", "alerts", "savings", "more"].includes(Q.get("tab"))) show(Q.get("tab")); else loop();

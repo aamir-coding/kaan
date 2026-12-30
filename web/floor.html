@@ -47,10 +47,34 @@
   #gate b { font: 700 6vmin var(--display); } #gate span { font-size: 2.6vmin; color: var(--muted); max-width: 70ch; }
   .flash { animation: flash 1s ease-in-out 6; } @keyframes flash { 50% { background: #4a1714; } }
   @media (orientation: portrait) { body { grid-template-columns: 1fr; } .clock { font-size: 16vmin; } }
+:root{--display:var(--body);--green:#3dcd58;--card:#1c303a}
+  .controls button{min-height:42px;border-radius:5px}
+  .controls button[aria-pressed=true]{background:#3dcd58;border-color:#3dcd58}
+  .grow,.lock{overflow:auto}
+  .col{min-width:0;overflow-wrap:anywhere}
+  .card{border-radius:6px}
+  #gate{font:inherit;color:var(--ink);border:0;width:100%;padding:24px}
+  #gate b{color:var(--green)}
+  #lost{position:fixed;inset:0 0 auto;background:#902018;color:white;text-align:center;padding:12px;font-size:16px}
+  @media (orientation:portrait),(max-width:800px){
+    body{height:auto;grid-template-columns:minmax(0,1fr);padding:12px;gap:10px}
+    .col{gap:10px}
+    .card{padding:14px}
+    .grow,.lock{max-height:none;overflow:visible}
+    .al .what,.calm,h2{font-size:18px;line-height:1.4}
+    .site,.controls button,.al .who span,.al .do,.al .age,.pill span,#gate span{font-size:15px}
+    .al .who,.pill b{font-size:21px}
+    .controls button{padding:8px 12px}
+  }
+  @media(prefers-reduced-motion:reduce){.flash{animation:none}}
 </style>
+<script src="/app/language.js"></script>
+<script src="/app/shell-languages.js"></script>
+<script src="/app/page-languages.js"></script>
+<script src="/tool-shell.js"></script>
 </head>
 <body>
-<div id="gate"><b>Tap to start the floor screen</b><span>Browsers need one tap before they may play a sound. After that this screen runs by itself: a chime and a spoken line for every new alert.</span></div>
+<p id="lost" role="alert" hidden></p><button id="gate"><b>Tap to start the floor screen</b><span>Browsers need one tap before they may play a sound. After that this screen runs by itself: a chime and a spoken line for every new alert.</span></button>
 <div class="col">
   <div class="card grow" id="needs"></div>
   <div class="card" id="lockup" hidden></div>
@@ -72,20 +96,26 @@ const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "
 const rs = (v) => "₹" + Math.round(v ?? 0).toLocaleString("en-IN");
 const T = {
   en: { power: "Plant power now", wasted: "Wasted today", saved: "Saved today, verified", needs: "Needs doing now", idle: "Running with nothing to do",
-    calm: "Nothing needs doing. Good.", lock: "Before you lock up", soon: (n) => `${n} motor(s) running now. Anything still on after the close will be listed here.`, lockClear: "Everything is off. Safe to lock up.", closes: "Plant shuts at", closed: "Plant shut at",
+    calm: "Nothing needs doing. Good.", lock: "Before you lock up", soon: (n) => `${n} motor(s) running now. Anything still on after the close will be listed here.`, lockClear: "No monitored motors running.", closes: "Plant shuts at", closed: "Plant shut at",
     open: (m) => (m < 60 ? `open ${m} min` : `open ${Math.floor(m / 60)} h ${m % 60} min`), confirmed: (n) => `${n} says done, waiting for the meter`,
     modes: { production: "Production", break: "Break", shut: "Plant shut" }, say: (a) => `${a.name}. ${a.title}` },
   hi: { power: "अभी प्लांट की बिजली", wasted: "आज बर्बाद", saved: "आज बचत, सत्यापित", needs: "अभी करना है", idle: "बिना काम चल रही",
-    calm: "अभी कुछ करने की ज़रूरत नहीं।", lock: "ताला लगाने से पहले", soon: (n) => `अभी ${n} मोटर चल रही हैं। बंद होने के बाद जो चालू रहेगी, यहाँ दिखेगी।`, lockClear: "सब बंद है। ताला लगा सकते हैं।", closes: "प्लांट बंद होगा", closed: "प्लांट बंद हुआ",
+    calm: "अभी कुछ करने की ज़रूरत नहीं।", lock: "ताला लगाने से पहले", soon: (n) => `अभी ${n} मोटर चल रही हैं। बंद होने के बाद जो चालू रहेगी, यहाँ दिखेगी।`, lockClear: "निगरानी वाली सभी मोटर बंद हैं।", closes: "प्लांट बंद होगा", closed: "प्लांट बंद हुआ",
     open: (m) => (m < 60 ? `${m} मिनट से खुला` : `${Math.floor(m / 60)} घंटे ${m % 60} मिनट से खुला`), confirmed: (n) => `${n} ने हो गया कहा, मीटर की पुष्टि बाकी`,
     modes: { production: "उत्पादन", break: "ब्रेक", shut: "प्लांट बंद" }, say: (a) => `${a.name}. ${a.title}` },
   ta: { power: "இப்போது ஆலை மின்சாரம்", wasted: "இன்று வீண்", saved: "இன்று சேமிப்பு, சரிபார்க்கப்பட்டது", needs: "இப்போது செய்ய வேண்டியது", idle: "வேலையின்றி ஓடுகிறது",
-    calm: "இப்போது எதுவும் செய்ய வேண்டாம்.", lock: "பூட்டுவதற்கு முன்", soon: (n) => `இப்போது ${n} மோட்டார் ஓடுகிறது. மூடிய பின்னும் ஓடுவது இங்கே காட்டப்படும்.`, lockClear: "எல்லாம் நிறுத்தப்பட்டது. பூட்டலாம்.", closes: "ஆலை மூடும் நேரம்", closed: "ஆலை மூடியது",
+    calm: "இப்போது எதுவும் செய்ய வேண்டாம்.", lock: "பூட்டுவதற்கு முன்", soon: (n) => `இப்போது ${n} மோட்டார் ஓடுகிறது. மூடிய பின்னும் ஓடுவது இங்கே காட்டப்படும்.`, lockClear: "கண்காணிக்கும் மோட்டார்கள் நின்றுள்ளன.", closes: "ஆலை மூடும் நேரம்", closed: "ஆலை மூடியது",
     open: (m) => (m < 60 ? `${m} நிமிடமாக திறந்துள்ளது` : `${Math.floor(m / 60)} மணி ${m % 60} நிமிடமாக திறந்துள்ளது`), confirmed: (n) => `${n} முடிந்தது என்றார், மீட்டர் உறுதி காத்திருக்கிறது`,
     modes: { production: "உற்பத்தி", break: "இடைவேளை", shut: "ஆலை மூடியுள்ளது" }, say: (a) => `${a.name}. ${a.title}` },
 };
 const Q = new URLSearchParams(location.search);
-let lang = T[Q.get("lang")] ? Q.get("lang") : "en", lastSeen = null, chime = true, voice = false, ctx = null;
+document.title=aux.t("KAAN floor screen","KAAN फ़्लोर स्क्रीन","KAAN ஆலைத் திரை");
+$("#gate b").textContent=aux.t("Start floor screen","फ़्लोर स्क्रीन शुरू करें","ஆலைத் திரையைத் தொடங்கு");
+$("#gate span").textContent=aux.t("Tap once to enable alert chimes. Turn speech on below if a local voice is installed.","अलर्ट की ध्वनि के लिए टैप करें। स्थानीय आवाज़ उपलब्ध होने पर वाचन चालू करें।","எச்சரிக்கை ஒலியை இயக்கத் தொடவும். உள்ளூர் குரல் இருந்தால் வாசிப்பை இயக்கலாம்.");
+$("#snd").textContent=aux.t("Chime","घंटी","மணி");
+$("#voice").textContent=aux.t("Speak","वाचन","வாசி");
+$("#lost").textContent=aux.t("Disconnected · readings may be stale","कनेक्शन टूटा · पुरानी रीडिंग","இணைப்பு துண்டிப்பு · பழைய பதிவுகள்");
+let lang = aux.lang, lastSeen = null, chime = true, voice = false, ctx = null;
 const tr = (k, ...a) => { const v = T[lang][k] ?? T.en[k]; return typeof v === "function" ? v(...a) : v; };
 function ding() {
   if (!chime) return;
@@ -105,7 +135,7 @@ function speak(text) {
   const u = new SpeechSynthesisUtterance(text); if (v) u.voice = v; u.lang = v ? v.lang : "en-IN"; u.rate = 0.95; speechSynthesis.speak(u);
 }
 function render(d) {
-  document.documentElement.lang = lang;
+  $("#lost").hidden=true; document.documentElement.lang = lang;
   document.querySelectorAll("[data-i]").forEach((e) => (e.textContent = tr(e.dataset.i)));
   document.querySelectorAll("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
   $("#clock").textContent = d.time.hhmm;
@@ -133,16 +163,16 @@ function render(d) {
     const a = d.alerts.find((x) => x.id === d.announce_id);
     if (a) { ding(); setTimeout(() => speak(tr("say", a)), 900); $("#needs").classList.remove("flash"); void $("#needs").offsetWidth; $("#needs").classList.add("flash"); }
   }
-  lastSeen = d.latest_alert;
+  lastSeen = d.latest_alert; aux.localize(document.body);
 }
-async function tick() { try { render(await (await fetch(`/api/floor?lang=${lang}`, { cache: "no-store" })).json()); } catch (e) { /* gateway restarting */ } }
+async function tick() { try { render(await (await fetch(`/api/floor?lang=${lang}`, { cache: "no-store" })).json()); } catch (e) { $("#lost").hidden=false; } }
 $("#gate").addEventListener("click", () => { $("#gate").hidden = true; ding(); if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => {}); });
 if (Q.get("gate") === "off") $("#gate").hidden = true;
 document.addEventListener("click", (e) => {
   const b = e.target.closest("button"); if (!b) return;
-  if (b.dataset.lang) { lang = b.dataset.lang; tick(); }
+  if (b.dataset.lang) { aux.change(b.dataset.lang); }
   if (b.id === "snd") { chime = !chime; b.setAttribute("aria-pressed", String(chime)); }
-  if (b.id === "voice") { voice = !voice; b.setAttribute("aria-pressed", String(voice)); if (voice) speak(lang === "en" ? "Voice on." : ""); }
+  if (b.id === "voice") { voice = !voice; b.setAttribute("aria-pressed", String(voice)); if (voice) speak(aux.t("Voice on.","वाचन चालू है।","குரல் இயங்குகிறது.")); }
 });
 tick(); setInterval(tick, 2000);
 </script>

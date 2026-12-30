@@ -30,8 +30,14 @@
   @media print { body { background: #fff; } .bar { display: none; } .doc { border: 0; margin: 0; padding: 0; max-width: none; } .doc h2 { break-after: avoid; } table { break-inside: auto; } tr { break-inside: avoid; } }
 code { overflow-wrap:anywhere }
 </style>
+<link rel="stylesheet" href="/tool-shell.css">
+<script src="/app/language.js"></script>
+<script src="/app/shell-languages.js"></script>
+<script src="/app/page-languages.js"></script>
+<script src="/tool-shell.js"></script>
+<script src="/aux-report.js"></script>
 </head>
-<body>
+<body data-tool>
 <div class="bar">
   <a class="link" href="/">Back to the dashboard</a>
   <span><a class="link" id="download" href="/api/ledger.csv">Download the ledger (CSV)</a> &nbsp; <button class="btn" onclick="window.print()">Print or save as PDF</button></span>
@@ -39,6 +45,7 @@ code { overflow-wrap:anywhere }
 <article class="doc" id="doc"><p>Loading the report.</p></article>
 <script>
 "use strict";
+const {lang,t,localize}=aux;
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const n0 = (v) => Math.round(v ?? 0).toLocaleString("en-IN");
 const f = (v, d = 1) => (v == null ? "–" : Number(v).toLocaleString("en-IN", { minimumFractionDigits: d, maximumFractionDigits: d }));
@@ -47,30 +54,32 @@ const CAUSE = { break_idle: "Left on in a break", after_shift: "Left on after th
 const KIND = { break_idle: "Left on in a break", after_shift: "Left on after the shift", overnight: "Left on overnight", leak: "Air leaks", peak_shift: "Evening peak",
   misalignment: "Misalignment", unbalance: "Unbalance", vibration: "High vibration", bearing: "Bearing wear", temperature: "Temperature", anomaly: "Unusual behaviour", drawing_more: "Drawing more power" };
 const table = (head, rows) => `<div class="tbl-wrap"><table><thead><tr>${head.map((h) => `<th class="${h[1] || ""}">${esc(h[0])}</th>`).join("")}</tr></thead><tbody>${rows.join("")}</tbody></table></div>`;
-const rowHtml = (r) => `<tr><td>${r.id}</td><td>${esc(r.asset_id)}</td><td>${esc(CAUSE[r.cause] || r.cause)}</td><td>${esc(r.start)}</td><td class="r">${f(r.kw_metered, 2)}</td><td class="r">${n0(r.minutes)}</td><td class="r">${f(r.kwh_saved, r.kwh_saved > 0 && r.kwh_saved < .01 ? 7 : 2)}</td><td>${esc(r.by || "")}</td><td><span class="mono">${esc(r.hash.slice(0, 16))}</span></td></tr>`;
+const rowHtml = (r) => `<tr><td>${r.id}</td><td>${esc(r.asset_id)}</td><td>${esc(CAUSE[r.cause] || r.cause)}</td><td>${esc(r.start)}</td><td class="r">${f(r.kw_metered, 2)}</td><td class="r">${n0(r.minutes)}</td><td class="r">${f(r.kwh_saved, r.kwh_saved > 0 && r.kwh_saved < .01 ? 7 : 2)}</td><td translate="no">${esc(r.by || "")}</td><td><span class="mono">${esc(r.hash.slice(0, 16))}</span></td></tr>`;
 
-fetch("/api/mv_report", { cache: "no-store" }).then((r) => r.json()).then((d) => {
+fetch("/api/mv_report", { cache: "no-store" }).then((r) => {if (!r.ok) throw Error(r.status); return r.json();}).then((d) => {
   const s = d.site, b = d.baseline, r = d.result, c = d.chain;
   if (c.ok) document.getElementById("download").href = "/api/ledger.csv?rows=" + c.rows + "&head=" + c.head;
   const rowsHead = [["Row"], ["Motor"], ["Cause"], ["From"], ["kW", "r"], ["Minutes", "r"], ["kWh", "r"], ["Confirmed by"], ["Hash, first 16"]];
   document.getElementById("doc").innerHTML = `
     <h1>Savings verification report</h1>
-    <p class="meta">${esc(s.name)}, ${esc(s.cluster)}. ${s.n_assets} motors, ${f(s.connected_kw)} kW connected.<br>
-      Savings period ${esc(d.period.from)} to ${esc(d.period.to)}. Prepared by the KAAN site gateway on ${esc(d.generated_date)} (${esc(d.generated)}).</p>
+    <p class="meta">${esc(s.name)}, ${esc(s.cluster)}. ${s.n_assets} ${t("motors","मोटर","மோட்டார்கள்")} · ${f(s.connected_kw)} kW.<br>
+      ${b ? t("Savings period","बचत अवधि","சேமிப்புக் காலம்")+" "+esc(d.period.from)+" – "+esc(d.period.to)+" · " : ""}KAAN · ${esc(d.generated_date)} (${esc(d.generated)}).</p>
     ${d.simulated ? `<div class="warn"><strong>Simulated factory.</strong> This gateway is running against a plant simulator. The layout and the checks are real; the numbers are not field data.</div>` : ""}
-    ${!b ? `<div class="warn"><strong>The baseline is not finished.</strong> KAAN measures for ${d.rules.baseline_days} days and changes nothing before it credits any saving.</div>` : ""}
+    ${!b ? `<div class="warn"><strong>The baseline is not finished.</strong> ${t("Days of observation before credit","बचत दर्ज करने से पहले अवलोकन के दिन","சேமிப்புப் பதிவுக்கு முன் கண்காணிப்பு நாட்கள்")} · ${d.rules.baseline_days}</div>` : ""}
 
     <div class="claim">
-      <div><span>Energy saved</span><b>${n0(r ? r.saved_kwh : 0)} kWh</b></div>
+      <div><span>Energy saved</span><b>${r?.saved_kwh > 0 && r.saved_kwh < 1 ? f(r.saved_kwh,6) : n0(r?.saved_kwh)} kWh</b></div>
       <div><span>Money saved</span><b>₹${n0(r ? r.saved_rs : 0)}</b></div>
       <div><span>CO2 avoided</span><b>${f(r ? r.t_co2 : 0, 2)} t</b></div>
       <div><span>Ledger estimate, reference 100</span><b>${r ? f(r.index_verified) : "–"}</b></div>
     </div>
-    ${r ? `<p>Over ${r.days} days the plant used ${n0(r.kwh_used)} kWh to make ${n0(r.units)} ${esc(s.unit)}. The ledger credits ${r.saved_kwh > 0 && r.saved_kwh < 1 ? f(r.saved_kwh, 6) : n0(r.saved_kwh)} kWh that would otherwise have been used: ${f(r.saved_pct, 2)}% of the energy the plant would have drawn. A plain before-and-after comparison of kWh per unit gives an index of ${f(r.index_raw)}; that figure moves with the order book and is not the claim made here.</p>` : ""}
+    ${r ? `<p>${r.days} ${t("days","दिन","நாட்கள்")} · ${n0(r.kwh_used)} kWh · ${n0(r.units)} ${esc(s.unit)}.
+    ${t("Estimated avoided consumption","अनुमानित बचत","தவிர்த்த நுகர்வு மதிப்பீடு")} · ${f(r.saved_kwh,r.saved_kwh < 1 ? 6 : 2)} kWh (${f(r.saved_pct,2)}%).
+    ${t("Raw index, sensitive to changes in production","कच्चा सूचकांक, उत्पादन से प्रभावित","நேரடிக் குறியீடு, உற்பத்தி மாற்றங்களால் பாதிக்கப்படும்")} · ${f(r.index_raw)}.</p>` : ""}
 
     <h2>How to check this report yourself</h2>
     <p>Each row includes a SHA-256 hash linked to the previous row. Keep this dated report separately from the gateway. Its last hash lets you check the CSV against this snapshot, including missing final rows. This does not authenticate operators or validate the underlying readings.</p>
-    <p>The ledger has <strong>${n0(c.rows)} rows</strong> and the gateway's own check says the chain is <span class="${c.ok ? "ok" : "bad"}">${c.ok ? "intact" : "BROKEN at row " + c.first_bad}</span>. The hash of the last row is:</p>
+    <p>${t("Rows","पंक्तियाँ","வரிகள்")} · <strong>${n0(c.rows)}</strong> · SHA-256 · <span class="${c.ok ? "ok" : "bad"}">${c.ok ? t("Chain intact","कड़ी सही","சங்கிலி சரி") : t("Broken at row","टूटी पंक्ति","உடைந்த வரி")+" "+esc(c.first_bad)}</span> · ${t("Last hash","अंतिम हैश","இறுதி ஹாஷ்")}</p>
     <div class="hash">${esc(c.head || "no rows yet")}</div>
     <ol class="steps">
       <li>Download the ledger as CSV from the gateway (the link at the top of this page).</li>
@@ -79,40 +88,41 @@ fetch("/api/mv_report", { cache: "no-store" }).then((r) => r.json()).then((d) =>
     </ol>
 
     <h2>The baseline</h2>
-    ${b ? `<p>From ${esc(d.period.baseline_from)} to ${esc(d.period.baseline_to)} (${b.days} days) the gateway measured and nothing was changed. The plant used ${n0(b.kwh)} kWh for ${n0(b.units)} ${esc(s.unit)}: ${f(b.sec, 3)} kWh per unit. Motors running with nothing to do used ${n0(b.waste_kwh_week)} kWh a week, ₹${n0(b.waste_rs_week)}.</p>` : `<p>Still being measured.</p>`}
+    ${b ? `<p>${esc(d.period.baseline_from)} – ${esc(d.period.baseline_to)} (${b.days} ${t("days","दिन","நாட்கள்")}) · ${n0(b.kwh)} kWh · ${n0(b.units)} ${esc(s.unit)} · ${f(b.sec,3)} ${t("kWh per unit","kWh प्रति यूनिट","kWh / அலகு")}. ${t("Weekly idle waste","साप्ताहिक बर्बादी","வாராந்திர வீண் நுகர்வு")} · ${n0(b.waste_kwh_week)} kWh (₹${n0(b.waste_rs_week)}).</p>` : `<p>Still being measured.</p>`}
 
     <h2>Where the savings came from</h2>
-    ${d.causes.length ? table([["Cause"], ["How it is measured"], ["Rows", "r"], ["kWh", "r"], ["₹", "r"]], d.causes.map((x) => `<tr><td>${esc(CAUSE[x.cause] || x.cause)}</td><td>${esc(x.method)}</td><td class="r">${n0(x.rows)}</td><td class="r">${f(x.kwh)}</td><td class="r">${n0(x.rupees)}</td></tr>`)) : `<p>No savings have been credited yet.</p>`}
+    ${d.causes.length ? table([["Cause"], ["How it is measured"], ["Rows", "r"], ["kWh", "r"], ["₹", "r"]], d.causes.map((x) => `<tr><td>${esc(CAUSE[x.cause] || x.cause)}</td><td>${esc(reportMethod(x))}</td><td class="r">${n0(x.rows)}</td><td class="r">${f(x.kwh)}</td><td class="r">${n0(x.rupees)}</td></tr>`)) : `<p>No savings have been credited yet.</p>`}
     ${d.assets.length ? table([["Motor"], ["Rows", "r"], ["kWh", "r"], ["₹", "r"]], d.assets.map((x) => `<tr><td>${esc(x.name)}</td><td class="r">${n0(x.rows)}</td><td class="r">${f(x.kwh)}</td><td class="r">${n0(x.rupees)}</td></tr>`)) : ""}
 
     <h2>The rules a saving must pass</h2>
     <ol class="steps">
-      <li><strong>Three readings in a row.</strong> No alert is raised on a single reading.</li>
+      ${lang !== "en" ? reportRules(d.rules) : `<li><strong>Three readings in a row.</strong> No alert is raised on a single reading.</li>
       <li><strong>Confirmation.</strong> The operator name is self-reported. The simulator also uses staff roles. A motor that stops with nobody confirming is logged and not credited.</li>
       <li><strong>Idle stops.</strong> The panel node must see the motor stop within ${d.rules.ack_window_min} minutes of the confirmation. A meter that goes silent confirms nothing.</li>
       <li><strong>Observed off time.</strong> A restart or meter gap ends credit immediately. Otherwise credit runs to the end of the break, to the next morning, or up to the estimated remaining after-shift run time. The mean remaining time is reduced by one standard error. With at least eight comparable runs, a second limit uses the average after capping durations at the upper quartile plus 1.5 interquartile ranges. The lower estimate is the starting point. If a commissioned median is supported by measured run lengths, the estimate can move up or down by at most one standard error, capped at the observed conditional mean. Small adjustments are damped to limit repeated errors. A long upper tail can also trigger a ceiling from comparable independent runs still active at the same elapsed time. If the installer enables restoration, for early stops without a long tail and with a local median at least as long as commissioned, at least 30 independent runs still active can support restoring up to one standard error when their mean is unusually high but within the local 90th percentile. Credit stays within the measured mean. Sparse histories use a default. A motor left on before a holiday is credited only to the next morning.</li>
-      <li><strong>Other estimates.</strong> Repair and leak savings use daily comparisons. For motors with a stable power response to output, alignment credit requires 20 follow-up days at repeated production levels on the same line. Each level must show a drop beyond normal variation. A clear change near the repair is required for early credit. The stricter separation test also checks for a proportional change above four times ordinary movement. An unpaid order with enough history can receive one further review after 120 eligible days on both sides. All six matched periods must support the drop and adverse days reduce the amount. A second review can credit a smaller amount when the change exceeds five times usual movements, both halves agree, and the estimate remains positive after allowing for correlated readings. Missing counts or unsupported production levels can prevent verification. Other loaded-power repairs use each day once, subtract one standard error of baseline power and carry shortfalls forward. For those repairs, alignment credit waits for at least five eligible days on each side and a sustained drop above four standard errors. During the first nine eligible days, the calculation uses at least the baseline day-to-day variation for the post-repair period. A one-time review on eligible day 14 can release limited credit if two separate seven-day blocks support the reduction. If daily readings are correlated, full credit requires replication across two blocks. On day 18, three disjoint comparisons can support a partial release within the original cap. Only the outstanding balance remains available. The final review on day 20 requires a previous four-standard-error signal and a sustained drop in both ten-day halves. Unconfirmed work expires after 20 eligible post-repair days. An optional reference from comparable alignment repairs can adjust the cumulative estimate. Each day remains limited to its measured drop. Both the repair and duration references in the demo are synthetic. Compressor comparisons use matched production rates when both periods support them. For staged compressors the estimate includes avoided trim load during production. A continuous run into a rest day may qualify until morning. A confirmed overnight stop can use a capped pre-repair reference. Those off minutes receive no separate leak credit. Shifting load earns only a tariff credit, with zero kWh saved.</li>
+      <li><strong>Other estimates.</strong> Repair and leak savings use daily comparisons. For motors with a stable power response to output, alignment credit requires 20 follow-up days at repeated production levels on the same line. Each level must show a drop beyond normal variation. A clear change near the repair is required for early credit. The stricter separation test also checks for a proportional change above four times ordinary movement. An unpaid order with enough history can receive one further review after 120 eligible days on both sides. All six matched periods must support the drop and adverse days reduce the amount. A second review can credit a smaller amount when the change exceeds five times usual movements, both halves agree, and the estimate remains positive after allowing for correlated readings. Missing counts or unsupported production levels can prevent verification. Other loaded-power repairs use each day once, subtract one standard error of baseline power and carry shortfalls forward. For those repairs, alignment credit waits for at least five eligible days on each side and a sustained drop above four standard errors. During the first nine eligible days, the calculation uses at least the baseline day-to-day variation for the post-repair period. A one-time review on eligible day 14 can release limited credit if two separate seven-day blocks support the reduction. If daily readings are correlated, full credit requires replication across two blocks. On day 18, three disjoint comparisons can support a partial release within the original cap. Only the outstanding balance remains available. The final review on day 20 requires a previous four-standard-error signal and a sustained drop in both ten-day halves. Unconfirmed work expires after 20 eligible post-repair days. An optional reference from comparable alignment repairs can adjust the cumulative estimate. Each day remains limited to its measured drop. Both the repair and duration references in the demo are synthetic. Compressor comparisons use matched production rates when both periods support them. For staged compressors the estimate includes avoided trim load during production. A continuous run into a rest day may qualify until morning. A confirmed overnight stop can use a capped pre-repair reference. Those off minutes receive no separate leak credit. Shifting load earns only a tariff credit, with zero kWh saved.</li>`}
     </ol>
 
-    ${d.measures.length ? `<h2>Repairs measured before and after</h2>` + table([["Repair"], ["Motor"], ["Since"], ["Confirmed by"], ["kW before", "r"], ["kW drop", "r"], ["kWh", "r"]], d.measures.map((m) => `<tr><td>${esc(CAUSE[m.cause] || m.cause)}${m.verification ? `<br><small>${esc(m.verification)}</small>` : ""}${m.measurement_note ? `<br><small>${esc(m.measurement_note)}</small>` : ""}</td><td>${esc(m.asset_id)}</td><td>${esc(m.since)}</td><td>${esc(m.by)}</td><td class="r">${f(m.before, 2)}</td><td class="r">${f(m.delta, 2)}</td><td class="r">${f(m.kwh)}</td></tr>`)) : ""}
+    ${d.measures.length ? `<h2>Repairs measured before and after</h2>` + table([["Repair"], ["Motor"], ["Since"], ["Confirmed by"], ["kW before", "r"], ["kW drop", "r"], ["kWh", "r"]], d.measures.map((m) => `<tr><td>${esc(CAUSE[m.cause] || m.cause)}${m.verification ? `<br><small>${esc(reportReview(m.verification))}</small>` : ""}${m.measurement_note ? `<br><small>${esc(reportReview(m.measurement_note))}</small>` : ""}</td><td>${esc(m.asset_id)}</td><td>${esc(m.since)}</td><td translate="no">${esc(m.by)}</td><td class="r">${f(m.before, 2)}</td><td class="r">${f(m.delta, 2)}</td><td class="r">${f(m.kwh)}</td></tr>`)) : ""}
 
     <h2>Every alert, including the ones that saved nothing</h2>
     ${d.alerts.length ? table([["Alert"], ["Raised", "r"], ["Credited or done", "r"], ["Missed", "r"], ["Stopped, not confirmed", "r"], ["Verifying", "r"], ["Cleared", "r"], ["Open", "r"]], d.alerts.map((a) => `<tr><td>${esc(KIND[a.kind] || a.kind)}</td><td class="r">${n0(a.raised)}</td><td class="r">${n0((a.acted || 0) + (a.done || 0))}</td><td class="r">${n0(a.missed || 0)}</td><td class="r">${n0(a.unconfirmed || 0)}</td><td class="r">${n0(a.verifying || 0)}</td><td class="r">${n0(a.resolved || 0)}</td><td class="r">${n0(a.open || 0)}</td></tr>`)) : `<p>No alerts yet.</p>`}
 
     <p>Counts above are individual motor events. The operator queue combines simultaneous idle events into checklists. Each motor retains its own acknowledgement.</p>
     <h2>Who confirmed the savings</h2>
-    ${d.people.length ? table([["Name"], ["Ledger rows", "r"]], d.people.map((p) => `<tr><td>${esc(p.name)}</td><td class="r">${n0(p.rows)}</td></tr>`)) : `<p>Nobody yet.</p>`}
+    ${d.people.length ? table([["Name"], ["Ledger rows", "r"]], d.people.map((p) => `<tr><td translate="no">${esc(p.name)}</td><td class="r">${n0(p.rows)}</td></tr>`)) : `<p>Nobody yet.</p>`}
 
-    ${d.rows_first.length ? `<h2>First and last rows of the ledger</h2>` + table(rowsHead, d.rows_first.map(rowHtml).concat(d.rows_last.length ? [`<tr><td colspan="9" class="note">…</td></tr>`] : [], d.rows_last.map(rowHtml))) : ""}
+    ${d.rows_first.length ? `<h2>First and last rows of the ledger</h2>` + table(rowsHead, d.rows_first.map(rowHtml).concat(d.rows_last.length ? [`<tr><td colspan="9" class="note">…</td></tr>`] : [], d.rows_last.filter(row => !d.rows_first.some(x => x.id === row.id)).map(rowHtml))) : ""}
 
     <h2>What this report does not claim</h2>
     <ol class="steps">
-      <li>It covers electricity used by the ${s.n_assets} metered motors only: no fuel, no lighting, no furnace unless one is listed.</li>
+      <li>${t("Electricity from monitored motors only. Motors covered","केवल निगरानी वाली मोटरों की बिजली। मोटरों की संख्या","கண்காணிக்கும் மோட்டார்களின் மின்சாரம் மட்டும். எண்ணிக்கை")} · ${s.n_assets}.</li>
       <li>Output counts come from the plant's own production records. The ledger index compares energy used with estimated use without intervention. The raw index compares kWh per unit with baseline. The fallback compressor regression uses production counts.</li>
-      <li>Rupees use ₹${f(s.tariff, 2)} per kWh all in, plus ₹${f(s.peak_adder, 3)} in the evening peak. CO2 uses ${f(s.co2, 3)} tCO2 per MWh (CEA).</li>
+      <li>₹${f(s.tariff, 2)}/kWh · ${t("Evening surcharge","शाम का अतिरिक्त शुल्क","மாலைக் கூடுதல் கட்டணம்")} +₹${f(s.peak_adder,3)}/kWh · ${f(s.co2,3)} tCO₂/MWh (CEA).</li>
       <li>For both simulation cohorts, see Evidence. A simulation error percentile does not establish accuracy on this site. Field validation is still pending.</li>
     </ol>`;
-}).catch((e) => { document.getElementById("doc").innerHTML = `<p>The report could not be loaded: ${esc(e.message)}. Is the gateway running?</p>`; });
+  localize(document.getElementById("doc"));
+}).catch(() => aux.unavailable(document.getElementById("doc")));
 </script>
 </body>
 </html>

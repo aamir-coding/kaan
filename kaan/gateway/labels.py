@@ -63,7 +63,16 @@ body {{ background: #dfe1da; padding: 0; }}
 .join svg {{ width: 24mm; height: 24mm; }}
 .join p {{ font-size: 2.6mm; text-align: center; color: #5d6a72; }}
 @media print {{ body {{ background: #fff; }} .bar {{ display: none; }} .sheet {{ margin: 0; padding: 6mm; width: auto; }} @page {{ size: A4; margin: 0; }} }}
-</style></head><body>
-<div class="bar"><a class="link" href="/">Back to the dashboard</a><span class="note">Red band: critical motor with a health node. QR codes open {esc(base)}.</span>
+@media screen {{
+ .sheet {{ width: min(100%,210mm);grid-template-columns:repeat(auto-fit,minmax(min(100%,60mm),1fr));padding:10px; }}
+ .lab {{ height:auto;min-height:52mm; }}
+}}
+@media print {{
+ .lab {{ min-height:52mm;height:auto;print-color-adjust:exact; }}
+ .sheet {{ grid-template-columns:repeat(3,minmax(0,1fr)); }}
+}}
+.lab {{ overflow-wrap:anywhere; }}
+</style><link rel="stylesheet" href="/tool-shell.css"><script src="/app/language.js"></script><script src="/app/shell-languages.js"></script><script src="/tool-shell.js"></script><script src="/aux-labels.js"></script></head><body data-tool>
+<div class="bar"><a class="link" href="/">Back to the dashboard</a><span class="note">Red band: critical motor with a health node. QR codes open <b>{esc(base)}</b>.</span>
 <button class="btn" onclick="window.print()">Print</button></div>
 <div class="sheet">{''.join(cards)}</div></body></html>"""

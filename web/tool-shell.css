@@ -1,0 +1,78 @@
+/* Shared light canvas and paper typography for local tools and printed records. */
+:root{
+  --paper:#f3f6f7;--sheet:#fff;--line:#d8e1e4;--ink:#1d3039;--muted:#51626b;
+  --green:#007a3d;--blue:#17689a;--display:var(--body);
+}
+body[data-tool]{background:var(--paper);overflow-wrap:anywhere}
+.tool-head{display:flex;align-items:center;gap:16px;padding:12px max(16px, (100% - 1060px)/2);background:white;border-bottom:1px solid var(--line)}
+.tool-brand{display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--ink);font:700 21px/1 var(--display);letter-spacing:.03em}
+.tool-head span{border-left:1px solid var(--line);padding-left:16px;color:var(--muted);font-size:15px;line-height:1.4}
+.tool-head select{font:inherit;font-size:14px;background:white;color:var(--ink);border:1px solid #a4b3ba;padding:8px;border-radius:5px;margin-left:auto;min-height:40px}
+body[data-tool] .bar{max-width:1060px;flex-wrap:wrap;align-items:center;gap:12px;padding:0 16px;margin:18px auto}
+.bar>span{display:flex;align-items:center;gap:10px 18px;flex-wrap:wrap}
+body[data-tool] .bar .link{font-size:14px;font-weight:600;color:#006b37}
+body[data-tool] .btn,.wrap .big:not(:disabled){background:var(--green);color:white;border:1px solid var(--green);padding:10px 16px;border-radius:6px;min-height:44px}
+body[data-tool] button{transition:background .15s,border-color .15s}
+body[data-tool] .btn:hover,.wrap .big:not(:disabled):hover{background:#005f30}
+body[data-tool] .doc{max-width:1028px;padding:clamp(16px,4vw,46px);margin:18px auto;border-radius:7px;border-top:4px solid #3dcd58;box-shadow:0 2px 8px #142a3610}
+body[data-tool] .doc h1{font-size:clamp(24px,4vw,36px);letter-spacing:-.025em;line-height:1.25}
+body[data-tool] .doc h2{color:var(--ink);border-top:1px solid var(--line);font-size:21px;line-height:1.4}
+.doc .claim,.doc .facts{border:1px solid var(--line);border-radius:5px;background:#f5faf7;grid-template-columns:repeat(4,minmax(0,1fr))}
+.doc :is(.claim,.facts) b{color:#006b37;font-size:clamp(18px,2vw,24px)}
+.doc :is(.claim,.facts) div{display:flex;flex-direction:column;justify-content:space-between;gap:8px}
+.doc .tbl-wrap{max-width:100%;overflow:auto;margin-top:12px;border:1px solid var(--line);border-radius:5px}
+.doc .tbl-wrap table{margin:0;width:100%;font-size:14px}
+.doc th{background:#f2f6f7;color:var(--ink);white-space:normal;vertical-align:bottom;text-transform:none}
+.doc td{white-space:normal;overflow-wrap:normal}
+.doc tr:last-child td{border-bottom:0}
+.doc tr:nth-child(even){background:#fbfcfc}
+.doc .hash,.doc code{overflow-wrap:anywhere;word-break:break-all}
+.doc .hash{border-radius:5px}
+.doc .warn{border-radius:4px}
+.doc ol.steps li{margin:10px 0}
+.doc p,.doc ol.steps{max-width:84ch}
+.doc .sig{gap:16px}
+.wrap .demo{background:#1e343f;border:0;border-left:5px solid #3dcd58;border-radius:6px}
+.wrap .demo button{min-height:42px}
+.wrap .demo button:hover{border-color:#3dcd58}
+.wrap section.card>header{background:#f8fafb}
+.wrap .lamp{width:16px;height:16px;box-shadow:none}
+.wrap section.card{border-radius:6px}
+.wrap .pick select{width:100%;max-width:100%}
+.wrap .ct button,.wrap .btn2{min-height:42px}
+.wrap .vals span{white-space:normal}
+.wrap .bar{padding-inline:0}
+@media(max-width:700px){
+ .tool-head span{display:none}
+ body[data-tool] .doc{margin:0;border-radius:0}
+ .doc .claim,.doc .facts,.wrap .tally{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .doc .facts div:nth-child(3){border-left:0}
+ .doc .facts div:nth-child(n+3){border-top:1px solid var(--line)}
+ .doc .sig{grid-template-columns:1fr;gap:42px}
+ .doc .tbl-wrap table{min-width:540px}
+ .doc [data-scroll-hint]{display:block}
+ .bar>span{gap:6px}
+ .wrap .row{grid-template-columns:16px minmax(0,1fr);padding-inline:10px}
+ .wrap .row .ct,.wrap .find{grid-column:2}
+}
+@media(prefers-reduced-motion:reduce){body[data-tool] button{transition:none}}
+@media print{
+ @page{size:A4;margin:12mm}
+ body[data-tool]{background:white;font-size:10pt;padding:0;color:#142128}
+ .tool-head,body[data-tool] .bar{display:none}
+ body[data-tool] .doc{padding:0;border:0;border-radius:0;box-shadow:none;margin:0;max-width:none}
+ body[data-tool] .doc h1{font-size:20pt}
+ body[data-tool] .doc h2{font-size:13pt;margin-top:16pt;padding-top:8pt;break-after:avoid}
+ .doc :is(.claim,.facts){grid-template-columns:repeat(4,minmax(0,1fr));break-inside:avoid}
+ .doc :is(.claim,.facts) b{font-size:13pt}
+ .doc :is(.claim,.facts) div{padding:6pt}
+ .doc .tbl-wrap{overflow:visible;border:0}
+ .doc .tbl-wrap table{min-width:0;table-layout:fixed;font-size:8pt}
+ .doc .tbl-wrap :is(th,td){white-space:normal;overflow-wrap:anywhere;font-size:8pt;padding:4pt 3pt}
+ .doc .tbl-wrap .mono{font-size:7pt}
+ .doc .tbl-wrap thead{display:table-header-group}
+ .doc .tbl-wrap tr,.doc .hash,.doc .sig,.doc .warn{break-inside:avoid}
+ .doc .hash,.doc code{font-size:8pt}
+ .doc .sig{grid-template-columns:1fr 1fr}
+ .doc p,.doc ol.steps{max-width:none}
+}
