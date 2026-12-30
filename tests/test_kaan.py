@@ -193,10 +193,17 @@ class Integration(unittest.TestCase):
             for t in range(480, 487):
                 post("/ingest/energy", {"readings": [{"t": t, "asset_id": "M1", "kw": 6.0, "pf": 0.45}] * 6})
             ov = json.loads(urllib.request.urlopen(base + "/api/overview?lang=hi", timeout=5).read())
+            summary = json.loads(urllib.request.urlopen(base + "/api/summary", timeout=5).read())
+            self.assertNotIn("Simulated factory", summary["text"])
             self.assertEqual(ov["kpi"]["open_alerts"], 1)
             al = json.loads(urllib.request.urlopen(base + "/api/alerts?lang=hi", timeout=5).read())["open"][0]
             self.assertIn("Sand mixer M1", al["title"])
             self.assertEqual(post("/api/ack", {"id": al["id"], "by": "tester"})["ok"], True)
+            with self.assertRaises(urllib.error.HTTPError) as conflict:
+                post("/api/ack", {"id": al["id"], "by": "other operator"})
+            self.assertEqual(conflict.exception.code, 409)
+            self.assertFalse(json.loads(conflict.exception.read())["ok"])
+            self.assertEqual(eng.alerts[al["id"] - 1]["ack_by"], "tester")
             raw = packet.encode(101, 485, 1, 3600, 41.0, {"vel_rms": 0.9, "vel_1x": 0.7, "vel_2x": 0.3, "acc_rms": 0.03,
                                                          "kurtosis": 3.0, "hf_rms": 0.02, "bpfo": 2.0, "bpfi": 2.1, "bsf": 1.9})
             self.assertEqual(post("/ingest/health", {"packet": base64.b64encode(raw).decode()})["zone"], "A")

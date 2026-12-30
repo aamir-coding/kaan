@@ -267,7 +267,11 @@ class _Handler(BaseHTTPRequestHandler):
                     return self._json({"error": "unknown motor"}, 404)
                 return self._send(302, b"", "text/plain", {"Location": f"/#/motors/{aid}"})
             if p == "/api/summary":
-                return self._json(views.summary(eng, lang))
+                message = views.summary(eng, lang)
+                if self.server.live is not None:
+                    label = {"hi": "सिमुलेटेड कारखाना", "ta": "உருவகப்படுத்தப்பட்ட தொழிற்சாலை"}.get(lang, "Simulated factory")
+                    message["text"] = label + "\n" + message["text"]
+                return self._json(message)
             if p == "/api/floor":
                 return self._json(views.floor(eng, lang))
             if p in ("/floor", "/floor.html"):
@@ -283,13 +287,27 @@ class _Handler(BaseHTTPRequestHandler):
                 rep["site_saved"] = self.server.site_path is not None
                 return self._json(rep)
             if p == "/api/sims":
-                out = {}
+                out, trials = {}, []
                 for name in ("sim_a", "sim_b", "sim_b_2000", "sim_b_3000", "sim_b_7000", "sim_b_8000", "sim_b_9000", "sim_b_10000", "sim_b_11000", "sim_b_15000"):
                     f = os.path.join(RESULTS, name + ".json")
                     if os.path.isfile(f):
                         with open(f, encoding="utf-8") as fh:
                             d = json.load(fh)
                         out[name] = d.get("summary", d)
+                        if name.startswith("sim_b"):
+                            trials.extend(d.get("factories", []))
+                # Pool individual runs, never percentiles of cohorts. Controls have
+                # zero true savings and cannot enter a relative-error denominator.
+                active = [r for r in trials if r["case"] in ("conservative", "moderate")]
+                controls = [r for r in trials if r["case"] == "control"]
+                if active and all(r["true_kwh"] > 0 for r in active):
+                    errors = np.array([100 * (r["ledger_kwh"] - r["true_kwh"]) / r["true_kwh"] for r in active])
+                    out["pooled"] = {
+                        "runs": len(active), "factories": len({r["seed"] for r in active}),
+                        "p90": round(float(np.percentile(abs(errors), 90)), 2),
+                        "over": int(sum(errors > 0)), "above_one": int(sum(errors > 1)),
+                        "controls": len(controls), "zero_credit": sum(r["ledger_kwh"] == 0 for r in controls),
+                    }
                 return self._json(out)
             if p == "/sim/state":
                 return self._json(self.server.live.state() if self.server.live else {"attached": False})
@@ -344,7 +362,14 @@ class _Handler(BaseHTTPRequestHandler):
                 return self._json({"ok": True, "zone": r.get("zone") if r else None})
             if p == "/api/ack":
                 try:
-                    al = eng.ack_alert(int(body["id"]), operator_name(body.get("by")))
+                    aid, by = int(body["id"]), operator_name(body.get("by"))
+                    with eng.lock:
+                        if not 1 <= aid <= len(eng.alerts):
+                            raise KeyError(f"no alert {aid}")
+                        existing = eng.alerts[aid - 1]
+                        if existing["status"] != "open" or existing["ack_t"] is not None:
+                            return self._json({"ok": False, "error": "Alert already handled."}, 409)
+                        al = eng.ack_alert(aid, by)
                 except KeyError as exc:
                     return self._json({"error": str(exc)}, 404)
                 return self._json({"ok": True, "status": al["status"]})

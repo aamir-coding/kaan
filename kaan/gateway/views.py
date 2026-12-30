@@ -613,7 +613,7 @@ def payback(eng: Engine) -> dict:
 
 
 _SUMMARY = {
-    "en": {"head": "KAAN, {site}, week {week}", "saved": "Saved and proven: {rs} ({kwh} kWh) this week, {total} so far.",
+    "en": {"head": "KAAN, {site}, week {week}", "saved": "Credited savings: {rs} ({kwh} kWh) this week, {total} so far.",
            "waste": "Still wasted running with nothing to do: {rs} this week. Biggest: {top}.",
            "alerts": "Open alerts: {n}. {list}", "none": "No open alerts.",
            "pay": "Kit paid back {pct}%.", "pay_by": "Kit paid back {pct}%; on track to be paid off by {when}."},
