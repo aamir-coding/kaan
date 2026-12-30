@@ -17,15 +17,21 @@ python -m venv .venv
 
 After installation, `bench/START.cmd` launches the same app. Keep the terminal open and use the exact 127.0.0.1 address shown if the browser fails to open. The separate portable Windows package bundles a Python runtime. This source tree uses your installed interpreter. The browser and the USB bridge driver are external prerequisites.
 
+## View the completed trials
+
+For the synchronized three-run comparison use **Fan trials** in the [gateway dashboard](../docs/GATEWAY.md#compare-the-recorded-fan-trials).
+This view can run without the bench station or USB. The local station below is for inspections, rehearsals,
+new acquisitions and replay of individual runs. It stays on the laptop loopback interface.
+
 ## Rehearse first
 
-Open **03 Rehearse**, choose 120 mA, select **Done + stop** and run. The synthetic 1.44 W trace runs at 20× speed. It should use 0.120 Wh in the break and estimate 0.240 Wh avoided. The other two main scenarios both estimate zero. Practice and replay automate the actions.
+Open **Rehearse**, choose 120 mA, select **Done + stop** and run. The synthetic 1.44 W trace runs at 20× speed. It should use 0.120 Wh in the break and estimate 0.240 Wh avoided. The other two main scenarios both estimate zero. Practice and replay automate the actions.
 
 ![Synthetic station rehearsal](../docs/img/rehearsal.png)
 
 ## Connect a verified assembly
 
-Follow the [electrical checks](../hardware/README.md) with a technician. Close other serial software. Use **01 Shop check**, select the confirmed COM port and enter the label current in mA. For 0.12 A enter 120. The rating used for the ON threshold is 12 V × label current in A. Keep the ESP32 connected throughout a trial.
+Follow the [electrical checks](../hardware/README.md) with a technician. Close other serial software. Use **Inspect**, select the confirmed COM port and enter the label current in mA. For 0.12 A enter 120. The rating used for the ON threshold is 12 V × label current in A. Keep the ESP32 connected throughout a trial.
 
 | Serial data at 115200, 8N1 | Supported use |
 |---|---|
@@ -63,7 +69,7 @@ The stored [build log](verification/compile.txt) documents compilation. This is 
 
 ## Three separate live trials
 
-Print the [trial sheet](Trial_Sheet.html) locally. Allow 65–90 minutes. Use one laptop operator and a second person on the switch. Select **02 Live trial** after 60 seconds of continuous ON. Enter an operator name. Start a fresh run for each column. Use the station timer.
+Print the [trial sheet](Trial_Sheet.html) locally. Allow 65–90 minutes. Use one laptop operator and a second person on the switch. Select **Live trial** after 60 seconds of continuous ON. Enter an operator name. Start a fresh run for each column. Use the station timer.
 
 | Time | Done + stop | Left running | Stop only |
 |---|---|---|---|
@@ -86,6 +92,6 @@ python bench/compare_breaks.py "path/to/USB_left" "path/to/USB_both"
 
 The tool checks run labels, timestamps, action log, meter sequence and gateway replay. It subtracts the intervention’s first 900 seconds of energy from the control’s corresponding 900 seconds. Compare the first four minutes of power and the actual operating conditions before interpreting that difference. Use [report_session.py](report_session.py) to verify all three runs, including the unacknowledged stop.
 
-Use **05 Results** and **Open runs**. Preserve each original `bench/runs/` folder with `serial.txt`, `readings.csv` and `result.json`. Close the station, activate the environment and run `python bench/review.py`. A MATCH means the numerical result can be reproduced. It cannot establish operator identity or meter calibration. The review CSV separates inspections from trials. **04 Replay** uses completed originals at 20×, with the original acknowledgement time. Label each replay clearly.
+Use **Results** and **Open runs**. Preserve each original `bench/runs/` folder with `serial.txt`, `readings.csv` and `result.json`. Close the station, activate the environment and run `python bench/review.py`. A MATCH means the numerical result can be reproduced. It cannot establish operator identity or meter calibration. The review CSV separates inspections from trials. **Replay** uses completed originals at 20×, with the original acknowledgement time. Label each replay clearly.
 
 The observed break energy is the sum of the first 900 watt readings divided by 3,600. Avoided energy is a counterfactual estimate from the gateway. For a steady 1.44 W fan off for ten minutes, the illustrative estimate is 0.24 Wh. A change in the device's own measured Wh between two runs is useful context. Independent accuracy requires a suitable external reference. Never extrapolate fan Wh to industrial savings.

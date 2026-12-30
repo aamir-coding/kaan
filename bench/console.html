@@ -1,152 +1,532 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
-<title>KAAN • Fan bench</title><style>
-:root{--ink:#143040;--muted:#47616b;--green:#006650;--line:#d0dedc;--bg:#eff4f3;--warn:#9b4518;--white:#fff}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 "Segoe UI",Arial,sans-serif}main{max-width:1320px;margin:auto;padding:0 28px 30px}
-header,nav,.row,.top,.badge,.stats,.actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{justify-content:space-between;padding:19px 0 15px}
-.logo{font-weight:900;letter-spacing:-1.8px;font-size:29px;line-height:1;color:var(--green)}.label,.num small,.micro{font-size:11px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase}
-.muted,small,.num small{color:var(--muted)}h1,h2,h3,p{margin:0}h1{font-size:29px;letter-spacing:-.7px;line-height:1.18}h2{font-size:18px;letter-spacing:-.3px}h3{font-size:15px}p{margin:6px 0 10px}.badge{font-weight:700;color:var(--green);background:#dcf5e8;border-radius:6px;font-size:13px;padding:6px 10px}.badge.warn,.warn{color:var(--warn);background:#fff0d5}
-button,select,input{font:inherit;min-width:0;padding:9px 12px;border:1px solid #b9cbc8;border-radius:7px;background:#fff;color:inherit}
-button{cursor:pointer;font-weight:600;white-space:nowrap}button:disabled{opacity:.5;cursor:default}button:not(:disabled):hover{border-color:#007a60;box-shadow:0 0 0 1px #007a60}button.primary{background:var(--green);color:white;border-color:var(--green)}button.red{color:#a52522}
-nav{border-bottom:1px solid #c3d3d2;margin-bottom:20px;gap:22px}nav button{background:none;border:none;border-radius:0;border-bottom:3px solid transparent;padding:10px 0 12px;color:var(--muted)}nav button.active{color:var(--green);border-color:var(--green)}nav button:not(:disabled):hover{box-shadow:none}
-.grid{display:grid;grid-template-columns:332px minmax(0,1fr);align-items:start;gap:18px}.card{background:white;box-shadow:0 2px 3px #102c3207;border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:14px;min-width:0}.stack{display:grid;gap:12px}.stack label{display:grid;gap:4px;font-size:13px;font-weight:600}.stack select,.stack input{width:100%;font-size:15px;font-weight:400}
-.top{justify-content:space-between}.small{font-size:13px;line-height:1.45}.big{font-size:36px;font-weight:650;font-variant-numeric:tabular-nums;letter-spacing:-1px;line-height:1.25}.num{flex:1;min-width:115px}.num strong{font-size:29px;display:block;font-weight:650;letter-spacing:-.65px;font-variant-numeric:tabular-nums}.stats{gap:18px;margin:17px 0 0}.num small{display:block}.meter{background:#103441;border:0;color:white}.meter .muted,.meter small{color:#b3d5d6}.meter .stats{margin:0}.meter .num strong{font-size:33px}.meter .num:first-child strong{color:#76f1b6}
-hr{height:1px;background:var(--line);border:0;margin:14px 0}.note{background:#e5f6ed;padding:12px 15px;border-radius:9px;color:#075944;margin:10px 0}.note.warn{background:#fff1db;color:#893800}.note.bad{background:#ffebe6;color:#8c221d}.titlebar{margin-bottom:16px}pre{white-space:pre-wrap;word-break:break-word;font:14px/1.5 Consolas,monospace;padding:10px 12px;background:#edf2f5;border-radius:6px;margin:8px 0}#cue{font-size:19px;font-weight:600}#chart{width:100%;height:auto;display:block;margin-top:14px}
-#ack{font-size:17px;padding:12px 22px}.actions{margin-top:12px}.actions input{max-width:130px}td,th{text-align:left;border-bottom:1px solid var(--line);padding:9px 10px;overflow-wrap:anywhere}th{background:#edf3f3;font-size:13px}table{border-collapse:collapse;width:100%}#runinfo{overflow-wrap:anywhere}.slot{padding:13px 0}.row .stamp{font-size:13px;line-height:1.5}#error{position:sticky;top:3px;z-index:1}#error button{padding:2px 6px;float:right}kbd{background:#f2f4f4;padding:2px 6px;border:1px solid #bdcccc;border-radius:4px}summary{cursor:pointer;font-weight:600}.scroll{overflow-x:auto}footer{color:var(--muted);font-size:13px;margin-top:10px}.dot{height:10px;width:10px;border-radius:50%;background:currentColor}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#202d31">
+<title>FAN1 · KAAN bench station</title>
+<style>
+:root{--green:#00753b;--bright:#3dcd58;--ink:#203034;--muted:#53636a;--line:#d8dfe2;--bg:#f3f5f6;--dark:#202d31;--blue:#006a99;--amber:#92500a;--red:#a92b2b;--soft:#e8f7eb}
+*{box-sizing:border-box}
+html{scroll-padding-top:30px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.42 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(23px,2.2vw,32px);line-height:1.18;letter-spacing:-.75px;font-weight:620}
+h2{font-size:18px;line-height:1.23;font-weight:630;letter-spacing:-.25px}
+p{margin:8px 0}
+.muted,small,.num small{color:var(--muted)}
+.small,small{font-size:13px}
+.label,.num small{font-size:12px;font-weight:640;letter-spacing:.65px;text-transform:uppercase}
+.num small span{text-transform:none;letter-spacing:normal}
+.label{color:var(--muted)}
 [hidden]{display:none!important}
-@media(max-width:950px){.grid{grid-template-columns:285px minmax(0,1fr)}.card{padding:14px}main{padding:0 16px 20px}.num strong,.meter .num strong{font-size:24px}.stats{gap:10px}nav{gap:14px}}
-@media(max-width:720px){.grid{display:block}header{padding:12px 0}.logo{font-size:24px}nav{gap:10px;font-size:13px}h1{font-size:24px}}
-@media print{header button,nav,aside,.actions,#error{display:none}.grid{display:block}.card{break-inside:avoid}*{print-color-adjust:exact}}
-</style><main>
-<header><div class=row><span class=logo>KAAN</span><b class=label>FAN1 &nbsp; / &nbsp; bench station</b></div>
-<div class=row><span id=usb class=badge>Offline</span><button id=folder>Open runs</button><button id=exit>Exit</button></div></header>
-<nav id=tabs><button data-page=inspect>01 &nbsp; Shop check</button><button data-page=live>02 &nbsp; Live trial</button><button data-page=practice>03 &nbsp; Rehearse</button><button data-page=replay>04 &nbsp; Replay</button><button data-page=files>05 &nbsp; Results</button></nav>
-<div class="note bad" id=error hidden><button id=hide>Dismiss</button><span id=errtxt></span></div>
-<div id=workspace class=grid>
+svg{display:block;width:19px;height:19px;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;fill:none;flex:none}
+button,input,select{font:inherit;min-width:0;max-width:100%;border:1px solid #adb9bd;border-radius:5px;padding:9px 12px;color:inherit;background:#fff;min-height:42px}
+button{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:14px;cursor:pointer;line-height:1.2;font-weight:600;transition:background-color .16s,color .16s,border-color .16s,transform .12s}
+button:not(:disabled):hover{border-color:var(--green);color:var(--green);background:#eaf6ed}
+button:not(:disabled):active{transform:translateY(1px)}
+button:disabled{opacity:.56;cursor:not-allowed}
+button.primary{color:white;border-color:var(--green);background:var(--green)}
+button.primary:not(:disabled):hover{color:white;background:#005d30}
+button.red{color:var(--red);border-color:#d8b5b5}
+button.red:not(:disabled):hover{background:#fff1ed;color:#951515;border-color:var(--red)}
+:focus-visible{outline:3px solid #158bd0;outline-offset:3px}
+button:focus-visible{z-index:1}
+header{border-top:4px solid var(--bright);background:var(--dark);color:#fff}
+.wrap{max-width:1420px;margin:auto;padding-inline:clamp(14px,3vw,48px)}
+header .wrap,nav .wrap,.row,.top,.badge,.actions,.brand,.identity,.glyph,.charts,.tools,.control,.metric-head,.legend{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.top,header .wrap{justify-content:space-between}
+header .wrap{min-height:68px;padding-block:10px}
+.brand{font-size:27px;font-weight:750;letter-spacing:.2px;gap:8px;line-height:1}
+.mark{display:flex;align-items:end;gap:3px;height:24px}
+.mark i{width:6px;border-radius:1px;background:var(--bright);height:100%}
+.mark i:first-child{height:42%}.mark i:nth-child(2){height:72%}
+.identity .label{color:#d9e3e7;font-size:13px;font-weight:560;letter-spacing:1px;border-left:1px solid #738186;padding-left:15px;margin-left:4px}
+.tools{gap:7px}
+.tools button{background:transparent;color:#eef7f8;min-height:38px;border-color:#506066}
+.tools button:not(:disabled):hover{background:#3a4c50;color:#fff;border-color:#bac7c9}
+#usb{color:#b0f6bd;font-weight:550;gap:8px;margin-right:12px;font-size:14px}
+#usb:before{content:"";display:inline-block;width:8px;height:8px;background:currentColor;border-radius:100%}
+#usb.idle{color:#d3dce0}#usb.warn{color:#ffce91}
+#usb.valid:before{animation:pulse 2.7s ease-out infinite}
+nav{background:#fff;box-shadow:0 1px 0 var(--line)}
+nav .wrap{gap:clamp(10px,2.6vw,36px)}
+nav button{background:none;border:none;border-radius:0;padding:16px 1px;color:var(--muted);position:relative;font-size:15px}
+nav button:after{content:"";height:3px;background:var(--green);position:absolute;inset:auto 0 0;transform:scaleX(0);transition:transform .18s ease-out}
+nav button.active,nav button:not(:disabled):hover{background:none;color:var(--green)}
+nav button.active:after{transform:scaleX(1)}
+nav button:not(:disabled):hover:after{transform:scaleX(1);background:#249d50}
+main{padding-top:24px}
+.grid{display:grid;grid-template-columns:clamp(290px,25vw,346px) minmax(0,1fr);align-items:start;gap:clamp(14px,1.8vw,25px)}
+aside,.dashboard,.stack,.stack label,.stats>div,.card{min-width:0}
+.card{padding:20px;background:white;border:1px solid var(--line);border-radius:7px;box-shadow:0 2px 4px #24364006;margin-bottom:16px}
+.stack{display:grid;grid-template-columns:minmax(0,1fr);gap:13px}
+.stack label,.filter{display:grid;gap:6px;font-size:13px;font-weight:600}
+select,input{width:100%;font-weight:400;font-size:15px;text-overflow:ellipsis}
+.control{flex-wrap:nowrap;gap:6px}
+#scan{flex:none;min-width:43px;padding:9px}
+#setup h2,.card-title{display:flex;gap:10px;align-items:center}
+#setup h2{padding-bottom:14px;border-bottom:1px solid var(--line)}
+.card-title svg,#setup h2 svg{color:var(--green);width:22px;height:22px}
+#ratingHint{margin-top:-6px}
+#side{font-size:14px}
+#rules{line-height:1.5}
+.minor{padding-top:11px;border-top:1px solid var(--line)}
+.titlebar{min-height:62px;gap:10px;margin-bottom:16px}
+.titlebar h1{margin-top:6px;overflow-wrap:anywhere}
+#source,.source-tag,#alert,.tag{display:inline-flex;align-items:center;gap:7px;font-size:12px;letter-spacing:.5px;font-weight:650;padding:4px 9px;line-height:1.3;border-radius:4px;background:#e6f5e8;color:var(--green)}
+#source.warn,.source-tag.synthetic{color:#885011;background:#fff0d6}
+#source.play,#alert{color:#00628f;background:#e6f3fa}
+#source.neutral{background:#e4e9ec;color:#42535c}
+#source.bad{color:var(--red);background:#ffede9}
+#clock{display:flex;align-items:center;gap:20px}
+#clock small{font-size:13px;display:block;text-align:right}
+#timer{font-size:clamp(32px,3.3vw,48px);line-height:1;letter-spacing:-1px;font-weight:630}
+#clock[data-alert=yes] #timer{color:var(--amber)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;align-items:center}
+.num{padding-left:clamp(12px,1.5vw,22px);border-left:1px solid var(--line)}
+.num:first-child{padding-left:0;border:0}
+.num small{display:block}
+.num strong{font-size:clamp(22px,2.25vw,35px);display:block;font-weight:610;letter-spacing:-.6px;line-height:1.15;margin-top:6px;overflow-wrap:anywhere}
+.meter .num:first-child strong{color:var(--green)}
+#signalBox{display:flex;gap:9px;align-items:center}
+#signalBox svg{width:29px;height:29px;color:#78868a;margin-top:6px}
+#signalBox.on svg{color:var(--green);animation:spin 2.8s linear infinite}
+#signalBox.on strong{color:var(--green)}
+#signalBox.other strong{font-size:18px}
+#graph{margin:19px -20px -6px;padding:16px 18px 0;border-top:1px solid var(--line)}
+#chart{width:100%;height:clamp(158px,21vh,218px);display:block;touch-action:pan-y;cursor:crosshair}
+#readout{font-size:14px;font-weight:550;color:var(--green)}
+#chart-label{font-size:15px;font-weight:620}
+#graph .top{gap:6px}
+.note{display:flex;align-items:center;gap:10px;background:var(--soft);padding:12px 15px;border-radius:5px;color:#095f2a;margin:14px 0}
+.note.warn{background:#fff2de;color:#7e440b}
+.note.bad{background:#ffebe6;color:#8c221d}
+#cue{font-size:17px;font-weight:610}
+#cue[data-state=neutral]{background:#eff4f6;color:#365463}
+#cue[data-state=info]{background:#e7f4fb;color:#085e8a}
+#cue[data-state=warn]{background:#fff2de;color:#7e440b}
+#cue[data-state=bad]{background:#ffebe6;color:#8c221d}
+#cue p{margin:0}
+#feedback .stats{grid-template-columns:1fr 1fr auto;gap:15px}
+#energy,#saved{font-size:clamp(22px,2vw,30px)}
+#ack{font-size:18px;min-width:140px;padding:12px 20px}
+#ack kbd{font:600 13px "Segoe UI";border:1px solid #bde0c9;border-radius:3px;padding:1px 5px}
+#ack:not(:disabled){box-shadow:0 0 0 4px #d8f3df}
+#runinfo,#log{overflow-wrap:anywhere;font-size:12px}
+#runinfo:not(:empty){margin-top:15px}
+#cancel{margin-left:auto}
+#historyList{padding:12px 0 0;list-style:none;display:flex;gap:14px;flex-wrap:wrap;font-size:13px;margin:12px 0 0;border-top:1px solid var(--line)}
+#historyList b{color:var(--green);margin-right:4px}
+.actions{gap:10px}
+.actions:not(:empty){margin-top:12px}
+.actions input{max-width:138px}
+#comparison:not(:empty){margin-top:12px;padding:11px;background:var(--bg);border-radius:4px}
+#off{margin-right:auto}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.45 Consolas,monospace;padding:14px 15px;background:#eef2f4;border-radius:5px;margin:14px 0}
+progress{display:block;accent-color:var(--green);width:100%;height:11px;margin:12px 0}
+#error{position:sticky;top:4px;z-index:3;justify-content:space-between;box-shadow:0 4px 12px #273f481a}
+#error button{min-height:34px;color:var(--red)}
+#results .actions{margin:16px 0 18px}
+.filter{min-width:168px}
+.filter select{min-height:40px}
+#count{margin-left:auto}
+td,th{text-align:left;border-bottom:1px solid var(--line);padding:12px 10px;overflow-wrap:anywhere}
+th{background:#edf1f2;font-size:13px;color:#47585e}
+table{border-collapse:collapse;width:100%;font-size:14px}
+td:first-child{max-width:255px}
+td:nth-child(4),td:nth-child(5),th:nth-child(4),th:nth-child(5){text-align:right}
+td:nth-child(5){color:var(--green);font-weight:630}
+td:last-child{text-align:right}
+td button{min-height:38px}
+td small{display:block;font-size:12px}
+#empty{text-align:center;background:var(--bg);padding:32px;font-size:16px;color:var(--muted)}
+#empty p{margin:5px 0}
+footer{color:var(--muted);font-size:13px;margin-bottom:26px;padding-top:3px}
+footer .row{gap:8px}
+footer svg{width:16px;height:16px}
+details{margin-top:12px}
+summary{cursor:pointer;font-weight:600}
+.fade{animation:enter .22s ease-out}
+@keyframes enter{from{opacity:.65;transform:translateY(5px)}to{opacity:1;transform:none}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 #8befa755}70%,100%{box-shadow:0 0 0 6px #8befa700}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:1080px){
+ .card{padding:16px}.wrap{padding-inline:18px}.grid{grid-template-columns:278px minmax(0,1fr)}
+ #graph{margin-inline:-16px;padding-inline:14px}.num small{font-size:11px}
+ #signalBox{gap:5px}#signalBox svg{width:22px;height:22px}
+}
+@media(max-width:920px){
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:20px}
+ .num:nth-child(3){border-left:none;padding-left:0}
+ #feedback .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #ack{grid-column:1/-1}
+ table,tbody,td{display:block}thead{display:none}
+ tbody{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ tr{min-width:0;padding:10px 15px;border:1px solid var(--line);border-radius:5px}
+ td,td:last-child{display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:right;border:0;padding:5px 0}
+ td:before{content:attr(data-label);color:var(--muted);font-weight:500;flex:none}
+ td:first-child{display:block;text-align:left;max-width:none;font-weight:650;border-bottom:1px solid var(--line);margin-bottom:6px}
+ td:first-child:before,td:last-child:before{display:none}
+ td:last-child button{width:100%}
+ .identity .label{font-size:12px;letter-spacing:.6px}
+}
+@media(max-width:760px){
+ .grid{display:flex;flex-direction:column;gap:0}.grid>*{width:100%}
+ .wrap{padding-inline:14px}main{padding-top:16px}
+ .tools{gap:6px}header .wrap{gap:10px}.identity .label{padding-left:9px;margin:0}
+ .tools button{padding:7px 9px}.brand{font-size:24px}
+ #usb{font-size:13px;margin:0 4px 0 0}
+ .grid.running .dashboard,.grid.finished .dashboard,.grid.inspecting .dashboard{order:-1}
+ /* Keep manual cues and Done above the graph while a trial is running. */
+ .grid.running .dashboard{display:flex;flex-direction:column}
+ .grid.running .meter{display:contents}
+ .grid.running .meter>.stats,.grid.running #graph{padding:14px;border:1px solid var(--line);background:white;border-radius:7px;margin:0 0 12px}
+ .grid.running #graph{order:1}
+ .grid.running #setup{display:none}
+ .grid.running #side{display:none}
+ .grid.idle #side{display:none}
+ nav .wrap{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+ nav button{font-size:13px;flex-direction:column;gap:5px;min-height:60px;padding:10px 0 12px}
+ .titlebar{margin-bottom:12px}
+ #chart{height:174px}
+ #feedback .stats{gap:12px}
+ #clock small{display:none}.num strong{font-size:25px}
+ #ack{min-height:46px}#ack kbd{display:none}
+ .filter{flex:1;min-width:125px}
+ #count{width:100%;margin:0}
+ .card{margin-bottom:12px}
+ footer{padding:4px 0 10px}
+ input,select{font-size:16px}
+ button{min-height:44px}
+ .short{display:none}
+ #error{margin-top:0}
+ #results h1{font-size:22px}
+}
+@media(max-width:580px){
+ header .wrap{display:block}.tools{justify-content:flex-end;margin-top:9px}
+ .tools button{min-height:36px}#usb{margin-right:auto}
+ #off{width:100%}
+ .actions input{flex:1;min-width:96px;max-width:unset}
+ #cue{font-size:16px}
+ tbody{grid-template-columns:minmax(0,1fr)}
+ #results{padding-inline:12px}
+ .titlebar>div:first-child{flex:1;min-width:160px}
+ #source{font-size:11px}
+}
+@media(max-width:375px){
+ .wrap{padding-inline:10px}
+ .card{padding:12px}
+ #graph{margin-inline:-12px;padding-inline:12px}
+ .tools button{font-size:13px;gap:6px;padding-inline:7px}
+ #usb{font-size:12px}
+ #signalBox svg{display:none}
+ .num strong{font-size:22px}
+ nav button{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important}
+}
+@media print{
+ header button,nav,aside,.actions,#error,#ack,#refresh,#filters,td:last-child,th:last-child{display:none!important}
+ .grid{display:block}.card{break-inside:avoid}*{print-color-adjust:exact}
+ #graph{height:auto}header{background:white;color:var(--ink)}header .label,#usb{color:var(--muted)!important}
+ table{display:table}thead{display:table-header-group}tbody{display:table-row-group}
+ tr{display:table-row}td,td:first-child{display:table-cell}td:before{display:none}
+}
+</style></head>
+<body>
+<header><div class=wrap>
+ <div class=identity><span class=brand><span class=mark aria-hidden=true><i></i><i></i><i></i></span>KAAN</span><span class=label>FAN1 / Bench station</span></div>
+ <div class=tools><span id=usb class="badge idle" role=status>USB disconnected</span><button id=folder data-icon=folder>Open runs</button><button id=exit data-icon=exit>Exit</button></div>
+</div></header>
+<nav aria-label="Station views"><div class=wrap id=tabs>
+ <button data-page=inspect data-icon=meter>Inspect</button>
+ <button data-page=live data-icon=pulse>Live <span class=short>trial</span></button>
+ <button data-page=practice data-icon=play>Rehearse</button>
+ <button data-page=replay data-icon=replay>Replay</button>
+ <button data-page=files data-icon=table>Results</button>
+</div></nav>
+<main class=wrap>
+<div class="note bad" id=error role=alert hidden><span id=errtxt></span><button id=hide>Dismiss</button></div>
+<div id=workspace class="grid idle">
 <aside>
-<div class="card stack" id=setup>
-<h2 id=stitle>Connect the meter</h2>
-<div class=stack id=connectBox>
-<label>USB port · 115200 baud<select id=port></select></label>
-<button id=scan>Refresh ports</button></div>
-<label id=rating>Fan label current in mA<input id=rated type=number min=1 max=1000 step=any placeholder="Example: 120 for 0.12 A"></label>
-<div id=ratingHint class="small muted">Use the current printed on the 12 V fan.</div>
-<button id=connect class=primary>Connect</button>
-<div id=choose class=stack>
-<label>Trial<select id=trial><option value=both>1 · Done + stop</option><option value=left>2 · Left running</option><option value=stop>3 · Stop only</option><option value=done>Extra · Done only</option><option value=restart>Extra · Early restart</option></select></label>
-<label>Operator name<input id=by placeholder="First name or team alias" maxlength=60></label>
+ <section class="card stack" id=setup>
+  <h2><span class=glyph data-icon=settings></span><span id=stitle>Connect the meter</span></h2>
+  <div class=stack id=connectBox>
+   <label for=port>USB port · 115200 baud</label>
+   <div class=control><select id=port></select><button id=scan aria-label="Refresh ports" title="Refresh ports" data-icon=refresh></button></div>
+  </div>
+  <label id=rating>Fan label current (mA)<input id=rated type=number min=1 max=1000 step=any placeholder="Enter the label value" aria-describedby=ratingHint></label>
+  <div id=ratingHint class="small muted">Use the current on the fan label.</div>
+  <button id=connect class=primary>Connect</button>
+  <div id=choose class=stack>
+   <label>Trial<select id=trial><option value=both>1 · Done + stop</option><option value=left>2 · Left running</option><option value=stop>3 · Stop only</option><option value=done>Extra · Done only</option><option value=restart>Extra · Early restart</option></select></label>
+   <label>Operator name<input id=by placeholder="First name or team alias" maxlength=60 autocomplete=off></label>
+  </div>
+  <label id=pick>Recording<select id=origin></select></label>
+  <button id=start class=primary aria-describedby=hint>Start trial</button>
+  <progress id=warm value=0 max=60 aria-label="Steady running seconds" hidden></progress>
+  <div id=hint class="small muted"></div>
+ </section>
+ <section class="card stack" id=side>
+  <h2 class=card-title data-icon=book>Test protocol</h2>
+  <div id=rules></div>
+  <div class="small muted minor">Only the operator can switch the fan. KAAN reads the meter.</div>
+ </section>
+</aside>
+<div class=dashboard id=dashboard>
+ <div class="top titlebar"><div><span id=source></span><h1 id=title></h1></div><div id=clock><div><span id=timer></span><small>Elapsed / 16:00</small></div></div></div>
+ <div id=warning role=status class="note warn" hidden></div>
+ <section class="card meter" aria-label="Meter readings">
+  <div class=stats>
+   <div class=num><small>Power · W</small><strong id=w>—</strong></div>
+   <div class=num><small>Voltage · V</small><strong id=v>—</strong></div>
+   <div class=num><small>Current · <span>mA</span></small><strong id=ma>—</strong></div>
+   <div class=num><small>Fan signal</small><div id=signalBox data-icon=fan><strong id=signal>—</strong></div></div>
+  </div>
+  <div id=graph hidden>
+   <div class=top><span id=chart-label>Power over time</span><span id=readout></span></div>
+   <canvas id=chart width=1600 height=380 tabindex=0 aria-labelledby=chart-label aria-describedby=graphHint></canvas>
+   <small id=graphHint>Hover, tap or use the arrow keys to inspect a reading. Press Esc to return to the latest value.</small>
+  </div>
+ </section>
+ <div id=inspect>
+  <section class=card>
+   <div class=top><h2 class=card-title data-icon=pulse>Serial readings</h2><span id=fmt class="muted small"></span></div>
+   <pre id=line>Connect USB after the technician clears the wiring.</pre>
+   <div id=msg class="small muted"></div>
+   <div class=actions><button id=off>Record OFF</button><input aria-label="Reference meter current in mA" id=ref placeholder="Meter mA" type=number step=any min=0><button id=pair>Compare ON</button></div>
+   <div id=comparison role=status class=small></div>
+  </section>
+  <section class=card>
+   <div class=top><h2 class=card-title data-icon=shield>Reliability check</h2><button id=workout>Begin reliability check</button></div>
+   <p id=test></p>
+   <progress id=endurance max=300 value=0 aria-label="Continuous running seconds" hidden></progress>
+   <p class="small muted">Watch for rubbing, stalls, resets or abnormal heating. Stop if unsafe. Allow at least three stable readings and full mechanical settling for each switch position.</p>
+  </section>
+  <p id=log class="small muted"></p>
+ </div>
+ <section class=card id=demo>
+  <div id=feedback>
+   <div class=top><span id=alert></span><span id=done class="small muted"></span></div>
+   <div id=cue role=status class=note></div>
+   <div class=stats><div class=num><small>Break energy · <span>Wh</span></small><strong id=energy>—</strong></div><div class=num><small>Estimated saving · <span>Wh</span></small><strong id=saved>—</strong></div><button id=ack class=primary>Done <kbd>D</kbd></button></div>
+   <ul id=historyList hidden></ul>
+   <div id=runinfo class="small muted"></div>
+   <div class=actions><button id=cancel class=red>Cancel trial</button><button id=clear>New trial</button><button id=print data-icon=print>Print result</button></div>
+  </div>
+ </section>
 </div>
-<label id=pick>Recording<select id=origin></select></label>
-<button id=start class=primary>Start trial</button>
-<div id=hint class="small muted"></div>
 </div>
-<div class="card stack" id=side>
-<div class="label muted">Test protocol</div>
-<div id=rules></div><div class="small muted">The switch is manual. This app has no motor control output.</div>
-</div></aside>
-<div>
-<div class="top titlebar"><div><span id=source class=badge></span><h1 id=title style="margin-top:7px"></h1></div><div class=big id=timer></div></div>
-<div class="card meter">
-<div class=stats>
-<div class=num><small>Power · W</small><strong id=w>—</strong></div>
-<div class=num><small>Voltage · V</small><strong id=v>—</strong></div>
-<div class=num><small>Current · mA</small><strong id=ma>—</strong></div>
-<div class=num><small>Fan signal</small><strong id=signal>—</strong></div>
-</div>
-<canvas id=chart width=1600 height=244 hidden></canvas>
-</div>
-<div id=warning class="note warn" hidden></div>
-<div id=inspect>
-<div class=card><div class=top><h2>Live readings</h2><span id=fmt class="muted small"></span></div>
-<pre id=line>Connect USB after the technician clears the wiring.</pre>
-<div id=msg class="small muted"></div>
-<div class=actions><button id=off>Record OFF</button><input aria-label="Reference mA" id=ref placeholder="Meter mA" type=number step=any min=0><button id=pair>Compare ON</button></div>
-<div id=comparison class=small></div>
-</div>
-<div class=card><div class=top><h2>5 min continuous + 10 cycles</h2><button id=workout>Begin reliability check</button></div>
-<p id=test>After the current meter is removed and the cover refitted, run steadily for five seconds. Leave ON for the first five minutes.</p>
-<p class="small muted">The app checks electrical readings. Watch for rubbing, stalls, resets or abnormal heating. Stop if unsafe. Give each state at least three stable readings and allow full mechanical settling.</p>
-</div><p id=log class="small muted"></p>
-</div>
-<div id=demo>
-<div class=card>
-<div class="top"><span class=label id=alert>Waiting</span><span id=done class="small muted"></span></div>
-<div id=cue class=note></div>
-<div class=stats><div class=num><small>Break energy · Wh</small><strong id=energy>—</strong></div><div class=num><small>Estimated saving · Wh</small><strong id=saved>—</strong></div><button id=ack class=primary>Done &nbsp;[D]</button></div>
-<div id=runinfo class="small muted"></div><div class=actions><button id=cancel class=red>Cancel trial</button><button id=clear>New trial</button><button id=print>Print result</button></div>
-</div>
-</div>
-</div>
-</div>
-<div id=results hidden class=card><div class=top><h1>Completed originals</h1><button id=refresh>Refresh</button></div><p>USB trials and synthetic rehearsals only. Replays, inspections, invalid and interrupted runs remain in the runs folder.</p><div class=scroll><table><thead><tr><th>Run folder</th><th>Source</th><th>Trial</th><th>Break Wh</th><th>Saved Wh</th><th>Pattern</th></tr></thead><tbody id=rows></tbody></table></div></div>
-<footer>Offline · Isolated one-asset test · The 14-day baseline is disabled here · A fan demonstration establishes no factory performance claim.</footer>
-</main><script>
-const $=id=>document.getElementById(id), show=(id,b)=>$(id).hidden=!b, txt=(id,s)=>$(id).textContent=s;
+<section id=results hidden class=card>
+ <div class=top><h1>Completed originals</h1><button id=refresh data-icon=refresh>Refresh</button></div>
+ <p class=muted>Only completed USB trials and rehearsals appear here. Open runs to find inspections, replays and interrupted trials.</p>
+ <div class=actions id=filters>
+  <label class=filter>Source<select id=filterSource><option value="">All sources</option><option value=USB>USB</option><option value=Rehearsal>Rehearsal</option></select></label>
+  <label class=filter>Trial<select id=filterTrial><option value="">All trials</option></select></label>
+  <span id=count class=muted role=status></span>
+ </div>
+ <p id=replayHint class="note warn" hidden>Disconnect USB in Inspect to replay a recording.</p>
+ <table id=records><thead><tr><th>Recording</th><th>Source</th><th>Trial</th><th>Break Wh</th><th>Estimated Wh</th><th>Review</th><th>Action</th></tr></thead><tbody id=rows></tbody></table>
+ <div id=empty hidden><h2 id=emptyTitle></h2><p id=emptyHint></p></div>
+</section>
+<footer><span class=row data-icon=lock>Local station · Single fan · 14-day baseline disabled. Fan readings do not establish factory performance.</span></footer>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),show=(id,on)=>$(id).hidden=!on,txt=(id,v)=>{if($(id).textContent!==v)$(id).textContent=v};
+const icons={
+ folder:'M3 6V4h7l2 3h9v13H3zM3 10h18', exit:'M9 3H4v18h5m6-14 5 5-5 5m5-5H9',
+ meter:'M4 18a10 10 0 1 1 16 0Zm8-3 5-7M5 12h1m6-7v1m6 6h1',
+ pulse:'M2 12h5l3-9 4 18 3-9h5',
+ play:'M5 3 20 12 5 21z',
+ replay:'M3 10a9 9 0 1 1 1 7m-1-7V4m0 6h6m3-2v5l4 2',
+ table:'M3 4h18v16H3zm0 5h18M3 14h18M9 4v16',
+ settings:'M3 6h4m4 0h10M3 12h10m4 0h4M3 18h4m4 0h10M7 4h4v4H7zm6 6h4v4h-4zm-6 6h4v4H7z',
+ refresh:'M3 11a9 9 0 0 1 16-5l2 2m0-5v5h-5M21 13a9 9 0 0 1-16 5l-2-2m0 5v-5h5',
+ book:'M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1zm0 0v14',
+ fan:'M12 10a2 2 0 1 0 .01 0M10 11C6-1 22 0 15 8l-2 2m1 1c12-4 10 12 2 4l-2-2m-1 1c4 12-12 10-4 2l2-2m-1-1C-2 17 0 1 8 9l2 2',
+ shield:'M12 2 4 5v6q0 7 8 11 8-4 8-11V5zm-4 9 3 3 5-6',
+ print:'M6 8V3h12v5m0 9h3V8H3v9h3m0-4h12v8H6z',
+ lock:'M5 10h14v11H5zm3 0V7a4 4 0 0 1 8 0v3m-4 5v2'
+};
+for(const el of document.querySelectorAll('[data-icon]')){
+ const svg=document.createElementNS('http://www.w3.org/2000/svg','svg'),path=document.createElementNS(svg.namespaceURI,'path');
+ svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('aria-hidden','true');
+ path.setAttribute('d',icons[el.dataset.icon]);svg.append(path);el.prepend(svg);
+}
 const labels={both:'Done + stop',left:'Left running',stop:'Stop only',done:'Done only',restart:'Early restart'};
 const time=n=>String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');
 const f=(n,k=3)=>Number.isFinite(n)?n.toFixed(k):'—';
 const val=()=>Number($('rated').value)*.012;
+const ratingOK=()=>$('rated').value!==''&&$('rated').checkValidity();
+const active=()=>state.trial&&!state.trial.result;
+const trialPage=()=>({USB:'live',Rehearsal:'practice',Replay:'replay'})[state.trial?.source];
 let page='inspect',state={},busy=false,ended=false,oldDest='',historyData=[],fakeRating=false;
+let offline=false,pollGeneration=0,latest=0,graph=null,cursor=null,plotArea=null;
+const recovery='Station unavailable. Check that the local server is running. Reload the page after restarting it.';
 async function api(cmd,opts={}){
- const res=await fetch('/data',{method:'POST',headers:{'X-Key':'LOCAL_KEY','Content-Type':'application/json'},body:JSON.stringify({cmd,...opts})});
- if(!res.ok)throw Error('Station unavailable. Open START.cmd.');
- const j=await res.json();if(j.error)throw Error(j.error);return j}
-function fail(e){txt('errtxt',e.message||String(e));show('error',true)}
-function action(fn){return async()=>{if(busy||ended)return;busy=true;show('error',false);try{await fn();if(!ended)await pollOnce()}catch(e){fail(e)}finally{busy=false}}}
+ const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),cmd==='state'?2500:10000);
+ try{
+  const res=await fetch('/data',{method:'POST',headers:{'X-Key':'LOCAL_KEY','Content-Type':'application/json'},body:JSON.stringify({cmd,...opts}),signal:controller.signal});
+  if(!res.ok)throw Error(recovery);
+  const j=await res.json();if(j.error)throw Error(j.error);return j
+ }finally{clearTimeout(timeout)}
+}
+function fail(e){txt('errtxt',e?.message||String(e));show('error',true)}
+function unavailable(){
+ if(ended||offline)return;
+ offline=true;
+ txt('usb','Station offline');$('usb').className='warn';
+ showReading(null,null,null,0);
+ txt('line','No fresh readings');txt('msg','');txt('fmt','');
+ show('warning',true);txt('warning',recovery);
+ txt('cue','Connection lost. Check the station before taking action.');$('cue').dataset.state='bad';
+ for(let id of ['ack','start','connect','workout','off','pair'])$(id).disabled=true;
+}
+function action(fn){return async()=>{
+ if(busy||ended)return;
+ busy=true;show('error',false);
+ try{
+  await fn();if(!ended)await pollOnce()
+ }catch(e){fail(e)}finally{busy=false}
+}}
 function options(id,entries,empty){
  let prev=$(id).value;$(id).replaceChildren();
  if(!entries.length)entries=[['',empty]];
  for(let [v,text] of entries)$(id).add(new Option(text,v));
- if(entries.some(e=>e[0]===prev))$(id).value=prev}
+ if(entries.some(e=>e[0]===prev))$(id).value=prev
+}
+for(const [k,v] of Object.entries(labels))$('filterTrial').add(new Option(v,k));
+function recordingTime(name){
+ const m=/^(\d{4})(\d{2})(\d{2})-(\d{2})(\d{2})(\d{2})/.exec(name);
+ return m?m[1]+'-'+m[2]+'-'+m[3]+' · '+m[4]+':'+m[5]+':'+m[6]:name
+}
 async function list(){
- let d=await api('list');historyData=d.history;
+ const d=await api('list');historyData=d.history;
  options('port',Object.entries(d.ports).map(([p,s])=>[p,p+' · '+s]),'No port found');
- options('origin',d.history.map(i=>[i.name,i.source+' · '+labels[i.trial]+' · '+i.name.slice(0,15)]),'No recordings');
+ if(state.port)$('port').value=state.port;
+ options('origin',d.history.map(i=>[i.name,i.source+' · '+labels[i.trial]+' · '+recordingTime(i.name)]),'No recordings');
+ results()
+}
+function results(){
+ const src=$('filterSource').value,kind=$('filterTrial').value;
+ const items=historyData.filter(h=>(!src||src===h.source)&&(!kind||kind===h.trial));
+ txt('count',items.length+' of '+historyData.length+' recordings');
+ show('empty',!items.length);show('records',!!items.length);
+ txt('emptyTitle',historyData.length?'No matching recordings':'No completed trials yet');
+ txt('emptyHint',historyData.length?'Try a different source or trial.':'Complete a rehearsal or a USB trial to see a result.');
+ const heads=Array.from($('records').tHead.rows[0].cells,c=>c.textContent);
  $('rows').replaceChildren();
- for(let h of d.history){
-  let row=$('rows').insertRow();
-  for(let v of [h.name,h.source,labels[h.trial],f(h.used,5),f(h.saved,5),h.review])row.insertCell().textContent=v
- }}
-const active=()=>state.trial&&!state.trial.result;
-const trialPage=()=>({USB:'live',Rehearsal:'practice',Replay:'replay'})[state.trial?.source];
+ for(const h of items){
+  const row=$('rows').insertRow();
+  const cell=(value)=>{const td=row.insertCell();td.dataset.label=heads[td.cellIndex];td.textContent=value;return td};
+  const name=cell(recordingTime(h.name));
+  if(name.textContent!==h.name){const sub=document.createElement('small');sub.textContent=h.name;name.append(sub)}
+  const tag=document.createElement('span');tag.className='source-tag'+(h.source==='USB'?'':' synthetic');tag.textContent=h.source;cell('').append(tag);
+  cell(labels[h.trial]||h.trial);cell(f(h.used,5));cell(f(h.saved,5));cell(h.review);
+  const replay=document.createElement('button');replay.textContent='Replay';
+  replay.disabled=!!state.port||offline;
+  replay.setAttribute('aria-label','Choose replay for '+labels[h.trial]+' '+h.source+' '+recordingTime(h.name));
+  replay.onclick=action(()=>{if(!historyData.includes(h))return;go('replay');$('origin').value=h.name;render();$('start').focus()});
+  cell('').append(replay);
+ }
+}
+function enter(el){
+ el.classList.remove('fade');void el.offsetWidth;el.classList.add('fade')
+}
 function go(p){
  if(active()&&p!==trialPage())throw Error('Finish this run or cancel it first.');
- if(state.port&&['practice','replay'].includes(p))throw Error('Disconnect USB in Shop check before rehearsal or replay.');
+ if(state.port&&['practice','replay'].includes(p))throw Error('Disconnect USB in Inspect before rehearsal or replay.');
  if(page==='practice'&&p!=='practice'&&fakeRating){$('rated').value='';fakeRating=false}
- page=p;
+ page=p;cursor=null;
  if(p==='practice'&&!$('rated').value){$('rated').value=120;fakeRating=true}
- for(let b of document.querySelectorAll('nav button'))b.classList.toggle('active',p===b.dataset.page);
- let inspect=p==='inspect',live=p==='live',replay=p==='replay',files=p==='files',usb=inspect||live;
+ for(const b of document.querySelectorAll('nav button')){
+  const current=p===b.dataset.page;
+  b.classList.toggle('active',current);if(current)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')
+ }
+ const inspect=p==='inspect',live=p==='live',replay=p==='replay',files=p==='files',usb=inspect||live;
  show('workspace',!files);show('results',files);
  show('connectBox',usb);show('connect',usb);show('choose',!inspect&&!replay);show('pick',replay);
  show('rating',!replay);show('ratingHint',!replay);show('start',!inspect);
- show('inspect',inspect);show('demo',!inspect);
- txt('stitle',inspect?'Connect the meter':live?'Run a USB trial':replay?'Choose original':'Synthetic practice');
- txt('source',inspect?'INSPECTION · USB':live?'LIVE INPUT · USB':replay?'RECORDED REPLAY · 20×':'SIMULATED · 20×');
- $('source').className=usb?'badge':'badge warn';
- txt('start',live?'Start 16-minute trial':replay?'Replay in 48 seconds':'Run rehearsal · 48 s');
- txt('rules',inspect?'Use OFF with the adapter connected. Wait five readings per measurement. Compare ON with a qualified technician’s meter. Record the physical checklist separately.':
- live?'03:00 alert · 04:00 Done for trial 1 · 05:00 stop for trials 1 and 3 · 15:00 break ends · 16:00 finish.':
- replay?'Reuses the original power data and Done time. Voltage and current are not inferred. A replay creates a separate folder.':
- 'A synthetic fan uses the entered rating as running draw. Done and switch events are automatic. Each real second advances 20 test seconds.');
- render()
+ show('inspect',inspect);show('demo',!inspect);show('clock',!inspect);
+ txt('stitle',inspect?'Connect the meter':live?'USB trial setup':replay?'Choose a recording':'Rehearsal setup');
+ txt('start',live?'Start 16-minute trial':replay?'Replay in 48 seconds':'Start rehearsal');
+ txt('rules',inspect?'Record OFF with the adapter connected. Compare ON with a qualified technician’s meter. Complete the physical checklist separately.':
+ live?'At 03:00 the alert opens. At 04:00 press Done for the acknowledged trial. Switch OFF at 05:00 for either stop trial. The 15-minute break has one closing minute.':
+ replay?'Replay uses the recorded watts and original acknowledgement timing. Voltage and current are unavailable. The new replay saves separately.':
+ 'The simulator uses the entered rating as the running load. Done and the switch are automatic. One real second advances 20 simulated seconds.');
+ render();enter($(files?'results':'dashboard'))
 }
-function chart(ws,n){
- const el=$('chart'),ctx=el.getContext('2d');ctx.setTransform(2,0,0,2,0,0);ctx.clearRect(0,0,800,122);
- let max=Math.max(.01,...ws)*1.08,x=i=>10+i*770/960,y=w=>88-73*w/max;
- ctx.font='14px Segoe UI';ctx.lineWidth=1;
- for(let [s,t] of [[0,'0'],[180,'3m'],[240,'4m'],[300,'5m'],[600,'10m'],[900,'15m'],[960,'16m']]){
-  ctx.strokeStyle='#35616d';ctx.beginPath();ctx.moveTo(x(s),12);ctx.lineTo(x(s),92);ctx.stroke();
-  ctx.fillStyle='#bde0df';ctx.fillText(t,x(s)-(s?12:1),112)}
- ctx.strokeStyle='#81ebbf';ctx.lineWidth=3;ctx.beginPath();ws.forEach((w,i)=>{if(i===0)ctx.moveTo(x(i),y(w));ctx.lineTo(x(i+1),y(w))});ctx.stroke()
+function chart(t){
+ const el=$('chart'),box=el.getBoundingClientRect();
+ if(!box.width||!box.height)return;
+ const ctx=el.getContext('2d'),W=box.width,H=box.height,r=Math.max(1,Math.min(3,window.devicePixelRatio||1));
+ const ws=t.trace,n=ws.length;
+ if(graph?.dest!==t.dest)cursor=null;
+ graph=t;
+ if(el.width!==Math.round(W*r)||el.height!==Math.round(H*r)){el.width=Math.round(W*r);el.height=Math.round(H*r)}
+ ctx.setTransform(r,0,0,r,0,0);ctx.clearRect(0,0,W,H);
+ const l=44,right=W-16,top=16,bottom=H-30;
+ const max=Math.max(.01,...ws,t.rated)*1.08;
+ const x=i=>l+i*(right-l)/960,y=w=>bottom-(bottom-top)*w/max;
+ plotArea={l,right,n};
+ function line(x1,y1,x2,y2,color,width=1){
+  ctx.strokeStyle=color;ctx.lineWidth=width;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke()
+ }
+ ctx.font='12px Segoe UI, Arial';ctx.fillStyle='#55656b';
+ ctx.fillStyle='#eef1f3';ctx.fillRect(x(900),top,right-x(900),bottom-top);
+ ctx.fillStyle='#55656b';ctx.textAlign='right';
+ for(let j=0;j<=3;j++){
+  let v=j*max/3,Y=y(v);line(l,Y,right,Y,'#d9e3e3');
+  ctx.fillText(j===0?'0':v.toFixed(max<.1?3:max<1?2:1),l-7,Y+4)
+ }
+ const ticks=W<400?[0,300,600,900]:W<640?[0,180,300,600,900]:[0,180,240,300,600,900,960];
+ ctx.textAlign='center';
+ for(const s of ticks){line(x(s),top,x(s),bottom,'#e1e9e7');ctx.fillText((s/60)+'m',x(s),H-8)}
+ if(!n){txt('readout','Waiting for data');return}
+ const fill=ctx.createLinearGradient(0,top,0,bottom);
+ fill.addColorStop(0,'rgba(61,205,88,.3)');fill.addColorStop(1,'rgba(61,205,88,.04)');
+ ctx.beginPath();ctx.moveTo(l,y(ws[0]));
+ ws.forEach((w,i)=>ctx.lineTo(x(i+1),y(w)));
+ ctx.lineWidth=2.25;ctx.lineJoin='round';ctx.strokeStyle='#00753b';ctx.stroke();
+ ctx.lineTo(x(n),bottom);ctx.lineTo(l,bottom);ctx.closePath();ctx.fillStyle=fill;ctx.fill();
+ for(const [s,label,color] of [[t.done,'Done','#006a99'],[t.result?.events?.find(e=>e[1]==='Minute closed'&&e[2]==='open')?.[0],'Alert','#995214']]){
+  if(!s||s>n)continue;
+  ctx.setLineDash([3,3]);line(x(s),top,x(s),bottom,color);ctx.setLineDash([]);
+  ctx.fillStyle=color;ctx.textAlign=label==='Done'?'left':'right';ctx.fillText(label,x(s)+(label==='Done'?4:-4),11)
+ }
+ const i=cursor==null?n:Math.min(n,Math.max(1,cursor));
+ if(cursor!=null)line(x(i),top,x(i),bottom,'#53656c');
+ ctx.beginPath();ctx.arc(x(i),y(ws[i-1]),4,0,2*Math.PI);ctx.fillStyle='#006f38';ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=1;ctx.stroke();
+ txt('readout',time(i)+' · '+f(ws[i-1],4)+' W')
 }
+function inspectChart(ev){
+ if(!plotArea||!graph||!plotArea.n)return;
+ let {l,right,n}=plotArea;
+ cursor=Math.max(1,Math.min(n,Math.round((ev.offsetX-l)*960/(right-l))));
+ chart(graph)
+}
+$('chart').onpointerdown=inspectChart;
+$('chart').onpointermove=e=>{if(e.pointerType==='mouse'||e.buttons)inspectChart(e)};
+$('chart').onpointerleave=e=>{if(e.pointerType==='mouse'){cursor=null;if(graph)chart(graph)}};
+$('chart').onkeydown=e=>{
+ if(!graph||!graph.trace.length||!['ArrowLeft','ArrowRight','Home','End','Escape'].includes(e.key))return;
+ e.preventDefault();const n=graph.trace.length;
+ cursor=e.key==='Home'?1:['End','Escape'].includes(e.key)?null:Math.max(1,Math.min(n,(cursor??n)+(e.key==='ArrowRight'?1:-1)));
+ chart(graph)
+};
 function showReading(w,v,m,rated){
- txt('w',f(w));txt('v',f(v,2));txt('ma',f(m,1));txt('signal',w==null?'—':v!=null&&v<10.8?'No supply':w>rated*.05?'ON':'OFF')
+ const signal=w==null?'—':v!=null&&v<10.8?'Low bus':v!=null&&v>13.2?'High bus':w>rated*.05?'ON':'OFF';
+ txt('w',f(w));txt('v',f(v,2));txt('ma',f(m,1));txt('signal',signal);
+ $('signalBox').className=signal==='ON'?'on':signal.endsWith('bus')?'other':''
 }
 function instructions(t){
- if(!t)return page==='live'?'Wait for 60 seconds of steady running before Start.':'Select a trial to begin.';
+ if(!t)return page==='live'?'Start after 60 steady seconds of running.':page==='replay'?'Choose a completed USB or simulated run.':'Use a simulated load to practice the 16-minute trial in 48 seconds.';
  if(t.result)return t.result.status==='COMPLETE'?t.result.review+' · '+(t.result.estimate_Wh>0?'Saving estimated':'No saving credited'):'Invalid · '+t.result.reason;
- let live=t.source==='USB',s=t.seconds;
- if(!live)return (t.source==='Replay'?'Recorded data':'Simulated')+' · '+(s<180?'Watching the fan':t.done&&!t.result&&s<300?'Done recorded. Still running, no credit.':s<900?'Testing the two-key rule':'Closing minute');
+ const live=t.source==='USB',s=t.seconds;
+ if(!live)return (t.source==='Replay'?'Recorded data':'Simulation')+' · '+(s>=900?'Closing minute':s<180?'Watching the fan':t.done&&s<300?'Done recorded. Still running.':'Checking for acknowledgement and a measured stop.');
  if(s>=900)return 'Break ended. Keep recording until 16:00.';
  if(s<180)return 'Keep the fan ON. Waiting for three full minutes.';
  if(t.trial==='left')return 'Leave ON. Do not press Done.';
@@ -157,71 +537,124 @@ function instructions(t){
  if(t.trial==='restart'&&s>=360)return 'Restart if permitted. Keep ON until the end.';
  return t.trial==='restart'?'Switch OFF. Restart at 06:00.':'Switch OFF and leave OFF. Keep USB and 12 V connected.'
 }
+function resultSummary(t){
+ const el=$('historyList');
+ if(t?.result?.status!=='COMPLETE'){el.hidden=true;el.replaceChildren();return}
+ el.hidden=false;if(el.dataset.dest===t.dest&&el.childElementCount)return;
+ el.dataset.dest=t.dest;el.replaceChildren();
+ const a=t.result.events.find(e=>e[1]==='Minute closed'&&e[2]==='open');
+ for(const [label,value] of [['Alert',a?time(a[0]):'None'],['Done',t.done?time(t.done):'None'],['Samples',t.seconds],['Ledger rows',t.result.bench_only_rows.length]]){
+  const li=document.createElement('li'),b=document.createElement('b');b.textContent=label;li.append(b,String(value));el.append(li)
+ }
+}
+function source(text,kind=''){txt('source',text);$('source').className=kind}
 function render(){
- const u=state.port, packet=state.packet,checks=state.checks;
- const live=page==='live', inspect=page==='inspect',play=page==='replay';
- const t=state.trial?.source===({live:'USB',practice:'Rehearsal',replay:'Replay'})[page]?state.trial:null;
- const rating=(u&&checks)?checks.rated_W:val();
- txt('usb',u?u+(state.stale?' · waiting':' · connected'):'USB disconnected');
- $('usb').className=u&&!state.stale?'badge':'badge warn';
+ const u=state.port,packet=state.packet,checks=state.checks;
+ const live=page==='live',inspect=page==='inspect',play=page==='replay',practice=page==='practice';
+ const t=page===trialPage()&&(!play||active()||state.trial.origin===$('origin').value)?state.trial:null;
+ const rating=u&&checks?checks.rated_W:val();
+ const connected=u&&!state.stale;
+ const current=active();
+ $('workspace').className='grid '+(current?'running':t?.result?'finished':inspect&&u?'inspecting':'idle');
+ txt('usb',u?u+(connected?' · connected':' · waiting'):'USB disconnected');
+ $('usb').className='badge '+(connected?'valid':u?'warn':'idle');
  if(u&&checks&&Math.abs(rating-val())>.00001)$('rated').value=Number((rating/.012).toFixed(6));
- txt('ratingHint',rating>0?'Rated '+f(rating)+' W · running above '+f(rating*.05,4)+' W':'Use label mA. Enter 120 for 0.12 A.');
- txt('connect',u?'Disconnect USB':'Connect');
- $('connect').disabled=!!active();$('port').disabled=!!u;$('scan').disabled=!!u;
- $('rated').disabled=!!u||!!active(); $('by').disabled=$('trial').disabled=$('origin').disabled=!!active();
- $('start').disabled=!!active()||(live&&!state.ready)||(play&&!$('origin').value);
- txt('hint',inspect?'USB-only checks can read 0 V. The adapter is required for powered tests.':live?u?
- (packet?.[0]==='Shop'?'Plain shop sketch detected. Install KAAN_Fan for a live trial.':
- 'Running continuously: '+(state.warm||0)+' s / 60 s required before start.'):'Connect, then run the fan steadily for 60 seconds.':play?'Replays complete originals. No hardware connection.':'Test data only. No hardware required.');
- for(let id of ['pair','off','workout'])$(id).disabled=!u||state.stale||state.n<5||!!active();
- $('workout').disabled=$('workout').disabled||!!checks?.endurance;
- show('warning',!!state.fault||!!(u&&state.stale));txt('warning',state.fault||(state.stale?'Waiting for fresh data. Do not treat silence as zero.':''));
- if(live)txt('source',t?.result?'USB RECORDING · '+t.result.status:u?'LIVE INPUT · USB':'USB · NOT CONNECTED');
- txt('title',inspect?'Check the assembled fan':t?labels[t.trial]:play?'Recorded trial':labels[$('trial').value]);
+ txt('ratingHint',ratingOK()?'Rated '+f(rating)+' W · running above '+f(rating*.05,4)+' W':'Use the fan label. Enter 180 for 0.18 A.');
+ txt('connect',u?'Disconnect USB':'Connect USB');
+ $('connect').disabled=!!current||(!u&&(!ratingOK()||!$('port').value));$('port').disabled=!!u;$('scan').disabled=!!u;
+ $('rated').disabled=!!u||!!current;$('by').disabled=$('trial').disabled=$('origin').disabled=!!current;
+ $('start').disabled=!!current||(live&&(!connected||!state.ready||!$('by').value.trim()))||(play&&!$('origin').value)||(practice&&!ratingOK());
+ txt('hint',inspect?'Use the fan supply only with the approved equipment. USB alone powers the controller.':live?u?
+ (packet?.[0]==='Shop'?'Inspection format. Install the FAN1 firmware for trials.':state.ready?'Ready to record. Enter the operator name, then start.':checks?.endurance&&checks.endurance.phase!=='complete'?'The reliability check must complete before a trial.':'Running continuously for '+(state.warm||0)+' of 60 seconds.'):'Connect the meter, then run the fan steadily for 60 seconds.':
+ play?'Replays recorded power and Done at 20×. No hardware connection.':'Synthetic input only. Done and switching are automatic.');
+ if(current)txt('hint',live?'Recording. Follow the timer and trial instructions.':play?'Playing the saved power trace at 20×.':'Simulating one 16-minute trial at 20×.');
+ show('warm',live&&u&&!state.ready&&!current);$('warm').value=Math.min(60,state.warm||0);
+ for(const id of ['pair','off','workout'])$(id).disabled=!connected||state.n<5||!!current;
+ $('workout').disabled=$('workout').disabled||!!checks?.endurance||state.warm<5;
+ $('pair').disabled=$('pair').disabled||!(Number($('ref').value)>0);
+ show('warning',!!state.fault||!!(u&&state.stale));txt('warning',state.fault||(state.stale?'Waiting for fresh data. Silence does not mean zero power.':''));
+ if(inspect)source('USB inspection',connected?'':'neutral');
+ if(live)source(t?.result?'USB recording · '+t.result.status:u?'Live input · USB':'USB · Disconnected',!u&&!t?.result?'neutral':t?.result?.status==='INVALID'?'bad':'');
+ if(practice)source('Simulated · 20×','warn');
+ if(play){
+  const original=historyData.find(h=>h.name===(t?t.origin:$('origin').value));
+  source('Replay · 20×'+(original?' · '+(original.source==='USB'?'USB original':'Simulated original'):''),'play');
+ }
+ txt('title',inspect?'Check the meter':t?labels[t.trial]:play?'Recorded trial':labels[$('trial').value]);
  txt('timer',inspect?'':time(t?.seconds||0));
- if(play)txt('source',t?'REPLAY · 20× · '+(t.origin.includes('Rehearsal')?'SIMULATED ORIGINAL':'USB ORIGINAL'):'RECORDED REPLAY · 20×');
- if(t?.source==='Rehearsal')showReading(t.trace.at(-1),12,t.trace.length?t.trace.at(-1)*1000/12:null,t.rated);
- else if(t?.source==='Replay'||(t?.result&&!inspect))showReading(t.trace.at(-1),null,null,t.rated);
- else if(packet&&!state.stale)showReading(packet[4],packet[2],packet[3],rating);
+ $('clock').dataset.alert=t?.status==='open'&&!t.done&&!t.result?'yes':'no';
+ if(t?.source==='Rehearsal')showReading(t.trace.at(-1),t.trace.length?12:null,t.trace.length?t.trace.at(-1)*1000/12:null,t.rated);
+ else if(t?.source==='Replay'||t?.result)showReading(t.trace.at(-1),null,null,t.rated);
+ else if((inspect||live)&&packet&&connected)showReading(packet[4],packet[2],packet[3],rating);
  else showReading(null,null,null,0);
  txt('line',u?state.line||'Waiting for the first line…':'Connect USB after the technician clears the wiring.');
  txt('msg',state.msg||'');txt('fmt',packet?packet[0]+' · '+state.n+' readings':'');
- let e=checks?.endurance;
- txt('test',e?'Continuous: '+e.seconds+' s · Cycles: '+e.cycles+' / 10 · '+({running:'Keep ON',complete:'Sequence complete. Check physical observations.',failed:'Interrupted. Reconnect and repeat.'}[e.phase]||e.phase.toUpperCase()):'After restoring the wiring and cover, run steadily for five seconds. Leave ON for the first five minutes.');
- txt('log',state.session?'Inspection evidence: runs / '+state.session:'');
- let off=checks?.off.at(-1), pairs=checks?.pairs||[];
- txt('comparison',(off?'OFF: '+f(off.volts,2)+' V, '+f(off.mA,2)+' mA · '+(off.within?'within target':'recheck')+'. ':'')+
- pairs.map((p,i)=>'Pair '+(i+1)+': '+f(p.mA,2)+' vs '+p.meter_mA+' mA · '+f(p.error_percent,2)+'% '+(p.within?'within 5%':'recheck')).join(' | '));
- show('chart',!!t);if(t)chart(t.trace,t.seconds);
- show('ack',live);$('ack').disabled=!t||!!t.result||t.status!=='open'||t.done!==null||t.seconds>=900||state.stale;
- txt('alert',t?'Alert · '+(t.status==='open'&&t.done?'acknowledged':t.status):'Waiting');txt('done',t?(t.done?'Done at '+time(t.done)+' by '+t.by:'No Done recorded'):'');
- txt('cue',instructions(t));$('cue').className='note'+(t?.result?.status==='INVALID'?' bad':t?.status==='open'?' warn':'');
+ const e=checks?.endurance;
+ txt('test',e?'Continuous: '+e.seconds+' s · Cycles: '+e.cycles+' / 10 · '+({running:'Keep ON',complete:'Sequence complete. Check physical observations.',failed:'Interrupted. Reconnect and repeat.'}[e.phase]||e.phase.toUpperCase()):'Five minutes continuously ON, then ten cycles. After the reference meter is removed and the cover refitted, run steadily for five seconds before starting.');
+ show('endurance',!!e);$('endurance').value=Math.min(300,e?.seconds||0);
+ txt('log',state.session?'Inspection evidence · runs / '+state.session:'');
+ const off=checks?.off.at(-1),pairs=checks?.pairs||[];
+ txt('comparison',(off?'OFF · '+f(off.volts,2)+' V, '+f(off.mA,2)+' mA · '+(off.within?'within target':'recheck')+'. ':'')+
+ pairs.map((p,i)=>'Pair '+(i+1)+' · '+f(p.mA,2)+' vs '+p.meter_mA+' mA · '+f(p.error_percent,2)+'% '+(p.within?'within 5%':'recheck')).join(' | '));
+ show('graph',!!t);
+ if(t){if(graph?.dest!==t.dest||graph?.seconds!==t.seconds||graph?.result?.status!==t.result?.status)chart(t)}
+ else graph=null;
+ show('ack',live&&!t?.result);$('ack').disabled=!t||!!t.result||t.status!=='open'||t.done!==null||t.seconds>=900||state.stale;
+ txt('alert',t?'Alert · '+(t.status==='open'&&t.done?'acknowledged':t.status):'Waiting');
+ txt('done',t?(t.done?'Done at '+time(t.done)+' by '+t.by:'No Done recorded'):'');
+ const cue=instructions(t);
+ if($('cue').textContent!==cue){txt('cue',cue);enter($('cue'))}
+ $('cue').dataset.state=t?.result?.status==='INVALID'?'bad':!t?'neutral':t.result?'ok':t.status==='open'?'warn':'info';
  txt('energy',t?.result?.status==='INVALID'?'—':f(t?.wh,5));txt('saved',t?.result?f(t.result.estimate_Wh,5):t?'Pending':'—');
  txt('runinfo',t?'runs / '+t.dest+(t.result?'':' · 15 min break + 1 min close'):'');
- show('cancel',!!active());show('clear',!!t?.result);show('print',!!t?.result);
+ resultSummary(t);
+ show('cancel',!!current);show('clear',!!t?.result);show('print',!!t?.result);
+ show('replayHint',!!u);
+ $('exit').disabled=!!current;
 }
 async function pollOnce(){
- state=await api('state');
+ const seq=++pollGeneration;
+ let next;
+ try{next=await api('state')}catch(e){if(seq===pollGeneration)unavailable();throw e}
+ if(seq!==pollGeneration||ended)return;
+ const wasConnected=!!state.port,hadActive=active(),restoring=offline;
+ state=next;offline=false;latest=performance.now();
+ if(restoring)show('error',false);
  if(active()){
   if(page!==trialPage())go(trialPage());
   $('trial').value=state.trial.trial;
+  if(state.trial.source==='Replay')$('origin').value=state.trial.origin;
   $('by').value=state.trial.by;
   $('rated').value=Number((state.trial.rated/.012).toFixed(6));
+  if(!hadActive){enter($('dashboard'));if(matchMedia('(max-width:760px)').matches)$('dashboard').scrollIntoView({block:'start'})}
  }
  render();
- if(state.trial?.result&&state.trial.dest!==oldDest){oldDest=state.trial.dest;await list()}}
-async function loop(){if(ended)return;try{if(!busy)await pollOnce()}catch(e){fail(e)}setTimeout(loop,320)}
-for(let b of document.querySelectorAll('nav button'))b.onclick=action(async()=>{if(!active())await list();go(b.dataset.page)});
+ if(!wasConnected&&state.port&&page==='inspect'&&matchMedia('(max-width:760px)').matches)$('dashboard').scrollIntoView({block:'start'});
+ if(state.trial?.result&&state.trial.dest!==oldDest){oldDest=state.trial.dest;await list()}
+ else if(wasConnected!==!!state.port||restoring)await list()
+}
+async function loop(){
+ if(ended)return;
+ try{if(!busy)await pollOnce()}catch(e){if(!offline)fail(e)}
+ setTimeout(loop,320)
+}
+for(const b of document.querySelectorAll('nav button'))b.onclick=action(async()=>{if(!active())await list();go(b.dataset.page)});
 $('scan').onclick=$('refresh').onclick=action(list);
 $('hide').onclick=()=>show('error',false);
 $('connect').onclick=action(()=>api(state.port?'disconnect':'connect',{port:$('port').value,rated:val()}));
 $('start').onclick=action(()=>api('start',{source:({live:'USB',practice:'Rehearsal',replay:'Replay'})[page],rated:val(),trial:$('trial').value,by:$('by').value.trim()||(page==='practice'?'Practice':''),origin:$('origin').value}));
-for(let id of ['ack','folder','workout','off','clear'])$(id).onclick=action(()=>api(id));
-$('pair').onclick=action(async()=>{await api('pair',{ref:Number($('ref').value)});$('ref').value=''});
+for(const id of ['ack','folder','workout','off','clear'])$(id).onclick=action(()=>api(id));
+$('pair').onclick=action(()=>api('pair',{ref:Number($('ref').value)}));
 $('cancel').onclick=action(()=>confirm('Cancel this trial? It will be marked INVALID.')&&api('cancel'));
 $('exit').onclick=action(async()=>{await api('exit');ended=true;document.body.textContent='Station closed. You can close this tab.'});
 $('print').onclick=()=>window.print();
-$('rated').oninput=()=>{fakeRating=false;render()};$('trial').onchange=render;
+$('rated').oninput=()=>{fakeRating=false;if(!offline)render()};
+for(const id of ['trial','origin','port','by','ref'])$(id).oninput=()=>{if(!offline)render()};
+$('filterTrial').onchange=$('filterSource').onchange=results;
 document.addEventListener('keydown',ev=>{if(!ev.repeat&&ev.key.toLowerCase()==='d'&&!ev.ctrlKey&&!ev.altKey&&!ev.metaKey&&page==='live'&&active()&&!['INPUT','SELECT'].includes(ev.target.tagName))$('ack').click()});
-go('inspect');list().then(loop).catch(fail);
-</script></html>
+window.addEventListener('resize',()=>{if(graph)chart(graph)});
+window.addEventListener('beforeprint',()=>{if(graph)chart(graph)});
+window.addEventListener('afterprint',()=>{if(graph)chart(graph)});
+setInterval(()=>{if(latest&&performance.now()-latest>3000)unavailable()},500);
+go('inspect');list().catch(fail).finally(loop);
+</script></body></html>
