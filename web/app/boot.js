@@ -3,7 +3,7 @@
 
 /* ------------------------------------------------------------------ navigation */
 const NAV = [
-  ["g_operate", ["overview", "motors", "alerts", "floor"]],
+  ["g_operate", ["overview", "tour", "motors", "alerts", "floor"]],
   ["g_prove", ["savings", "fan1", "reports", "opportunities"]],
   ["g_setup", ["install", "devices", { href: "/labels", ico: "qr", label: "Motor labels" }, { href: "/floor", ico: "monitor", label: "Wall screen" }]],
   ["g_system", ["notifications", "integrations", "evidence", "settings"]],
@@ -13,19 +13,20 @@ NAV.forEach(([g, items]) => items.forEach((k) => { if (typeof k === "string") GR
 const openCount = () => (S.ov ? S.ov.kpi.open_cards : 0);
 
 function renderNav() {
-  const cur = S.route.page, n = cur === "fan1" ? 0 : openCount();
+  const cur = S.route.page, n = ["tour","fan1"].includes(cur) ? 0 : openCount();
   put("#nav", NAV.map(([g, items]) => `<h6>${esc(t(g))}</h6>` + items.map((k) => {
     if (typeof k !== "string") return `<a href="${k.href}" target="_blank" rel="noopener">${icon(k.ico)}<span>${esc(k.label)}</span>${icon("ext", "i ext")}</a>`;
     const P = PAGES[k];
     return `<a href="#/${k}" ${cur === k ? 'aria-current="page"' : ""}>${icon(P.ico)}<span>${esc(t(k))}</span>${k === "alerts" && n ? `<span class="count">${n}</span>` : ""}</a>`;
   }).join("")).join(""));
   const B = [["overview", "home"], ["motors", "motor"], ["alerts", "bell"], ["savings", "shield", "savings_s"]];
+  if (S.lang === "ta") B[0][2] = "homeShort";
   put("#bottom", B.map(([k, ic, lbl]) => `<a href="#/${k}" ${cur === k ? 'aria-current="page"' : ""}>${icon(ic)}<span>${esc(t(lbl || k))}</span>${k === "alerts" && n ? `<span class="count">${n}</span>` : ""}</a>`).join("") +
     `<button type="button" data-drawer ${!B.some(([k]) => k === cur) ? 'aria-current="page"' : ""}>${icon("menu")}<span>${esc(t("menu"))}</span></button>`);
 }
 function renderCrumbs() {
   const r = S.route, g = GROUP_OF[r.page];
-  put("#crumbs", r.arg
+  put("#crumbs", r.arg && r.page !== "tour"
     ? `<span class="path"><a href="#/${r.page}">${esc(t(r.page))}</a></span><span class="path">${icon("chev").replace('class="i"', 'class="i" style="width:14px;height:14px"')}</span><b>${esc(r.arg)}</b>`
     : `<span class="path">${esc(t(g || ""))}</span><span class="path">${icon("chev").replace('class="i"', 'class="i" style="width:14px;height:14px"')}</span><b>${esc(t(r.page))}</b>`);
 }
@@ -57,12 +58,14 @@ function mount() {
   S.route = r; S.html = {}; CHARTS.clear(); S.ui.mdData = null;
   if (demoOpen) demoToggle();
   document.body.dataset.page = r.page;
+  tourReturn(r.page);
   S.ui.pageFailed = false;
   const P = PAGES[r.page];
   $("#content").innerHTML = P.mount(r.arg);
   renderNav(); renderCrumbs(); drawer(false); closePop();
   window.scrollTo(0, 0);
-  document.title = (openCount() ? `(${openCount()}) ` : "") + (r.arg || t(r.page)) + " · KAAN";
+  if (r.page === "tour") $("#tour-title").focus({ preventScroll:true });
+  document.title = (openCount() ? `(${openCount()}) ` : "") + (r.page === "tour" ? t("tour") : r.arg || t(r.page)) + " · KAAN";
   if (!matchMedia("(prefers-reduced-motion: reduce)").matches)
     $("#content").animate([{opacity:.5, transform:"translateY(5px)"}, {opacity:1, transform:"none"}], {duration:190,easing:"ease-out"});
   tick = 0; chrome(); refresh();
@@ -82,7 +85,7 @@ async function refresh(n = 0) {
   }
 }
 function showStatus() {
-  const msg = $("#stale"), offline = !S.online && S.route.page !== "fan1";
+  const msg = $("#stale"), offline = !S.online && !["tour","fan1"].includes(S.route.page);
   msg.hidden = !(offline || S.ui.pageFailed);
   if (!msg.hidden) msg.textContent = (offline ? (S.ov ? "Gateway offline." : "Connecting to gateway…") : "Page update failed.") +
     (S.ov || S.ui.pageFailed ? " Readings may be stale. Retrying…" : "");
@@ -108,12 +111,12 @@ function chrome() {
   const tm = o.time, live = tm.phase === "live";
   put("#phase", live ? `<i></i>Week ${tm.week} · day ${tm.day}` : `<i></i>Baseline · day ${Math.min(tm.day, tm.baseline_days)} of ${tm.baseline_days}`);
   $("#phase").className = "phase hide-sm " + (live ? "live" : "base");
-  const n = S.route.page === "fan1" ? 0 : openCount();
+  const n = ["tour","fan1"].includes(S.route.page) ? 0 : openCount();
   put("#bell", icon("bell") + (n ? `<span class="dotc">${n}</span>` : ""));
   renderNav();
-  document.title = (n ? `(${n}) ` : "") + (S.route.arg || t(S.route.page)) + " · KAAN";
+  document.title = (n ? `(${n}) ` : "") + (S.route.page === "tour" ? t("tour") : S.route.arg || t(S.route.page)) + " · KAAN";
   const la = o.latest_alert;                  // tell whoever has the app open that something new came in
-  if (la && S.lastAlert != null && la.id > S.lastAlert && !["alerts", "fan1"].includes(S.route.page)) {
+  if (la && S.lastAlert != null && la.id > S.lastAlert && !["alerts", "fan1", "tour"].includes(S.route.page)) {
     toast("New alert: " + la.title, la.severity === "critical" ? "bad" : "info");
     if (navigator.vibrate && navigator.userActivation && navigator.userActivation.hasBeenActive && la.severity !== "info") navigator.vibrate(120);
   }
@@ -169,7 +172,7 @@ function cmdBuild(q) {
     { g: "Actions", ico: "down", label: "Download the savings ledger (CSV)", href: "/api/ledger.csv", ext: 1 },
   ];
   const all = [...pages, ...motors, ...alerts, ...acts];
-  cmdItems = (q ? all.filter((x) => `${x.label} ${x.sub || ""} ${x.g}`.toLowerCase().includes(q)) : [...pages.slice(0, 6), ...motors.slice(0, 5), ...acts.slice(0, 3)]).slice(0, 40);
+  cmdItems = (q ? all.filter(x => [x.label, x.sub, x.g].some(raw => raw && [raw, kaanTranslate(raw)].some(s => s.toLowerCase().includes(q)))) : [...pages.slice(0, 6), ...motors.slice(0, 5), ...acts.slice(0, 3)]).slice(0, 40);
   cmdSel = clamp(cmdSel, 0, Math.max(cmdItems.length - 1, 0));
   let g = "", h = "";
   cmdItems.forEach((x, i) => {
@@ -192,7 +195,7 @@ async function cmdRun(i) {
   if (x.act === "share") return shareWeek().catch(() => toast("Could not load this week.", "bad"));
   if (x.act === "theme") return setTheme(S.theme === "dark" ? "light" : "dark");
   if (x.act === "role") return pickRole();
-  if (x.ext) return window.open(x.href, "_blank", "noopener");
+  if (x.ext) return window.open(x.href.startsWith("/api/") ? x.href : x.href + "?lang=" + S.lang, "_blank", "noopener");
   location.hash = x.href;
 }
 $("#cmdk-q").addEventListener("input", (e) => { cmdSel = 0; cmdBuild(e.target.value); });
@@ -210,12 +213,20 @@ function setTheme(v) {
   if (v !== "dark") delete document.documentElement.dataset.theme;
   S.html = {}; CHARTS.clear(); refresh(); chrome(); if (popEl) closePop();
 }
-function setLang(v) { S.lang = v; store.set("lang", v); document.documentElement.lang = v; closePop(); mount(); }
+function setLang(v) {
+  if (!Object.hasOwn(LANGS, v)) return;
+  S.lang = v; store.set("lang", v); document.documentElement.lang = v;
+  const url = new URL(location.href);
+  url.searchParams.set("lang", v);
+  history.replaceState(null, "", url);
+  S.ui.aData = null;
+  closePop(); mount(); kaanLocalize(document.body);
+}
 async function pickRole(first = false, go = first) {
   const r = await askRole(first);
   if (!r) return;
   S.role = r; store.set("role", r); chrome();
-  toast(`Workspace: ${ROLES[r].label}. KAAN will open on ${t(ROLES[r].home)}.`, "ok");
+  toast(`Workspace: ${kaanTranslate(ROLES[r].label)}. KAAN will open on ${t(ROLES[r].home)}.`, "ok");
   if (!first || go) location.hash = "#/" + ROLES[r].home;
   S.html = {}; chrome(); refresh();
 }
@@ -224,7 +235,7 @@ async function pickRole(first = false, go = first) {
 let demoOpen = false;
 function demoChrome() {
   const sim = S.ov && S.ov.sim, root = $("#demo-root");
-  root.hidden = !sim || S.route.page === "fan1";
+  root.hidden = !sim || ["tour","fan1"].includes(S.route.page);
   if (!sim) { demoOpen = false; if (root.innerHTML) root.innerHTML = ""; return; }
   if (!$("#demo-fab")) root.innerHTML = `<button class="demo-fab" id="demo-fab" aria-expanded="false" aria-controls="demo-panel">${icon("flask")}<span>Simulation</span><b id="demo-clock"></b>${icon("chev")}</button><div class="demo-panel" id="demo-panel" hidden></div>`;
   const tm = S.ov.time;
@@ -304,7 +315,7 @@ document.addEventListener("click", async (e) => {
       return;
     }
   } catch (err) {
-    toast("Could not confirm. " + (err.name === "AbortError" ? "Gateway timed out. Check status before retrying." : err.message), "bad");
+    toast("Could not confirm. " + (err.name === "AbortError" ? "Gateway timed out. Check status before retrying." : kaanTranslate(err.message)), "bad");
     return;
   }
   if (b.dataset.hours) {
@@ -320,7 +331,11 @@ document.addEventListener("click", async (e) => {
   if (b.dataset.who != null) { closePop(); await askWho(); chrome(); S.html = {}; return refresh(); }
   if (b.dataset.lang) return setLang(b.dataset.lang);
   if (b.dataset.themeSet) return setTheme(b.dataset.themeSet);
-  if (b.dataset.reset != null) { ["lang", "role", "who", "theme", "mview"].forEach((k) => store.set(k, "")); location.reload(); return; }
+  if (b.dataset.reset != null) { ["lang", "role", "who", "theme", "mview"].forEach((k) => store.set(k, ""));
+    const fresh = new URL(location.href);
+    fresh.searchParams.delete("lang");
+    history.replaceState(null, "", fresh);
+    location.reload(); return; }
   if (b.dataset.mf) { S.ui.m.f = b.dataset.mf; return motorsList(); }
   if (b.dataset.mv) { S.ui.m.view = b.dataset.mv; store.set("mview", b.dataset.mv); return motorsList(); }
   if (b.dataset.av) { S.ui.a.view = b.dataset.av; return S.ui.aData && renderAlerts(S.ui.aData); }
@@ -372,11 +387,13 @@ async function loop() {
   $("#search-btn").innerHTML = `${icon("search")}<span class="lbl">Search</span><kbd>Ctrl K</kbd>`;
   // links from the first dashboard and from printed labels:  /?tab=motors&asset=W1   /?tab=alerts&lang=ta   /?open=fix
   const Q = new URLSearchParams(location.search);
-  if (LANGS[Q.get("lang")]) { S.lang = Q.get("lang"); store.set("lang", S.lang); }
+  if (Object.hasOwn(LANGS,Q.get("lang"))) { S.lang = Q.get("lang"); store.set("lang", S.lang); }
+  if (!Object.hasOwn(LANGS,S.lang)) S.lang = "en";
   if (Q.get("open") === "fix") S.ui.openAll = true;
   const legacy = { today: "overview", motors: "motors", alerts: "alerts", savings: "savings", more: "devices" }[Q.get("tab")];
   if (legacy) history.replaceState(null, "", "/" + "#/" + legacy + (Q.get("asset") ? "/" + encodeURIComponent(Q.get("asset")) : ""));
   document.documentElement.lang = S.lang;
+  observeKaanLanguage();
   mount();
   loop();
   setInterval(loop, 1000);

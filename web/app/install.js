@@ -4,7 +4,7 @@
 
 Object.assign(S.ui, { pick: "", matched: new Set() });
 const WORD = { ok: "Good", warn: "Check", fail: "Fix now", waiting: "Waiting", unused: "Not used" };
-const findings = (list) => list.map((x) => `<div class="find ${esc(x.status)}"><b>${esc(x.text)}</b><p>${esc(x.fix)}</p></div>`).join("");
+const findings = (list) => list.map(x => ({ ...x, ...kaanAuxFinding(x, S.lang) })).map((x) => `<div class="find ${esc(x.status)}"><b>${esc(x.text)}</b><p>${esc(x.fix)}</p></div>`).join("");
 const rfBars = (rssi) => {
   const n = rssi == null ? 0 : rssi > -90 ? 4 : rssi > -100 ? 3 : rssi > -110 ? 2 : rssi > -118 ? 1 : 0;
   return `<span class="rf" aria-label="signal ${n} of 4">${[5, 8, 11, 13].map((h, k) => `<i style="height:${h}px" class="${k < n ? "on" : ""}"></i>`).join("")}</span>`;

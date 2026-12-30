@@ -78,7 +78,7 @@ page("overview", {
   group: "operate", ico: "home",
   mount() {
     return pageHead(`<span id="ov-title">${esc(t("overview"))}</span>`, `<span id="ov-sub"></span>`,
-      `<button class="btn secondary" data-share>${icon("share")}${esc(t("share"))}</button><a class="btn primary" href="#/fan1">${icon("activity")}${esc(t("fan1"))}${icon("chev")}</a>`) +
+      `<button class="btn secondary" data-share>${icon("share")}${esc(t("share"))}</button><a class="btn primary" href="#/tour">${icon("play")}${esc(t("tour"))}</a><a class="btn secondary" href="#/fan1">${icon("activity")}${esc(t("fan1"))}</a>`) +
       `<div class="grid g4" id="ov-kpi">${sk(114).repeat(4)}</div>
        <div class="grid g-main mt16" id="ov-snapshot">
          <section class="card" id="ov-load">
@@ -171,7 +171,7 @@ function motorsList() {
   put("#m-sub", `${A.length} motors · ${f1(o.site.connected_kw)} kW connected · ${A.filter((a) => a.state !== "off").length} on, including ${A.filter(a => a.state === "idle").length} idle. All motors have energy readings. ${A.filter(a => a.critical).length} also have health monitoring.`);
   put("#m-filters", Object.entries(MF).map(([k, [l, f]]) => `<button data-mf="${k}" aria-pressed="${u.f === k}">${l} <span class="c">${A.filter(f).length}</span></button>`).join(""));
   put("#m-view", `<button data-mv="grid" aria-pressed="${u.view === "grid"}" aria-label="Cards">${icon("grid")}</button><button data-mv="table" aria-pressed="${u.view === "table"}" aria-label="Table">${icon("list")}</button>`);
-  const list = A.filter(MF[u.f][1]).filter((a) => !q || `${a.id} ${a.name} ${a.location || ""} ${a.panel} ${a.kind}`.toLowerCase().includes(q));
+  const list = A.filter(MF[u.f][1]).filter((a) => !q || `${a.id} ${a.name} ${a.location || ""} ${a.panel} ${a.kind} ${kaanTranslate(a.name)} ${kaanTranslate(a.location || "")}`.toLowerCase().includes(q));
   if (!list.length) return put("#m-list", `<div class="card">${emptyState("No motors match", "Try another filter or search.", "search")}</div>`);
   if (u.view === "table") {
     return put("#m-list", `<div class="card">${table(["Motor", "Where", "State", { t: "kW", r: 1 }, { t: "Load", r: 1 }, { t: "PF", r: 1 }, { t: "Today kWh", r: 1 }, "Health", "Alerts"],
@@ -367,11 +367,11 @@ function renderLedger(d) {
   put("#l-measure", card("Fixes being measured before and after", d.measures.length ? table(["Fix", "Motor", "Since", { t: "kW before", r: 1 }, { t: "kW drop", r: 1 }, { t: "kWh", r: 1 }, { t: "₹", r: 1 }],
     d.measures.map((m) => `<tr><td>${esc(CAUSE[m.cause] || m.cause)}${m.verification ? `<br><small>${esc(m.verification)}</small>` : ""}${m.measurement_note ? `<br><small>${esc(m.measurement_note)}</small>` : ""}</td><td><a href="#/motors/${esc(m.asset_id)}">${esc(m.asset_id)}</a></td><td class="nowrap">${esc(m.since)}</td><td class="r">${f1(m.before, 2)}</td><td class="r">${f1(m.delta, 2)}</td><td class="r">${n0(m.kwh)}</td><td class="r">${n0(m.rupees)}</td></tr>`))
     : `<div class="card-b"><p class="note">Leak repairs and alignment fixes appear here, credited from the drop in metered power for the same duty. Motors that track output need repeated production levels over 20 eligible days.</p></div>`, { ico: "activity", flush: true }));
-  const rows = d.rows.filter((r) => !q || `${r.id} ${r.asset_id} ${CAUSE[r.cause] || r.cause} ${r.start} ${r.evidence.ack_by || ""} ${r.hash}`.toLowerCase().includes(q));
+  const rows = d.rows.filter((r) => !q || `${r.id} ${r.asset_id} ${CAUSE[r.cause] || r.cause} ${kaanTranslate(CAUSE[r.cause] || r.cause)} ${r.start} ${r.evidence.ack_by || ""} ${r.hash}`.toLowerCase().includes(q));
   const shown = S.ui.lall ? rows : rows.slice(0, 25);
   put("#l-rows", table(["Row", "Motor", "Cause", "From", { t: "kW", r: 1 }, { t: "Minutes", r: 1 }, { t: "kWh", r: 1 }, { t: "₹", r: 1 }, "Confirmed by", "Hash"],
     shown.map((r) => `<tr><td class="num">${r.id}</td><td><a href="#/motors/${esc(r.asset_id)}">${esc(r.asset_id)}</a></td><td>${esc(CAUSE[r.cause] || r.cause)}</td><td class="nowrap">${esc(r.start)}</td>
-      <td class="r">${f1(r.kw_metered, 2)}</td><td class="r">${n0(r.minutes)}</td><td class="r">${f1(r.kwh_saved, r.kwh_saved > 0 && r.kwh_saved < .01 ? 7 : 2)}</td><td class="r">${rs(r.rupees_saved)}</td><td>${esc(r.evidence.ack_by || "–")}</td><td><span class="mono">${esc(r.hash)}</span></td></tr>`),
+      <td class="r">${f1(r.kw_metered, 2)}</td><td class="r">${n0(r.minutes)}</td><td class="r">${f1(r.kwh_saved, r.kwh_saved > 0 && r.kwh_saved < .01 ? 7 : 2)}</td><td class="r">${rs(r.rupees_saved)}</td><td translate="no">${esc(r.evidence.ack_by || "–")}</td><td><span class="mono">${esc(r.hash)}</span></td></tr>`),
     { empty: q ? "No rows match." : "No rows yet. The ledger starts after the two-week baseline." }));
   put("#l-more", rows.length > 25 ? `<span>Showing ${shown.length} of ${rows.length} rows${d.total_rows > d.rows.length ? ` (latest ${d.rows.length} of ${d.total_rows}; the CSV has all)` : ""}</span><button class="btn sm secondary" data-lall>${S.ui.lall ? "Show fewer" : "Show all"}</button>` : `<span>${rows.length} row${rows.length === 1 ? "" : "s"}</span>`);
 }
@@ -522,7 +522,7 @@ page("integrations", {
   async update() {
     const g = await integration();
     put("#i-stats",
-      stat("Modbus TCP", `Port ${g.modbus.port}`, "Function codes 3 and 4. Every write is refused.", { ico: "db", tone: "blue" }) +
+      stat("Modbus TCP", g.modbus.port ? `Port ${g.modbus.port}` : "Disabled", g.modbus.port ? "Function codes 3 and 4. Every write is refused." : "Register map preview only", { ico: "db", tone: "blue" }) +
       stat("OPC UA", g.opcua.enabled ? `<span style="color:var(--ok)">On</span>` : `<span class="muted">Off</span>`, g.opcua.enabled ? esc(g.opcua.endpoint) : "Start the gateway with --opcua", { ico: "plug", tone: g.opcua.enabled ? "green" : "" }) +
       stat("Registers", n0(g.modbus.registers.length), "Site totals plus 20 registers per motor", { ico: "hash", tone: "cyan" }));
     const tab = S.ui.intTab;
@@ -598,12 +598,12 @@ page("settings", {
     put("#s-prof", card("Profile", `<div class="row" style="gap:14px"><span class="avatar" style="width:48px;height:48px;font-size:17px">${esc(initials(S.who || "?"))}</span><div class="grow"><b style="font-size:15px">${esc(S.who || "No name set")}</b><div class="note">${esc(r ? r.label : "No workspace chosen")}</div></div></div>
       <dl class="kv mt12"><dt>Name in the ledger</dt><dd><button class="btn sm secondary" data-who>${S.who ? "Change" : "Set name"}</button></dd><dt>Workspace</dt><dd><button class="btn sm secondary" data-role-pick>${r ? "Switch" : "Choose"}</button></dd></dl>
       <p class="note mt8">There are no logins yet: the name is chosen from the site's staff list, recorded in the ledger, and not checked. The gateway is meant for its own Wi-Fi.</p>`, { ico: "user" }));
-    put("#s-pref", card("Preferences", `<div class="field"><label>Language</label><div class="seg">${Object.entries(LANGS).map(([k, l]) => `<button data-lang="${k}" aria-pressed="${S.lang === k}">${l}</button>`).join("")}</div><span class="hint">Alerts, fix steps and text messages follow this. Some screens are still in English only.</span></div>
+    put("#s-pref", card("Preferences", `<div class="field"><label>Language</label><div class="seg">${Object.entries(LANGS).map(([k, l]) => `<button data-lang="${k}" aria-pressed="${S.lang === k}">${l}</button>`).join("")}</div><span class="hint">Choose a display language for this browser. Saved records keep their original values.</span></div>
       <div class="field mt16"><label>Theme</label><div class="seg">${[["light", "sun", "Light"], ["dark", "moon", "Dark"], ["system", "monitor", "System"]].map(([k, ic, l]) => `<button data-theme-set="${k}" aria-pressed="${(store.get("theme", "system") || "system") === k}">${icon(ic)}${l}</button>`).join("")}</div></div>
       <div class="mt16"><button class="btn sm ghost" data-reset>Reset this device's preferences</button></div>`, { ico: "cog" }));
     if (o) {
       put("#s-site", card("Site", `<dl class="kv"><dt>Name</dt><dd>${esc(o.site.name)}</dd><dt>Cluster</dt><dd>${esc(o.site.cluster)}</dd><dt>Motors</dt><dd>${o.site.n_assets}, ${f1(o.site.connected_kw)} kW</dd><dt>Output counted in</dt><dd>${esc(o.site.unit)}</dd>
-        <dt>Electricity price</dt><dd>₹${f1(o.site.tariff, 2)} per kWh</dd><dt>Grid emission factor</dt><dd>${f1(o.site.co2, 3)} t CO₂/MWh</dd><dt>Baseline</dt><dd>${o.time.baseline_days} days</dd><dt>Site ID</dt><dd class="mono">${esc(o.site.id)}</dd></dl>`, { ico: "home", sub: "Read from the site file. Edit the file and restart with --fresh to change it." }));
+        <dt>Electricity price</dt><dd>₹${f1(o.site.tariff, 2)} per kWh</dd><dt>Grid emission factor</dt><dd>${f1(o.site.co2, 3)} t CO₂/MWh</dd><dt>Baseline</dt><dd>${o.time.baseline_days} days</dd><dt>Site ID</dt><dd class="mono" translate="no">${esc(o.site.id)}</dd></dl>`, { ico: "home", sub: "Read from the site file. Edit the file and restart with --fresh to change it." }));
       put("#s-staff", card("Staff", table(["Name", "Role"], (o.site.staff || []).map((p) => `<tr><td><b>${esc(p.name)}</b></td><td>${esc(p.role || "")}</td></tr>`), { empty: "No staff listed in the site file." }), { ico: "users", flush: true, sub: "People who can confirm alerts. Set in the site file." }));
     }
     put("#s-about", card("About this gateway", `<dl class="kv"><dt>Software</dt><dd>KAAN site gateway, prototype</dd><dt>Connection</dt><dd>${S.online ? pill("Connected", "ok", true) : pill("Not connected", "bad", true)}</dd><dt>Internet needed</dt><dd>No</dd><dt>Data stays</dt><dd>On the gateway</dd></dl>

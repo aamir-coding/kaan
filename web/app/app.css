@@ -669,6 +669,39 @@ body[data-page=fan1] :is(#phase,#bell,#demo-root) { display:none; }
   #ov-load h2 { font-size:14px; }
   #ov-load .seg button { padding:0 6px; }
 }
+/* Space for longer labels and Indic scripts */
+:is(html[lang=hi],html[lang=ta]) .brand small { display:none; }
+:is(html[lang=hi],html[lang=ta]) .nav a span { min-width:0; overflow-wrap:anywhere; }
+:is(html[lang=hi],html[lang=ta]) :is(.nav h6,.btn,.seg button,.phase,.demo-panel button.d,.pill,.me-btn small) {
+  height:auto; line-height:1.55; white-space:normal; overflow-wrap:anywhere;
+}
+:is(html[lang=hi],html[lang=ta]) :is(.btn,.seg button,.demo-panel button.d) { min-height:36px; }
+:is(html[lang=hi],html[lang=ta]) .phase { padding:5px 9px; }
+:is(html[lang=hi],html[lang=ta]) .top-r { min-width:0; }
+:is(html[lang=hi],html[lang=ta]) .stat .val { overflow-wrap:anywhere; }
+:is(html[lang=hi],html[lang=ta]) .stat .lbl { line-height:1.5; }
+html[lang=ta] .nav a[href="#/fan1"]::after { display:none; }
+html[lang=ta] .top-r .me-btn>span:not(.avatar) { display:none; }
+html[lang=ta] .tour-heading a { flex-shrink:0; }
+@media (max-width:1100px) {
+  html[lang=ta] .top-r .phase { display:none; }
+}
+@media (max-width:767px) {
+  html[lang=ta] .bottom { grid-template-columns:repeat(5,minmax(0,1fr)); }
+  html[lang=ta] .bottom span:not(.count) { font-size:10px; line-height:1.3; overflow-wrap:anywhere; }
+  html[lang=ta] .bottom .i { flex:none; }
+  html[lang=ta] .legend { font-size:11px; column-gap:10px; }
+  html[lang=ta] .tour-nav .btn { padding-block:6px; }
+  :is(html[lang=hi],html[lang=ta]) .checklist .row,.tour-event { overflow-wrap:anywhere; }
+}
+@media(max-width:380px) {
+  html[lang=ta] .top::before { display:none; }
+  html[lang=ta] .bottom span:not(.count) { font-size:9px; }
+  html[lang=ta] .tour-track a { font-size:10px; }
+  html[lang=ta] .tour-track a:not([aria-current]) { font-size:0; }
+  html[lang=ta] .tour-track a span { font-size:13px; }
+  html[lang=ta] #ov-load .seg button { padding-inline:6px; }
+}
 @media print {
   .side, .top, .bottom, .demo-fab, .demo-panel, .toasts, .no-print { display: none !important; }
   .main { margin: 0; }

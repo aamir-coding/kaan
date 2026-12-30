@@ -149,7 +149,7 @@ const T = {
   },
   ta: {
     g_operate: "இயக்கம்", g_prove: "சான்று", g_setup: "நிறுவல் & கருவிகள்", g_system: "அமைப்பு",
-    fan1: "விசிறி சோதனை", overview: "மேலோட்டம்", motors: "மோட்டார்கள்", alerts: "அலர்ட்", floor: "தொழிற்கூடம்", savings: "சேமிப்பு லெட்ஜர்", reports: "அறிக்கைகள்",
+    homeShort: "முகப்பு", fan1: "விசிறி சோதனை", overview: "மேலோட்டம்", motors: "மோட்டார்கள்", alerts: "அலர்ட்", floor: "தொழிற்கூடம்", savings: "சேமிப்பு லெட்ஜர்", reports: "அறிக்கைகள்",
     opportunities: "மேம்பாட்டு பரிந்துரை", install: "நிறுவல்", devices: "கருவிகள்", notifications: "SMS செய்திகள்",
     integrations: "இணைப்புகள்", evidence: "சான்று ஆய்வு", settings: "அமைப்புகள்", menu: "மெனு", savings_s: "சேமிப்பு",
     done: "முடிந்தது", doneOff: "முடிந்தது, நிறுத்தினேன்", fix: "சரிசெய்வது எப்படி", search: "தேடு", open: "திற",
