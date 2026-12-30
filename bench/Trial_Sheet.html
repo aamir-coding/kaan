@@ -1,21 +1,160 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><title>KAAN | Three live trials</title><style>
-@page{size:A4;margin:12mm}*{box-sizing:border-box}body{max-width:740px;margin:25px auto;padding:12px;color:#193b4d;font:15px/1.46 'Segoe UI',Arial,sans-serif}h1{font-size:28px;margin:5px 0 10px}h2{font-size:19px;margin:19px 0 5px}small{color:#006650;font-weight:700;letter-spacing:2px}table{border-collapse:collapse;width:100%;margin:12px 0;font-size:14px}td,th{border:1px solid #9daeb2;padding:8px;text-align:left;width:25%}th{background:#e9f5f0}p{margin:9px 0}button{float:right;padding:8px;background:white;color:#006650;border:1px solid;border-radius:5px}.lead{border-left:4px solid #008167;padding:5px 12px}.log td{height:36px} @media print{button{display:none}body{padding:0;margin:0;font-size:10.2pt}td,th{font-size:9pt;padding:5px}.log td{height:32px}body{line-height:1.32}h2{margin-top:14px}p{margin:6px 0}} </style>
-<button onclick="window.print()">Print blank sheet</button><small>KAAN &nbsp; / &nbsp; FAN1 &nbsp; / &nbsp; USB ONLY</small>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KAAN · Three live trials</title>
+<style>
+@page{size:A4;margin:11mm}
+*{box-sizing:border-box}
+body{max-width:860px;margin:16px auto;padding:18px;color:#203034;font:15px/1.5 "Segoe UI","Nirmala UI",Arial,sans-serif;overflow-wrap:anywhere}
+header,.fields,.tasks{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+header{background:#202d31;color:white;border-top:4px solid #3dcd58;padding:12px 14px}
+header strong{margin-right:auto}
+button,select{font:inherit;font-weight:600;color:#203034;background:white;border:1px solid #adb9bd;border-radius:5px;padding:7px 10px}
+button{cursor:pointer;background:#00753b;border-color:#00753b;color:white}
+h1{font-size:28px;margin:14px 0}
+h2{font-size:19px;margin:18px 0 6px}
+.fields{margin:8px 0}
+.fields span{display:flex;align-items:baseline;flex:1 1 auto;gap:6px}
+.fields span:after{content:"";flex:1;min-width:68px;border-bottom:1px solid #879699}
+table{table-layout:fixed;border-collapse:collapse;width:100%;margin:8px 0;font-size:14px}
+td,th{border:1px solid #a4b4b5;padding:7px;text-align:left}
+th{background:#e8f7eb;color:#005a30}
+td:first-child{font-weight:600}
+p{margin:10px 0}
+.lead{border-left:4px solid #00753b;padding:6px 12px;background:#f3f5f6}
+code{font-size:.95em}
+@media(max-width:600px){body{font-size:14px;padding:10px}td,th{font-size:12px;padding:4px}header strong{width:100%}header{gap:6px}}
+@media print{
+ button,select{display:none}body{padding:0;margin:0;font-size:10pt;line-height:1.35}
+ header{padding:5px 0;background:white;color:#203034}
+ h1{margin:7px 0;font-size:17pt}h2{margin:9px 0 4px;font-size:12pt}
+ .fields,p,table{margin:5px 0}.tasks{gap:3px 10px}
+ td,th{font-size:9pt;padding:4px}.log td{height:26px}
+ html:lang(ta) body{font-size:9pt;line-height:1.4}
+ html:lang(ta) :is(td,th){font-size:8pt;padding:3px}
+}
+</style>
+</head>
+<body>
+<header>
+ <strong>KAAN · FAN1 / <span>USB only</span></strong>
+ <select id=locale aria-label="Language"><option value=en lang=en>English</option><option value=hi lang=hi>हिन्दी</option><option value=ta lang=ta>தமிழ்</option></select>
+ <button onclick="window.print()">Print blank sheet</button>
+</header>
 <h1>Live trial sheet</h1>
-<p>Date __________________ &nbsp; Laptop operator ________________ &nbsp; Switch operator ______________</p>
-<p>Fan label _______ mA &nbsp; COM ____ &nbsp; Protocol ______ &nbsp; Technician checked the assembly □</p>
-<p class="lead">Allow 65–90 minutes. Maintain power and USB throughout each trial. Only use the physical fan switch. Stop if unsafe. Watch the station timer. Record each result before selecting New trial. Warm up for at least 60 steady ON seconds before every start.</p>
+<div class=fields><span>Date</span><span>Laptop operator</span><span>Switch operator</span></div>
+<div class=fields><span>Fan label (mA)</span><span>COM</span><span>Protocol</span><div>□ Technician checked the assembly</div></div>
+<p class=lead>Allow 65–90 minutes. Keep power and USB connected throughout each trial. Use only the physical fan switch. Stop if unsafe. Before each trial run the fan steadily for at least 60 seconds. Follow the station timer. Write down each result before selecting New trial.</p>
 <h2>Follow one column per run</h2>
-<table><tr><th>Elapsed</th><th>1 · Done + stop</th><th>2 · Left running</th><th>3 · Stop only</th></tr>
+<table>
+<tr><th>Elapsed</th><th>1 · Done + stop</th><th>2 · Left running</th><th>3 · Stop only</th></tr>
 <tr><td>00:00</td><td>Start ON</td><td>Start ON</td><td>Start ON</td></tr>
 <tr><td>03:00</td><td>Look for alert</td><td>Look for alert</td><td>Look for alert</td></tr>
 <tr><td>04:00</td><td><b>Press D once</b></td><td>No Done</td><td>No Done</td></tr>
 <tr><td>05:00</td><td><b>Switch OFF</b></td><td>Leave ON</td><td><b>Switch OFF</b></td></tr>
-<tr><td>15:00</td><td colspan="3">Break ends. Leave everything as it is and wait one more minute.</td></tr>
-<tr><td>16:00 · expect</td><td>Positive saving</td><td>0 Wh saving</td><td>0 Wh saving</td></tr></table>
+<tr><td>15:00</td><td colspan="3">Break ends. Keep everything as it is for one more minute.</td></tr>
+<tr><td>16:00 · expected</td><td>Positive estimate</td><td>0 Wh</td><td>0 Wh</td></tr>
+</table>
 <h2>Write what actually happened</h2>
-<table class="log"><tr><th>Observed</th><th>1 · Done + stop</th><th>2 · Left running</th><th>3 · Stop only</th></tr>
-<tr><td>Run folder time</td><td></td><td></td><td></td></tr><tr><td>Steady watts</td><td></td><td></td><td></td></tr><tr><td>Alert time</td><td></td><td></td><td></td></tr><tr><td>Done time, if any</td><td></td><td></td><td></td></tr><tr><td>Switch OFF time</td><td></td><td></td><td></td></tr><tr><td>Break energy (Wh)</td><td></td><td></td><td></td></tr><tr><td>Estimated saving (Wh)</td><td></td><td></td><td></td></tr><tr><td>Complete or invalid</td><td></td><td></td><td></td></tr><tr><td>Review CSV status</td><td></td><td></td><td></td></tr></table>
-<p>□ Keep the original run folders &nbsp; □ Save screenshots &nbsp; □ Exit and run CHECK_RECORDS.cmd</p>
-<p>Invalid or incomplete means no usable result. Keep that folder and repeat from the start. A MATCH checks calculation consistency only. Record any missing or unexpected result.</p>
-<p>Notes __________________________________________________________________________</p></html>
+<table class=log>
+<tr><th>Observed</th><th>1 · Done + stop</th><th>2 · Left running</th><th>3 · Stop only</th></tr>
+<tr><td>Run folder time</td><td></td><td></td><td></td></tr>
+<tr><td>Steady watts</td><td></td><td></td><td></td></tr>
+<tr><td>Alert time</td><td></td><td></td><td></td></tr>
+<tr><td>Done time, if any</td><td></td><td></td><td></td></tr>
+<tr><td>Switch OFF time</td><td></td><td></td><td></td></tr>
+<tr><td>Break energy (Wh)</td><td></td><td></td><td></td></tr>
+<tr><td>Estimated saving (Wh)</td><td></td><td></td><td></td></tr>
+<tr><td>Complete or invalid</td><td></td><td></td><td></td></tr>
+<tr><td>Review CSV status</td><td></td><td></td><td></td></tr>
+</table>
+<p class=tasks><span>□ Keep original folders</span><span>□ Save screenshots</span><span>□ Exit and run from the repository root</span><code>python bench/review.py</code></p>
+<p>Invalid or incomplete trials have no usable result. Keep the folder and repeat from the start. MATCH checks calculations only. Note any missing or unexpected results.</p>
+<div class=fields><span>Notes</span></div>
+<script>
+'use strict';
+// English keys cover static copy, captions and known station messages.
+// Keep raw serial lines, file names, operator IDs, units and API values intact.
+const messages=new Map(`
+KAAN · Three live trials|KAAN · तीन लाइव परीक्षण|KAAN · மூன்று நேரடிச் சோதனைகள்
+Language|भाषा|மொழி
+Print blank sheet|खाली फ़ॉर्म छापें|படிவத்தை அச்சிடு
+USB only|केवल USB|USB மட்டும்
+Live trial sheet|लाइव परीक्षण फ़ॉर्म|நேரடிச் சோதனைப் படிவம்
+Date|दिनांक|தேதி
+Laptop operator|लैपटॉप संचालक|கணினி இயக்குபவர்
+Switch operator|स्विच संचालक|சுவிட்ச் இயக்குபவர்
+Fan label (mA)|पंखे का लेबल (mA)|விசிறிக் குறிப்பு (mA)
+Protocol|प्रोटोकॉल|நெறிமுறை
+□ Technician checked the assembly|□ तकनीशियन ने उपकरण जाँचा|□ நிபுணர் கருவியைச் சரிபார்த்தார்
+Allow 65–90 minutes. Keep power and USB connected throughout each trial. Use only the physical fan switch. Stop if unsafe. Before each trial run the fan steadily for at least 60 seconds. Follow the station timer. Write down each result before selecting New trial.|65–90 मिनट रखें। हर परीक्षण में बिजली और USB जुड़े रखें। सिर्फ़ पंखे का असली स्विच चलाएँ। ख़तरा हो तो रुकें। हर परीक्षण से पहले पंखा कम से कम 60 सेकंड स्थिर चलाएँ। स्टेशन का टाइमर देखें। नया परीक्षण चुनने से पहले नतीजा लिख लें।|65–90 நிமிடங்கள் ஒதுக்கவும். சோதனை முழுவதும் மின்சாரமும் USB-யும் இணைந்திருக்க வேண்டும். விசிறியின் சுவிட்சை மட்டும் இயக்கவும். ஆபத்து இருந்தால் நிறுத்தவும். ஒவ்வொரு சோதனைக்கும் முன் குறைந்தது 60 விநாடிகள் சீராக இயக்கவும். நிலைய நேரத்தைப் பின்பற்றவும். புதிய சோதனைக்கு முன் முடிவை எழுதவும்.
+Follow one column per run|हर बार एक कॉलम के निर्देश मानें|ஒவ்வொரு முறையும் ஒரு நெடுவரிசையைப் பின்பற்றவும்
+Elapsed|बीता समय|கடந்த நேரம்
+Start ON|ON से शुरू करें|ON-இல் தொடங்கு
+Look for alert|चेतावनी देखें|எச்சரிக்கை பார்க்கவும்
+Press D once|D एक बार दबाएँ|D ஒருமுறை அழுத்து
+No Done|पुष्टि न दबाएँ|உறுதி வேண்டாம்
+Switch OFF|OFF करें|OFF செய்யவும்
+Leave ON|ON रखें|ON-இல் விடவும்
+Break ends. Keep everything as it is for one more minute.|ब्रेक समाप्त। एक और मिनट सब ऐसे ही रखें।|இடைவேளை முடிந்தது. மேலும் ஒரு நிமிடம் மாற்ற வேண்டாம்.
+16:00 · expected|16:00 · अपेक्षित|16:00 · எதிர்பார்ப்பு
+Positive estimate|अनुमान शून्य से अधिक|பூஜ்ஜியத்தை விட அதிகம்
+Write what actually happened|वास्तविक नतीजे लिखें|நடந்ததைப் பதிவு செய்யவும்
+Observed|अवलोकन|கவனித்தது
+Run folder time|फ़ोल्डर का समय|கோப்புறை நேரம்
+Steady watts|स्थिर शक्ति (W)|சீரான திறன் (W)
+Alert time|चेतावनी का समय|எச்சரிக்கை நேரம்
+Done time, if any|पुष्टि का समय, यदि हुई|உறுதி நேரம், இருந்தால்
+Switch OFF time|OFF का समय|OFF நேரம்
+Break energy (Wh)|ब्रेक में ऊर्जा (Wh)|இடைவேளை ஆற்றல் (Wh)
+Estimated saving (Wh)|अनुमानित बचत (Wh)|மதிப்பிட்ட சேமிப்பு (Wh)
+Complete or invalid|पूरा या अमान्य|முடிந்தது அல்லது செல்லாது
+Review CSV status|समीक्षा CSV की स्थिति|மதிப்பாய்வு CSV நிலை
+□ Keep original folders|□ मूल फ़ोल्डर रखें|□ அசல் கோப்புறைகளைப் பாதுகாக்கவும்
+□ Save screenshots|□ स्क्रीनशॉट सहेजें|□ திரைப் படங்களைச் சேமிக்கவும்
+□ Exit and run from the repository root|□ स्टेशन बंद करके प्रोजेक्ट के मुख्य फ़ोल्डर से चलाएँ|□ நிலையத்தை மூடி முதன்மைக் கோப்புறையில் இயக்கவும்
+Invalid or incomplete trials have no usable result. Keep the folder and repeat from the start. MATCH checks calculations only. Note any missing or unexpected results.|अमान्य या अधूरे परीक्षण का नतीजा इस्तेमाल न करें। फ़ोल्डर रखें और फिर से शुरू करें। MATCH सिर्फ़ गणना जाँचता है। ग़ायब या अनपेक्षित नतीजे लिखें।|செல்லாத அல்லது முடியாத சோதனையின் முடிவைப் பயன்படுத்த வேண்டாம். கோப்புறையை வைத்துவிட்டு முதலிலிருந்து தொடங்கவும். MATCH கணக்கை மட்டுமே சரிபார்க்கிறது. விடுபட்ட அல்லது எதிர்பாராத முடிவுகளைக் குறிப்பிடவும்.
+Notes|टिप्पणियाँ|குறிப்புகள்
+1 · Done + stop|1 · पुष्टि और बंद|1 · உறுதி செய்து நிறுத்து
+2 · Left running|2 · चालू छोड़ें|2 · தொடர்ந்து இயக்கவும்
+3 · Stop only|3 · सिर्फ़ बंद करें|3 · நிறுத்துவது மட்டும்
+`.trim().split(/\r?\n/).map(row=>{const [en,hi,ta]=row.split('|');return [en,{en,hi,ta}]}));
+let language='en';
+function ui(key,...args){
+ const format=messages.get(key)?.[language]??key;
+ return args.length?format.replace(/\{(\d+)\}/g,(_,i)=>args[i]):format
+}
+const staticCopy=[];
+function rememberText(){
+ const nodes=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+ while(nodes.nextNode()){
+  const node=nodes.currentNode,raw=node.nodeValue,key=raw.trim();
+  if(!node.parentElement.closest('script,style')&&messages.has(key))
+   staticCopy.push(()=>{node.nodeValue=raw.replace(key,()=>ui(key))});
+ }
+ for(const attr of ['aria-label','title','placeholder']){
+  for(const el of document.querySelectorAll('['+attr+']')){
+   const key=el.getAttribute(attr);
+   if(messages.has(key))staticCopy.push(()=>el.setAttribute(attr,ui(key)))
+  }
+ }
+ const title=document.title;
+ staticCopy.push(()=>document.title=ui(title));
+}
+function translateStatic(code){
+ language=['hi','ta'].includes(code)?code:'en';
+ document.documentElement.lang=language;
+ document.getElementById('locale').value=language;
+ for(const apply of staticCopy)apply()
+}
+rememberText();
+try{translateStatic(localStorage.getItem('kaan.fan1.sheet.language'))}catch{translateStatic('en')}
+document.getElementById('locale').onchange=event=>{
+ translateStatic(event.target.value);
+ try{localStorage.setItem('kaan.fan1.sheet.language',language)}catch{}
+};
+</script>
+</body>
+</html>

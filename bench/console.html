@@ -234,11 +234,43 @@ summary{cursor:pointer;font-weight:600}
  table{display:table}thead{display:table-header-group}tbody{display:table-row-group}
  tr{display:table-row}td,td:first-child{display:table-cell}td:before{display:none}
 }
+#locale{min-height:38px;padding:6px 8px;background:#304349;color:white;border-color:#738186;margin-left:auto}
+#locale option{color:var(--ink);background:white}
+:lang(ta) body,:lang(hi) body{font-family:'Segoe UI','Nirmala UI','Noto Sans Devanagari','Noto Sans Tamil',Arial,sans-serif;line-height:1.55;overflow-wrap:anywhere}
+html:not(:lang(en)) :is(h1,h2,button,.label,.num small){line-height:1.45;letter-spacing:normal}
+html:not(:lang(en)) .num small{font-size:12px}
+html:not(:lang(en)) #signal{font-size:20px}
+html:not(:lang(en)) #cue{font-size:16px}
+html:not(:lang(en)) nav button{font-size:14px}
+@media(max-width:1080px){html:not(:lang(en)) .stats{grid-template-columns:1fr 1fr;row-gap:14px}}
+@media(max-width:900px){html:not(:lang(en)) nav .wrap{gap:8px}html:not(:lang(en)) .short{display:none}}
+@media(max-width:760px){
+ header .wrap{display:grid;grid-template-columns:1fr auto;gap:5px}
+ .identity{min-width:0}#locale{font-size:14px;width:92px}
+ .tools{grid-column:1/-1}.identity .label{font-size:11px}
+ html:not(:lang(en)) .identity .label{border:0;margin:0;padding:0}
+ html:not(:lang(en)) .tools button{font-size:12px;padding-inline:7px}
+ html:not(:lang(en)) .tools button svg{display:none}
+ html:not(:lang(en)) #usb{font-size:12px}
+ html:not(:lang(en)) nav .wrap{gap:0;grid-template-columns:.9fr .95fr 1fr 1.35fr 1.1fr}
+ html:not(:lang(en)) nav button{font-size:clamp(10px,3vw,13px)}
+ html:not(:lang(en)) #feedback .stats{grid-template-columns:1fr 1fr}
+}
+@media(max-width:400px){.identity .label{display:none}}
+@media(max-width:480px){
+ html:not(:lang(en)) .tools button{font-size:0;gap:0;min-width:40px;min-height:40px}
+ html:not(:lang(en)) .tools button svg{display:block}
+ html:not(:lang(en)) .titlebar h1{font-size:19px;line-height:1.4}
+ html:not(:lang(en)) #timer{font-size:27px}
+ html:not(:lang(en)) .num small{font-size:11px}
+}
+@media print{#locale{display:none}}
 </style></head>
 <body>
 <header><div class=wrap>
  <div class=identity><span class=brand><span class=mark aria-hidden=true><i></i><i></i><i></i></span>KAAN</span><span class=label>FAN1 / Bench station</span></div>
- <div class=tools><span id=usb class="badge idle" role=status>USB disconnected</span><button id=folder data-icon=folder>Open runs</button><button id=exit data-icon=exit>Exit</button></div>
+ <select id=locale aria-label="Station language"><option value=en lang=en>English</option><option value=hi lang=hi>हिन्दी</option><option value=ta lang=ta>தமிழ்</option></select>
+ <div class=tools><span id=usb class="badge idle" role=status>USB disconnected</span><button id=folder data-icon=folder aria-label="Open runs" title="Open runs">Open runs</button><button id=exit data-icon=exit aria-label="Exit" title="Exit">Exit</button></div>
 </div></header>
 <nav aria-label="Station views"><div class=wrap id=tabs>
  <button data-page=inspect data-icon=meter>Inspect</button>
@@ -335,7 +367,294 @@ summary{cursor:pointer;font-weight:600}
 </main>
 <script>
 'use strict';
-const $=id=>document.getElementById(id),show=(id,on)=>$(id).hidden=!on,txt=(id,v)=>{if($(id).textContent!==v)$(id).textContent=v};
+// English keys cover static copy, captions and known station messages.
+// Keep raw serial lines, file names, operator IDs, units and API values intact.
+const messages=new Map(`
+FAN1 · KAAN bench station|FAN1 · KAAN परीक्षण स्टेशन|FAN1 · KAAN சோதனை நிலையம்
+FAN1 / Bench station|FAN1 / परीक्षण स्टेशन|FAN1 / சோதனை நிலையம்
+Open runs|फ़ोल्डर खोलें|கோப்புறைகள்
+Exit|बाहर जाएँ|வெளியேறு
+Station views|स्टेशन के दृश्य|நிலையக் காட்சிகள்
+Inspect|जाँच|ஆய்வு
+Live|लाइव|நேரடி
+trial|परीक्षण|சோதனை
+Rehearse|अभ्यास|பயிற்சி
+Replay|रीप्ले|மீள்பார்வை
+Results|नतीजे|முடிவுகள்
+Dismiss|हटाएँ|மூடு
+Connect the meter|मीटर जोड़ें|மீட்டரை இணைக்கவும்
+USB port · 115200 baud|USB पोर्ट · 115200 बॉड|USB போர்ட் · 115200 பாட்
+Refresh ports|पोर्ट फिर खोजें|போர்ட்களை மீண்டும் தேடு
+Fan label current (mA)|पंखे के लेबल पर लिखी धारा (mA)|விசிறியில் குறித்த மின்னோட்டம் (mA)
+Enter the label value|लेबल का मान भरें|குறித்த மதிப்பை உள்ளிடவும்
+Use the current on the fan label.|पंखे के लेबल की धारा भरें।|விசிறியில் குறித்த மின்னோட்டத்தை இடவும்.
+Connect|जोड़ें|இணை
+Trial|परीक्षण|சோதனை
+1 · Done + stop|1 · पुष्टि और बंद|1 · உறுதி செய்து நிறுத்து
+2 · Left running|2 · चालू छोड़ें|2 · தொடர்ந்து இயக்கவும்
+3 · Stop only|3 · सिर्फ़ बंद करें|3 · நிறுத்துவது மட்டும்
+Extra · Done only|अतिरिक्त · सिर्फ़ पुष्टि|கூடுதல் · உறுதி மட்டும்
+Extra · Early restart|अतिरिक्त · जल्दी दोबारा चालू करें|கூடுதல் · விரைவில் மீண்டும் இயக்கு
+Operator name|संचालक का नाम|இயக்குபவர் பெயர்
+First name or team alias|नाम या टीम का उपनाम|பெயர் அல்லது குழுப் பெயர்
+Recording|रिकॉर्डिंग|பதிவு
+Start trial|परीक्षण शुरू करें|சோதனையைத் தொடங்கு
+Steady running seconds|स्थिर चाल के सेकंड|சீராக இயங்கிய விநாடிகள்
+Test protocol|परीक्षण विधि|சோதனை முறை
+Only the operator can switch the fan. KAAN reads the meter.|पंखे का स्विच केवल संचालक चलाता है। KAAN मीटर पढ़ता है।|இயக்குபவர் மட்டுமே விசிறியை இயக்கலாம். KAAN மீட்டரைப் படிக்கும்.
+Elapsed / 16:00|बीता समय / 16:00|கடந்த நேரம் / 16:00
+Meter readings|मीटर के आँकड़े|மீட்டர் அளவுகள்
+Power · W|शक्ति · W|திறன் · W
+Voltage · V|वोल्टेज · V|மின்னழுத்தம் · V
+Current ·|धारा ·|மின்னோட்டம் ·
+Fan signal|पंखे का संकेत|விசிறி நிலை
+Power over time|समय के साथ शक्ति|காலப்போக்கில் திறன்
+Hover, tap or use the arrow keys to inspect a reading. Press Esc to return to the latest value.|मान देखने के लिए माउस ले जाएँ, टैप करें या तीर कुंजी दबाएँ। ताज़ा मान पर लौटने के लिए Esc दबाएँ।|அளவைப் பார்க்கச் சுட்டியை நகர்த்தவும், தொடவும் அல்லது அம்புக்குறி விசைகளைப் பயன்படுத்தவும். தற்போதைய அளவுக்கு வர Esc அழுத்தவும்.
+Serial readings|सीरियल डेटा|தொடர் போர்ட் அளவுகள்
+Connect USB after the technician clears the wiring.|तकनीशियन से वायरिंग की मंज़ूरी मिलने के बाद ही USB जोड़ें।|வயரிங் சரியெனத் தொழில்நுட்ப நிபுணர் உறுதிசெய்த பிறகே USB இணைக்கவும்.
+Record OFF|OFF दर्ज करें|OFF பதிவு
+Reference meter current in mA|संदर्भ मीटर की धारा mA में|ஒப்பீட்டு மீட்டரின் மின்னோட்டம் mA-ல்
+Meter mA|मीटर mA|மீட்டர் mA
+Compare ON|ON की तुलना|ON ஒப்பீடு
+Reliability check|विश्वसनीयता की जाँच|நம்பகத்தன்மைச் சோதனை
+Begin reliability check|विश्वसनीयता जाँच शुरू करें|நம்பகத்தன்மைச் சோதனையைத் தொடங்கு
+Continuous running seconds|लगातार चलने के सेकंड|தொடர்ந்து இயங்கிய விநாடிகள்
+Watch for rubbing, stalls, resets or abnormal heating. Stop if unsafe. Allow at least three stable readings and full mechanical settling for each switch position.|रगड़, अटकने, रीसेट या असामान्य गर्मी पर ध्यान दें। ख़तरा हो तो रुकें। हर स्विच स्थिति में पंखा पूरी तरह स्थिर होने और कम से कम तीन स्थिर रीडिंग मिलने तक प्रतीक्षा करें।|உராய்வு, தடை, மீள்தொடக்கம் அல்லது அதிக வெப்பம் உள்ளதா கவனிக்கவும். ஆபத்து இருந்தால் நிறுத்தவும். ஒவ்வொரு சுவிட்ச் நிலையிலும் விசிறி நிலைபெற்று மூன்று சீரான அளவுகளாவது கிடைக்கும்வரை காத்திருக்கவும்.
+Break energy ·|ब्रेक में ऊर्जा ·|இடைவேளை ஆற்றல் ·
+Estimated saving ·|अनुमानित बचत ·|மதிப்பிட்ட சேமிப்பு ·
+Done|पुष्टि|உறுதி
+Cancel trial|परीक्षण रद्द करें|சோதனையை ரத்துசெய்
+New trial|नया परीक्षण|புதிய சோதனை
+Print result|नतीजा छापें|முடிவை அச்சிடு
+Completed originals|पूरे हुए मूल परीक्षण|முடிந்த அசல் பதிவுகள்
+Refresh|ताज़ा करें|புதுப்பி
+Only completed USB trials and rehearsals appear here. Open runs to find inspections, replays and interrupted trials.|यहाँ केवल पूरे हुए USB परीक्षण और अभ्यास हैं। जाँच, रीप्ले और अधूरे परीक्षण देखने के लिए फ़ोल्डर खोलें।|முடிந்த USB சோதனைகளும் பயிற்சிகளும் மட்டும் இங்கு உள்ளன. ஆய்வுகள், மீள்பார்வைகள், இடைநின்ற சோதனைகளுக்குக் கோப்புறைகளைத் திறக்கவும்.
+Source|स्रोत|மூலம்
+All sources|सभी स्रोत|அனைத்து மூலங்கள்
+Rehearsal|अभ्यास|பயிற்சி
+All trials|सभी परीक्षण|அனைத்து சோதனைகள்
+Disconnect USB in Inspect to replay a recording.|रीप्ले के लिए जाँच में जाकर USB डिस्कनेक्ट करें।|பதிவை மீண்டும் பார்க்க ஆய்வில் USB இணைப்பைத் துண்டிக்கவும்.
+Break Wh|ब्रेक में Wh|இடைவேளை Wh
+Estimated Wh|अनुमानित Wh|மதிப்பீடு Wh
+Review|समीक्षा|மதிப்பாய்வு
+Action|कार्रवाई|செயல்
+Local station · Single fan · 14-day baseline disabled. Fan readings do not establish factory performance.|स्थानीय स्टेशन · एक पंखा · 14 दिन की आधाररेखा बंद है। ये आँकड़े कारखाने का प्रदर्शन सिद्ध नहीं करते।|உள்ளூர் நிலையம் · ஒரு விசிறி · 14 நாள் அடிப்படை அளவீடு முடக்கப்பட்டுள்ளது. இவ்வளவுகள் தொழிற்சாலையின் செயல்திறனை நிரூபிக்காது.
+Done + stop|पुष्टि और बंद|உறுதி செய்து நிறுத்து
+Left running|चालू छोड़ें|தொடர்ந்து இயக்கவும்
+Stop only|सिर्फ़ बंद करें|நிறுத்துவது மட்டும்
+Done only|सिर्फ़ पुष्टि|உறுதி மட்டும்
+Early restart|जल्दी दोबारा चालू करें|விரைவில் மீண்டும் இயக்கு
+Station unavailable. Check that the local server is running. Reload the page after restarting it.|स्टेशन उपलब्ध नहीं। स्थानीय सर्वर जाँचें। सर्वर दोबारा शुरू करके पेज फिर खोलें।|நிலையத்தை அணுக முடியவில்லை. உள்ளூர் சேவையகத்தைச் சரிபார்க்கவும். மீண்டும் தொடங்கியதும் பக்கத்தைப் புதுப்பிக்கவும்.
+Station offline|स्टेशन ऑफ़लाइन|நிலையம் இணைப்பில் இல்லை
+No fresh readings|ताज़ा डेटा नहीं|புதிய அளவுகள் இல்லை
+Connection lost. Check the station before taking action.|संपर्क टूटा। कार्रवाई से पहले स्टेशन जाँचें।|இணைப்பு துண்டிக்கப்பட்டது. செயல்படுவதற்கு முன் நிலையத்தைச் சரிபார்க்கவும்.
+No port found|पोर्ट नहीं मिला|போர்ட் இல்லை
+No recordings|कोई रिकॉर्डिंग नहीं|பதிவுகள் இல்லை
+{0} of {1} recordings|{1} में से {0} रिकॉर्डिंग|{1} பதிவுகளில் {0}
+No matching recordings|कोई मिलती रिकॉर्डिंग नहीं|பொருந்தும் பதிவுகள் இல்லை
+No completed trials yet|अभी कोई परीक्षण पूरा नहीं हुआ|இன்னும் சோதனை முடியவில்லை
+Try a different source or trial.|दूसरा स्रोत या परीक्षण चुनें।|வேறு மூலம் அல்லது சோதனையைத் தேர்ந்தெடுக்கவும்.
+Complete a rehearsal or a USB trial to see a result.|नतीजे के लिए अभ्यास या USB परीक्षण पूरा करें।|முடிவைப் பார்க்க ஒரு பயிற்சி அல்லது USB சோதனையை முடிக்கவும்.
+Choose replay for|रीप्ले चुनें|மீள்பார்வைக்குத் தேர்ந்தெடு
+Finish this run or cancel it first.|पहले यह परीक्षण पूरा करें या रद्द करें।|முதலில் இச்சோதனையை முடிக்கவும் அல்லது ரத்துசெய்யவும்.
+Disconnect USB in Inspect before rehearsal or replay.|अभ्यास या रीप्ले से पहले जाँच में जाकर USB डिस्कनेक्ट करें।|பயிற்சி அல்லது மீள்பார்வைக்கு முன் ஆய்வில் USB இணைப்பைத் துண்டிக்கவும்.
+USB trial setup|USB परीक्षण सेटअप|USB சோதனை அமைப்பு
+Choose a recording|रिकॉर्डिंग चुनें|பதிவைத் தேர்வு செய்
+Rehearsal setup|अभ्यास सेटअप|பயிற்சி அமைப்பு
+Start 16-minute trial|16 मिनट का परीक्षण शुरू करें|16 நிமிடச் சோதனையைத் தொடங்கு
+Replay in 48 seconds|48 सेकंड में रीप्ले|48 விநாடி மீள்பார்வை
+Start rehearsal|अभ्यास शुरू करें|பயிற்சியைத் தொடங்கு
+Record OFF with the adapter connected. Compare ON with a qualified technician’s meter. Complete the physical checklist separately.|एडाप्टर जुड़े रहते हुए OFF दर्ज करें। ON का मिलान योग्य तकनीशियन के मीटर से करें। उपकरण की जाँच सूची अलग से पूरी करें।|அடாப்டர் இணைந்தபடி OFF அளவைப் பதிவு செய்யவும். ON அளவைத் தகுதியான நிபுணரின் மீட்டருடன் ஒப்பிடவும். கருவிச் சரிபார்ப்புப் பட்டியலைத் தனியாக முடிக்கவும்.
+At 03:00 the alert opens. At 04:00 press Done for the acknowledged trial. Switch OFF at 05:00 for either stop trial. The 15-minute break has one closing minute.|03:00 पर चेतावनी आती है। पुष्टि वाले परीक्षण में 04:00 पर पुष्टि दबाएँ। बंद करने वाले दोनों परीक्षणों में 05:00 पर OFF करें। 15 मिनट के ब्रेक के बाद एक समापन मिनट है।|03:00-இல் எச்சரிக்கை வரும். உறுதிசெய்யும் சோதனையில் 04:00-இல் உறுதி அழுத்தவும். நிறுத்தும் இரு சோதனைகளிலும் 05:00-இல் OFF செய்யவும். 15 நிமிட இடைவேளைக்குப் பின் ஒரு நிறைவு நிமிடம் உண்டு.
+Replay uses the recorded watts and original acknowledgement timing. Voltage and current are unavailable. The new replay saves separately.|रीप्ले में दर्ज वॉट और मूल पुष्टि का समय इस्तेमाल होता है। वोल्टेज और धारा उपलब्ध नहीं हैं। रीप्ले अलग सहेजा जाता है।|மீள்பார்வையில் பதிவான வாட் அளவும் அசல் உறுதி நேரமும் பயன்படும். மின்னழுத்தமும் மின்னோட்டமும் கிடையாது. மீள்பார்வை தனியே சேமிக்கப்படும்.
+The simulator uses the entered rating as the running load. Done and the switch are automatic. One real second advances 20 simulated seconds.|सिमुलेशन में दर्ज रेटिंग ही चालू लोड है। पुष्टि और स्विच अपने आप होते हैं। एक असली सेकंड में 20 सेकंड का सिमुलेशन चलता है।|கொடுத்த மதிப்பீடே உருவக இயக்கச் சுமை. உறுதியும் சுவிட்சும் தானாகச் செயல்படும். ஒரு உண்மை விநாடிக்கு 20 உருவக விநாடிகள் நகரும்.
+Waiting for data|डेटा की प्रतीक्षा|தரவுக்காகக் காத்திருக்கிறது
+Low bus|कम वोल्टेज|குறைந்த V
+High bus|अधिक वोल्टेज|அதிக V
+Start after 60 steady seconds of running.|60 सेकंड स्थिर चलने के बाद शुरू करें।|60 விநாடிகள் சீராக இயங்கிய பின் தொடங்கவும்.
+Choose a completed USB or simulated run.|पूरा हुआ USB परीक्षण या सिमुलेशन चुनें।|முடிந்த USB அல்லது உருவகச் சோதனையைத் தேர்ந்தெடுக்கவும்.
+Use a simulated load to practice the 16-minute trial in 48 seconds.|कृत्रिम लोड से 16 मिनट का अभ्यास 48 सेकंड में करें।|உருவகச் சுமையுடன் 16 நிமிடச் சோதனையை 48 விநாடிகளில் பயிற்சி செய்யவும்.
+Expected pattern|अपेक्षित क्रम|எதிர்பார்த்த வரிசை
+Check timing or behavior|समय या व्यवहार जाँचें|நேரம் அல்லது செயல்பாட்டைச் சரிபார்க்கவும்
+Saving estimated|बचत का अनुमान मिला|சேமிப்பு மதிப்பிடப்பட்டது
+No saving credited|बचत दर्ज नहीं हुई|சேமிப்பு வரவு இல்லை
+Invalid|अमान्य|செல்லாது
+Recorded data|रिकॉर्ड किया डेटा|பதிவான தரவு
+Simulation|सिमुलेशन|உருவகம்
+Closing minute|समापन मिनट|நிறைவு நிமிடம்
+Watching the fan|पंखे की निगरानी|விசிறி கண்காணிப்பில் உள்ளது
+Done recorded. Still running.|पुष्टि दर्ज हुई। पंखा अभी चल रहा है।|உறுதி பதிவானது. விசிறி இன்னும் இயங்குகிறது.
+Checking for acknowledgement and a measured stop.|पुष्टि और मीटर पर पंखा रुकने का संकेत जाँच रहे हैं।|உறுதியையும் விசிறி நின்றதற்கான அளவையும் சரிபார்க்கிறது.
+Break ended. Keep recording until 16:00.|ब्रेक पूरा हुआ। 16:00 तक रिकॉर्डिंग जारी रखें।|இடைவேளை முடிந்தது. 16:00 வரை பதிவு தொடரட்டும்.
+Keep the fan ON. Waiting for three full minutes.|पंखा ON रखें। पूरे तीन मिनट प्रतीक्षा करें।|விசிறியை ON-இல் வைக்கவும். மூன்று நிமிடங்கள் காத்திருக்கவும்.
+Leave ON. Do not press Done.|ON छोड़ें। पुष्टि न दबाएँ।|ON-இல் விடவும். உறுதி அழுத்த வேண்டாம்.
+No Done. Switch OFF at 05:00.|पुष्टि न दबाएँ। 05:00 पर OFF करें।|உறுதி அழுத்த வேண்டாம். 05:00-இல் OFF செய்யவும்.
+Keep OFF. Do not press Done.|OFF रखें। पुष्टि न दबाएँ।|OFF-இல் வைக்கவும். உறுதி அழுத்த வேண்டாம்.
+Alert open. Press Done at 04:00.|चेतावनी आई। 04:00 पर पुष्टि दबाएँ।|எச்சரிக்கை வந்தது. 04:00-இல் உறுதி அழுத்தவும்.
+Press Done now. The switch is separate.|अभी पुष्टि दबाएँ। पंखे का स्विच अलग है।|இப்போது உறுதி அழுத்தவும். விசிறி சுவிட்ச் தனியானது.
+Leave ON. Done alone earns no credit.|ON छोड़ें। सिर्फ़ पुष्टि से बचत दर्ज नहीं होती।|ON-இல் விடவும். உறுதி மட்டும் சேமிப்பாகாது.
+Done recorded. Still no credit. Switch OFF at 05:00.|पुष्टि दर्ज हुई। अभी बचत नहीं मिली। 05:00 पर OFF करें।|உறுதி பதிவானது. இன்னும் சேமிப்பு இல்லை. 05:00-இல் OFF செய்யவும்.
+Restart if permitted. Keep ON until the end.|अनुमति हो तो दोबारा चालू करें। अंत तक ON रखें।|அனுமதி இருந்தால் மீண்டும் இயக்கவும். முடிவு வரை ON-இல் வைக்கவும்.
+Switch OFF. Restart at 06:00.|OFF करें। 06:00 पर फिर चालू करें।|OFF செய்யவும். 06:00-இல் மீண்டும் இயக்கவும்.
+Switch OFF and leave OFF. Keep USB and 12 V connected.|OFF करें और OFF ही रखें। USB और 12 V जुड़े रहने दें।|OFF செய்து அப்படியே வைக்கவும். USB, 12 V இணைப்புகளைத் தொடரவும்.
+Alert|चेतावनी|எச்சரிக்கை
+None|नहीं|இல்லை
+Samples|नमूने|மாதிரிகள்
+Ledger rows|खाते में प्रविष्टियाँ|பேரேட்டுப் பதிவுகள்
+connected|जुड़ा है|இணைந்தது
+waiting|प्रतीक्षा|காத்திருக்கிறது
+USB disconnected|USB जुड़ा नहीं है|USB துண்டிக்கப்பட்டது
+Rated {0} W · running above {1} W|रेटिंग {0} W · {1} W से ऊपर चालू|மதிப்பீடு {0} W · {1} W-க்கு மேல் இயக்கம்
+Use the fan label. Enter 180 for 0.18 A.|पंखे का लेबल देखें। 0.18 A के लिए 180 भरें।|விசிறிக் குறிப்பைப் பார்க்கவும். 0.18 A-க்கு 180 இடவும்.
+Disconnect USB|USB डिस्कनेक्ट करें|USB இணைப்பைத் துண்டி
+Connect USB|USB जोड़ें|USB இணை
+Use the fan supply only with the approved equipment. USB alone powers the controller.|पंखे की सप्लाई के लिए केवल स्वीकृत उपकरण इस्तेमाल करें। कंट्रोलर को USB से अलग बिजली मिलती है।|அங்கீகரித்த கருவியுடன் மட்டுமே விசிறி மின்வழங்கியைப் பயன்படுத்தவும். கட்டுப்படுத்தி USB மின்சாரத்தில் இயங்கும்.
+Inspection format. Install the FAN1 firmware for trials.|यह जाँच फ़ॉर्मैट है। परीक्षण के लिए FAN1 फ़र्मवेयर इंस्टॉल करें।|இது ஆய்வு வடிவம். சோதனைக்கு FAN1 நிலைநிரலை நிறுவவும்.
+Ready to record. Enter the operator name, then start.|रिकॉर्डिंग तैयार है। संचालक का नाम भरकर शुरू करें।|பதிவுக்குத் தயார். இயக்குபவர் பெயரை இட்டுத் தொடங்கவும்.
+The reliability check must complete before a trial.|परीक्षण से पहले विश्वसनीयता जाँच पूरी होनी चाहिए।|முதலில் நம்பகத்தன்மைச் சோதனை முடிய வேண்டும்.
+Running continuously for {0} of 60 seconds.|लगातार चालू समय {0} / 60 सेकंड।|தொடர்ச்சியான இயக்கம் {0} / 60 விநாடிகள்.
+Connect the meter, then run the fan steadily for 60 seconds.|मीटर जोड़ें और पंखा 60 सेकंड स्थिर चलाएँ।|மீட்டரை இணைத்து 60 விநாடிகள் விசிறியைச் சீராக இயக்கவும்.
+Replays recorded power and Done at 20×. No hardware connection.|दर्ज शक्ति और पुष्टि 20× गति पर चलती हैं। हार्डवेयर कनेक्शन नहीं है।|பதிவான திறனும் உறுதியும் 20× வேகத்தில். கருவி இணைப்பு இல்லை.
+Synthetic input only. Done and switching are automatic.|सिर्फ़ कृत्रिम इनपुट। पुष्टि और स्विच अपने आप होते हैं।|உருவகத் தரவு மட்டும். உறுதியும் சுவிட்சும் தானியங்கி.
+Recording. Follow the timer and trial instructions.|रिकॉर्डिंग जारी है। टाइमर और परीक्षण निर्देश देखें।|பதிவாகிறது. நேரத்தையும் சோதனை வழிமுறைகளையும் பின்பற்றவும்.
+Playing the saved power trace at 20×.|सहेजा शक्ति ग्राफ़ 20× गति पर चल रहा है।|சேமித்த திறன் பதிவு 20× வேகத்தில் இயங்குகிறது.
+Simulating one 16-minute trial at 20×.|16 मिनट का सिमुलेशन 20× गति पर चल रहा है।|16 நிமிடச் சோதனை 20× வேகத்தில் உருவகமாக இயங்குகிறது.
+Waiting for fresh data. Silence does not mean zero power.|ताज़ा डेटा की प्रतीक्षा है। डेटा न आने का मतलब शून्य शक्ति नहीं है।|புதிய தரவுக்காகக் காத்திருக்கிறது. தரவு வராதது பூஜ்ஜியத் திறனைக் குறிக்காது.
+USB inspection|USB जाँच|USB ஆய்வு
+USB recording|USB रिकॉर्डिंग|USB பதிவு
+COMPLETE|पूरा हुआ|முடிந்தது
+INVALID|अमान्य|செல்லாது
+Live input · USB|लाइव डेटा · USB|நேரடித் தரவு · USB
+USB · Disconnected|USB · डिस्कनेक्ट|USB · துண்டிக்கப்பட்டது
+Simulated · 20×|सिमुलेशन · 20×|உருவகம் · 20×
+Replay · 20×|रीप्ले · 20×|மீள்பார்வை · 20×
+USB original|मूल USB|அசல் USB
+Simulated original|मूल सिमुलेशन|அசல் உருவகம்
+Check the meter|मीटर जाँचें|மீட்டரைச் சரிபார்க்கவும்
+Recorded trial|रिकॉर्ड किया परीक्षण|பதிவான சோதனை
+Waiting for the first line…|पहली पंक्ति की प्रतीक्षा…|முதல் வரிக்காகக் காத்திருக்கிறது…
+{0} readings|{0} रीडिंग|{0} அளவுகள்
+Continuous: {0} s · Cycles: {1} / 10|लगातार {0} सेकंड · चक्र {1} / 10|தொடர்ந்து {0} வி · சுற்றுகள் {1} / 10
+Keep ON|ON रखें|ON-இல் வைக்கவும்
+SWITCH ON|ON करें|ON செய்யவும்
+SWITCH OFF|OFF करें|OFF செய்யவும்
+Sequence complete. Check physical observations.|क्रम पूरा हुआ। उपकरण पर देखे नतीजे जाँचें।|வரிசை முடிந்தது. கருவியில் கவனித்தவற்றைச் சரிபார்க்கவும்.
+Interrupted. Reconnect and repeat.|जाँच बीच में रुकी। दोबारा जोड़कर फिर करें।|தடைப்பட்டது. மீண்டும் இணைத்துத் திரும்பச் செய்யவும்.
+Five minutes continuously ON, then ten cycles. After the reference meter is removed and the cover refitted, run steadily for five seconds before starting.|पाँच मिनट लगातार ON, फिर दस चक्र। संदर्भ मीटर हटने और कवर वापस लगने के बाद जाँच शुरू करने से पहले पाँच सेकंड स्थिर चलाएँ।|ஐந்து நிமிடங்கள் தொடர்ந்து ON, பின் பத்து சுற்றுகள். ஒப்பீட்டு மீட்டரை அகற்றி மூடியைப் பொருத்திய பிறகு, தொடங்கும் முன் ஐந்து விநாடிகள் சீராக இயக்கவும்.
+Inspection evidence|जाँच रिकॉर्ड|ஆய்வுச் சான்று
+within target|लक्ष्य के भीतर|இலக்குக்குள்
+recheck|फिर जाँचें|மீண்டும் சோதிக்கவும்
+Pair|जोड़ी|இணை
+vs|बनाम|எதிர்
+within 5%|5% के भीतर|5%-க்குள்
+acknowledged|पुष्टि हुई|உறுதியானது
+open|सक्रिय|செயலில்
+verified|सत्यापित|சரிபார்த்தது
+expired|समय समाप्त|காலாவதியானது
+closed|बंद|முடிந்தது
+resolved|समाधान हुआ|தீர்ந்தது
+Waiting|प्रतीक्षा|காத்திருக்கிறது
+Done at {0} by {1}|पुष्टि {0} पर · {1}|உறுதி {0} · {1}
+No Done recorded|पुष्टि दर्ज नहीं हुई|உறுதி பதிவாகவில்லை
+Pending|लंबित|நிலுவை
+15 min break + 1 min close|15 मिनट ब्रेक + 1 मिनट समापन|15 நிமிட இடைவேளை + 1 நிமிட நிறைவு
+Cancel this trial? It will be marked INVALID.|परीक्षण रद्द करें? इसे अमान्य दर्ज किया जाएगा।|சோதனையை ரத்துசெய்யவா? இது செல்லாததாகப் பதிவாகும்.
+Station closed. You can close this tab.|स्टेशन बंद हुआ। अब यह टैब बंद कर सकते हैं।|நிலையம் மூடப்பட்டது. இந்தத் தாவலை மூடலாம்.
+missed|छूट गई|தவறியது
+unconfirmed|पुष्टि नहीं मिली|உறுதியாகவில்லை
+verifying|सत्यापन जारी|சரிபார்க்கிறது
+acted|कार्रवाई हुई|செயல் பதிவானது
+done|पुष्टि की गई|உறுதி அளித்தது
+Disconnect or finish the current trial first|पहले डिस्कनेक्ट करें या चालू परीक्षण पूरा करें|முதலில் இணைப்பைத் துண்டிக்கவும் அல்லது சோதனையை முடிக்கவும்
+Select an available COM port|उपलब्ध COM पोर्ट चुनें|கிடைக்கும் COM போர்ட்டைத் தேர்வு செய்யவும்
+Connected. Waiting for the first complete line.|कनेक्शन हुआ। पहली पूरी पंक्ति की प्रतीक्षा है।|இணைந்தது. முதல் முழு வரிக்காகக் காத்திருக்கிறது.
+Disconnected. Inspection files saved.|डिस्कनेक्ट हुआ। जाँच फ़ाइलें सहेजी गईं।|துண்டிக்கப்பட்டது. ஆய்வுக் கோப்புகள் சேமிக்கப்பட்டன.
+USB connection lost|USB संपर्क टूटा|USB இணைப்பு துண்டிக்கப்பட்டது
+Ten seconds without a good reading. Check port, firmware and supply.|दस सेकंड से सही रीडिंग नहीं मिली। पोर्ट, फ़र्मवेयर और सप्लाई जाँचें।|பத்து விநாடிகளாகச் சரியான அளவு இல்லை. போர்ட், நிலைநிரல், மின்வழங்கி ஆகியவற்றைச் சரிபார்க்கவும்.
+Malformed line. Check 115200 baud.|गलत पंक्ति। 115200 बॉड जाँचें।|தவறான வரி. 115200 பாட் சரிபார்க்கவும்.
+Board restarted|बोर्ड फिर शुरू हुआ|பலகை மீண்டும் தொடங்கியது
+Stream paused. Check USB timing.|डेटा रुका। USB का समय जाँचें।|தரவு இடைநின்றது. USB நேர இடைவெளியைச் சரிபார்க்கவும்.
+Timing drift. Keep laptop awake.|समय में अंतर आया। लैपटॉप स्लीप में न जाने दें।|நேரம் மாறியுள்ளது. மடிக்கணினி உறங்காமல் பார்த்துக்கொள்ளவும்.
+Receiving readings|डेटा मिल रहा है|அளவுகள் வருகின்றன
+Wait for five fresh readings|पाँच नई रीडिंग तक प्रतीक्षा करें|ஐந்து புதிய அளவுகளுக்குக் காத்திருக்கவும்
+Wait for five steady ON readings|ON पर पाँच स्थिर रीडिंग तक प्रतीक्षा करें|ON நிலையில் ஐந்து சீரான அளவுகளுக்குக் காத்திருக்கவும்
+Enter positive meter mA, not amps|धारा का धनात्मक मान mA में भरें, A में नहीं|நேர்ம மின்னோட்டத்தை mA-ல் இடவும், A-ல் அல்ல
+Run steadily for five seconds first|पहले पाँच सेकंड स्थिर चलाएँ|முதலில் ஐந்து விநாடிகள் சீராக இயக்கவும்
+Reconnect for a separate endurance check|अलग विश्वसनीयता जाँच के लिए दोबारा जोड़ें|தனி நம்பகத்தன்மைச் சோதனைக்கு மீண்டும் இணைக்கவும்
+Finish or cancel the current trial|चालू परीक्षण पूरा करें या रद्द करें|இப்போதைய சோதனையை முடிக்கவும் அல்லது ரத்துசெய்யவும்
+Connect KAAN_Fan and wait for 60 seconds continuously ON.|KAAN_Fan जोड़ें और 60 सेकंड लगातार ON रखें।|KAAN_Fan இணைத்து 60 விநாடிகள் தொடர்ந்து ON-இல் வைக்கவும்.
+Rating changed. Disconnect and reconnect.|रेटिंग बदली। डिस्कनेक्ट करके दोबारा जोड़ें।|மதிப்பீடு மாறியது. துண்டித்து மீண்டும் இணைக்கவும்.
+Disconnect USB in the app before rehearsal or replay|अभ्यास या रीप्ले से पहले ऐप में USB डिस्कनेक्ट करें|பயிற்சி அல்லது மீள்பார்வைக்கு முன் செயலியில் USB இணைப்பைத் துண்டிக்கவும்
+Select a completed original|पूरा हुआ मूल परीक्षण चुनें|முடிந்த அசல் பதிவைத் தேர்வு செய்யவும்
+No live trial|कोई लाइव परीक्षण नहीं|நேரடிச் சோதனை இல்லை
+Cancelled by operator|संचालक ने रद्द किया|இயக்குபவர் ரத்துசெய்தார்
+Trial in progress|परीक्षण जारी है|சோதனை நடக்கிறது
+Unknown operation|अज्ञात कार्रवाई|அறியாத செயல்
+Value outside expected range|मान अपेक्षित सीमा से बाहर है|மதிப்பு வரம்பிற்கு வெளியே உள்ளது
+Malformed sensor packet|सेंसर पैकेट गलत है|உணரித் தரவு வடிவம் தவறு
+Negative sequence|ऋणात्मक क्रम संख्या|எதிர்ம வரிசை எண்
+Incomplete sampling window (expected 10)|नमूने अधूरे हैं (10 चाहिए)|மாதிரிகள் போதவில்லை (10 தேவை)
+Voltage outside 0 to 13.2 V|वोल्टेज 0 से 13.2 V की सीमा से बाहर|மின்னழுத்தம் 0 முதல் 13.2 V வரம்புக்கு வெளியே உள்ளது
+Check current direction or range|धारा की दिशा या सीमा जाँचें|மின்னோட்டத் திசை அல்லது வரம்பைச் சரிபார்க்கவும்
+Power outside measurement range|शक्ति मापन सीमा से बाहर|திறன் அளவீட்டு வரம்புக்கு வெளியே உள்ளது
+Inconsistent watts and current. Check units.|वॉट और धारा मेल नहीं खाते। इकाइयाँ जाँचें।|வாட்டும் மின்னோட்டமும் பொருந்தவில்லை. அலகுகளைச் சரிபார்க்கவும்.
+Changed serial format|सीरियल फ़ॉर्मैट बदला|தொடர் தரவு வடிவம் மாறியது
+Gap or board restart in sequence|क्रम में अंतर या बोर्ड रीस्टार्ट|வரிசையில் இடைவெளி அல்லது பலகை மீள்தொடக்கம்
+Board timing fault|बोर्ड में समय की त्रुटि|பலகை நேரப் பிழை
+Shop readings are for checks only. Install KAAN_Fan.|ये रीडिंग सिर्फ़ जाँच के लिए हैं। KAAN_Fan इंस्टॉल करें।|இந்த அளவுகள் ஆய்வுக்கு மட்டும். KAAN_Fan நிறுவவும்.
+12 V supply outside 10.8 to 13.2 V|12 V सप्लाई 10.8 से 13.2 V की सीमा से बाहर|12 V மின்வழங்கி 10.8 முதல் 13.2 V வரம்புக்கு வெளியே உள்ளது
+Negative current|ऋणात्मक धारा|எதிர்ம மின்னோட்டம்
+Expected header second,watts|हेडर second,watts होना चाहिए|தலைப்பு second,watts ஆக இருக்க வேண்டும்
+Invalid fan watts|पंखे की शक्ति का गलत मान|விசிறியின் வாட் மதிப்பு தவறு
+Replay requires 960 consecutive seconds|रीप्ले के लिए लगातार 960 सेकंड चाहिए|மீள்பார்வைக்குத் தொடர்ந்து 960 விநாடிகள் தேவை
+Unknown trial|अज्ञात परीक्षण|அறியாத சோதனை
+Check fan rating|पंखे की रेटिंग जाँचें|விசிறி மதிப்பீட்டைச் சரிபார்க்கவும்
+Trial already closed|परीक्षण समाप्त हो चुका है|சோதனை ஏற்கெனவே முடிந்தது
+Done requires an open alert during the break|पुष्टि के लिए ब्रेक में सक्रिय चेतावनी चाहिए|உறுதிக்கு இடைவேளையில் செயலில் உள்ள எச்சரிக்கை தேவை
+Station language|स्टेशन की भाषा|நிலைய மொழி
+Board reports {0}|बोर्ड का संदेश {0}|பலகைச் செய்தி {0}
+Missing, duplicate or extra second {0}|सेकंड ग़ायब, दोहरा या अतिरिक्त {0}|விடுபட்ட, இரட்டை அல்லது கூடுதல் விநாடி {0}
+`.trim().split(/\r?\n/).map(row=>{const [en,hi,ta]=row.split('|');return [en,{en,hi,ta}]}));
+let language='en';
+function ui(key,...args){
+ const format=messages.get(key)?.[language]??key;
+ return args.length?format.replace(/\{(\d+)\}/g,(_,i)=>args[i]):format
+}
+const staticCopy=[];
+function rememberText(){
+ const nodes=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+ while(nodes.nextNode()){
+  const node=nodes.currentNode,raw=node.nodeValue,key=raw.trim();
+  if(!node.parentElement.closest('script,style')&&messages.has(key))
+   staticCopy.push(()=>{node.nodeValue=raw.replace(key,()=>ui(key))});
+ }
+ for(const attr of ['aria-label','title','placeholder']){
+  for(const el of document.querySelectorAll('['+attr+']')){
+   const key=el.getAttribute(attr);
+   if(messages.has(key))staticCopy.push(()=>el.setAttribute(attr,ui(key)))
+  }
+ }
+ const title=document.title;
+ staticCopy.push(()=>document.title=ui(title));
+}
+function translateStatic(code){
+ language=['hi','ta'].includes(code)?code:'en';
+ document.documentElement.lang=language;
+ document.getElementById('locale').value=language;
+ for(const apply of staticCopy)apply()
+}
+rememberText();
+try{translateStatic(localStorage.getItem('kaan.fan1.language'))}catch{translateStatic('en')}
+const $=id=>document.getElementById(id),show=(id,on)=>$(id).hidden=!on;
+function txt(id,value){
+ const v=id==='line'&&state.line&&value===state.line?value:ui(value);
+ if($(id).textContent!==v)$(id).textContent=v
+}
+function message(raw){
+ for(const prefix of ['Board reports ','Missing, duplicate or extra second '])
+  if(raw?.startsWith(prefix))return ui(prefix+'{0}',raw.slice(prefix.length));
+ return ui(raw)
+}
 const icons={
  folder:'M3 6V4h7l2 3h9v13H3zM3 10h18', exit:'M9 3H4v18h5m6-14 5 5-5 5m5-5H9',
  meter:'M4 18a10 10 0 1 1 16 0Zm8-3 5-7M5 12h1m6-7v1m6 6h1',
@@ -374,7 +693,8 @@ async function api(cmd,opts={}){
   const j=await res.json();if(j.error)throw Error(j.error);return j
  }finally{clearTimeout(timeout)}
 }
-function fail(e){txt('errtxt',e?.message||String(e));show('error',true)}
+let lastError='';
+function fail(e){lastError=e?.message||String(e);txt('errtxt',message(lastError));show('error',true)}
 function unavailable(){
  if(ended||offline)return;
  offline=true;
@@ -394,11 +714,11 @@ function action(fn){return async()=>{
 }}
 function options(id,entries,empty){
  let prev=$(id).value;$(id).replaceChildren();
- if(!entries.length)entries=[['',empty]];
+ if(!entries.length)entries=[['',ui(empty)]];
  for(let [v,text] of entries)$(id).add(new Option(text,v));
  if(entries.some(e=>e[0]===prev))$(id).value=prev
 }
-for(const [k,v] of Object.entries(labels))$('filterTrial').add(new Option(v,k));
+for(const [k,v] of Object.entries(labels))$('filterTrial').add(new Option(ui(v),k));
 function recordingTime(name){
  const m=/^(\d{4})(\d{2})(\d{2})-(\d{2})(\d{2})(\d{2})/.exec(name);
  return m?m[1]+'-'+m[2]+'-'+m[3]+' · '+m[4]+':'+m[5]+':'+m[6]:name
@@ -407,13 +727,16 @@ async function list(){
  const d=await api('list');historyData=d.history;
  options('port',Object.entries(d.ports).map(([p,s])=>[p,p+' · '+s]),'No port found');
  if(state.port)$('port').value=state.port;
- options('origin',d.history.map(i=>[i.name,i.source+' · '+labels[i.trial]+' · '+recordingTime(i.name)]),'No recordings');
+ updateRecordings()
+}
+function updateRecordings(){
+ options('origin',historyData.map(i=>[i.name,ui(i.source)+' · '+ui(labels[i.trial])+' · '+recordingTime(i.name)]),'No recordings');
  results()
 }
 function results(){
  const src=$('filterSource').value,kind=$('filterTrial').value;
  const items=historyData.filter(h=>(!src||src===h.source)&&(!kind||kind===h.trial));
- txt('count',items.length+' of '+historyData.length+' recordings');
+ txt('count',ui('{0} of {1} recordings',items.length,historyData.length));
  show('empty',!items.length);show('records',!!items.length);
  txt('emptyTitle',historyData.length?'No matching recordings':'No completed trials yet');
  txt('emptyHint',historyData.length?'Try a different source or trial.':'Complete a rehearsal or a USB trial to see a result.');
@@ -424,11 +747,11 @@ function results(){
   const cell=(value)=>{const td=row.insertCell();td.dataset.label=heads[td.cellIndex];td.textContent=value;return td};
   const name=cell(recordingTime(h.name));
   if(name.textContent!==h.name){const sub=document.createElement('small');sub.textContent=h.name;name.append(sub)}
-  const tag=document.createElement('span');tag.className='source-tag'+(h.source==='USB'?'':' synthetic');tag.textContent=h.source;cell('').append(tag);
-  cell(labels[h.trial]||h.trial);cell(f(h.used,5));cell(f(h.saved,5));cell(h.review);
-  const replay=document.createElement('button');replay.textContent='Replay';
+  const tag=document.createElement('span');tag.className='source-tag'+(h.source==='USB'?'':' synthetic');tag.textContent=ui(h.source);cell('').append(tag);
+  cell(ui(labels[h.trial]||h.trial));cell(f(h.used,5));cell(f(h.saved,5));cell(ui(h.review));
+  const replay=document.createElement('button');replay.textContent=ui('Replay');
   replay.disabled=!!state.port||offline;
-  replay.setAttribute('aria-label','Choose replay for '+labels[h.trial]+' '+h.source+' '+recordingTime(h.name));
+  replay.setAttribute('aria-label',ui('Choose replay for')+' '+ui(labels[h.trial])+' '+ui(h.source)+' '+recordingTime(h.name));
   replay.onclick=action(()=>{if(!historyData.includes(h))return;go('replay');$('origin').value=h.name;render();$('start').focus()});
   cell('').append(replay);
  }
@@ -495,7 +818,7 @@ function chart(t){
  for(const [s,label,color] of [[t.done,'Done','#006a99'],[t.result?.events?.find(e=>e[1]==='Minute closed'&&e[2]==='open')?.[0],'Alert','#995214']]){
   if(!s||s>n)continue;
   ctx.setLineDash([3,3]);line(x(s),top,x(s),bottom,color);ctx.setLineDash([]);
-  ctx.fillStyle=color;ctx.textAlign=label==='Done'?'left':'right';ctx.fillText(label,x(s)+(label==='Done'?4:-4),11)
+  ctx.fillStyle=color;ctx.textAlign=label==='Done'?'left':'right';ctx.fillText(ui(label),x(s)+(label==='Done'?4:-4),12)
  }
  const i=cursor==null?n:Math.min(n,Math.max(1,cursor));
  if(cursor!=null)line(x(i),top,x(i),bottom,'#53656c');
@@ -524,9 +847,9 @@ function showReading(w,v,m,rated){
 }
 function instructions(t){
  if(!t)return page==='live'?'Start after 60 steady seconds of running.':page==='replay'?'Choose a completed USB or simulated run.':'Use a simulated load to practice the 16-minute trial in 48 seconds.';
- if(t.result)return t.result.status==='COMPLETE'?t.result.review+' · '+(t.result.estimate_Wh>0?'Saving estimated':'No saving credited'):'Invalid · '+t.result.reason;
+ if(t.result)return t.result.status==='COMPLETE'?ui(t.result.review)+' · '+ui(t.result.estimate_Wh>0?'Saving estimated':'No saving credited'):ui('Invalid')+' · '+message(t.result.reason);
  const live=t.source==='USB',s=t.seconds;
- if(!live)return (t.source==='Replay'?'Recorded data':'Simulation')+' · '+(s>=900?'Closing minute':s<180?'Watching the fan':t.done&&s<300?'Done recorded. Still running.':'Checking for acknowledgement and a measured stop.');
+ if(!live)return ui(t.source==='Replay'?'Recorded data':'Simulation')+' · '+ui(s>=900?'Closing minute':s<180?'Watching the fan':t.done&&s<300?'Done recorded. Still running.':'Checking for acknowledgement and a measured stop.');
  if(s>=900)return 'Break ended. Keep recording until 16:00.';
  if(s<180)return 'Keep the fan ON. Waiting for three full minutes.';
  if(t.trial==='left')return 'Leave ON. Do not press Done.';
@@ -544,7 +867,7 @@ function resultSummary(t){
  el.dataset.dest=t.dest;el.replaceChildren();
  const a=t.result.events.find(e=>e[1]==='Minute closed'&&e[2]==='open');
  for(const [label,value] of [['Alert',a?time(a[0]):'None'],['Done',t.done?time(t.done):'None'],['Samples',t.seconds],['Ledger rows',t.result.bench_only_rows.length]]){
-  const li=document.createElement('li'),b=document.createElement('b');b.textContent=label;li.append(b,String(value));el.append(li)
+  const li=document.createElement('li'),b=document.createElement('b');b.textContent=ui(label);li.append(b,ui(String(value)));el.append(li)
  }
 }
 function source(text,kind=''){txt('source',text);$('source').className=kind}
@@ -556,29 +879,29 @@ function render(){
  const connected=u&&!state.stale;
  const current=active();
  $('workspace').className='grid '+(current?'running':t?.result?'finished':inspect&&u?'inspecting':'idle');
- txt('usb',u?u+(connected?' · connected':' · waiting'):'USB disconnected');
+ txt('usb',u?u+' · '+ui(connected?'connected':'waiting'):'USB disconnected');
  $('usb').className='badge '+(connected?'valid':u?'warn':'idle');
  if(u&&checks&&Math.abs(rating-val())>.00001)$('rated').value=Number((rating/.012).toFixed(6));
- txt('ratingHint',ratingOK()?'Rated '+f(rating)+' W · running above '+f(rating*.05,4)+' W':'Use the fan label. Enter 180 for 0.18 A.');
+ txt('ratingHint',ratingOK()?ui('Rated {0} W · running above {1} W',f(rating),f(rating*.05,4)):'Use the fan label. Enter 180 for 0.18 A.');
  txt('connect',u?'Disconnect USB':'Connect USB');
  $('connect').disabled=!!current||(!u&&(!ratingOK()||!$('port').value));$('port').disabled=!!u;$('scan').disabled=!!u;
  $('rated').disabled=!!u||!!current;$('by').disabled=$('trial').disabled=$('origin').disabled=!!current;
  $('start').disabled=!!current||(live&&(!connected||!state.ready||!$('by').value.trim()))||(play&&!$('origin').value)||(practice&&!ratingOK());
  txt('hint',inspect?'Use the fan supply only with the approved equipment. USB alone powers the controller.':live?u?
- (packet?.[0]==='Shop'?'Inspection format. Install the FAN1 firmware for trials.':state.ready?'Ready to record. Enter the operator name, then start.':checks?.endurance&&checks.endurance.phase!=='complete'?'The reliability check must complete before a trial.':'Running continuously for '+(state.warm||0)+' of 60 seconds.'):'Connect the meter, then run the fan steadily for 60 seconds.':
+ (packet?.[0]==='Shop'?'Inspection format. Install the FAN1 firmware for trials.':state.ready?'Ready to record. Enter the operator name, then start.':checks?.endurance&&checks.endurance.phase!=='complete'?'The reliability check must complete before a trial.':ui('Running continuously for {0} of 60 seconds.',state.warm||0)):'Connect the meter, then run the fan steadily for 60 seconds.':
  play?'Replays recorded power and Done at 20×. No hardware connection.':'Synthetic input only. Done and switching are automatic.');
  if(current)txt('hint',live?'Recording. Follow the timer and trial instructions.':play?'Playing the saved power trace at 20×.':'Simulating one 16-minute trial at 20×.');
  show('warm',live&&u&&!state.ready&&!current);$('warm').value=Math.min(60,state.warm||0);
  for(const id of ['pair','off','workout'])$(id).disabled=!connected||state.n<5||!!current;
  $('workout').disabled=$('workout').disabled||!!checks?.endurance||state.warm<5;
  $('pair').disabled=$('pair').disabled||!(Number($('ref').value)>0);
- show('warning',!!state.fault||!!(u&&state.stale));txt('warning',state.fault||(state.stale?'Waiting for fresh data. Silence does not mean zero power.':''));
+ show('warning',!!state.fault||!!(u&&state.stale));txt('warning',message(state.fault)||(state.stale?'Waiting for fresh data. Silence does not mean zero power.':''));
  if(inspect)source('USB inspection',connected?'':'neutral');
- if(live)source(t?.result?'USB recording · '+t.result.status:u?'Live input · USB':'USB · Disconnected',!u&&!t?.result?'neutral':t?.result?.status==='INVALID'?'bad':'');
+ if(live)source(t?.result?ui('USB recording')+' · '+ui(t.result.status):u?'Live input · USB':'USB · Disconnected',!u&&!t?.result?'neutral':t?.result?.status==='INVALID'?'bad':'');
  if(practice)source('Simulated · 20×','warn');
  if(play){
   const original=historyData.find(h=>h.name===(t?t.origin:$('origin').value));
-  source('Replay · 20×'+(original?' · '+(original.source==='USB'?'USB original':'Simulated original'):''),'play');
+  source(ui('Replay · 20×')+(original?' · '+ui(original.source==='USB'?'USB original':'Simulated original'):''),'play');
  }
  txt('title',inspect?'Check the meter':t?labels[t.trial]:play?'Recorded trial':labels[$('trial').value]);
  txt('timer',inspect?'':time(t?.seconds||0));
@@ -588,25 +911,25 @@ function render(){
  else if((inspect||live)&&packet&&connected)showReading(packet[4],packet[2],packet[3],rating);
  else showReading(null,null,null,0);
  txt('line',u?state.line||'Waiting for the first line…':'Connect USB after the technician clears the wiring.');
- txt('msg',state.msg||'');txt('fmt',packet?packet[0]+' · '+state.n+' readings':'');
+ txt('msg',message(state.msg||''));txt('fmt',packet?packet[0]+' · '+ui('{0} readings',state.n):'');
  const e=checks?.endurance;
- txt('test',e?'Continuous: '+e.seconds+' s · Cycles: '+e.cycles+' / 10 · '+({running:'Keep ON',complete:'Sequence complete. Check physical observations.',failed:'Interrupted. Reconnect and repeat.'}[e.phase]||e.phase.toUpperCase()):'Five minutes continuously ON, then ten cycles. After the reference meter is removed and the cover refitted, run steadily for five seconds before starting.');
+ txt('test',e?ui('Continuous: {0} s · Cycles: {1} / 10',e.seconds,e.cycles)+' · '+ui({running:'Keep ON',complete:'Sequence complete. Check physical observations.',failed:'Interrupted. Reconnect and repeat.'}[e.phase]||e.phase.toUpperCase()):'Five minutes continuously ON, then ten cycles. After the reference meter is removed and the cover refitted, run steadily for five seconds before starting.');
  show('endurance',!!e);$('endurance').value=Math.min(300,e?.seconds||0);
- txt('log',state.session?'Inspection evidence · runs / '+state.session:'');
+ txt('log',state.session?ui('Inspection evidence')+' · runs / '+state.session:'');
  const off=checks?.off.at(-1),pairs=checks?.pairs||[];
- txt('comparison',(off?'OFF · '+f(off.volts,2)+' V, '+f(off.mA,2)+' mA · '+(off.within?'within target':'recheck')+'. ':'')+
- pairs.map((p,i)=>'Pair '+(i+1)+' · '+f(p.mA,2)+' vs '+p.meter_mA+' mA · '+f(p.error_percent,2)+'% '+(p.within?'within 5%':'recheck')).join(' | '));
+ txt('comparison',(off?'OFF · '+f(off.volts,2)+' V, '+f(off.mA,2)+' mA · '+ui(off.within?'within target':'recheck')+'. ':'')+
+ pairs.map((p,i)=>ui('Pair')+' '+(i+1)+' · '+f(p.mA,2)+' '+ui('vs')+' '+p.meter_mA+' mA · '+f(p.error_percent,2)+'% '+ui(p.within?'within 5%':'recheck')).join(' | '));
  show('graph',!!t);
  if(t){if(graph?.dest!==t.dest||graph?.seconds!==t.seconds||graph?.result?.status!==t.result?.status)chart(t)}
  else graph=null;
  show('ack',live&&!t?.result);$('ack').disabled=!t||!!t.result||t.status!=='open'||t.done!==null||t.seconds>=900||state.stale;
- txt('alert',t?'Alert · '+(t.status==='open'&&t.done?'acknowledged':t.status):'Waiting');
- txt('done',t?(t.done?'Done at '+time(t.done)+' by '+t.by:'No Done recorded'):'');
- const cue=instructions(t);
+ txt('alert',t?ui('Alert')+' · '+ui(t.status==='open'&&t.done?'acknowledged':t.status):'Waiting');
+ txt('done',t?(t.done?ui('Done at {0} by {1}',time(t.done),t.by):'No Done recorded'):'');
+ const cue=ui(instructions(t));
  if($('cue').textContent!==cue){txt('cue',cue);enter($('cue'))}
  $('cue').dataset.state=t?.result?.status==='INVALID'?'bad':!t?'neutral':t.result?'ok':t.status==='open'?'warn':'info';
  txt('energy',t?.result?.status==='INVALID'?'—':f(t?.wh,5));txt('saved',t?.result?f(t.result.estimate_Wh,5):t?'Pending':'—');
- txt('runinfo',t?'runs / '+t.dest+(t.result?'':' · 15 min break + 1 min close'):'');
+ txt('runinfo',t?'runs / '+t.dest+(t.result?'':' · '+ui('15 min break + 1 min close')):'');
  resultSummary(t);
  show('cancel',!!current);show('clear',!!t?.result);show('print',!!t?.result);
  show('replayHint',!!u);
@@ -645,8 +968,20 @@ $('connect').onclick=action(()=>api(state.port?'disconnect':'connect',{port:$('p
 $('start').onclick=action(()=>api('start',{source:({live:'USB',practice:'Rehearsal',replay:'Replay'})[page],rated:val(),trial:$('trial').value,by:$('by').value.trim()||(page==='practice'?'Practice':''),origin:$('origin').value}));
 for(const id of ['ack','folder','workout','off','clear'])$(id).onclick=action(()=>api(id));
 $('pair').onclick=action(()=>api('pair',{ref:Number($('ref').value)}));
-$('cancel').onclick=action(()=>confirm('Cancel this trial? It will be marked INVALID.')&&api('cancel'));
-$('exit').onclick=action(async()=>{await api('exit');ended=true;document.body.textContent='Station closed. You can close this tab.'});
+$('cancel').onclick=action(()=>confirm(ui('Cancel this trial? It will be marked INVALID.'))&&api('cancel'));
+$('exit').onclick=action(async()=>{await api('exit');ended=true;document.body.textContent=ui('Station closed. You can close this tab.')});
+$('locale').onchange=()=>{
+ translateStatic($('locale').value);
+ try{localStorage.setItem('kaan.fan1.language',language)}catch{}
+ for(const option of $('filterTrial').options)if(option.value)option.textContent=ui(labels[option.value]);
+ if(!$('port').value&&$('port').options.length)$('port').options[0].textContent=ui('No port found');
+ if(lastError)txt('errtxt',message(lastError));
+ $('historyList').replaceChildren();
+ updateRecordings();
+ go(page);
+ if(graph)chart(graph);
+ if(offline){offline=false;unavailable()}
+};
 $('print').onclick=()=>window.print();
 $('rated').oninput=()=>{fakeRating=false;if(!offline)render()};
 for(const id of ['trial','origin','port','by','ref'])$(id).oninput=()=>{if(!offline)render()};

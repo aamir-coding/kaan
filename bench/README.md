@@ -17,6 +17,13 @@ python -m venv .venv
 
 After installation, `bench/START.cmd` launches the same app. Keep the terminal open and use the exact 127.0.0.1 address shown if the browser fails to open. The separate portable Windows package bundles a Python runtime. This source tree uses your installed interpreter. The browser and the USB bridge driver are external prerequisites.
 
+## Choose a language
+
+Use the language selector on the local station for English, Hindi or Tamil. Switching during a trial
+changes the display and keeps the same recording. The browser remembers the selection for that local
+server address. The [printable trial sheet](Trial_Sheet.html) has its own language selector.
+Keep the original CSV, JSON and serial records for review.
+
 ## View the completed trials
 
 For the synchronized three-run comparison use **Fan trials** in the [gateway dashboard](../docs/GATEWAY.md#compare-the-recorded-fan-trials).
