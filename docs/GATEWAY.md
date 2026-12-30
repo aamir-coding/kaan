@@ -43,6 +43,22 @@ The selected workspace determines the next starting page. Direct links still ope
 The **Simulation** control at the top changes the shared factory twin. It is absent on a real gateway.
 Select **Fan trials** to inspect recorded hardware separately.
 
+### Guided tour
+
+Start the gateway and open [English](http://localhost:8000/?lang=en#/tour),
+[हिन्दी](http://localhost:8000/?lang=hi#/tour) or [தமிழ்](http://localhost:8000/?lang=ta#/tour).
+The five steps work without an internet connection once the gateway is running.
+
+1. **Waste.** One illustrative 6 kW motor runs through a 15-minute break. At ₹8/kWh that costs ₹12.
+2. **Alert.** Follow three consecutive idle readings. The operator decides whether a stop is safe.
+3. **Credit.** Turn off either confirmation. Credit falls to zero. Restore both, then move the slider from one to nine minutes to see 0.10 to 0.90 kWh. The example assumes constant demand and a stop at 08:06. The scheduled break ends at 08:15.
+4. **Fan trials.** Compare measured energy with the amount credited for each run. Follow the link for the recorded traces and export.
+5. **Evidence.** Inspect the absolute error and cases above 1% overestimation across the archived factory simulations. Zero-action controls are counted separately.
+
+The worked example is local to the page. The tour sends no commands and never acknowledges an alert.
+The linked workspaces are the normal application, where actions can affect the shared demonstration.
+Use **Resume tour** to return to the same step. The last two steps draw on different sources and use different units.
+
 ### Walk through the simulated factory
 
 1. **Day 1.** Open *Motors*. Dust-collector blower B1 already has an alert: vibration in zone C with
@@ -63,6 +79,15 @@ Select **Fan trials** to inspect recorded hardware separately.
 
 Switch the language (EN / हिं / த) from the avatar menu at any point: alerts and fix cards follow.
 Press **Ctrl K** (or **/**) anywhere to search motors, alerts, pages and actions.
+
+### Maintaining the languages
+
+The original English text provides the keys for `web/app/page-languages.js` and `shell-languages.js`.
+Dynamic messages preserve readings with numbered captures. Update both translations when changing
+the English copy. The standalone tools use `web/tool-shell.js`, `web/tool-shell.css` and the `web/aux-*.js` catalogs. They share the page catalog where applicable.
+The walkthrough, recorded comparison and station supply their own language strings.
+Run `python tools/check_dashboard.py` and `python tools/check_repair_browser.py` with Playwright and
+Chrome available. Review print previews for tables, identifiers and page breaks after changing report text.
 
 ### Compare the recorded fan trials
 
@@ -85,13 +110,16 @@ loopback fixture with a paused twin, grouped alerts and no serial connection.
 ### The web app
 
 The dashboard uses a sidebar on a PC and a bottom bar on phones. Light and dark themes follow the device by
-default. Navigation, alert instructions and the recorded fan comparison support English, Hindi and Tamil.
-Some technical pages and KPI labels remain in English. It is plain HTML, CSS and JavaScript served by the gateway, with no CDN or web fonts,
-so it works on the gateway's own Wi-Fi with no internet.
+default. Select English, Hindi or Tamil in the profile menu. The gateway remembers the selection on
+this browser. An explicit `?lang=en`, `?lang=hi` or `?lang=ta` takes precedence. Standalone screens and
+print previews include language controls. The FAN1 station has a separate local preference.
+Operator identities, hardware IDs, units, source recordings, protocol fields and machine-readable exports
+retain their source values. The application uses gateway-served HTML, CSS and JavaScript with no CDN or web fonts.
 
 | Group | Page | What it is for |
 | --- | --- | --- |
 | Operate | Overview | Plant power, waste, verified savings, payback, where the money leaked, today's actions |
+| | Guided tour | Five read-only steps from a missed stop to the physical trials and archive |
 | | Motors | Every motor as a card or a table, with filters and search; each motor has power, health, alert history and details |
 | | Alerts | What is wrong, what it costs and what to do with your hands; **Done** credits the saving once the meter agrees |
 | | Shop floor | The supervisor's view: what to do now, what is running idle, the lock-up check at closing time |
@@ -400,8 +428,7 @@ electrician (CEA Safety Regulations 2023). It only measures.
 - Text messages are one segment each (160 characters in English, 70 in Hindi or Tamil) and are cut to fit.
   Each person gets at most 4 an hour and 12 a day, and the same alert on the same motor at most once in 12 hours.
   Alerts of the same kind at the same moment go out as one message. Only a simulated modem has been tested.
-- The installer page and the certificate are in English only. The floor screen's spoken alerts depend on the
-  voices installed on the screen's computer; Tamil voices are often missing.
+- The floor screen uses voices installed on the screen’s computer. Check that a voice is available for the selected language.
 - The gateway warns when its clock was never set or jumped, but has no clock battery of its own yet (see
   `docs/HARDWARE_REVIEW.md`).
 - Upgrade leads use a flat 30% saving for a drive on a throttled load. That is an assumption to

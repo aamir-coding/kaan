@@ -87,6 +87,95 @@ def check(browser, url):
     print("Dashboard, search, alert acknowledgements, offline recovery, reports and FAN1 replay passed.")
 
 
+def check_tour(browser, url):
+    """Test the judge route without posting to the gateway or changing the shared twin."""
+    page = browser.new_page(viewport={"width": 1366, "height": 850}, has_touch=True)
+    page.set_default_timeout(15000)
+    writes, errors = [], []
+    page.on("request", lambda r: writes.append(r.url) if r.method != "GET" else None)
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    for lang in ("en", "hi", "ta"):
+        page.goto(url + "?lang=" + lang + "#/overview")
+        page.click('.actions [href="#/tour"]')
+        page.wait_for_selector('[data-step="1"]')
+        page.click(".tour-nav .primary")
+        page.wait_for_selector('[data-step="2"]')
+        assert page.locator(".tour-event").count() == 4
+        page.click(".tour-nav .primary")
+        out = page.locator("#credit-lab output")
+        assert out.inner_text() == "0.10 kWh"
+        page.uncheck('#credit-lab [name="ack"]')
+        assert out.inner_text() == "0.00 kWh"
+        page.check('#credit-lab [name="ack"]')
+        page.press("#off-time", "End")
+        assert out.inner_text() == "0.90 kWh"
+        page.uncheck('#credit-lab [name="stop"]')
+        assert out.inner_text() == "0.00 kWh" and page.is_disabled("#off-time")
+        page.click(".tour-nav .primary")
+        page.wait_for_selector('[data-step="4"] .tour-stat')
+        assert "0.32429 Wh" in page.inner_text(".tour-visual")
+        page.click(".tour-ref")
+        page.wait_for_selector("#fn-clock")
+        page.click("#tour-return a")
+        page.wait_for_selector('[data-step="4"]')
+        page.click(".tour-nav .primary")
+        page.wait_for_selector("#tour-results b")
+        assert "3.06%" in page.inner_text("#tour-results")
+        page.click(".tour-nav .primary")
+        page.wait_for_selector("#ov-kpi .stat")
+        page.tap("#me")
+        page.tap("[data-lang=ta]")
+        page.wait_for_function("document.documentElement.lang === 'ta'")
+        assert page.locator("#cmdk-q").get_attribute("placeholder") != "Search pages, motors and alerts"
+        page.tap("#me")
+        page.tap("[data-lang=en]")
+        assert page.locator("#cmdk-q").get_attribute("placeholder") == "Search pages, motors and alerts"
+        page.set_viewport_size({"width": 390 if lang == "en" else 320, "height": 844})
+    page.goto(url + "?lang=hi#/floor")
+    links = page.locator('.page-h .seg a').evaluate_all("anchors=>anchors.map(a=>a.search)")
+    assert links == ["?lang=en", "?lang=hi", "?lang=ta"], links
+    page.goto(url + "?lang=ta#/evidence")
+    page.wait_for_function("""() => document.querySelectorAll('#e-body img.fig').length === 2 &&
+        [...document.querySelectorAll('#e-body img.fig')].every(img =>
+          img.src.startsWith('data:image/svg+xml') && img.complete && img.naturalWidth > 0)""")
+    assert not errors and not writes, (errors, writes)
+    page.close()
+    print("Guided tour passed in all three languages without sending a write request.")
+
+
+def check_standalone(browser, url):
+    """Catch broken standalone routes, dropped locales and mobile or print regressions."""
+    page = browser.new_page(viewport={"width": 320, "height": 800})
+    page.set_default_timeout(12000)
+    errors = []
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    page.on("response", lambda r: errors.append(r.url) if r.status >= 400 else None)
+    for lang in ("en", "hi", "ta"):
+        for path in ("report", "commission", "floor", "labels", "phone", "phone.html", "setup", "classic"):
+            page.goto(f"{url}{path}?lang={lang}")
+            if path.startswith("phone"):
+                frame = page.frame_locator("#f")
+                frame.locator("#ov-kpi .stat").first.wait_for()
+                assert frame.locator("html").get_attribute("lang") == lang
+            elif path in ("report", "commission"):
+                page.wait_for_function("document.querySelector('#doc').innerText.length > 30")
+            elif path == "floor":
+                page.wait_for_function("document.querySelector('#site').innerText.length > 0")
+            elif path == "labels":
+                page.wait_for_selector(".lab")
+            elif path == "classic":
+                page.wait_for_selector("#tab-today .meter")
+            elif path == "setup":
+                page.wait_for_function("document.querySelector('#body').innerText.length > 30")
+            assert page.evaluate("document.documentElement.lang") == lang, (path, lang)
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), (path, lang)
+            if path in ("report", "commission", "labels"):
+                assert page.pdf(format="A4", print_background=True).startswith(b"%PDF")
+    assert not errors, errors
+    page.close()
+    print("Standalone pages, labels and A4 reports passed in English, Hindi and Tamil.")
+
+
 def fixture():
     site = default_site()
     engine = Engine(site)
@@ -111,6 +200,8 @@ def main():
         with sync_playwright() as pw:
             browser = pw.chromium.launch(channel="chrome")
             check(browser, f"http://127.0.0.1:{server.server_port}/")
+            check_tour(browser, f"http://127.0.0.1:{server.server_port}/")
+            check_standalone(browser, f"http://127.0.0.1:{server.server_port}/")
             browser.close()
     finally:
         server.shutdown()

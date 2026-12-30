@@ -6,7 +6,7 @@
 
 A monthly electricity bill cannot tell a supervisor which motor ran through lunch. KAAN attaches a cost to that missed stop, tells the technician what to check and records how much off time the meter actually observed. The gateway runs locally. People decide what to switch.
 
-[Try the factory](#run-the-factory) · [Run the fan station](bench/README.md) · [Inspect the results](docs/FACTORY_RESULTS.md) · [Trace the changes](docs/HISTORY.md) · [Phase 2 checklist](submission/README.md)
+[Guided tour](docs/GATEWAY.md#guided-tour) · [Try the factory](#run-the-factory) · [Run the fan station](bench/README.md) · [Inspect the results](docs/FACTORY_RESULTS.md) · [Trace the changes](docs/HISTORY.md) · [Phase 2 checklist](submission/README.md)
 
 ![The simulated factory and the fan station use the same gateway logic with separate records](submission/KAAN_architecture.png)
 
@@ -41,6 +41,10 @@ Activate with `.venv\Scripts\Activate.ps1` in Windows PowerShell or `source .ven
 python -m pip install -r requirements.txt -r bench/requirements.txt
 python run_demo.py
 ```
+
+For a judge walkthrough, open [Guided tour](http://localhost:8000/#/tour) after starting the server.
+Use the checkboxes and off-time slider to test the credit rule, then compare the three physical recordings.
+The tour reads the saved results without sending commands. Pick Hindi or Tamil from the profile menu.
 
 1. Open [localhost:8000](http://localhost:8000) for the plant overview. To choose a role, use the profile menu and **Switch workspace**. In **Motors**, inspect blower B1's initial health warning.
 2. Open **Simulation** and jump to day 15. The first two weeks supply the baseline. Check **Overview** for the owner's itemised waste and **Alerts** for grouped actions.
